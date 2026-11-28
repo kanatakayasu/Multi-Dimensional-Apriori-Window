@@ -395,3 +395,28 @@ pub(crate) fn find_dense_itemsets_in_start_range(
     frequents
 }
 
+#[cfg(test)]
+mod pruning_tests {
+    use super::*;
+
+    #[test]
+    fn triple_candidates_use_pairs_instead_of_singletons() {
+        let spans = HashMap::from([
+            (vec![1], vec![(0, 20)]),
+            (vec![2], vec![(0, 20)]),
+            (vec![3], vec![(0, 20)]),
+            (vec![1, 2], vec![(0, 4)]),
+            (vec![1, 3], vec![(8, 12)]),
+            (vec![2, 3], vec![(16, 20)]),
+        ]);
+        assert!(candidate_start_ranges(&[1, 2, 3], &spans, 2).is_empty());
+        let mut overlap = spans;
+        overlap.insert(vec![1, 2], vec![(5, 9)]);
+        overlap.insert(vec![1, 3], vec![(6, 10)]);
+        overlap.insert(vec![2, 3], vec![(7, 11)]);
+        assert_eq!(
+            candidate_start_ranges(&[1, 2, 3], &overlap, 2),
+            vec![(7, 7)]
+        );
+    }
+}

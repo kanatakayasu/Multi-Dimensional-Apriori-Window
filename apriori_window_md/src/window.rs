@@ -11,3 +11,14 @@ pub fn bins_from_spans(spans: &[usize]) -> Result<Vec<usize>, &'static str> {
         .collect()
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn closed_spans_include_both_endpoints() {
+        assert_eq!(bins_from_spans(&[2, 0, 3]), Ok(vec![3, 1, 4]));
+        assert!(bins_from_spans(&[]).is_err());
+        assert!(bins_from_spans(&[0]).is_err());
+        assert!(bins_from_spans(&[usize::MAX]).is_err());
+    }
+}

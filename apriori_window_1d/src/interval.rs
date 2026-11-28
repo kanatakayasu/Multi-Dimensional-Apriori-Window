@@ -568,11 +568,9 @@ pub fn compute_dense_intervals_with_candidates_multiset(
 #[cfg(test)]
 mod tests {
     use super::{
-        compute_dense_intervals, compute_dense_intervals_multiset,
-        compute_dense_intervals_naive, compute_dense_intervals_with_candidates,
-        compute_dense_intervals_with_candidates_multiset, upper_bound,
+        compute_dense_intervals, compute_dense_intervals_multiset, compute_dense_intervals_naive,
+        compute_dense_intervals_with_candidates, compute_dense_intervals_with_candidates_multiset,
     };
-    use crate::util::lower_bound;
 
     fn compute_dense_intervals_with_candidates_naive(
         timestamps: &[i64],

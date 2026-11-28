@@ -458,8 +458,8 @@ mod tests {
         let n = 10usize;
         let values: Vec<u32> = (0..n).map(|i| (i % 3) as u32 + 1).collect();
         let mut g = GridND::new(vec![n]);
-        for i in 0..n {
-            g.add(&[i], values[i]);
+        for (i, &value) in values.iter().enumerate() {
+            g.add(&[i], value);
         }
         let ps = build_prefix_sum_nd(&g);
 
@@ -469,8 +469,7 @@ mod tests {
                 let got = query_range_nd(&ps, &[s], &[w]);
                 assert_eq!(
                     got, expected,
-                    "1D: s={} w={}: got={} expected={}",
-                    s, w, got, expected
+                    "1D: s={s} w={w}: got={got} expected={expected}"
                 );
             }
         }

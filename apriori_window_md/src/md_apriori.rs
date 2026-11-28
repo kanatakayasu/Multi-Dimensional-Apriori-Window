@@ -645,6 +645,8 @@ pub fn find_dense_itemsets_nd(
 mod tests {
     use super::*;
 
+    type NormalizedResult = BTreeMap<Vec<i64>, BTreeMap<Vec<usize>, Vec<(usize, usize)>>>;
+
     fn make_txn(t: f64, x: f64, y: f64, items: Vec<i64>) -> (f64, f64, f64, Vec<i64>) {
         (t, x, y, items)
     }
@@ -653,9 +655,7 @@ mod tests {
         (vec![t, x, y], items)
     }
 
-    fn normalize_result(
-        result: &HashMap<Vec<i64>, Vec<DenseRegionND>>,
-    ) -> BTreeMap<Vec<i64>, BTreeMap<Vec<usize>, Vec<(usize, usize)>>> {
+    fn normalize_result(result: &HashMap<Vec<i64>, Vec<DenseRegionND>>) -> NormalizedResult {
         let mut normalized = BTreeMap::new();
         let mut patterns: Vec<Vec<i64>> = result.keys().cloned().collect();
         patterns.sort();
@@ -682,8 +682,11 @@ mod tests {
         spatial_t_events
             .into_iter()
             .filter_map(|(spatial_start, timestamps)| {
-                let intervals =
-                    compute_dense_intervals_multiset_naive(&timestamps, window_size, params.threshold);
+                let intervals = compute_dense_intervals_multiset_naive(
+                    &timestamps,
+                    window_size,
+                    params.threshold,
+                );
                 if intervals.is_empty() {
                     None
                 } else {
@@ -696,7 +699,7 @@ mod tests {
     fn brute_find_dense_itemsets_nd(
         raw: &[(Vec<f64>, Vec<i64>)],
         params: &MdNDParams,
-    ) -> BTreeMap<Vec<i64>, BTreeMap<Vec<usize>, Vec<(usize, usize)>>> {
+    ) -> NormalizedResult {
         let (txns, _) = discretize_nd(raw, params);
         if txns.is_empty() {
             return BTreeMap::new();
@@ -710,7 +713,10 @@ mod tests {
         all_items.dedup();
 
         let mut result = BTreeMap::new();
-        let max_k = params.max_length.unwrap_or(all_items.len()).min(all_items.len());
+        let max_k = params
+            .max_length
+            .unwrap_or(all_items.len())
+            .min(all_items.len());
         for k in 1..=max_k {
             for mut pattern in all_items.iter().copied().combinations(k) {
                 pattern.sort_unstable();
@@ -859,5 +865,52 @@ mod tests {
         ];
         let result = find_dense_itemsets_nd(&raw, &params);
         assert!(result.is_empty());
+    }
+    #[test]
+    fn candidate_intersection_preserves_dense_start_components() {
+        let a = BTreeMap::from([(vec![0], vec![(0, 4), (2, 6)])]);
+        let b = BTreeMap::from([(vec![0], vec![(1, 5)])]);
+        assert!(intersect_interval_maps(&[&a, &b], 4).is_empty());
+        let b = BTreeMap::from([(vec![0], vec![(0, 5)])]);
+        assert_eq!(
+            intersect_interval_maps(&[&a, &b], 4),
+            BTreeMap::from([(vec![0], vec![(0, 0)])])
+        );
+    }
+
+    // Counters are process-wide: isolate this test even in a parallel test run.
+    #[cfg(feature = "window-metrics")]
+    #[test]
+    fn candidate_path_no_stride_evaluates_every_start() {
+        if std::env::var_os("AW_CANDIDATE_COUNTER_TEST").is_none() {
+            let status = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--exact",
+                    "md_apriori::tests::candidate_path_no_stride_evaluates_every_start",
+                ])
+                .env("AW_CANDIDATE_COUNTER_TEST", "1")
+                .status()
+                .unwrap();
+            assert!(status.success());
+            return;
+        }
+        use apriori_window_1d::metrics;
+        let events = BTreeMap::from([(vec![0], (0..=100).collect())]);
+        let candidates = BTreeMap::from([(vec![0], vec![(0, 80)])]);
+        let mut params = MdNDParams {
+            bin_sizes: vec![1.0, 1.0],
+            window_bins: vec![11, 1],
+            threshold: 2,
+            use_t_stride: false,
+            ..Default::default()
+        };
+        metrics::reset();
+        let naive = compute_interval_map_with_candidates_nd(&events, &params, &candidates, 101);
+        assert_eq!(metrics::window_evaluations(), Some(81));
+        params.use_t_stride = true;
+        metrics::reset();
+        let stride = compute_interval_map_with_candidates_nd(&events, &params, &candidates, 101);
+        assert_eq!(naive, stride);
+        assert!(metrics::window_evaluations().unwrap() < 81);
     }
 }
