@@ -39,7 +39,7 @@ pub fn write_output_csv(
         "pattern_components,pattern_gaps,pattern_size,intervals_count,intervals"
     )?;
 
-    let mut items: Vec<(&Vec<i64>, &Vec<(i64, i64)>)> = frequents.iter().collect();
+    let mut items: Vec<_> = frequents.iter().collect();
     items.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then_with(|| a.0.cmp(b.0)));
 
     for (itemset, intervals) in items {
@@ -47,7 +47,7 @@ pub fn write_output_csv(
             continue;
         }
         let components_body = itemset.iter().map(|item| item.to_string()).join(", ");
-        let pattern_components = format!("\"[{{{}}}]\"", components_body);
+        let pattern_components = format!("\"[{{{components_body}}}]\"");
         let pattern_gaps = "\"[]\"";
         let intervals_count = intervals.len();
         let intervals_str = if intervals_count == 0 {
@@ -55,9 +55,9 @@ pub fn write_output_csv(
         } else {
             let joined = intervals
                 .iter()
-                .map(|(s, e)| format!("({},{})", s, e))
+                .map(|(s, e)| format!("({s},{e})"))
                 .join(";");
-            format!("\"{}\"", joined)
+            format!("\"{joined}\"")
         };
         writeln!(
             writer,

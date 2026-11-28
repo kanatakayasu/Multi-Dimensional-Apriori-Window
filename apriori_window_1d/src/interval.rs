@@ -40,6 +40,18 @@ pub fn insert_and_merge_interval(intervals: &mut Vec<(i64, i64)>, new_interval: 
 // Dense interval computation
 // ---------------------------------------------------------------------------
 
+/// Recover maximal dense-start components from covered intervals [a, b+W].
+/// Convert before intersecting: overlapping coverage does not imply dense starts.
+pub fn dense_start_ranges(intervals: &[(i64, i64)], window_size: i64) -> Vec<(i64, i64)> {
+    intervals
+        .iter()
+        .filter_map(|&(a, e)| {
+            let b = e.checked_sub(window_size)?;
+            (a <= b).then_some((a, b))
+        })
+        .collect()
+}
+
 fn collapse_dense_lefts(window_size: i64, dense_lefts: &[i64]) -> Vec<(i64, i64)> {
     if dense_lefts.is_empty() {
         return Vec::new();
@@ -78,6 +90,7 @@ pub fn compute_dense_intervals_naive(
     for l in 0..=ts_last {
         let start_idx = lower_bound(ts, l);
         let end_idx = upper_bound(ts, l + window_size);
+        crate::metrics::record_window_evaluation();
         if end_idx - start_idx >= threshold {
             dense_lefts.push(l);
         }
@@ -110,6 +123,7 @@ pub fn compute_dense_intervals_naive_with_candidates(
         for l in start..=end {
             let start_idx = lower_bound(ts, l);
             let end_idx = upper_bound(ts, l + window_size);
+            crate::metrics::record_window_evaluation();
             if end_idx - start_idx >= threshold {
                 dense_lefts.push(l);
             }
@@ -160,6 +174,7 @@ pub fn compute_dense_intervals(
     while l <= ts_last {
         let start_idx = lower_bound(ts, l);
         let end_idx = upper_bound(ts, l + window_size);
+        crate::metrics::record_window_evaluation();
         let count = end_idx - start_idx;
 
         if count < threshold {
@@ -236,6 +251,7 @@ pub fn compute_dense_intervals_multiset(
     while l <= ts_last {
         let start_idx = lower_bound(ts, l);
         let end_idx = upper_bound(ts, l + window_size);
+        crate::metrics::record_window_evaluation();
         let count = end_idx - start_idx;
 
         if count < threshold {
@@ -348,6 +364,7 @@ pub fn compute_dense_intervals_with_candidates(
             }
             let start_idx = lower_bound(ts, l);
             let end_idx = upper_bound(ts, l + window_size);
+            crate::metrics::record_window_evaluation();
             let count = end_idx - start_idx;
 
             if count < threshold {
@@ -488,6 +505,7 @@ pub fn compute_dense_intervals_with_candidates_multiset(
 
             let start_idx = lower_bound(ts, l);
             let end_idx = upper_bound(ts, l + window_size);
+            crate::metrics::record_window_evaluation();
             let count = end_idx - start_idx;
 
             if count < threshold {

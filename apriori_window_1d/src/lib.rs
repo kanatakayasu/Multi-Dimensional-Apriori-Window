@@ -3,6 +3,8 @@
 pub mod apriori;
 pub mod interval;
 pub mod io;
+pub mod metrics;
+pub mod streaming;
 pub mod util;
 
 pub use apriori::{
@@ -17,4 +19,5 @@ pub use interval::{
     insert_and_merge_interval, is_interval_covered,
 };
 pub use io::{read_text_file_as_2d_vec_of_integers, write_output_csv};
+pub use streaming::{ConfirmedInterval, StreamError, StreamMiner};
 pub use util::{intersect_interval_lists, intersect_sorted_lists, lower_bound, upper_bound};
