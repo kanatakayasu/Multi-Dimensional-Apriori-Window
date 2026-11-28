@@ -1,19 +1,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\appendix
+\appendices
 
 \section{Synthetic Data Generation}
 
 Synthetic streams are generated with epoch-structured item occurrence patterns.
 
 \textbf{Epoch structure.}
-Each of the $|\mathcal{I}|$ items $i = 0, 1, \ldots, |\mathcal{I}|{-}1$
+Each of the $N$ items $i = 0, 1, \ldots, N{-}1$
 is assigned a dense epoch within the stream.
-The epoch width is
+For EX-1 and EX-2, the epoch width is
 \[
-  L_{\mathrm{ep}} = \left\lfloor \frac{T}{|\mathcal{I}|} \right\rfloor \times 3,
+  L_{\mathrm{ep}} = \left\lfloor \frac{T}{N} \right\rfloor \times 3,
 \]
-with step width $\mathrm{step} = L_{\mathrm{ep}} - 2$ so that epochs of
-adjacent items overlap by two items.
+with step width $\mathrm{step}=\max(1,L_{\mathrm{ep}}-o)$,
+where $o$ is the overlap parameter in timesteps, not items.
+EX-1 and EX-2 use $o=2$. For EX-3, instead set
+$L_{\mathrm{ep}}=\lfloor T/N\rfloor+100$ and $o=100$,
+so $\mathrm{step}=\lfloor T/N\rfloor$.
 Item $i$ starts its epoch at $s_i = (i \times \mathrm{step}) \bmod T$,
 giving the epoch interval $[s_i,\; s_i + L_{\mathrm{ep}})$
 (with wraparound at boundary).
@@ -27,7 +30,7 @@ At each timestep $t$, item $i$ appears in the stream with probability
     0.05 & \text{otherwise}
   \end{cases}
 \]
-Each item is sampled independently.
+Each item is sampled independently using an LCG with seed 42.
 
 %-----------------------------------------------------------------------
 \section{Validity of Scan Stride Skipping}
@@ -40,52 +43,68 @@ $\mathrm{sup}(X, l', W) \geq \theta$.
 \end{lemma}
 
 \begin{proof}
-Let the occurrences in $[l, l+W]$ be
-$\mathit{occ}(X)[i_{\mathrm{start}}], \ldots, \mathit{occ}(X)[i_{\mathrm{start}}+c-1]$.
-For $l' \leq l_{\mathrm{dense}} = \mathit{occ}(X)[i_{\mathrm{start}}+c-\theta]$,
-the $\theta$ occurrences
-$\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta], \ldots, \mathit{occ}(X)[i_{\mathrm{start}}+c-1]$
-all lie in $[l', l'+W]$:
-lower bound $\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta] \geq l'$ (by assumption);
-upper bound $\mathit{occ}(X)[i_{\mathrm{start}}+c-1] \leq l+W \leq l'+W$ (since $l \leq l'$).
-Hence $\mathrm{sup}(X, l', W) \geq \theta$.
+Write the $c$ occurrences in the current window as
+$u_0<\cdots<u_{c-1}$, so $l_{\mathrm{dense}}=u_{c-\theta}$.
+For $l\leq l'\leq u_{c-\theta}$, the last $\theta$ occurrences
+$u_{c-\theta},\ldots,u_{c-1}$ are at least $l'$ and at most
+$l+W\leq l'+W$. Hence they all remain in the new window.
 \end{proof}
 
-\begin{lemma}[Validity of Non-Dense Phase]\label{lem:stride_sparse}
+\begin{lemma}[Non-Dense Phase]\label{lem:stride_sparse}
 In window $[l, l+W]$ let $c = \mathrm{sup}(X, l, W) < \theta$,
-and set $l_{\mathrm{new}} = \mathit{occ}(X)[i_{\mathrm{end}} + (\theta-c) - 1] - W$.
+assuming the indexed occurrence exists, set $l_{\mathrm{new}} = \mathit{occ}(X)[i_{\mathrm{end}} + (\theta-c) - 1] - W$.
 Then for every $l' \in (l,\, l_{\mathrm{new}})$,
 $\mathrm{sup}(X, l', W) < \theta$.
 \end{lemma}
 
 \begin{proof}
-Partition the occurrences in $[l', l'+W]$ into two parts.
-(i)~In $[l', l+W] \subseteq [l, l+W]$: at most $c$ occurrences.
-(ii)~In $(l+W, l'+W]$: since $l' < l_{\mathrm{new}}$ we have
-$l'+W < \mathit{occ}(X)[i_{\mathrm{end}}+(\theta-c)-1]$,
-so this part contains occurrences
-$\mathit{occ}(X)[i_{\mathrm{end}}], \ldots, \mathit{occ}(X)[i_{\mathrm{end}}+(\theta-c)-2]$,
-at most $\theta-c-1$.
-Total $\leq c + (\theta-c-1) = \theta - 1 < \theta$.
+The occurrences in $[l',l'+W]$ with timestamps at most $l+W$
+are a subset of the current window's occurrences, so there are at most $c$.
+Let $z$ be the $(\theta-c)$-th occurrence after $l+W$.
+Since $l'<l_{\mathrm{new}}=z-W$, the new window ends before $z$,
+and fewer than $\theta-c$ later occurrences can enter.
+Its support is therefore at most $c+(\theta-c-1)=\theta-1$.
 \end{proof}
 
 %-----------------------------------------------------------------------
-\section{Validity of Apriori Interval Pruning}
+\section{Apriori Interval Pruning}
 
-\begin{lemma}[Candidate Range Restriction by Anti-Monotonicity]\label{lem:apriori}
+\begin{lemma}[Anti-Monotonicity]\label{lem:apriori}
 For an itemset $X$ of size $k$, if some $(k{-}1)$-subset $Y \subsetneq X$
 satisfies $\mathrm{sup}(Y, l, W) < \theta$ in window $[l, l+W]$,
 then $\mathrm{sup}(X, l, W) < \theta$.
 \end{lemma}
 
 \begin{proof}
-If $X \subseteq I_t$ then $Y \subset X \subseteq I_t$, so
-$\{t \in \mathit{occ}(X) : l \leq t \leq l+W\} \subseteq
- \{t \in \mathit{occ}(Y) : l \leq t \leq l+W\}$.
-Hence $\mathrm{sup}(X, l, W) \leq \mathrm{sup}(Y, l, W) < \theta$.
+Every occurrence of $X$ in the window is also an occurrence of
+$Y\subsetneq X$. Counting these inclusions gives
+$\mathrm{sup}(X,l,W)\leq\mathrm{sup}(Y,l,W)<\theta$.
 \end{proof}
 
 By Lemma~\ref{lem:apriori}, any $l$ not in the intersection
-$R_X = \bigcap_{Y \subsetneq X,\, |Y|=k-1} \mathcal{T}_\theta(Y)$
-cannot yield a dense window for $X$, so scanning $R_X$ alone suffices.
+$\mathrm{cand}(X) = \bigcap_{Y \subsetneq X,\, |Y|=k-1} \mathcal{T}_\theta(Y)$
+cannot yield a dense window for $X$, so scanning its intersection with $Q$ suffices.
 
+
+%-----------------------------------------------------------------------
+\section{Confirmed Streaming Output}
+
+\begin{lemma}[Confirmed Output]\label{lem:confirmed}
+Assume all events through $s$ are complete and immutable.
+If $[a,b]$ is a maximal dense-start component and the non-dense
+start $b+1$ has been evaluated with $b+W+1\leq s$, then
+$[a,b+W]$ is unchanged by future arrivals.
+\end{lemma}
+
+\begin{proof}
+All windows with starts $a,\ldots,b+1$ end at or before $s$,
+so their supports cannot change. The dense component is separated
+from every later component by the non-dense start $b+1$.
+Its left boundary is also fixed, either by start zero or by the
+already observed non-dense start $a-1$. Thus neither boundary changes.
+\end{proof}
+
+Successive nonempty domains $Q$ partition the fully observed window
+starts without gaps or duplication. Joining adjacent pending components
+and discarding them only after closure therefore emits each finite
+maximal component exactly once as scanning continues.

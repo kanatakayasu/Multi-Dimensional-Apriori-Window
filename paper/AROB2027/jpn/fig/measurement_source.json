@@ -1,0 +1,12 @@
+{
+  "run_id": "arob-20261128-streaming-v1",
+  "report": "experiments/reports/arob-20261128-streaming-v1/report.json",
+  "repetitions": 5,
+  "error_bars": "sample standard deviation",
+  "figures": [
+    "ex1_h_vs_time",
+    "ex2_scalability_T",
+    "ex2_scalability_N",
+    "ex3_speedup"
+  ]
+}

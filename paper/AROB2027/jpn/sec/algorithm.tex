@@ -6,7 +6,7 @@
 Apriori-Window は、Apriori の反単調性~\cite{agrawal1994fast}を
 スライディングウィンドウ局所頻度評価に適用した厳密列挙アルゴリズムである。
 入力はイベントストリーム、ウィンドウ幅 $W$、閾値 $\theta$、
-およびスキャン頻度 $\Delta$ であり、
+およびスキャン間隔 $\Delta$ であり、
 出力は全密集パターン $X$ とその密集区間集合 $\mathrm{DI}(X)$ の列挙である。
 
 アルゴリズムはアイテムセットサイズ $k = 1$ から始まり、
@@ -19,23 +19,21 @@ Apriori-Window は、Apriori の反単調性~\cite{agrawal1994fast}を
 さらに Apriori の反単調性を用いた候補区間の枝刈り、
 Apriori Interval Pruning により探索空間を絞り込む。
 
-スキャンは $\Delta$ 秒ごとにトリガーされ、
-直前の走査終端位置を引き継いで新着イベントを対象に走査を継続する。
-$\Delta$ を小さくするほどリアルタイム性が向上し、
-大きくするほど Scan Stride Skipping の恩恵によりスキャン回数が減り計算コストが下がる。
-
-アルゴリズム~\ref{alg:aw} に全体手順を示す。
-$\mathrm{Scan}$ は Scan Stride Skipping を適用した単調スキャンであり、
-候補スキャン範囲 $R_X$ は Apriori Interval Pruning で計算する。
+アルゴリズム~\ref{alg:aw} に列挙カーネルを示す。
+走査対象 $Q$ は、終端が確定したバッチでは $[0,T-1]$、
+後述のストリーミング手順では新たに観測可能になった窓開始点の範囲である。
+$\mathrm{AprioriJoin}$ は、全直下部分集合が前のレベルに存在することの確認を含む。
+$\mathrm{Scan}$ は指定された開始点範囲内の密集成分を返し、
+ストリーミングではスキャンをまたぐ成分の連結が別途必要となる。
 
 \begin{algorithm}[t]
-\caption{Apriori-Window（単一スキャン）}\label{alg:aw}
+\caption{Apriori-Window 列挙カーネル}\label{alg:aw}
 \begin{algorithmic}[1]
-\Require $\mathit{occ}$：アイテム$\to$発生位置列マップ；$W$；$\theta$
+\Require $\mathit{occ}$：アイテム$\to$発生位置列マップ；$W$；$\theta$；開始点範囲 $Q$
 \Ensure $F$：パターン$\to$密集区間集合マップ
 \State $F \leftarrow \emptyset$；$L_1 \leftarrow \emptyset$
 \For{$x \in \mathrm{sorted}(\mathrm{keys}(\mathit{occ}))$}
-  \State $\mathrm{DI}(x) \leftarrow \mathrm{Scan}(\mathit{occ}(x),\, W,\, \theta,\, \text{全範囲})$
+  \State $\mathrm{DI}(x) \leftarrow \mathrm{Scan}(\mathit{occ}(x),\, W,\, \theta,\, Q)$
   \If{$\mathrm{DI}(x) \neq \emptyset$}
     \State $F[\{x\}] \leftarrow \mathrm{DI}(x)$；$L_1 \leftarrow L_1 \cup \{\{x\}\}$
   \EndIf
@@ -45,10 +43,10 @@ $\mathrm{Scan}$ は Scan Stride Skipping を適用した単調スキャンであ
   \State $C_k \leftarrow \mathrm{AprioriJoin}(L_p)$
   \State $L_k \leftarrow \emptyset$
   \For{$X \in C_k$}
+    \State $R_X \leftarrow Q \cap \mathrm{cand}(X)$
+    \If{$R_X = \emptyset$} \textbf{continue} \EndIf
     \State $\mathit{occ}(X) \leftarrow \bigcap_{x \in X} \mathit{occ}(x)$
     \If{$\mathit{occ}(X) = \emptyset$} \textbf{continue} \EndIf
-    \State $R_X \leftarrow \mathrm{cand}(X)$
-    \If{$R_X = \emptyset$} \textbf{continue} \EndIf
     \State $\mathrm{DI}(X) \leftarrow \mathrm{Scan}(\mathit{occ}(X),\, W,\, \theta,\, R_X)$
     \If{$\mathrm{DI}(X) \neq \emptyset$}
       \State $F[X] \leftarrow \mathrm{DI}(X)$；$L_k \leftarrow L_k \cup \{X\}$
@@ -72,8 +70,9 @@ $c$ と $\theta$ の大小に応じた2分岐のストライドにより $l$ を
 \textbf{密集フェーズ}（$c \geq \theta$）：
 $i_{\mathrm{start}}$ をウィンドウ内の最初の出現インデックスとする。
 ウィンドウを右にスライドさせて、余剰 $c - \theta$ の分がウィンドウ外に出たとしても、閾値以上であることは保証される。
-したがって、区間 $[l,\, \mathit{occ}(X)[i_{\mathrm{start}} + c - \theta] + W]$ を密集区間として出力したうえで、
-以下のように$l$ を更新し、次のスキャンを開始する：
+したがって、$d=\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta]$ までの全開始点が密集する。
+このブロックは現在の成分に追加し、独立した最大区間としてはまだ出力しない。
+次の開始点を以下のように定める：
 \begin{equation}\label{eq:stride_dense}
   l \leftarrow \mathit{occ}(X)[i_{\mathrm{start}} + c - \theta] + 1.
 \end{equation}
@@ -86,6 +85,10 @@ $i_{\mathrm{end}}$ をウィンドウ直後の最初の出現インデックス�
 \begin{equation}\label{eq:stride_sparse}
   l \leftarrow \mathit{occ}(X)[i_{\mathrm{end}} + (\theta - c) - 1] - W.
 \end{equation}
+
+参照する将来の出現がない場合は現在の有限スキャンを終了する。
+密集時のジャンプは走査対象範囲の右端で打ち切り、隣接する密集開始点ブロックを連結してから
+$[a,b]$ を $[a,b+W]$ に変換する。
 
 両フェーズの正当性は付録~B（補題~\ref{lem:stride_dense}，補題~\ref{lem:stride_sparse}）に示す。
 
@@ -108,30 +111,33 @@ $Y \subseteq X$ ならば $X$ が時刻 $t$ に出現するときは常に $Y$ �
   \mathrm{sup}(X, l, W) \leq \mathrm{sup}(Y, l, W)
 \]
 が成り立つ（補題~\ref{lem:apriori}、付録~C）。
-すなわち $[l, l+W]$ が $Y$ の密集区間でなければ $X$ の密集区間にもなりえない。
+すなわち開始点 $l$ の窓が $Y$ について非密集ならば、$X$ についても非密集となる。
 よってサイズ $k$ の候補 $X$ が密集しうる左端 $l$ は、
 全 $(k{-}1)$ 部分集合が密集する $l$ 値集合の共通部分に限定される：
 \begin{equation}\label{eq:cand}
-  R_X = \bigcap_{Y \subsetneq X,\, |Y|=k-1} \mathcal{T}_\theta(Y),
+  \mathrm{cand}(X) = \bigcap_{Y \subsetneq X,\, |Y|=k-1} \mathcal{T}_\theta(Y),
 \end{equation}
 ここで $\mathcal{T}_\theta(Y)$ は $Y$ が密集する左端の集合である。
+実際の走査対象は $R_X=Q\cap\mathrm{cand}(X)$ である。
 $R_X$ に含まれない $l$ は安全にスキップでき、スキャン範囲を大幅に削減できる。
+保存された被覆区間 $[a,e]$ からは開始点範囲 $[a,e-W]$ を復元して積集合を取る。
+被覆区間をそのまま交差させても同じ候補範囲にはならない。
 
 
 \subsection{$\Delta$-ステップストリーミング}
 
-対象デプロイメントでは、イベントがセンサストリームまたは自律エージェントログから継続的に到着し
-データベースに追記される。
-システムは $\Delta$ 秒ごとにスキャンをトリガーする。
-
-各スキャンステップは以下のように進行する：
-
+時刻順の到着を仮定し、前回と今回のスキャン時刻を $s_{\mathrm{prev}}$ と $s$ とする。
+厳密な逐次処理は以下のように構成できる。
 \begin{enumerate}
-  \item $\Delta$ 秒が経過したとき（現在位置 $s$）、バッファ $[s - W + 1,\; s + \Delta)$ を取得し、
-        境界損失を防ぐため直前ステップから最新 $W{-}1$ 件のイベントを保持する。
-  \item Scan Stride Skipping および Apriori Interval Pruning を適用した単調スキャンを
-        このバッファに対して実行する。
-  \item まだ出力していない $l_e + W \leq s$ を満たすすべての区間 $(X, [l_s, l_e])$ を出力する：
-        これらは\textbf{確定}しており、将来のイベントによって変化しない。
-  \item 次の $\Delta$ 件のイベント蓄積まで待機し、繰り返す。
+  \item $q=\max(0,s_{\mathrm{prev}}-W+1)$ から $s$ までの時刻を保持し、
+        $Q=[q,s-W]$ が空でなければこの開始点範囲だけを走査する。
+        初回は開始点ゼロから始める。完全な窓が得られた後は過去 $W$ 時刻分の保持が必要となる。
+  \item $Q$ に列挙カーネルを適用する。各パターンの未完了の密集開始点成分を保持し、
+        新しい結果の先頭と隣接していれば連結する。次の開始点が非密集なら成分を閉じ、
+        新しい結果に現れないパターンもこの対象とする。$Q$ が空なら保留状態を変更しない。
+  \item 成分 $[a,b]$ は開始点 $b+1$ の非密集を確認してから $[a,b+W]$ として出力し、状態を破棄する。
 \end{enumerate}
+ストリームの終端が明示された場合は、バッチ規約に従って将来の空イベントで未完了成分を閉じる。
+出力保証を付録~Dに示す。
+Rust実装はこの手順に従い、各スキャン後に確定区間をJSONLで逐次出力する。
+EX-1とEX-4ではEOF処理を含む逐次出力全体をバッチ列挙と比較する。

@@ -5,6 +5,9 @@
 \documentclass[10pt,twocolumn]{AROB}
 \usepackage{amssymb}
 \usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
 \usepackage{multirow}
 \usepackage{url}
 \usepackage{xcolor}
@@ -32,21 +35,16 @@ ${}^{2}$Kansai University, Osaka, Japan\\
 }
 
 \abstract{%
-自律AIシステムおよびロボットエージェントは、行動パターンを内包したセンサイベントストリームを生成する。
-これらのパターンが\textit{いつ}密集して共起するかを検出するには、出力レイテンシを制御可能な
-ストリーミング対応の区間マイニングフレームワークが必要である。
-本稿では、スキャン頻度 $\Delta$ をパラメータとする Streaming Apriori-Window を提案する。
-提案手法は、固定幅スライディングウィンドウ内でアイテムセット頻度が閾値を満たす
-すべての時間区間を特定する。
-単調スキャン性質から確定出力保証が得られる。
-Scan Stride Skipping と Apriori Interval Pruning の2つの高速化技術により実用的な処理速度を実現する。
-合成データおよび実データを用いた4つの実験で評価する：
-パラメータ感度分析（EX-1）、スケーラビリティ実験（EX-2）、
-両高速化技術が独立に寄与することを確認するアブレーション実験（EX-3）、
-および解釈可能かつドメイン整合的な密集区間を出力する
-CASASスマートホームセンサストリームを用いた実データ評価（EX-4）。\par
-これらの実験から、提案手法が実用的な処理速度でストリームデータからの密集パターンを正確に抽出でき、
-自律エージェント監視への適用可能性を持つことが示された。%
+自律AIシステムやロボットエージェントが生成するセンサイベントストリームでは、局所共起パターンが監視に役立つ可能性がある。
+本稿は固定窓幅と出現数閾値のもとで厳密列挙するApriori-Windowを基盤として、Streaming Apriori-Windowを提案する。
+出力は密集する窓開始点の最大連続範囲を表す。Scan Stride SkippingとApriori Interval Pruningは、出力を維持しながら不要な評価を削減する。
+時刻順かつ完全な到着のもとで、実装は境界入力と未完了成分を保持し、直後の非密集窓が観測されれば区間を出力する。
+スキャン間隔 $\Delta$ は新たに観測可能となった窓の評価頻度を制御し、明示的な終端通知で尾部を確定する。
+26条件を各5回、独立プロセスで測定し、生結果と実行環境を保存した。
+合成ストリームと二つのCASASデータセットで、逐次出力とバッチ出力が完全に一致した。
+アブレーションの入力ではFullがNaiveに対して133.0倍高速だった。
+$\Delta=24$、窓幅24のCASAS実行では、保持入力は最大48行、終了確認後のスケジューリング待ちは最大23スロットだった。
+この待ちは計算・待ち行列時間を含まない。事例は部屋ラベルの共起を示すものであり、行動順序や活動認識には別途検証が必要である。%
 }
 
 \keywords{%
@@ -83,9 +81,9 @@ Part of the text in this paper was generated with assistance from Anthropic's la
 \begin{thebibliography}{99}
 
 \bibitem{takayasu2025arxiv}
-K. Takayasu {\it et al.},
-``Apriori-Window: Exact enumeration of dense itemset intervals over sliding windows,''
-{\it arXiv preprint arXiv:2604.24122}, 2025.
+T. Takahashi, K. Takayasu, S. Suga, and S. Kurihara,
+``Exact mining of dense patterns via direct evaluation of local interval frequency using a sliding window,''
+{\it arXiv preprint arXiv:2604.24122}, 2026.
 
 \bibitem{agrawal1994fast}
 R. Agrawal and R. Srikant,
@@ -111,36 +109,36 @@ P. Fournier-Viger, J. C.-W. Lin, B. Vo, T. T. Chi, J. Zhang, and H. B. Le,
 {\it WIREs Data Mining Knowl. Discov.}, vol.~7, no.~4, e1207, 2017.
 DOI: \url{https://doi.org/10.1002/widm.1207}.
 
-\bibitem{yin2014lpfim}
+\bibitem{mahanta2005lpfim}
+A. K. Mahanta, F. A. Mazarbhuiya, and H. K. Baruah,
+``Finding locally and periodically frequent sets and periodic association rules,''
+{\it Proc. PReMI}, pp.~576--582, 2005.
+DOI: \url{https://doi.org/10.1007/11590316_91}.
+
+\bibitem{fournierviger2021lppm}
+P. Fournier-Viger, P. Yang, R. U. Kiran, S. Ventura, and J. M. Luna,
+``Mining local periodic patterns in a discrete sequence,''
+{\it Information Sciences}, vol.~544, pp.~519--548, 2021.
+DOI: \url{https://doi.org/10.1016/j.ins.2020.09.044}.
+
+\bibitem{kiran2015recurring}
+R. U. Kiran, H. Shang, M. Toyoda, and M. Kitsuregawa,
+``Discovering recurring patterns in time series,''
+{\it Proc. EDBT}, pp.~97--108, 2015.
+DOI: \url{https://doi.org/10.5441/002/edbt.2015.10}.
+
+\bibitem{yin2014glfminer}
 K.-C. Yin, Y.-L. Hsieh, D.-L. Yang, and M.-C. Hung,
 ``Association rule mining considering local frequent patterns with temporal intervals,''
 {\it Applied Mathematics \& Information Sciences}, vol.~8, no.~4,
 pp.~1879--1890, 2014.
 DOI: \url{https://doi.org/10.12785/amis/080446}.
 
-\bibitem{saleh2011lppm}
+\bibitem{saleh2011sim}
 B. Saleh and F. Masseglia,
 ``Discovering frequent behaviors: Time is an essential element of the context,''
 {\it Knowledge and Information Systems}, vol.~28, no.~2, pp.~311--331, 2011.
 DOI: \url{https://doi.org/10.1007/s10115-010-0361-5}.
-
-\bibitem{kiran2017rpm}
-R. U. Kiran, J. Venkatesh, M. Toyoda, M. Kitsuregawa, and P. K. Reddy,
-``Discovering partial periodic-frequent patterns in a transactional database,''
-{\it Journal of Systems and Software}, vol.~125, pp.~170--182, 2017.
-DOI: \url{https://doi.org/10.1016/j.jss.2016.11.035}.
-
-\bibitem{fournierviger2021glf}
-P. Fournier-Viger, P. Yang, R. U. Kiran, S. Ventura, and J. M. Luna,
-``Mining local periodic patterns in a discrete sequence,''
-{\it Information Sciences}, vol.~544, pp.~519--548, 2021.
-DOI: \url{https://doi.org/10.1016/j.ins.2020.09.044}.
-
-\bibitem{kiran2015sim}
-R. U. Kiran, H. Shang, M. Toyoda, and M. Kitsuregawa,
-``Discovering recurring patterns in time series,''
-in \textit{Proceedings of the 18th International Conference on Extending Database Technology (EDBT 2015)},
-pp.~97--108, 2015.
 
 \bibitem{lee2001sliding}
 C.-H. Lee, C.-R. Lin, and M.-S. Chen,

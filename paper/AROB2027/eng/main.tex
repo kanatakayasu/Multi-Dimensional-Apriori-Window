@@ -2,11 +2,12 @@
 \documentclass[10pt,twocolumn]{AROB}
 \usepackage{amssymb}
 \usepackage{amsmath}
-\usepackage{multirow}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{url}
-\usepackage{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \graphicspath{{../jpn/fig/}}
@@ -26,23 +27,28 @@ ${}^{2}$Kansai University, Osaka, Japan\\
 }
 
 \abstract{%
-Autonomous AI systems and robotic agents generate streams of sensor events
-whose co-occurrence patterns reveal behavioral regularities.
-Detecting \textit{when} these patterns densely co-occur requires a
-streaming-capable interval mining framework with controllable output latency.
-We propose Streaming Apriori-Window, parameterized by a scan frequency $\Delta$,
-which identifies all time intervals where itemset frequency in a
-fixed-width sliding window meets a threshold.
-A confirmed output guarantee follows from the monotone scan property.
-Two speedup techniques, Scan Stride Skipping and Apriori Interval
-Pruning, achieve practical processing speed.
-We evaluate the algorithm across four experiments on synthetic and real-world data:
-a parameter sensitivity study (EX-1),
-a scalability study (EX-2),
-an ablation study (EX-3) confirming that both speedup techniques
-contribute independently,
-and a real-world evaluation (EX-4) on CASAS smart home sensor streams
-producing interpretable, domain-consistent dense intervals.%
+Autonomous AI systems and robotic agents generate sensor event streams
+whose local co-occurrence patterns can support monitoring.
+We propose Streaming Apriori-Window, building on Apriori-Window's exact
+enumeration under a fixed window span and an occurrence-count threshold.
+The output represents maximal contiguous ranges of dense window starts.
+Scan Stride Skipping and Apriori Interval Pruning reduce unnecessary
+evaluation while preserving these results.
+For ordered, complete arrival, the stateful implementation retains
+boundary input and unfinished components, emitting an interval once
+its following non-dense window is observed.
+A scan interval $\Delta$ controls how often newly observable windows
+are evaluated; an explicit end-of-stream notification finalizes the tail.
+We evaluate 26 conditions with five independent process measurements
+per condition, saving raw results and execution metadata.
+Streaming and batch outputs agree exactly on synthetic streams and
+two CASAS smart home datasets.
+Full achieves a 133.0-fold speedup over Naive on the ablation workload.
+With $\Delta=24$ and window span 24, both CASAS runs retain at most
+48 input rows and have a maximum post-closure scheduling delay of
+23 slots. This delay excludes computation and queuing time.
+The case study illustrates room-label co-occurrence; behavioral order
+and activity recognition require separate validation.%
 }
 
 \keywords{%
@@ -80,9 +86,9 @@ Part of the text in this paper was generated with assistance from Anthropic's la
 \begin{thebibliography}{99}
 
 \bibitem{takayasu2025arxiv}
-K. Takayasu {\it et al.},
-``Apriori-Window: Exact enumeration of dense itemset intervals over sliding windows,''
-{\it arXiv preprint arXiv:2604.24122}, 2025.
+T. Takahashi, K. Takayasu, S. Suga, and S. Kurihara,
+``Exact mining of dense patterns via direct evaluation of local interval frequency using a sliding window,''
+{\it arXiv preprint arXiv:2604.24122}, 2026.
 
 \bibitem{agrawal1994fast}
 R. Agrawal and R. Srikant,
@@ -104,31 +110,31 @@ P. Fournier-Viger, J. C.-W. Lin, B. Vo, T. T. Chi, J. Zhang, and H. B. Le,
 ``A survey of itemset mining,''
 {\it WIREs Data Mining Knowl. Discov.}, vol.~7, no.~4, e1207, 2017.
 
-\bibitem{yin2014lpfim}
+\bibitem{mahanta2005lpfim}
+A. K. Mahanta, F. A. Mazarbhuiya, and H. K. Baruah,
+``Finding locally and periodically frequent sets and periodic association rules,''
+{\it Proc. PReMI}, pp.~576--582, 2005.
+
+\bibitem{fournierviger2021lppm}
+P. Fournier-Viger, P. Yang, R. U. Kiran, S. Ventura, and J. M. Luna,
+``Mining local periodic patterns in a discrete sequence,''
+{\it Information Sciences}, vol.~544, pp.~519--548, 2021.
+
+\bibitem{kiran2015recurring}
+R. U. Kiran, H. Shang, M. Toyoda, and M. Kitsuregawa,
+``Discovering recurring patterns in time series,''
+{\it Proc. EDBT}, pp.~97--108, 2015.
+
+\bibitem{yin2014glfminer}
 K.-C. Yin, Y.-L. Hsieh, D.-L. Yang, and M.-C. Hung,
 ``Association rule mining considering local frequent patterns with temporal intervals,''
 {\it Applied Mathematics \& Information Sciences}, vol.~8, no.~4,
 pp.~1879--1890, 2014.
 
-\bibitem{saleh2011lppm}
+\bibitem{saleh2011sim}
 B. Saleh and F. Masseglia,
 ``Discovering frequent behaviors: Time is an essential element of the context,''
 {\it Knowledge and Information Systems}, vol.~28, no.~2, pp.~311--331, 2011.
-
-\bibitem{kiran2017rpm}
-R. U. Kiran, J. Venkatesh, M. Toyoda, M. Kitsuregawa, and P. K. Reddy,
-``Discovering partial periodic-frequent patterns in a transactional database,''
-{\it J. Systems and Software}, vol.~125, pp.~170--182, 2017.
-
-\bibitem{fournierviger2021glf}
-P. Fournier-Viger {\it et al.},
-``Mining local periodic patterns in a discrete sequence,''
-{\it Information Sciences}, vol.~544, pp.~519--548, 2021.
-
-\bibitem{kiran2015sim}
-R. U. Kiran, H. Shang, M. Toyoda, and M. Kitsuregawa,
-``Discovering recurring patterns in time series,''
-{\it Proc. EDBT}, pp.~97--108, 2015.
 
 \bibitem{lee2001sliding}
 C.-H. Lee, C.-R. Lin, and M.-S. Chen,
@@ -143,12 +149,12 @@ C. K.-S. Leung and Q. I. Khan,
 \bibitem{luna2019fim}
 J. M. Luna {\it et al.},
 ``Frequent itemset mining: A 25 years review,''
-{\it WIREs Data Mining Knowl. Discov.}, vol.~9, no.~6, e1320, 2019.
+{\it WIREs Data Mining Knowl. Discov.}, vol.~9, no.~6, e1329, 2019.
 
 \bibitem{fournierviger2022survey}
 P. Fournier-Viger {\it et al.},
 ``Pattern mining: Current challenges and opportunities,''
-{\it Proc. DASFAA Workshops}, pp.~3--19, 2022.
+{\it Proc. DASFAA Workshops}, pp.~34--49, 2022.
 
 \bibitem{liu1999multiple}
 B. Liu, W. Hsu, and Y. Ma,

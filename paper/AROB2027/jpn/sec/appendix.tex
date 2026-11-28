@@ -1,18 +1,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\appendix
+\appendices
 
 \section{合成データの生成方法}
 
 合成ストリームはエポック構造を持つアイテム出現パターンで生成する。
 
 \textbf{エポック構造.}
-$|\mathcal{I}|$ 個のアイテム $i = 0, 1, \ldots, |\mathcal{I}|{-}1$ のそれぞれに、ストリーム内の密集エポックを割り当てる。
-エポック幅を
+$N$ 個のアイテム $i = 0, 1, \ldots, N{-}1$ のそれぞれに、ストリーム内の密集エポックを割り当てる。
+EX-1・EX-2ではエポック幅を
 \[
-  L_{\mathrm{ep}} = \left\lfloor \frac{T}{|\mathcal{I}|} \right\rfloor \times 3
+  L_{\mathrm{ep}} = \left\lfloor \frac{T}{N} \right\rfloor \times 3
 \]
-とし、隣接アイテムのエポックが2アイテム分重複するようにステップ幅を
-$\mathrm{step} = L_{\mathrm{ep}} - 2$ と定める。
+とし、ステップ幅を $\mathrm{step}=\max(1,L_{\mathrm{ep}}-o)$ と定める。
+重複パラメータ $o$ の単位はアイテム数ではなくタイムステップ数であり、
+EX-1・EX-2では $o=2$ を用いる。
+EX-3では $L_{\mathrm{ep}}=\lfloor T/N\rfloor+100$、$o=100$ とし、
+$\mathrm{step}=\lfloor T/N\rfloor$ となる。
 アイテム $i$ のエポック開始位置は $s_i = (i \times \mathrm{step}) \bmod T$ であり、
 エポック区間は $[s_i,\; s_i + L_{\mathrm{ep}})$ となる（循環境界）。
 
@@ -25,7 +28,7 @@ $\mathrm{step} = L_{\mathrm{ep}} - 2$ と定める。
     0.05 & \text{それ以外}
   \end{cases}
 \]
-各アイテムは独立にサンプリングされる。
+各アイテムは、シード42の線形合同法による乱数を用いて独立にサンプリングされる。
 
 %-----------------------------------------------------------------------
 \section{Scan Stride Skipping の正当性}
@@ -38,29 +41,26 @@ $\mathrm{sup}(X, l', W) \geq \theta$ が成り立つ。
 \end{lemma}
 
 \begin{proof}
-$[l, l+W]$ 内の出現を $\mathit{occ}(X)[i_{\mathrm{start}}], \ldots, \mathit{occ}(X)[i_{\mathrm{start}}+c-1]$ とする。
-$l' \leq l_{\mathrm{dense}} = \mathit{occ}(X)[i_{\mathrm{start}}+c-\theta]$ のとき、
-出現 $\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta], \ldots, \mathit{occ}(X)[i_{\mathrm{start}}+c-1]$（計 $\theta$ 個）は
-$[l', l'+W]$ に全て含まれる。
-下界：$\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta] \geq l'$（仮定より）。
-上界：$\mathit{occ}(X)[i_{\mathrm{start}}+c-1] \leq l+W \leq l'+W$（$l \leq l'$ より）。
-よって $\mathrm{sup}(X, l', W) \geq \theta$。
+現在の窓内の $c$ 個の出現を $u_0<\cdots<u_{c-1}$ と書くと、
+$l_{\mathrm{dense}}=u_{c-\theta}$ である。
+$l\leq l'\leq u_{c-\theta}$ のとき、最後の $\theta$ 個の出現
+$u_{c-\theta},\ldots,u_{c-1}$ は $l'$ 以上かつ $l+W\leq l'+W$ 以下なので、
+全て新しい窓に残る。
 \end{proof}
 
 \begin{lemma}[非密集フェーズの正当性]\label{lem:stride_sparse}
 ウィンドウ $[l, l+W]$ において $c = \mathrm{sup}(X, l, W) < \theta$ とし、
-$l_{\mathrm{new}} = \mathit{occ}(X)[i_{\mathrm{end}} + (\theta-c) - 1] - W$ とおく。
+参照する出現が存在すると仮定し、$l_{\mathrm{new}} = \mathit{occ}(X)[i_{\mathrm{end}} + (\theta-c) - 1] - W$ とおく。
 このとき任意の $l' \in (l,\, l_{\mathrm{new}})$ に対して
 $\mathrm{sup}(X, l', W) < \theta$ が成り立つ。
 \end{lemma}
 
 \begin{proof}
-$[l', l'+W]$ 内の出現を2つに分ける。
-(i)~$[l', l+W]$ 内：$[l', l+W] \subseteq [l, l+W]$ より高々 $c$ 個。
-(ii)~$(l+W, l'+W]$ 内：$l' < l_{\mathrm{new}}$ より $l'+W < \mathit{occ}(X)[i_{\mathrm{end}}+(\theta-c)-1]$ であるから、
-含まれる出現は $\mathit{occ}(X)[i_{\mathrm{end}}], \ldots, \mathit{occ}(X)[i_{\mathrm{end}}+(\theta-c)-2]$ の高々 $(\theta-c-1)$ 個。
-合計 $\leq c + (\theta-c-1) = \theta - 1 < \theta$。
-よって $\mathrm{sup}(X, l', W) < \theta$。
+新しい窓 $[l',l'+W]$ 内で時刻 $l+W$ 以下の出現は、元の窓の出現の部分集合なので高々 $c$ 個である。
+$l+W$ より後の $(\theta-c)$ 番目の出現時刻を $z$ とする。
+$l'<l_{\mathrm{new}}=z-W$ より新しい窓は $z$ より前に終わるため、
+新たに入る出現は高々 $\theta-c-1$ 個である。
+したがってサポートは $c+(\theta-c-1)=\theta-1$ 以下となる。
 \end{proof}
 
 %-----------------------------------------------------------------------
@@ -73,12 +73,31 @@ $\mathrm{sup}(X, l, W) < \theta$ が成り立つ。
 \end{lemma}
 
 \begin{proof}
-$X \subseteq I_t$ ならば $Y \subset X \subseteq I_t$ であるから、
-$\{t \in \mathit{occ}(X) : l \leq t \leq l+W\} \subseteq \{t \in \mathit{occ}(Y) : l \leq t \leq l+W\}$
-が成り立つ。よって $\mathrm{sup}(X, l, W) \leq \mathrm{sup}(Y, l, W) < \theta$。
+窓内の $X$ の出現は必ず $Y\subsetneq X$ の出現でもある。
+この包含関係から $\mathrm{sup}(X,l,W)\leq\mathrm{sup}(Y,l,W)<\theta$ を得る。
 \end{proof}
 
 補題~\ref{lem:apriori} より、$X$ の全 $(k{-}1)$ 部分集合の密集開始点集合の共通部分
-$R_X = \bigcap_{Y \subsetneq X,\, |Y|=k-1} \mathcal{T}_\theta(Y)$
-に含まれない $l$ では $X$ が密集できないため、$R_X$ のみをスキャンすれば十分である。
+$\mathrm{cand}(X) = \bigcap_{Y \subsetneq X,\, |Y|=k-1} \mathcal{T}_\theta(Y)$
+に含まれない $l$ では $X$ が密集できないため、$Q$ との積集合のみを走査すれば十分である。
 
+
+%-----------------------------------------------------------------------
+\section{ストリーミング確定出力}
+
+\begin{lemma}[終了確認後の確定性]\label{lem:confirmed}
+時刻 $s$ までの全イベントが到着済みで変更されないとする。
+$[a,b]$ が最大密集開始点成分であり、$b+W+1\leq s$ のもとで
+開始点 $b+1$ の非密集が確認できれば、$[a,b+W]$ は将来の到着で変化しない。
+\end{lemma}
+
+\begin{proof}
+開始点 $a,\ldots,b+1$ の全窓は $s$ 以下で終わるため、サポートは変化しない。
+非密集の開始点 $b+1$ が成分を後続成分から分離する。
+左境界も開始点ゼロ、または観測済みの非密集開始点 $a-1$ によって固定される。
+したがって両境界は変化しない。
+\end{proof}
+
+空でない走査範囲 $Q$ は、完全に観測された窓開始点を欠落・重複なく順に分割する。
+隣接する保留成分を連結し、終了時にだけ出力して状態を破棄することで、
+走査の継続に伴って各有限の最大成分を一度だけ出力できる。

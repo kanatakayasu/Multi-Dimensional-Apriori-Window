@@ -1,151 +1,162 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{実験}\label{sec:experiments}
 
-全実験は Apple M3 Pro（18\,GB RAM）上で Rust~1.82 リリースビルドを用いて実施した。
-到着レイテンシとは独立に\textit{純計算時間}を計測するため、
-データセット全体をプリロードし $\Delta$ 件ずつ供給して
-各スキャン完了直後に次のスキャンをトリガーする。
+Apple M2 Max（64\,GiB RAM）、Rust~1.88.0のreleaseビルド、Rayon 1スレッドで、
+26条件を各5回、独立プロセスで計130回測定した。
+試行順は記録したseedでシャッフルし、合成入力のseedは42とした。
+計時前にスレッドプールを初期化し、マイニングのウォームアップは行わない。
+数値は平均 $\pm$ 標本標準偏差を示す。
+入力読込・生成、fingerprint計算、ソート、JSON出力は計時から除外し、逐次処理の入力取り込みと結果収集は含める。
+Peak RSSはプリロード済み入力と収集結果を含むworker全体の値である。
+設定、ソースのスナップショット、ハッシュ、生出力、各試行値を再現用資料に保存した。
 
 %-----------------------------------------------------------------------
-\subsection{EX-1: スキャン頻度パラメータ感度分析}\label{sec:ex1}
+\subsection{EX-1: スキャン間隔の感度分析}\label{sec:ex1}
 %-----------------------------------------------------------------------
 
-スキャン頻度パラメータ $\Delta$ が総処理時間に与える影響を定量化し、
-出力レイテンシと計算コストのトレードオフを明らかにする。
-合成ストリーム（$T = 10{,}000$、$|\mathcal{I}| = 20$、$W = 24$、$\theta = 10$、
-生成方法は付録Aを参照）に対して $\Delta \in \{1, 10, 100, 1{,}000, 10{,}000\}$ を変化させた。
+合成ストリーム（$T=10{,}000$、$N=20$、$W=24$、$\theta=10$、生成法は付録A）で、
+$\Delta\in\{1,10,24,100,1{,}000,10{,}000\}$ を変化させる。
+実装は境界の $W$ 行と未完了成分を保持し、確定区間を出力してEOFで残りを確定する。
+全6設定で、単一アイテムを含む80パターン・289区間がバッチ結果と完全に一致した。
+286区間はEOFなしで終了し、3区間の確定はEOFに依存した。
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex1_h_vs_time.pdf}
-\caption{スキャン頻度 $\Delta$ vs. 処理時間（対数軸）.}
+\caption{スキャン間隔 $\Delta$ vs. 実行時間（平均 $\pm$ SD、破線はバッチ平均）。}
 \label{fig:ex1}
 \end{figure}
 
-図\ref{fig:ex1}に示す通り、$\Delta$ を10倍にするごとに処理時間は概ね10分の1となり、
-スキャン回数の削減が直接的に処理コストを削減することが確認された。
+実行時間は $\Delta=1$ の$369.04\pm15.20$\,msから
+$\Delta=24$ の$20.21\pm0.58$\,msへ低下し、
+大きい二つの間隔では約4.5\,msで横ばいとなる。
+バッチ実行は$3.86\pm0.11$\,msだった。
+$\Delta=24$ では保持入力は最大48行、終了確認後のスケジューリング待ちは最大23時刻だった。
+全設定で待ちは $\Delta-1$ 以下だった。
+この値は計算・待ち行列時間を含まず、実時間の遅延を測定したものではない。
 
 %-----------------------------------------------------------------------
 \subsection{EX-2: スケーラビリティ}\label{sec:ex2}
 %-----------------------------------------------------------------------
 
-ストリーム長 $T$ およびアイテム数 $|\mathcal{I}|$ を独立に変化させ、
-処理時間とピークメモリ使用量がどのようにスケールするかを検証する。
-$\Delta = T$（バッチ処理）として実行し純計算時間のみを計測した。
-合成データ（$\theta = 10$、$W = 120$）に対して $T$・$|\mathcal{I}|$ を独立に変化させた。
-基準設定は $T = 10^{5}$、$|\mathcal{I}| = 24$ とし、各軸の変化時は他のパラメータを固定した。
+EX-2では $W=120$、$\theta=10$、基準設定 $T=10^5$、$N=24$ とし、
+$T$ と $N$ を独立に変化させてバッチ実行時間とプロセスPeak RSSを測定する。
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex2_scalability_T.pdf}
-\caption{スケーラビリティ vs. $T$：Runtime および Peak RSS.}
+\caption{スケーラビリティ vs. $T$：実行時間とプロセスPeak RSS（平均 $\pm$ SD）。}
 \label{fig:ex2t}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex2_scalability_N.pdf}
-\caption{スケーラビリティ vs. $|\mathcal{I}|$：Runtime および Peak RSS.}
+\caption{スケーラビリティ vs. $N$：実行時間とプロセスPeak RSS（平均 $\pm$ SD）。}
 \label{fig:ex2n}
 \end{figure}
 
-図\ref{fig:ex2t}に示す通り、処理時間は $T$ に対してほぼ線形にスケールし、
-$T = 10^{6}$ で 636\,ms、$T = 10^{7}$ で 15{,}108\,ms となった。
-図\ref{fig:ex2n}より、$|\mathcal{I}|$ に対しては超線形スケールを示す（$|\mathcal{I}|=96$ で 1{,}272\,ms）が、
-これは $|\mathcal{I}|$ 増加により Apriori の高次候補が組み合わせ的に増加するためである。
-Peak RSS は $T$ に対してほぼ線形に増加し、$|\mathcal{I}|$ への依存は小さい。
+実行時間は $T=10^6$ で$1,502.8\pm16.5$\,ms、
+$T=10^7$ で$21,386.8\pm124.8$\,msとなり、
+入力10倍に対して14.2倍だった。
+最大規模では1,609,372区間を出力し、平均プロセスPeak RSSは
+1,148.9\,MiBだった。
+$N=96$ の実行時間は$1,205.7\pm9.9$\,msとなった。
+これらは測定した入力に対する結果であり、線形スケーリングを保証したり、
+候補数と出力サイズの影響を分離したりするものではない。
 
 %-----------------------------------------------------------------------
 \subsection{EX-3: アブレーション実験}\label{sec:ex3}
 %-----------------------------------------------------------------------
 
-Scan Stride Skipping と Apriori Interval Pruning のそれぞれの独立した寄与を定量化し、
-両技術を組み合わせることの効果を確認する。
-$\Delta = T$（バッチ処理）として実行し純計算時間のみを計測した。
-合成データ（$T = 100{,}000$、$|\mathcal{I}| = 48$、$W = 120$、$\theta = 50$、
-エポック重複幅 100）に対して下記の4構成の処理時間を計測した。
+EX-3では合成データ（$T=100{,}000$、$N=48$、$W=120$、$\theta=50$、
+エポック重複幅100タイムステップ）に対して4構成のバッチ実行時間を比較する。
+全構成が通常のApriori候補生成と部分集合検査を用いる。
+Naiveは単位幅走査、Stride-onlyはScan Stride Skipping、
+Pruning-onlyはApriori Interval Pruningを追加し、Fullは両者を併用する。
 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex3_speedup.pdf}
-\caption{アブレーション：Naive を基準とした高速化倍率.}
+\caption{アブレーション実行時間（平均 $\pm$ SD）。注記はNaive比の速度倍率。}
 \label{fig:ex3}
 \end{figure}
 
-図\ref{fig:ex3}に処理時間および Naive を 1.00 とした高速化倍率を示す。
-Full（21.4\,ms）はすべての個別構成を上回る。
-Scan Stride Skipping が主要な寄与因子であり、
-Naive 比 12.1$\times$ の高速化をもたらす。
-Apriori Interval Pruning は単独では 7.4$\times$ の高速化をもたらし、
-Stride Skipping と組み合わせることで 15.2$\times$ の高速化を実現する。
-2つの技術は独立かつ相補的に寄与することが確認された。
+全4構成で96パターン・102区間が一致した。
+Naiveは$3,182.23\pm15.40$\,ms、Stride-onlyは
+$91.00\pm0.71$\,ms、Pruning-onlyは
+$248.32\pm7.55$\,ms、Fullは
+$23.93\pm0.59$\,msだった。
+Naive比の速度倍率は、それぞれ35.0倍、12.8倍、133.0倍となる。
+この設定では両技術が寄与し、Fullが最速だった。
+反復は固定した一つの合成入力に対する計時変動を評価している。
 
 %-----------------------------------------------------------------------
 \subsection{EX-4: CASAS センサデータへの適用}\label{sec:ex4}
 %-----------------------------------------------------------------------
 
-実センサストリームに提案手法を適用し、
-検出された密集区間が解釈可能な行動ルーティンに対応することを確認する。
-CASAS スマートホームデータセット~\cite{casas2013} の2系列（hh113・mv001）を使用した。
-CASAS は住居内のモーション・接触センサの発火ストリームを記録したものであり、
-自律エージェントの行動ログと構造的に類似する。
+CASASスマートホームデータセット~\cite{casas2013}のhh113・mv001を用い、
+部屋ラベルの局所共起を調べる。センサ発火を7種類の部屋ラベルに対応づけ、15分スロットに集約する。
+アイテムセットの出現には、全ラベルが同じスロットに存在することを要求し、
+広い窓のどこかに各ラベルがあればよいという定義ではない。
+$W=24$ は端点間では6時間だが、閉区間窓は25スロットを含むため、元の集約データの6時間15分を覆う。
+最大パターン長4で、バッチ処理と $\Delta=24,96$ の逐次処理を比較する。
+表\ref{tab:casas_stats}はサイズ2〜4のパターン数であり、単一アイテムを含まない。
+単一アイテムを含めると、hh113は33パターン・1,069区間、mv001は41パターン・1,283区間であり、
+バッチと両逐次設定の出力が完全に一致した。全区間がEOFの仮定なしに確定した。
+$\Delta=24$ の実行時間は、それぞれ$34.67\pm6.40$\,msと
+$74.91\pm1.08$\,msで、バッチでは
+$7.74\pm0.14$\,msと$21.34\pm0.18$\,msだった。
+両データとも保持入力は最大48行、終了確認後のスケジューリング待ちは最大23スロットだった。
+$\Delta=96$ では実行時間が$15.73\pm0.41$\,msと
+$35.84\pm0.93$\,ms、保持入力は最大120行となった。
+この行数は一時的なマイニング構造や計測プログラムの収集結果を含まない。
 
-センサ発火を15分ごとの時間スロットに集約して前処理した（スロット幅 $=$ 15分）。
-ウィンドウサイズを $W = 24$スロット（$= 6$時間）に設定し、
-1日の特定の時間帯（朝・夕・夜）における行動ルーティンを捕捉できるよう設計した。
-スキャン頻度は $\Delta = W = 24$ とした。
-各データセットの概要と検出パターン数を表\ref{tab:casas_stats}に示す。
 
 \begin{table}[t]
-\caption{CASAS データセット統計.}
+\caption{CASAS統計（15分スロット、$W=24$、サイズ2〜4）。}
 \label{tab:casas_stats}
-\begin{center}
+\centering
 \begin{tabular}{ccccc}
 \hline
-データセット & $T$ & $|\mathcal{I}|$ & $\theta$ & パターン数 \\\hline
+データ & $T$ & $N$ & $\theta$ & 検出数 \\\hline
 hh113 & 48{,}901 & 7 & 14 & 26 \\
 mv001 & 139{,}033 & 7 & 18 & 34 \\\hline
 \end{tabular}
-\end{center}
 \end{table}
 
-代表的な検出パターンを表\ref{tab:casas_hh113}・表\ref{tab:casas_mv001}に示す。
-hh113 では食事関連パターン（DiningRoom+Kitchen：45区間）が卓越し、
-キッチン・ダイニングを中心とした日常ルーティンが6時間ウィンドウ内で
-繰り返し形成されていることを示す。
-mv001 では就寝前の遷移パターン（Bedroom+LivingRoom：113区間）が最頻であり、
-リビング滞在 $\to$ 調理 $\to$ 就寝という行動シーケンスが日課として定着していることが示唆される。
-いずれのデータセットでも $k \geq 3$ の多アイテムパターンが自動列挙され、
-二者間共起では捉えられない複合的な行動遷移が可視化された。
+表\ref{tab:casas_hh113}・表\ref{tab:casas_mv001}に代表的なパターンと密集区間数を示す。
+hh113のDiningRoom + Kitchenは45区間、mv001のBedroom + LivingRoomは113区間である。
+これは最大密集開始点成分の数であり、出現回数や活動回数ではない。
+3ラベルのパターンはペアを超える同時共起を表す。
+順序を伴う活動や反復する活動として解釈するには、活動アノテーションと時間的な検証が必要である。
 
 \begin{table}[t]
-\caption{hh113における代表的な検出パターン}
+\caption{hh113の代表的な検出パターン。}
 \label{tab:casas_hh113}
-\begin{center}
+\centering
 \footnotesize
-\begin{tabular}{p{3.5cm}cp{2.0cm}}
+\begin{tabular}{lc}
 \hline
-センサ組合せ & 区間数 & 推定行動 \\\hline
-DiningRoom + Kitchen              & 45 & 食事準備・食事行動 \\
-Bathroom + Bedroom                &  8 & 起床・就寝ルーティン \\
-DiningRoom + Kitchen + OutsideDoor &  7 & 外出前後の食事行動 \\\hline
+部屋ラベルの組合せ & 区間数 \\\hline
+DiningRoom + Kitchen & 45 \\
+Bathroom + Bedroom & 8 \\
+DiningRoom + Kitchen + OutsideDoor & 7 \\\hline
 \end{tabular}
-\end{center}
 \end{table}
 
 \begin{table}[t]
-\caption{mv001における代表的な検出パターン}
+\caption{mv001の代表的な検出パターン。}
 \label{tab:casas_mv001}
-\begin{center}
+\centering
 \footnotesize
-\begin{tabular}{p{3.5cm}cp{2.0cm}}
+\begin{tabular}{lc}
 \hline
-センサ組合せ & 区間数 & 推定行動 \\\hline
-Bedroom + LivingRoom          & 113 & 就寝前リビング→寝室 \\
-Kitchen + LivingRoom          &  66 & 調理後リビング滞在 \\
-Bedroom + Kitchen             &  44 & 就寝前・起床直後 \\
-Bedroom + Kitchen + LivingRoom &  44 & 夕方〜就寝前連鎖 \\\hline
+部屋ラベルの組合せ & 区間数 \\\hline
+Bedroom + LivingRoom & 113 \\
+Kitchen + LivingRoom & 66 \\
+Bedroom + Kitchen & 44 \\
+Bedroom + Kitchen + LivingRoom & 44 \\\hline
 \end{tabular}
-\end{center}
 \end{table}

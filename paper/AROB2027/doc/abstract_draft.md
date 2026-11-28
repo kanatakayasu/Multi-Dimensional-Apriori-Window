@@ -17,41 +17,56 @@ data stream mining, pattern recognition, sensor data analysis, behavior analysis
 
 ## Abstract
 
-Autonomous AI systems and robotic agents generate streams of sensor events that encode behavioral patterns. Understanding when these patterns densely co-occur, not merely whether they exist globally, is essential for real-time monitoring, anomaly detection, and adaptive control in intelligent environments. In multi-agent systems and sensor-equipped robotic platforms, for instance, detecting that a specific set of events repeatedly clusters within particular time intervals can reveal coordinated behaviors, routine structures, or emerging anomalies that demand timely response. The approach also has broad applicability across domains such as retail and epidemiology.
+Autonomous AI systems and robotic agents generate streams of sensor observations. Local co-occurrence patterns can help describe how these systems and their environments behave over time. Global frequency alone does not identify the periods in which an itemset is concentrated. Monitoring therefore motivates a mining task that specifies both the occurrence-count criterion and the temporal boundaries of each reported result. A useful output should distinguish completed intervals from patterns that remain active as new observations arrive.
 
-Existing methods do not support dense interval detection over event streams. Gap-constraint-based approaches such as LPFIM and RPM indirectly estimate dense intervals through a single parameter that simultaneously governs both pattern identification and interval accuracy, making tuning difficult and results inexact. Other methods such as GLFMiner and SIM operate on fixed granularities or return only a single interval per itemset. All of these approaches operate in batch mode and provide no mechanism for incremental processing or controllable scan frequency.
+We build on Apriori-Window and formalize Streaming Apriori-Window for this purpose. An itemset occurs when all its items are present at the same discrete timestamp. A fixed window span W and a count threshold define whether each window start is dense. The output represents every maximal contiguous component of dense window starts, extended by W to express its covered interval. This criterion differs from occurrence-gap and periodicity definitions used by local and recurring pattern mining. W and the threshold remain explicit parameters of the task.
 
-We propose a dense interval mining algorithm for event streams, parameterized by a scan interval n (in seconds). The algorithm identifies all time intervals in which itemset occurrence frequency within a fixed-width sliding window meets a threshold. When n = 1, scans fire every second, yielding highly responsive output; when n is large, many seconds of events are batched together, reducing computational cost. Because the window slides monotonically from left to right, any interval ending before the current scan position is unaffected by future events, guaranteeing confirmed output without reprocessing. Two speedup techniques are incorporated to achieve the processing speed required for practical stream operation: Scan Stride Skipping, which exploits monotone window movement to skip redundant scan positions, and Apriori Interval Pruning, which restricts candidate evaluation to dense intervals of constituent items.
+Scan Stride Skipping advances across start positions whose density status can be established from the current occurrence list. Apriori Interval Pruning restricts a candidate to the intersection of dense-start sets of its immediate subsets. For streaming, we introduce a scan interval Δ in timesteps. Under ordered, complete arrival, a component becomes final when its following non-dense window is fully observed. The Rust implementation retains W boundary rows and unfinished components across scans, emits each completed interval once, and discards processed history. An explicit end-of-stream notification finalizes tail intervals under the empty-future convention. The implementation is checked against direct-count Python and Rust references, including boundary-spanning components and output before input closure.
 
-We evaluate the algorithm on both synthetic and real-world data across four experiments. A parameter sensitivity study (EX-1) on synthetic streams varies n to characterize the tradeoff between scan frequency and processing speed. A scalability study (EX-2) on synthetic data independently varies stream length, item count, and window size to quantify how processing cost scales with data characteristics, showing that processing remains feasible even for streams of up to 10^8 events. An ablation study (EX-3) compares four algorithm variants: Naive, Scan Stride Skipping only, Apriori Interval Pruning only, and the full algorithm, confirming that both speedup techniques contribute independently and that their combination achieves the best overall processing speed. Finally, in an evaluation using real-world data (EX-4), we apply the algorithm to two CASAS smart home sensor datasets. CASAS provides a multi-sensor co-activation stream structurally analogous to autonomous robotic event logs. Results show that the detected dense intervals correspond to interpretable behavioral routines, confirming the approach's practical utility for autonomous environment monitoring.
+We conduct 130 measurements across 26 conditions, using five independent processes per condition on an Apple M2 Max with 64 GiB RAM and Rust 1.88.0 release builds with one worker thread. EX-1 compares six streaming scan intervals with batch output: every schedule produces the same 80 patterns and 289 intervals. EX-2 measures batch scalability through ten million timesteps. EX-3 compares Naive, Stride-only, Pruning-only, and Full, obtaining identical output and a 133.0-fold mean-runtime speedup for Full over Naive on the tested workload. EX-4 uses two CASAS datasets aggregated into 15-minute slots, reporting patterns of sizes two through four. Both streaming schedules reproduce the complete batch interval output. At Δ equal to 24, each dataset retains at most 48 input rows and its largest observed scheduling delay after closure is 23 slots.
 
-The proposed algorithm provides a unified framework for streaming dense interval mining with explicit control over scan frequency. Ablation experiments confirm that both speedup techniques contribute meaningfully to processing speed, and experiments on real sensor data demonstrate interpretable, domain-consistent outputs. Future work includes applying the framework to behavioral logs collected from physical robotic systems, further accelerating processing for high-frequency streams, and developing automatic optimization of scan interval and threshold parameters.
+Configurations, source snapshots, input fingerprints, execution metadata, and raw trial results are retained, and runtime variation is reported as sample standard deviations. The scheduling delay is measured in logical timesteps and excludes computation and queuing time. Process memory includes preloaded input and collected output, so it is distinct from the miner's retained-state size. The CASAS examples establish room-label co-occurrence rather than event order or activity recognition accuracy. Future work includes live-load latency evaluation, activity-annotation validation, and applications to physical robotic systems.
 
 ---
 
 ## 日本語訳
 
-自律AIシステムおよびロボットエージェントは、行動パターンを内包したセンサイベントストリームを生成する。これらのパターンが「いつ」密集して共起するかを理解すること、単にグローバルに存在するかどうかではなく、は、知的環境におけるリアルタイム監視・異常検知・適応制御に不可欠である。マルチエージェントシステムやセンサ搭載ロボットプラットフォームでは、特定のイベント集合が特定の時間区間に密集していることを検出することで、協調行動・日常ルーティン・迅速な対応を要する異常の出現を明らかにすることができる。また、このアルゴリズムは小売や疫学などの幅広い分野への応用も期待できる。
+自律AIシステムやロボットエージェントはセンサ観測のストリームを生成する。局所共起パターンは、システムと環境の時間的な振る舞いを記述する手掛かりとなる。全期間の頻度だけではアイテムセットが集中する期間を特定できない。そのため監視への応用では、出現数の条件と報告区間の時間境界を明示した課題が必要となる。また、終了した区間と、新しい観測の到着時にも継続している区間を区別する必要がある。
 
-既存手法はイベントストリームに対する密集区間検出をサポートしない。LPFIM や RPM などのギャップ制約型手法は、パターン識別精度と区間検出精度の両方を単一パラメータで制御するため、適切なパラメータ設定が困難であり結果も近似的である。GLFMiner や SIM は固定粒度または1アイテムセットにつき1区間のみを返す。これらはいずれもバッチ処理のみで動作し、逐次処理やスキャン頻度の制御を行う機構を持たない。
+この目的のため、Apriori-Windowを基盤としてStreaming Apriori-Windowを定式化する。アイテムセットは全アイテムが同一の離散時刻に存在するときに出現する。固定窓幅Wと出現数閾値によって、各窓開始点の密集性を定める。出力は密集開始点の最大連続成分を全て列挙し、右端をWだけ延長して被覆区間で表現する。この基準は局所頻出・反復パターンマイニングのギャップ条件や周期性条件とは異なる。Wと閾値は課題を定める明示的なパラメータとして残る。
 
-本研究では、スキャン間隔パラメータ n を導入したストリーム向け密集区間マイニングアルゴリズムを提案する。n は「n 秒ごとに1回スキャンを実行する」という時間間隔を表す。n を 1 とすると、1秒ごとにスキャンが実行され高い応答性が得られ、n を大きい値とすると複数秒分のイベントをまとめて一括処理することとなる。アルゴリズムは一定幅のスライディングウィンドウ内で出現頻度が閾値を満たすアイテムセットの時間区間をすべて特定し、左から右へスライドしてスキャンすることにより、現在のスキャン位置より前に終端する区間は将来のデータに影響されないことが保証されるため、再処理なしに確定出力が可能である。さらに、単調なウィンドウ移動を利用して冗長なスキャン位置をスキップする Scan Stride Skipping と、構成アイテムの密集区間に候補評価を限定する Apriori Interval Pruning の2つの高速化技術を組み込むことで、ストリーム処理に必要な実用的な処理速度を実現する。
+Scan Stride Skippingは、現在の出現位置列から密集性を保証できる開始点をまとめて進む。Apriori Interval Pruningは、候補の直下部分集合の密集開始点集合の積集合に評価を限定する。逐次処理にはタイムステップ単位のスキャン間隔Δを導入する。時刻順かつ完全な到着のもとでは、成分の直後の非密集窓が完全に観測できれば区間が確定する。Rust実装は境界のW行と未完了成分をスキャン間で保持し、終了した区間を一度だけ出力して処理済み履歴を破棄する。明示的な終端通知は将来を空とする規約で尾部を確定する。PythonとRustの直接計数参照を用い、境界をまたぐ成分と入力終了前の出力を含めて検証した。
 
-評価は合成データと実データを用いた4つの実験で構成される。合成データによるパラメータ感度分析（EX-1）では n を変化させてスキャン頻度と処理速度のトレードオフを定量化する。合成データによるスケーラビリティ実験（EX-2）ではストリーム長・アイテム数・ウィンドウ幅を独立に変化させ、各パラメータに対する処理コストのスケーリング特性を明らかにするとともに、10^8 イベント規模でも実用的な処理時間で実行可能であることを示す。合成データによるアブレーション実験（EX-3）では、Naive・Scan Stride Skipping のみ・Apriori Interval Pruning のみ・フルアルゴリズムの4構成を比較し、各高速化技術が独立に寄与することを確認する。最後に、実データによる評価（EX-4）として CASAS スマートホームデータセットに適用する。CASAS は自律ロボットの行動ログと構造的に類似したマルチセンサ共起ストリームを提供する。検出された区間が行動ルーティンと整合することを確認し、自律システム監視への実用性を示す。
+Apple M2 Max、64 GiB RAM、Rust 1.88.0のreleaseビルド、1 workerスレッドで、26条件を各5回、独立プロセスで計130回測定した。EX-1は6種類のスキャン間隔をバッチ出力と比較し、全設定で80パターン・289区間が一致した。EX-2は1千万タイムステップまでのバッチ処理性能を測定した。EX-3はNaive、Stride-only、Pruning-only、Fullを比較し、同一の出力を得るとともに、測定した入力でFullの平均実行時間がNaive比133.0倍高速だった。EX-4は二つのCASASデータを15分スロットに集約し、サイズ2〜4のパターンを報告する。両逐次設定で全区間出力がバッチと一致した。Δが24のとき、各データで保持入力は最大48行、終了確認後のスケジューリング待ちは最大23スロットだった。
 
-本研究では、スキャン頻度を明示的に制御できるストリーム向け密集区間マイニングの統一フレームワークを提案した。高速化技術はいずれも処理速度の改善に寄与し、実データへの適用によりアルゴリズムが解釈可能な結果を出力できることが確認された。今後の課題として、実際のロボットシステムから収集した行動ログへの適用、高頻度ストリームに向けたさらなる高速化、スキャン間隔や閾値パラメータの自動最適化手法の開発に取り組む予定である。
+設定、ソースのスナップショット、入力fingerprint、実行環境、生結果を保存し、実行時間の変動を標本標準偏差で報告した。スケジューリング待ちは論理的なタイムステップ単位で、計算・待ち行列時間を含まない。プロセスメモリはプリロードした入力と収集結果を含み、マイナーの保持状態サイズとは異なる。CASASの事例が示すのは部屋ラベルの共起であり、行動順序や活動認識精度ではない。今後は実負荷下の遅延評価、活動アノテーションによる検証、物理ロボットへの適用を進める。
 
 ---
 
 ## Word Count
 
-~558 words (within 400–600 requirement)
+482 words (whitespace-delimited; within 400–600 requirement)
+
+---
+
+## Camera-Ready Abstract（150〜200語版）
+
+### English（190 words）
+
+Autonomous AI systems and robotic agents generate sensor event streams whose local co-occurrence patterns can support monitoring. We propose Streaming Apriori-Window, building on Apriori-Window's exact enumeration under a fixed window span and an occurrence-count threshold. The output represents maximal contiguous ranges of dense window starts. Scan Stride Skipping and Apriori Interval Pruning reduce unnecessary evaluation while preserving these results. For ordered, complete arrival, the stateful implementation retains boundary input and unfinished components, emitting an interval once its following non-dense window is observed. A scan interval Δ controls how often newly observable windows are evaluated; an explicit end-of-stream notification finalizes the tail. We evaluate 26 conditions with five independent process measurements per condition, saving raw results and execution metadata. Streaming and batch outputs agree exactly on synthetic streams and two CASAS smart home datasets. Full achieves a 133.0-fold speedup over Naive on the ablation workload. With $\Delta=24$ and window span 24, both CASAS runs retain at most 48 input rows and have a maximum post-closure scheduling delay of 23 slots. This delay excludes computation and queuing time. The case study illustrates room-label co-occurrence; behavioral order and activity recognition require separate validation.
+
+### 日本語
+
+自律AIシステムやロボットエージェントが生成するセンサイベントストリームでは、局所共起パターンが監視に役立つ可能性がある。 本稿は固定窓幅と出現数閾値のもとで厳密列挙するApriori-Windowを基盤として、Streaming Apriori-Windowを提案する。 出力は密集する窓開始点の最大連続範囲を表す。Scan Stride SkippingとApriori Interval Pruningは、出力を維持しながら不要な評価を削減する。 時刻順かつ完全な到着のもとで、実装は境界入力と未完了成分を保持し、直後の非密集窓が観測されれば区間を出力する。 スキャン間隔 Δ は新たに観測可能となった窓の評価頻度を制御し、明示的な終端通知で尾部を確定する。 26条件を各5回、独立プロセスで測定し、生結果と実行環境を保存した。 合成ストリームと二つのCASASデータセットで、逐次出力とバッチ出力が完全に一致した。 アブレーションの入力ではFullがNaiveに対して133.0倍高速だった。 $\Delta=24$、窓幅24のCASAS実行では、保持入力は最大48行、終了確認後のスケジューリング待ちは最大23スロットだった。 この待ちは計算・待ち行列時間を含まない。事例は部屋ラベルの共起を示すものであり、行動順序や活動認識には別途検証が必要である。
 
 ---
 
 ## Notes / TODO
 
-- [ ] EX-1 アブレーション実験の実装・実行（Naive / Stride-only / Pruning-only / Full）
-- [ ] EX-3 CASAS パターンの解釈・代表例の記述
-- [ ] 共著者確認・所属情報の準備
-- [ ] EasyChair アカウント作成・提出
+- [x] 状態を保持する逐次手順、境界・EOF・出力一致・EOF前出力の検証
+- [x] 現行コードで26条件×5回再計測、環境・生ログ・標本標準偏差の保存
+- [ ] 実負荷下の実時間レイテンシ評価（今後の課題）
+- [ ] 活動アノテーションによる行動解釈の検証（今後の課題）
+- [ ] 共著者による確認と提出状況の確認
+
+測定run: `arob-20261128-streaming-v1`。再現手順は `paper/reproducibility_appendix/arob2027.md`。
