@@ -52,6 +52,14 @@ Experiments、Conclusionと付録の内容は今後執筆する。現在の英�
 著者4名・順序・所属大学は既存原稿から変更しないことを確認済み。
 部局名・完全な機関住所・ORCIDは既存原稿にないため未記載。
 
+## 実験設計
+
+[`doc/experiment_design.md`](doc/experiment_design.md) に、正確性、同一仕様での比較、
+アブレーション、規模・パラメータ感度、CASASの事例分析の5本を整理した。
+通常Apriori-Windowも提案に含め、前処理の費用を含む評価とする。
+比較構成・初期パラメータ・計測指標・追加実装・実施順を記載している。
+これは未実施の性能実験の設計案であり、本文の実験結果にはまだ転記していない。
+
 ## ファイル
 
 | パス | 内容 |
@@ -77,6 +85,7 @@ Experiments、Conclusionと付録の内容は今後執筆する。現在の英�
 | `doc/introduction_draft.md` | Introductionの日本語訳・論調・引用と実装の根拠 |
 | `doc/related_work_draft.md` | Related Workの日本語訳・提案手法全体の位置づけ・引用根拠 |
 | `doc/formalization.md` | 問題定義・通常版と拡張版の手順・証明・計算量の日本語説明 |
+| `doc/experiment_design.md` | 実験5本の設計、比較条件、計測・再現性、実施順と残作業 |
 | `eng/fig/pair_support.pdf` | 開始時刻単位の支持度と窓内包含の例 |
 | `eng/fig/pruning_sweep.pdf` | 左辺・有向親による区間枝刈りと寄与区間の例 |
 | `eng/fig/example_data.json` | 図の元系列・支持度・区間の直接列挙結果 |
