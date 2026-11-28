@@ -1,0 +1,78 @@
+% TAIMMA 2027: Japanese companion draft, 2026-11-28.
+% Based on the official Springer LNCS samplepaper.tex (version 2.25).
+% Build from this directory with XeLaTeX: latexmk main.tex
+\documentclass[runningheads]{llncs}
+
+\usepackage[no-math]{fontspec}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.5,ItalicFont={Hiragino Mincho ProN}]{Hiragino Mincho ProN}
+\setCJKsansfont{Hiragino Sans}
+\setCJKmonofont{Hiragino Sans}
+% Use the English manuscript's Times-compatible text and math together.
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+% newtxtext sets file-based OTF defaults until it initializes the main font.
+% Clear those defaults afterwards so xeCJK can resolve macOS fonts by name.
+\AtEndPreamble{\defaultfontfeatures{}}
+\usepackage{graphicx}
+\graphicspath{{../eng/}}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{rm}
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+% Apply after LNCS initializes its language-dependent captions.
+\AtBeginDocument{%
+  \renewcommand{\abstractname}{概要}
+  \renewcommand{\keywordname}{\textbf{キーワード：}}
+  \renewcommand{\definitionname}{定義}
+  \renewcommand{\lemmaname}{補題}
+  \renewcommand{\theoremname}{定理}
+  \renewcommand{\proofname}{証明}
+  \renewcommand{\figurename}{図}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\appendixname}{付録}
+  \renewcommand{\ackname}{謝辞}
+  \renewcommand{\discintname}{利益相反の開示}
+}
+\floatname{algorithm}{アルゴリズム}
+\algrenewcommand{\algorithmicrequire}{\textbf{入力：}}
+\algrenewcommand{\algorithmicensure}{\textbf{出力：}}
+
+\begin{document}
+
+\title{Lagged Apriori-Window：\texorpdfstring{\\}{}有向アイテム集合ペアの密集区間の厳密抽出}
+\titlerunning{Lagged Apriori-Window}
+
+% Confirmed author names, order, affiliations, and emails match eng/main.tex.
+\author{Kanata Takayasu\inst{1}\fnmsep\thanks{責任著者。} \and
+Taihei Takahashi\inst{1} \and
+Satoshi Suga\inst{2} \and
+Satoshi Kurihara\inst{1}}
+\authorrunning{K. Takayasu et al.}
+
+\institute{慶應義塾大学，横浜，日本\\
+\email{\{kanata1222,taihei-t,satoshi\}@keio.jp} \and
+関西大学，大阪，日本\\
+\email{stssg526@gmail.com}}
+
+\maketitle
+
+\input{sec/00_abstract}
+
+\input{sec/01_intro}
+\input{sec/02_related_work}
+\input{sec/03_problem_definition}
+\input{sec/04_proposed_method}
+\input{sec/05_experiments}
+\input{sec/06_conclusion}
+
+\input{sec/07_credits}
+\input{sec/08_appendix}
+\input{sec/09_references}
+
+\end{document}

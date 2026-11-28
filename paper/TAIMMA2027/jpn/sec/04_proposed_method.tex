@@ -1,0 +1,318 @@
+\section{提案手法}
+\label{sec:method}
+
+Lagged Apriori-Windowは二つの段階からなる。
+まず、通常Apriori-Windowによりアイテム集合とその密集窓開始位置集合を求める。
+次に、有向探索でこれらの集合を再利用し、候補の評価範囲を制限する。
+本章では通常のアルゴリズムを説明した後、追加の枝刈りと区間計算を導く。
+以下では、すべての区間集合を、窓開始位置の座標系における
+互いに素な極大成分のソート済み列として保持する。
+
+\subsection{通常Apriori-Window}
+\label{sec:ordinary-method}
+
+Apriori-Window~\cite{aprioriwindow}は、サイズごとのアイテム集合生成、
+Apriori Interval Pruning、Scan Stride Skippingを組み合わせる。
+有限系列に対する処理をアルゴリズム\ref{alg:ordinary}に示す。
+まず、入力から各単一アイテムの出現位置列$L_{\{i\}}$を構築する。
+より大きいアイテム集合については、ソート済み列の共通部分
+$L_X=\bigcap_{i\in X}L_{\{i\}}$を求める。
+この共通部分により同時出現を保証し、各時刻を一度だけ保持する。
+
+\paragraph{Apriori Interval Pruning.}
+$Z\subseteq X$ならば、$L_X\subseteq L_Z$であり、
+すべての窓について$f_X(s)\leq f_Z(s)$が成り立つ。
+したがって、$\mathcal{D}_X\subseteq\mathcal{D}_Z$となる。
+サイズ$k>1$の候補$X$に対しては、
+\begin{equation}
+  R_X=\bigcap_{\substack{Z\subset X\\|Z|=k-1}}\mathcal{D}_Z.
+  \label{eq:ordinary-pruning}
+\end{equation}
+の範囲だけを走査すればよい。
+各レベルでは、保持されたサイズ$(k-1)$のアイテム集合を結合してサイズ$k$の候補を生成する。
+直下の部分集合が一つでも欠けるか、$R_X$が空ならば候補を棄却する。
+単一アイテムの場合、走査範囲は$[0,T-1]$である。
+残った各候補は、その候補自身の出現位置列を用いて評価する。
+部分集合の密集性だけでは、候補の密集性は確定しない。
+
+\begin{algorithm}[t]
+  \caption{通常Apriori-Window（密集窓開始位置による表現）}
+  \label{alg:ordinary}
+  \begin{algorithmic}[1]
+    \Require 系列$\mathcal{D}$、窓幅$W$、閾値$\theta$
+    \Ensure 密集するすべての非空アイテム集合に対する写像$F:X\mapsto\mathcal{D}_X$
+    \State 単一アイテムの出現位置列を構築する；$F\gets\emptyset$
+    \State $C\gets\{\{i\}:i\in\mathcal{I}\}$；$k\gets1$
+    \While{$C\neq\emptyset$}
+      \State $L\gets\emptyset$
+      \For{各$X\in C$}
+        \State $k=1$なら$R_X\gets[0,T-1]$、それ以外は式\eqref{eq:ordinary-pruning}
+        \If{$R_X\neq\emptyset$}
+          \State $L_X\gets\bigcap_{i\in X}L_{\{i\}}$
+          \State $\mathcal{D}_X\gets\Call{StrideScan}{L_X,W,\theta,R_X}$
+          \If{$\mathcal{D}_X\neq\emptyset$}
+            \State $F[X]\gets\mathcal{D}_X$；$L\gets L\cup\{X\}$
+          \EndIf
+        \EndIf
+      \EndFor
+      \State $k\gets k+1$；$C\gets\Call{AprioriJoin}{L}$
+      \State 直下の部分集合が$L$に含まれないアイテム集合を$C$から除く
+    \EndWhile
+    \State \Return $F$
+  \end{algorithmic}
+\end{algorithm}
+
+\paragraph{Scan Stride Skipping.}
+$L_X=(\ell_0,\ldots,\ell_{m-1})$とする。
+評価する開始位置$s$に対し、二分探索によって$\ell_i\geq s$を満たす最初の添字$i$と、
+$\ell_j>s+W$を満たす最初の添字$j$を求める。
+該当する要素がない場合は$m$を用いる。現在の出現数は$c=j-i$である。
+候補区間の成分$[a,b]$内では、二種類の安全なスキップを用いる。
+$c\geq\theta$ならば、$v=\ell_{i+c-\theta}$とする。
+$s$から$v$までのすべての開始位置で、現在含まれる出現のうち少なくとも$\theta$個が窓内に残る。
+そこで$[s,\min(v,b)]$を密集として記録し、$v+1$が成分内にあれば、そこから走査を再開する。
+$c<\theta$ならば、密集になり得るまでに、少なくとも$\theta-c$個の新たな出現が窓に入る必要がある。
+$q=j+\theta-c-1$とすると、$q<m$の場合の次の評価開始位置は
+\begin{equation}
+  s' = \max\{s+1,\ell_q-W\}.
+  \label{eq:ordinary-sparse-stride}
+\end{equation}
+である。現在含まれる出現が一つも窓から出ないと仮定しても、
+スキップしたすべての開始位置では閾値に達しない。
+$q\geq m$ならば、それ以降の開始位置が密集になることはない。
+移動先が$b$を超えた場合は現在の成分の走査を終え、次の成分の左端から走査する。
+隣接する密集ブロックは開始位置の座標系で統合する。
+これらの規則は密集性が確定している窓だけをスキップするため、密集窓開始位置の全成分を求められる。
+$W=0$では支持度は高々1である。
+$\theta=1$ならば$L_X$の連続時刻をまとめることで直接結果を得られ、それ以外では結果は空となる。
+
+\subsection{有向探索の枝刈り}
+\label{sec:directed-pruning}
+
+有向探索と同じ$W$および$\theta$を用いて、アルゴリズム\ref{alg:ordinary}を一度実行する。
+得られる写像$F$は、探索対象となる前件と、それらの評価が必要な区間の両方を与える。
+
+\begin{lemma}[前件による上界]
+\label{lem:antecedent}
+すべての$P=(X,Y)$と開始位置$s$について、
+$f_P(s)\leq f_X(s)$および$\mathcal{D}_P\subseteq\mathcal{D}_X$が成り立つ。
+\end{lemma}
+\begin{proof}
+$f_P(s)$で数える各時刻は$L_X\cap[s,s+W]$に属し、一度だけ数えられる。
+後件の存在条件を取り除くと、ちょうど$f_X(s)$で数える集合になる。
+閾値による判定後も、この包含関係は維持される。\qed
+\end{proof}
+
+したがって、$\mathcal{D}_X=\emptyset$となる前件は棄却でき、
+残った各ペアは$\mathcal{D}_X$内だけで評価すればよい。
+ここでは、前件全体の同時出現を用いる。
+例えば$\{A,B\}\rightarrow\{C\}$に対しては$\mathcal{D}_{\{A,B\}}$を用いる。
+両支持度は同じ窓開始位置を用いるため、ラグに応じた区間の移動は不要である。
+後件は元の出現位置列から選び、通常の局所密集性は要求しない。
+第\ref{sec:intro}章の$A,A,A,B$の例のように、一つの後件が複数の前件に対して条件を満たし得るためである。
+
+\begin{samepage}
+\begin{lemma}[有向支持度の反単調性]
+\label{lem:directed-monotonicity}
+$Q=(X',Y')$を、$\emptyset\neq X'\subseteq X$かつ
+$\emptyset\neq Y'\subseteq Y$を満たすペアとする。
+同じ$G$、$W$、$\theta$のもとで、
+$f_P(s)\leq f_Q(s)$および$\mathcal{D}_P\subseteq\mathcal{D}_Q$が成り立つ。
+\end{lemma}
+\begin{proof}
+$P$で時刻$t$が数えられるならば、その有効な後件$u$は$Q$の成立も保証する。
+実際に$X'\subseteq D_t$、$Y'\subseteq D_u$であり、時間制約も変わらない。
+よって、$P$で数えられるすべての前件時刻は$Q$でも数えられる。\qed
+\end{proof}
+\end{samepage}
+
+$\operatorname{par}(P)$を、両側を非空に保ちながら、いずれかの側から
+アイテムを一つ除いて得られる直下の親パターンの集合とする。
+$g_{\min}<T$と仮定すると、出現が成立し得る窓開始位置はすべて
+$S_G=[0,T-g_{\min}-1]$内にある。
+候補の評価範囲を
+\begin{equation}
+  R_P=S_G\cap\mathcal{D}_X\cap
+      \bigcap_{Q\in\operatorname{par}(P)}\mathcal{D}_Q.
+  \label{eq:directed-pruning}
+\end{equation}
+とする。サイズ2のペアでは、親集合による共通部分は制約を加えない。
+親が欠けるか、共通部分が空ならば候補を棄却する。
+例えば$P=\{A,B\}\rightarrow\{C\}$では、親に対応する項は
+$\mathcal{D}_{\{A\}\rightarrow\{C\}}$と
+$\mathcal{D}_{\{B\}\rightarrow\{C\}}$である（図\ref{fig:pruning-sweep}）。
+アイテムを削除しても、残った各アイテムが属する側は変えない。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/pruning_sweep.pdf}
+  \caption{$P=\{A,B\}\rightarrow\{C\}$、$W=4$、$\theta=2$、
+  $G=[1,3]$における枝刈りと厳密評価。
+  系列は$(\{A,B\},\{A\},\{B\},\{C\},\emptyset,\emptyset,
+  \{A,B\},\{A,B\},\{C\})$である。
+  前件全体と有向親パターンの密集窓開始位置集合の共通部分から、$R_P=[4,6]$が残る。
+  時刻6と7の前件による寄与はこの範囲全体で重なり、時刻0の寄与は除外される。
+  最終的な密集区間は$[4,10]$となる。}
+  \label{fig:pruning-sweep}
+\end{figure}
+
+\subsection{最初の後件による厳密評価}
+\label{sec:endpoint-sweep}
+
+枝刈り後に残る範囲は上界であり、厳密な評価が必要である。
+各候補について、元の単一アイテムの出現位置列の共通部分から$L_X$と$L_Y$を求め、
+得られた同時出現アイテム集合の位置列をキャッシュする。
+$t\in L_X$に対し、最初の有効な後件を
+\begin{equation}
+  e_P(t)=\min\bigl(L_Y\cap[t+g_{\min},t+g_{\max}]\bigr),
+  \label{eq:earliest}
+\end{equation}
+と定義し、共通部分が空ならば$e_P(t)=\infty$とする。
+ここでは、候補自身の$L_Y$を用いる必要がある。
+例えば、時刻0に$A$、時刻1に$B$、時刻2に$C$が現れる場合、
+$G=[1,2]$では$A\rightarrow B$と$A\rightarrow C$の両方が成立するが、
+$\{B,C\}$の同時出現は存在しない。
+一方、時刻3に$\{B,C\}$を追加して$G=[1,3]$とすると、有効な後件が生じるが、
+どちらの親パターンの最初の後件にも、この時刻は記録されない。
+
+\begin{samepage}
+\begin{lemma}[寄与区間]
+\label{lem:contribution}
+前件時刻$t$が寄与する窓開始位置は、ちょうど
+\begin{equation}
+  J_P(t)=
+  \begin{cases}
+    [\max(0,e_P(t)-W),t], & e_P(t)<\infty\ \text{かつ }e_P(t)-t\leq W,\\
+    \emptyset, & \text{それ以外}.
+  \end{cases}
+  \label{eq:contribution}
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+$t$を含む窓内に有効な後件が存在するならば、最初の有効な後件も同じ窓内に存在する。
+$g_{\min}\geq0$なので、$s\leq t\leq e_P(t)\leq u\leq s+W$が成り立つためである。
+逆に、$t$と$e_P(t)$の両方を含む窓は出現条件を満たす。
+これらの端点がともに窓内にある条件は$e_P(t)-W\leq s\leq t$である。
+$s\geq0$との共通部分を取ると上記の区間を得る。
+両端点の距離が$W$を超える場合、この区間は空となる。\qed
+\end{proof}
+\end{samepage}
+
+例えば図\ref{fig:pair-support}では、どちらの前件も最初の後件は時刻4であり、
+$J_P(2)=[1,2]$、$J_P(3)=[1,3]$となる。
+後の時刻6にある後件は、同じ前件に対する寄与を追加しない。
+一般に、
+\begin{equation}
+  f_P(s)=\sum_{t\in L_X}\mathbf{1}\{s\in J_P(t)\}.
+  \label{eq:sweep-support}
+\end{equation}
+が成り立つ。
+$L_X$と$L_Y$上で二つのポインタを進めることにより、最初の有効な後件をすべて計算する。
+各非空の$J_P(t)$と$R_P$の共通部分を求める。
+得られた各整数区間$[a,b]$に対し、$a$に$+1$、$b+1$に$-1$の変化を記録する。
+端点座標をソートし、同じ座標での変化をまとめる。
+ある座標での変化を反映した後の累積値は、次の座標の直前まで維持される。
+値が$\theta$以上の区間を保持し、隣接する区間を統合する。
+式\eqref{eq:sweep-support}により、得られる区間は密集窓開始位置の極大成分と正確に一致する。
+この段階では、各ラグ値や各窓開始位置ではなく端点を走査する。
+
+\subsection{完全列挙と正当性}
+\label{sec:enumeration}
+
+アルゴリズム\ref{alg:directed}は、前件が通常Apriori-Windowに保持された
+すべての単一アイテムペアから開始する。
+後件の単一アイテムは、$g_{\min}$以降に出現を持てばよい。
+各レベルでは、固定したアイテム順序のもとで、いずれかの側の現在の最大アイテムより
+大きいアイテムをその側に追加し、前件全体が$F$に属する拡張だけを保持する。
+重複候補を除去した後、式\eqref{eq:directed-pruning}と端点走査を用いて評価する。
+両側でのアイテム共有は引き続き許す。
+
+\begin{algorithm}[t]
+  \caption{Lagged Apriori-Window}
+  \label{alg:directed}
+  \begin{algorithmic}[1]
+    \Require $\mathcal{D}$、$W$、$\theta$、$G=[g_{\min},g_{\max}]$
+    \Ensure 写像$H:P\mapsto\mathcal{D}_P$と対応する被覆区間
+    \If{$T=0$ または $g_{\min}\geq T$ または $g_{\min}>W$}
+      \State \Return $\emptyset$
+    \EndIf
+    \State $F\gets\Call{OrdinaryAprioriWindow}{\mathcal{D},W,\theta}$
+    \State 有向対応の判定に用いる単一アイテムの出現位置列を構築する
+    \State $I_L\gets\{i:\{i\}\in\operatorname{dom}(F)\}$
+    \State $I_R\gets\{i:L_{\{i\}}\cap[g_{\min},T-1]\neq\emptyset\}$
+    \State $C\gets\{(\{i\},\{j\}):i\in I_L,\ j\in I_R\}$；$H\gets\emptyset$
+    \While{$C\neq\emptyset$}
+      \State $L\gets\emptyset$
+      \For{各$P=(X,Y)\in C$}
+        \State $F$と$H$を用いて、式\eqref{eq:directed-pruning}により$R_P$を構成する
+        \If{$R_P\neq\emptyset$}
+          \State $L_X,L_Y$を取得し、最初の有効な後件を対応付ける
+          \State $\mathcal{D}_P\gets\Call{EndpointSweep}{\{J_P(t)\cap R_P:t\in L_X\},\theta}$
+          \If{$\mathcal{D}_P\neq\emptyset$}
+            \State $H[P]\gets\mathcal{D}_P$；$L\gets L\cup\{P\}$
+          \EndIf
+        \EndIf
+      \EndFor
+      \State $C\gets$ $L$の順序に従う一アイテム拡張のうち、$X\in\operatorname{dom}(F)$を満たす重複のない候補
+    \EndWhile
+    \State \Return $H$と、各成分$[a,b]$に対する被覆区間$[a,b+W]$
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}[健全性と完全性]
+\label{thm:exact}
+アルゴリズム\ref{alg:directed}は、第\ref{sec:dense-task}節で定めたすべての
+パターンと密集窓開始位置の成分を列挙し、それ以外を出力しない。
+\end{theorem}
+\begin{proof}
+通常の走査は密集性が確定した開始位置だけをスキップし、
+通常支持度の反単調性はすべての密集アイテム集合を保持するため、$F$は厳密である。
+補題\ref{lem:antecedent}と\ref{lem:directed-monotonicity}より、
+どの有向候補の密集開始位置も$R_P$から除外されない。
+補題\ref{lem:contribution}と式\eqref{eq:sweep-support}より、
+端点走査はこの範囲の支持度を厳密に評価する。
+したがって、保持するすべてのパターンと報告する成分は正しい。
+
+候補生成の完全性について、密集するサイズ2のペアはすべて、
+前件が$I_L$、後件が$I_R$に含まれるため生成される。
+それより大きい任意の密集ペアについて、二つ以上のアイテムを持つ側を選び、
+その最大アイテムを除く。
+得られる親パターンは、補題\ref{lem:directed-monotonicity}より密集する。
+帰納的に、この親は保持され、その順序に従う拡張には元のペアが含まれる。
+前件全体は補題\ref{lem:antecedent}より$F$に含まれるため、元のペアは評価される。
+ペア内のアイテム所属数は両側を合わせて高々$2|\mathcal{I}|$であり、探索は停止する。
+端点走査は隣接する密集開始位置のみを統合するため、極大成分を返す。\qed
+\end{proof}
+
+\subsection{計算量}
+\label{sec:complexity}
+
+一つの候補について、$m=|L_X|$、$n=|L_Y|$、$r$を$R_P$の成分数、
+$h$を全寄与区間と$R_P$の共通部分から得られる非空区間片の総数とする。
+出現位置列と候補範囲が与えられている場合、最初の有効な後件の対応付けには$O(m+n)$を要する。
+最初に重なる候補成分を二分探索し、その後を順にたどる処理には$O(m\log(r+1)+h)$を要する。
+高々$2h$個の端点の整列と走査には$O(h\log(h+1))$を要する。
+したがって、評価の時間計算量は
+\begin{equation}
+  O\bigl(m+n+m\log(r+1)+h\log(h+1)\bigr)
+  \label{eq:complexity}
+\end{equation}
+であり、入力位置列、候補範囲、出力を除く補助空間は$O(h)$である。
+Rust実装では、端点の変化を順序付きマップに蓄積しており、この計算量を満たす。
+
+比較のため、非空になり得る$T$個の各窓で$L_X$と$L_Y$を独立に併合走査する
+直接的なベースラインは、候補当たり$O(T(m+n))$の時間を要する。
+位置列と出力を除く補助空間は定数である。
+提案する評価は、窓の反復走査を区間演算に置き換えるものであり、
+その効果は得られる$r$と$h$に依存する。
+
+処理全体の計算量には、通常Apriori-Windowの実行、同時出現アイテム集合の位置列の
+構築とキャッシュ、候補生成、親の区間列の共通部分計算も含まれる。
+通常版の処理は、スキップ規則が選んだ開始位置で二分探索を行うほか、
+サイズごとの結合と区間枝刈りを行う。
+通常版の結果と有向探索の結果は、どちらも保持する必要がある。
+$N=|\mathcal{I}|$とすると、制約のないペア空間は$(2^N-1)^2$個のパターンを含むため、
+最悪時の列挙と出力は依然として指数的である。
+枝刈りの上界は完全性を保証し、評価範囲を制限するが、
+前処理を含めた実行時間が常に改善することを意味しない。

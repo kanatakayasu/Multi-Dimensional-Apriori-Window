@@ -1,0 +1,116 @@
+\section{問題定義}
+\label{sec:problem}
+
+\subsection{イベント系列と通常の局所支持度}
+\label{sec:ordinary-definition}
+
+有限イベント系列を$\mathcal{D}=(D_0,\ldots,D_{T-1})$とする。
+$D_t\subseteq\mathcal{I}$は離散時刻$t$に存在するアイテムの集合であり、
+$\mathcal{I}=\bigcup_{t=0}^{T-1}D_t$である。
+各時刻でのアイテムの有無は二値で表し、同じ時刻に同じアイテムが複数回記録されても
+一度だけ数える。空の時刻も保持し、時間差は元の座標系で測る。
+非空アイテム集合$X$のソート済み出現位置列を
+\begin{equation}
+  L_X=\{t\in\{0,\ldots,T-1\}:X\subseteq D_t\}.
+  \label{eq:postings}
+\end{equation}
+と定義する。$X$の全アイテムは同じ時刻に現れなければならない。
+
+整数の窓幅$W\geq0$と整数の閾値$\theta\geq1$を固定する。
+観測窓$[s,s+W]$には$W+1$個の離散位置が含まれる。
+すべての整数開始位置$s\geq0$を許し、入力末尾より後の位置は空とみなす。
+したがって、報告する窓の右端は$T-1$を超えてもよい。
+以下、区間は整数座標の集合を表す。
+
+\begin{definition}[通常の局所支持度]
+\label{def:ordinary-support}
+Apriori-Window~\cite{aprioriwindow}に従い、$X$の通常の局所支持度と
+密集窓開始位置集合を
+\begin{equation}
+  f_X(s)=|L_X\cap[s,s+W]|,\qquad
+  \mathcal{D}_X=\{s\geq0:f_X(s)\geq\theta\}.
+  \label{eq:ordinary-support}
+\end{equation}
+と定義する。
+\end{definition}
+
+例えば、
+$\mathcal{D}=(\emptyset,\emptyset,\{A\},\{A\},\{B\},\emptyset,\{B\})$
+を考える。このとき$L_{\{A\}}=\{2,3\}$、$L_{\{B\}}=\{4,6\}$である。
+$W=3$、$\theta=2$とすると、$\mathcal{D}_{\{A\}}=[0,2]$、
+$\mathcal{D}_{\{B\}}=[3,4]$となる。
+
+\subsection{有向アイテム集合ペアとその支持度}
+\label{sec:pair-definition}
+
+有向パターンは、$\mathcal{I}$の非空部分集合からなる順序対$P=(X,Y)$であり、
+$X\rightarrow Y$と表す。そのサイズは$|P|=|X|+|Y|$である。
+両側でアイテムが重複してもよく、$\{A\}\rightarrow\{A\}$のような自己遷移も許す。
+抽出課題全体で共通の閉ラグ範囲$G=[g_{\min},g_{\max}]$を固定する。
+ここで$0\leq g_{\min}\leq g_{\max}$である。
+一つの出現は、$u-t\in G$を満たす$t\in L_X$と$u\in L_Y$からなる。
+各側では同時出現を要求し、$g_{\min}=0$の場合には$u=t$も許す。
+
+\begin{definition}[有向局所支持度]
+\label{def:directed-support}
+窓開始位置$s$における$P=(X,Y)$の支持度を
+\begin{equation}
+  f_P(s)=\bigl|\{t\in L_X\cap[s,s+W]:
+  L_Y\cap[t+g_{\min},t+g_{\max}]\cap[s,s+W]\neq\emptyset\}\bigr|.
+  \label{eq:directed-support}
+\end{equation}
+と定義する。条件を満たす各前件時刻は、対応する後件の個数によらず1だけ寄与する。
+異なる前件が同じ後件を共有してもよい。
+\end{definition}
+
+上の系列で$P=\{A\}\rightarrow\{B\}$、$G=[1,3]$とする。
+窓$[1,4]$では、時刻2と3の前件がともに時刻4の後件に対応するため、$f_P(1)=2$である。
+窓$[3,6]$では、時刻3の前件が時刻4と6の両方の後件に対応するが、寄与は1のみであり、
+$f_P(3)=1$となる。
+窓$[0,3]$では、いずれの後件も窓内にないため、$f_P(0)=0$である。
+このように、支持度は同じ窓内に条件を満たす後件を持つ前件出現の個数を測る。
+
+\subsection{密集区間と列挙課題}
+\label{sec:dense-task}
+
+\begin{definition}[有向パターンの密集窓開始位置集合と密集区間]
+\label{def:directed-dense}
+$\mathcal{D}_P=\{s\geq0:f_P(s)\geq\theta\}$とする。
+$\mathcal{D}_P$の各極大連続成分$[a,b]$に対し、
+対応する密集区間を、その窓が覆う範囲$[a,b+W]$と定義する。
+出力では$[a,b]$と$[a,b+W]$の両方を保持する。
+\end{definition}
+
+上の例では、$\mathcal{D}_P=[1,2]$、密集区間は$[1,5]$である
+（図\ref{fig:pair-support}）。開始位置3はこの被覆範囲内にあるが、密集ではない。
+そのため、枝刈りはすべて密集する\emph{窓開始位置}に基づいて行う。
+異なる開始位置成分は、その被覆区間が重なっても別々に保持する。
+被覆区間の端点を$T-1$で切り詰めることはしない。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/pair_support.pdf}
+  \caption{$W=3$、$\theta=2$、$G=[1,3]$における
+  $\{A\}\rightarrow\{B\}$の支持度。矢印は有効な時間的対応をすべて示す。
+  色付きの窓$[1,4]$には、一つの後件を共有して条件を満たす二つの前件時刻が含まれる。
+  各窓開始位置の支持度から、密集窓開始位置の成分$[1,2]$とその被覆範囲$[1,5]$が得られる。}
+  \label{fig:pair-support}
+\end{figure}
+
+$(\mathcal{D},W,\theta,G)$を与えたとき、本課題は
+$\mathcal{D}_P\neq\emptyset$を満たすすべての有向パターン$P$と、
+各パターンの密集窓開始位置集合のすべての極大成分を列挙することである。
+パターンサイズの上限は設けない。
+$\theta\geq1$であるため、$T$以降の開始位置は密集にならず、出力は有限である。
+本課題では、全体が観測済みの有限系列を対象とする。
+
+$G=[0,0]$の場合、両側の出現時刻は等しくなければならず、
+\begin{equation}
+  f_{(X,Y)}(s)=f_{X\cup Y}(s),\qquad
+  \mathcal{D}_{(X,Y)}=\mathcal{D}_{X\cup Y}.
+  \label{eq:zero-lag}
+\end{equation}
+となる。例えば、この場合の$\{A\}\rightarrow\{B\}$と
+$\{B\}\rightarrow\{A\}$は同じ共起アイテム集合を表す。
+和集合が同じペアを同一視すれば、自己ペアによる単一アイテム集合も含め、
+通常Apriori-Windowの出力を復元できる。
