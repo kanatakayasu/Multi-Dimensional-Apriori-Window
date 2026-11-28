@@ -1,0 +1,149 @@
+# 実装ログ
+
+## 2026-11-28 — 通常AWの左辺前処理・二段階枝刈り・ラグ0共起
+
+- 変更ファイル：`src/ordinary.rs`（追加）、`src/range.rs`・`src/lib.rs`・`src/main.rs`、
+  `python/ordinary_prototype.py`（追加）、Python固定/範囲・共通型・参照・CLI、
+  Rust/Python各テスト、README・設計書・ルート案内。
+- 元のバスケット列・W・θで通常Apriori-Windowを先に実行し、左辺集合ごとの
+  密集窓開始区間を保存する。Rustは既存1DのFullを再利用する。
+- 全ての矢印候補を左辺全体の通常密集区間へ制限し、拡張候補では直前サイズの
+  両側非空な親の密集区間とも交差する。右辺に通常のθ頻度は要求しない。
+- 固定ラグAPIも同じ二段階エンジンを使う。正のラグのAPI・JSON形式・既定ラグ1を維持。
+- 開始時刻ごとに1回数える定義を維持。`A,A,B,B` の例は2回。両時点は窓内に含める。
+- ラグ0を許容。CLIの `0..0` / `--lag 0` は通常共起集合を重複なく返す。
+  `0..k`（k>0）は集合ペア。型付きペアAPIは0でも左右を保持し、共起用APIを別途提供する。
+- Pythonの非CLIテスト59件を先に通過させ、Rustへ移植した。
+
+### 検証結果
+
+| 対象 | 結果 |
+|---|---|
+| Pair Rust | 42 passed（単体2・固定16・通常3・範囲18・doc-test 3；前回33） |
+| Pair Python | 92 passed（前回75） |
+| 既存1D Rust | 13 passed |
+| 既存MD Rust | 28 passed |
+| 既存Python（MD・修論） | 272 passed |
+| Pair Clippy | `--all-targets --all-features --locked -- -D warnings` 通過 |
+| Pair rustfmt | `--check` 通過 |
+
+長さ0〜3・2アイテムの全系列を、ラグ0・混合範囲も含めて独立総当たりと照合。
+通常共起は直接窓計数およびラグ0ペアの和集合化との一致を検証した。
+非密集左辺がラグ評価へ進まないこと、左辺全体と親で区間が狭まること、
+共有された稀な右辺を落とさないことも検証した。Rust/Python CLI・独立参照の一致と、
+共起の単体出力・サイズ上限・不正入力時のファイル保持も確認した。
+既存Pythonの`esda`から以前と同じ非推奨警告2件が出たが、失敗はない。
+
+実行コマンドは下記の範囲ラグ追加時と同じ一式。実データの速度比較は未実施であり、
+前処理の計算・保存コストを含む性能評価は今後の実験対象とする。
+
+## 2026-11-28 — 範囲ラグ・開始時刻単位の計数を追加
+
+- 変更ファイル：`src/range.rs`（追加）、`src/lib.rs`・`src/main.rs`、
+  `python/range_prototype.py`（追加）、Pythonの共通型・独立参照・CLI、
+  `tests/range_exactness.rs`・`python/tests/test_range.py`（追加）、CLI照合テスト、
+  `examples/lag_range.txt`、クレートのREADME・設計書・Cargo説明、ルートの案内。
+- 共通の閉ラグ範囲 `min_lag..max_lag` のどこかで後続集合が同時に成立すれば、
+  開始時刻ごとに1回数える。複数の開始が同じ終了時刻を共有することは許す。
+- 同時集合の出現列を交差してから最初の終了時刻を求め、寄与区間 `[e-W,t]` の
+  端点を走査する。部分パターンの密集開始点成分で候補区間を制限する。
+- 両側が非空の部分パターンだけでAprioriを行う。右側単体の回数による枝刈りや、
+  親の最初の終了時刻だけを交差する処理は使わない。
+- `RangeParameters` / `find_dense_pairs_in_range` / `DenseRangePair` と
+  CLIの `--min-lag` / `--max-lag` を追加。固定ラグAPI・JSON・既定値1は維持。
+  範囲モードのJSONは `lag` の代わりに `min_lag`・`max_lag` を持つ。
+- Pythonの固定・範囲テスト50件を先に通過させてからRustへ移植した。
+
+### 検証結果
+
+| 対象 | 結果 |
+|---|---|
+| Pair Rust | 33 passed（固定16・範囲15・doc-test 2；前回17） |
+| Pair Python | 75 passed（前回36） |
+| 既存1D Rust | 13 passed |
+| 既存MD Rust | 28 passed |
+| 既存Python（MD・修論） | 272 passed |
+| Pair Clippy | `--all-targets --all-features --locked -- -D warnings` 通過 |
+| Pair rustfmt | `--check` 通過 |
+
+実行コマンド：
+
+```sh
+python3 -m pytest apriori_window_pair/python/tests/test_pair.py apriori_window_pair/python/tests/test_range.py -q
+RAYON_NUM_THREADS=2 cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
+python3 -m pytest apriori_window_pair/python/tests -q
+cargo clippy --manifest-path apriori_window_pair/Cargo.toml --all-targets --all-features --locked -- -D warnings
+cargo fmt --manifest-path apriori_window_pair/Cargo.toml -- --check
+cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
+cargo test --manifest-path apriori_window_md/Cargo.toml --locked
+python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests -q
+```
+
+範囲版では長さ0〜3・2アイテムの全系列を、6通りのラグ範囲、4通りの窓幅、
+3通りの閾値で照合した。Rust・Pythonそれぞれ140本の4アイテム乱数系列、
+Rust CLIと独立Python参照の間で100本の乱数系列を追加照合した。
+ラグ範囲の両端が同じ場合は、既存固定ラグ版ともパターン・区間を照合した。
+範囲の上限が整数最大値の入力、CLIの片側だけの指定・固定ラグとの衝突、
+エラー時に既存出力ファイルを壊さないことも検証した。
+
+既存Pythonの`esda`から、以前と同じ非推奨警告2件が出たが失敗はない。
+範囲版は端点走査を使用し、固定ラグ用Scan Stride Skippingの性能をそのまま
+主張しない。実データでの性能比較・ストリーミング・ラグ範囲の自動選択は未実施。
+
+## 2026-11-28 — 0/1の出現定義と自己遷移の扱いを確認
+
+- 各時刻・各アイテムを存在の0/1で表し、条件を満たす開始位置ごとに1回数える。
+- 両時点が窓に含まれる出現を合計し、閾値と比較する。イベント件数は加算しない。
+- `A→A` や左右の共通アイテムを許可する。
+- README・設計書に合意を記録。実装は既にこの動作であるためコード変更なし。
+  文書のみの更新につきテストは再実行していない。下記の検証結果はそのまま有効。
+
+## 2026-11-28 — 固定ラグ・2時点の集合ペアの初版
+
+- 変更ファイル：新規 `apriori_window_pair/`（Rust API / CLI、Pythonプロトタイプ、
+  独立参照、テスト、サンプル、仕様書）、ルート `README.md`・`CLAUDE.md` の案内。
+- パターンは非空集合 `X(t) → Y(t+lag)`。既定ラグ1、ラグは実行ごとに固定。
+  左右の集合の要素数に既定上限を設けず、同じアイテムが左右に現れることも許す。
+- 左右タグ付きバスケットに還元し、窓幅を `W-lag` にすることで両時点の窓内包含を
+  保証する。Rustは既存1D版のFullを呼ぶ。元の1D・MDアルゴリズムは変更していない。
+- `W=lag` は1D APIが受け付けない幅0になるため、新クレート内の位置列交差と
+  連続成分化で処理する。閾値2以上は不可能なので空出力。
+- JSONLは左右集合・ラグ・密集開始点成分・元の窓の被覆を保持する。
+  空行を位置として残し、被覆は入力末尾で切らず、開始点の隙間も保持する。
+
+### 検証結果
+
+| 対象 | 結果 |
+|---|---|
+| 新規Rust | 17 passed（統合16、doc-test 1；新規追加のため前回0） |
+| 既存1D Rust | 13 passed |
+| 既存MD Rust | 28 passed |
+| Python全体 | 308 passed（新規36、既存272） |
+| 新規Rust Clippy | `--all-targets --all-features --locked -- -D warnings` 通過 |
+| 新規Rust rustfmt | `--check` 通過 |
+
+実行コマンド：
+
+```sh
+RAYON_NUM_THREADS=2 cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
+cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
+cargo test --manifest-path apriori_window_md/Cargo.toml --locked
+python3 -m pytest apriori_window_pair/python/tests apriori_window_md/python/tests experiments/thesis/tests -q
+cargo clippy --manifest-path apriori_window_pair/Cargo.toml --all-targets --all-features --locked -- -D warnings
+cargo fmt --manifest-path apriori_window_pair/Cargo.toml -- --check
+```
+
+Pythonプロトタイプを先に作成し、独立参照との27テストを通過させてからRustへ移植。
+その後、CLI一致検証9ケースを加えた。長さ0〜3・2アイテムの全バスケット列を、
+複数の窓幅・ラグ・閾値で総当たり照合した。Pythonではさらに100本の乱数系列、
+Rust CLIとPython独立参照の間では60本の乱数系列を、固定シードで比較した。
+同一入力をPython CLIのプロトタイプ・参照モードにも渡し、JSONLを比較した。
+
+既存PythonのLISA検証で依存ライブラリ`esda`から非推奨警告が2件出たが、失敗はない。
+
+### 制約と次に定義が必要な拡張
+
+1位置1バスケットのバッチ処理である。同じ位置の複数イベントの全組合せ、
+ラグ範囲の統合、逐次入力は今回の定義には含めない。これらを追加する場合は
+出現の単位・枝刈り・確定条件の再検討が必要。詳細はREADMEと`design.md`に記載。
+実データでの性能や新規性の評価はまだ行っていない。
