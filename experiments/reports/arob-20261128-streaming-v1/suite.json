@@ -1,0 +1,72 @@
+{
+  "data_seed": 42,
+  "ex1": {
+    "N": 20,
+    "T": 10000,
+    "W": 24,
+    "deltas": [
+      1,
+      10,
+      24,
+      100,
+      1000,
+      10000
+    ],
+    "theta": 10
+  },
+  "ex2": {
+    "N": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "T": [
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000
+    ],
+    "W": 120,
+    "base_N": 24,
+    "base_T": 100000,
+    "theta": 10
+  },
+  "ex3": {
+    "N": 48,
+    "T": 100000,
+    "W": 120,
+    "theta": 50,
+    "variants": [
+      "Naive",
+      "Stride-only",
+      "Pruning-only",
+      "Full"
+    ]
+  },
+  "ex4": {
+    "W": 24,
+    "datasets": [
+      {
+        "name": "hh113",
+        "path": "dataset/casas/hh113_0.25h.txt",
+        "theta": 14
+      },
+      {
+        "name": "mv001",
+        "path": "dataset/casas/mv001_0.25h.txt",
+        "theta": 18
+      }
+    ],
+    "deltas": [
+      24,
+      96
+    ],
+    "max_length": 4
+  },
+  "order_seed": 20261128,
+  "rayon_threads": 1,
+  "repetitions": 5,
+  "timeout_seconds": 600
+}

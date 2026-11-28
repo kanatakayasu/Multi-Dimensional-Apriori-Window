@@ -1,0 +1,556 @@
+[
+  {
+    "axis": null,
+    "equality_group": "ex1",
+    "id": "ex1-batch",
+    "stage": "EX-1",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "delta",
+    "equality_group": "ex1",
+    "id": "ex1-d1",
+    "stage": "EX-1",
+    "value": 1,
+    "worker": {
+      "delta": 1,
+      "max_length": null,
+      "mode": "stream",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "delta",
+    "equality_group": "ex1",
+    "id": "ex1-d10",
+    "stage": "EX-1",
+    "value": 10,
+    "worker": {
+      "delta": 10,
+      "max_length": null,
+      "mode": "stream",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "delta",
+    "equality_group": "ex1",
+    "id": "ex1-d24",
+    "stage": "EX-1",
+    "value": 24,
+    "worker": {
+      "delta": 24,
+      "max_length": null,
+      "mode": "stream",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "delta",
+    "equality_group": "ex1",
+    "id": "ex1-d100",
+    "stage": "EX-1",
+    "value": 100,
+    "worker": {
+      "delta": 100,
+      "max_length": null,
+      "mode": "stream",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "delta",
+    "equality_group": "ex1",
+    "id": "ex1-d1000",
+    "stage": "EX-1",
+    "value": 1000,
+    "worker": {
+      "delta": 1000,
+      "max_length": null,
+      "mode": "stream",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "delta",
+    "equality_group": "ex1",
+    "id": "ex1-d10000",
+    "stage": "EX-1",
+    "value": 10000,
+    "worker": {
+      "delta": 10000,
+      "max_length": null,
+      "mode": "stream",
+      "source": {
+        "kind": "synthetic",
+        "n": 20,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": "T",
+    "equality_group": "ex2-T1000-N24",
+    "id": "ex2-T1000",
+    "stage": "EX-2",
+    "value": 1000,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 24,
+        "profile": "standard",
+        "seed": 42,
+        "t": 1000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "T",
+    "equality_group": "ex2-T10000-N24",
+    "id": "ex2-T10000",
+    "stage": "EX-2",
+    "value": 10000,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 24,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "T",
+    "equality_group": "ex2-T100000-N24",
+    "id": "ex2-T100000",
+    "stage": "EX-2",
+    "value": 100000,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 24,
+        "profile": "standard",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "T",
+    "equality_group": "ex2-T1000000-N24",
+    "id": "ex2-T1000000",
+    "stage": "EX-2",
+    "value": 1000000,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 24,
+        "profile": "standard",
+        "seed": 42,
+        "t": 1000000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "T",
+    "equality_group": "ex2-T10000000-N24",
+    "id": "ex2-T10000000",
+    "stage": "EX-2",
+    "value": 10000000,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 24,
+        "profile": "standard",
+        "seed": 42,
+        "t": 10000000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "N",
+    "equality_group": "ex2-T100000-N12",
+    "id": "ex2-N12",
+    "stage": "EX-2",
+    "value": 12,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 12,
+        "profile": "standard",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "N",
+    "equality_group": "ex2-T100000-N24",
+    "id": "ex2-N24",
+    "stage": "EX-2",
+    "value": 24,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 24,
+        "profile": "standard",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "N",
+    "equality_group": "ex2-T100000-N48",
+    "id": "ex2-N48",
+    "stage": "EX-2",
+    "value": 48,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 48,
+        "profile": "standard",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": "N",
+    "equality_group": "ex2-T100000-N96",
+    "id": "ex2-N96",
+    "stage": "EX-2",
+    "value": 96,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 96,
+        "profile": "standard",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 10,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "ex3",
+    "id": "ex3-Naive",
+    "stage": "EX-3",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 48,
+        "profile": "ablation",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 50,
+      "variant": "Naive",
+      "window": 120
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "ex3",
+    "id": "ex3-Stride-only",
+    "stage": "EX-3",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 48,
+        "profile": "ablation",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 50,
+      "variant": "Stride-only",
+      "window": 120
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "ex3",
+    "id": "ex3-Pruning-only",
+    "stage": "EX-3",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 48,
+        "profile": "ablation",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 50,
+      "variant": "Pruning-only",
+      "window": 120
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "ex3",
+    "id": "ex3-Full",
+    "stage": "EX-3",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": null,
+      "mode": "batch",
+      "source": {
+        "kind": "synthetic",
+        "n": 48,
+        "profile": "ablation",
+        "seed": 42,
+        "t": 100000
+      },
+      "threshold": 50,
+      "variant": "Full",
+      "window": 120
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "hh113",
+    "id": "ex4-hh113-batch",
+    "stage": "EX-4",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": 4,
+      "mode": "batch",
+      "source": {
+        "kind": "file",
+        "path": "dataset/casas/hh113_0.25h.txt"
+      },
+      "threshold": 14,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "hh113",
+    "id": "ex4-hh113-d24",
+    "stage": "EX-4",
+    "value": null,
+    "worker": {
+      "delta": 24,
+      "max_length": 4,
+      "mode": "stream",
+      "source": {
+        "kind": "file",
+        "path": "dataset/casas/hh113_0.25h.txt"
+      },
+      "threshold": 14,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "hh113",
+    "id": "ex4-hh113-d96",
+    "stage": "EX-4",
+    "value": null,
+    "worker": {
+      "delta": 96,
+      "max_length": 4,
+      "mode": "stream",
+      "source": {
+        "kind": "file",
+        "path": "dataset/casas/hh113_0.25h.txt"
+      },
+      "threshold": 14,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "mv001",
+    "id": "ex4-mv001-batch",
+    "stage": "EX-4",
+    "value": null,
+    "worker": {
+      "delta": null,
+      "max_length": 4,
+      "mode": "batch",
+      "source": {
+        "kind": "file",
+        "path": "dataset/casas/mv001_0.25h.txt"
+      },
+      "threshold": 18,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "mv001",
+    "id": "ex4-mv001-d24",
+    "stage": "EX-4",
+    "value": null,
+    "worker": {
+      "delta": 24,
+      "max_length": 4,
+      "mode": "stream",
+      "source": {
+        "kind": "file",
+        "path": "dataset/casas/mv001_0.25h.txt"
+      },
+      "threshold": 18,
+      "variant": "Full",
+      "window": 24
+    }
+  },
+  {
+    "axis": null,
+    "equality_group": "mv001",
+    "id": "ex4-mv001-d96",
+    "stage": "EX-4",
+    "value": null,
+    "worker": {
+      "delta": 96,
+      "max_length": 4,
+      "mode": "stream",
+      "source": {
+        "kind": "file",
+        "path": "dataset/casas/mv001_0.25h.txt"
+      },
+      "threshold": 18,
+      "variant": "Full",
+      "window": 24
+    }
+  }
+]
