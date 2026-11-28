@@ -32,10 +32,9 @@ from collections import defaultdict
 from datetime import datetime, date
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 RAW = REPO_ROOT / "dataset" / "nyc_crime" / "complaints.csv"
-OUT_DIR = Path(__file__).resolve().parent / "data"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+OUT_DIR = REPO_ROOT / "experiments" / "data"
 
 BASE_DATE = date(2018, 1, 1)
 DEFAULT_BIN_SIZE = 0.01  # degrees (~1km at NYC's latitude)
@@ -56,6 +55,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     bin_size = args.bin_size
 
     n_lat_bins = math.ceil((NYC_LAT_MAX - NYC_LAT_MIN) / bin_size)

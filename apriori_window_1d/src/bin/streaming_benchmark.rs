@@ -10,7 +10,7 @@ use std::env;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use apriori_window_1d::{find_dense_itemsets, read_text_file_as_2d_vec_of_integers};
+use apriori_window_1d::{read_text_file_as_2d_vec_of_integers, StreamMiner};
 
 // ── synthetic data generation ────────────────────────────────────────────────
 
@@ -48,7 +48,11 @@ fn generate_synthetic(
                 .filter(|&item| {
                     let s = starts[item as usize];
                     let e = (s + epoch_len) % t_len;
-                    let in_e = if s <= e { t >= s && t < e } else { t >= s || t < e };
+                    let in_e = if s <= e {
+                        t >= s && t < e
+                    } else {
+                        t >= s || t < e
+                    };
                     rng.next_f64() < if in_e { dense_prob } else { sparse_prob }
                 })
                 .collect()
@@ -58,33 +62,34 @@ fn generate_synthetic(
 
 // ── core streaming step ──────────────────────────────────────────────────────
 
-/// Run h-step streaming over all transactions and return (elapsed, num_chunks).
+/// Run stateful streaming, consuming emitted records without retaining history.
 fn run_hstep(
     transactions: &[Vec<i64>],
     window_size: i64,
     threshold: usize,
     max_length: usize,
     h: usize,
-) -> (Duration, usize) {
-    let total = transactions.len();
-    let overlap = (window_size as usize).saturating_sub(1);
-    let t_start = Instant::now();
-    let mut num_chunks = 0usize;
-    let mut pos = 0usize;
-    while pos < total {
-        let chunk_end = (pos + h).min(total);
-        let buf_start = pos.saturating_sub(overlap);
-        let buffer = &transactions[buf_start..chunk_end];
-        let _ = find_dense_itemsets(buffer, window_size, threshold, max_length);
-        pos = chunk_end;
-        num_chunks += 1;
+) -> Result<(Duration, usize), Box<dyn std::error::Error>> {
+    if h == 0 {
+        return Err("scan interval must be positive".into());
     }
-    (t_start.elapsed(), num_chunks)
+    let t_start = Instant::now();
+    let mut miner = StreamMiner::new(window_size, threshold, Some(max_length))?;
+    let mut num_chunks = 0;
+    for (i, event) in transactions.iter().enumerate() {
+        miner.push(event)?;
+        if (i + 1) % h == 0 {
+            let _ = miner.scan()?;
+            num_chunks += 1;
+        }
+    }
+    let _ = miner.finish();
+    Ok((t_start.elapsed(), num_chunks))
 }
 
 // ── main ─────────────────────────────────────────────────────────────────────
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().collect();
 
     // ── EX-1 synthetic mode ──────────────────────────────────────────────────
@@ -101,9 +106,7 @@ fn main() {
         let transactions = generate_synthetic(t_len, n_items, 0.8, 0.05, 2, 42);
         let total = transactions.len();
 
-        println!(
-            "Dataset : synthetic  T={t_len}, N={n_items}, W={window_size}, theta={threshold}"
-        );
+        println!("Dataset : synthetic  T={t_len}, N={n_items}, W={window_size}, theta={threshold}");
         println!();
 
         let hs: Vec<usize> = vec![1, 10, 100, 1_000, total];
@@ -113,8 +116,7 @@ fn main() {
 
         let mut base_ms: Option<f64> = None;
         for &h in &hs {
-            let (elapsed, _) =
-                run_hstep(&transactions, window_size, threshold, usize::MAX, h);
+            let (elapsed, _) = run_hstep(&transactions, window_size, threshold, usize::MAX, h)?;
             let ms = elapsed.as_secs_f64() * 1000.0;
             if base_ms.is_none() {
                 base_ms = Some(ms);
@@ -125,9 +127,9 @@ fn main() {
             } else {
                 format!("{h}")
             };
-            println!("{:>10}  {:>12.1}  {:>9.2}x", label, ms, speedup);
+            println!("{label:>10}  {ms:>12.1}  {speedup:>9.2}x");
         }
-        return;
+        return Ok(());
     }
 
     // ── file mode (legacy) ───────────────────────────────────────────────────
@@ -163,7 +165,7 @@ fn main() {
 
     for &h in &hs {
         let (elapsed, num_chunks) =
-            run_hstep(&transactions, window_size, threshold, max_length, h);
+            run_hstep(&transactions, window_size, threshold, max_length, h)?;
         let time_ms = elapsed.as_secs_f64() * 1000.0;
         let throughput = total as f64 / elapsed.as_secs_f64();
         let label = if h == total {
@@ -171,9 +173,7 @@ fn main() {
         } else {
             format!("{h}")
         };
-        println!(
-            "{:>8}  {:>12}  {:>12.1}  {:>8}  {:>14.0}",
-            label, h, time_ms, num_chunks, throughput
-        );
+        println!("{label:>8}  {h:>12}  {time_ms:>12.1}  {num_chunks:>8}  {throughput:>14.0}");
     }
+    Ok(())
 }

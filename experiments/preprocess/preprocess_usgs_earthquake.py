@@ -55,10 +55,9 @@ from collections import defaultdict
 from datetime import datetime, date, timezone
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 RAW = REPO_ROOT / "dataset" / "usgs_earthquake" / "earthquakes.csv"
-OUT_DIR = Path(__file__).resolve().parent / "data"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+OUT_DIR = REPO_ROOT / "experiments" / "data"
 
 BASE_DATE = date(2000, 1, 1)
 
@@ -133,6 +132,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # bbox 解決
     bbox = dict(REGIONS[args.region])

@@ -47,7 +47,11 @@ fn generate_synthetic(
                 .filter(|&item| {
                     let s = starts[item as usize];
                     let e = (s + epoch_len) % t_len;
-                    let in_e = if s <= e { t >= s && t < e } else { t >= s || t < e };
+                    let in_e = if s <= e {
+                        t >= s && t < e
+                    } else {
+                        t >= s || t < e
+                    };
                     rng.next_f64() < if in_e { dense_prob } else { sparse_prob }
                 })
                 .collect()
@@ -72,5 +76,5 @@ fn main() {
     let _ = find_dense_itemsets(&transactions, window_size, threshold, usize::MAX);
     let ms = start.elapsed().as_secs_f64() * 1000.0;
 
-    println!("{:.3}", ms);
+    println!("{ms:.3}");
 }

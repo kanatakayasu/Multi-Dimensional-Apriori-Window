@@ -28,7 +28,6 @@ import math
 import subprocess
 import sys
 import time
-import random
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -43,7 +42,7 @@ try:
         collect_mzoom_blocks_official,
     )
 except ModuleNotFoundError:
-    from experiments.denseblock_wrappers import (
+    from experiments.run.denseblock_wrappers import (
         collect_catchcore_blocks_official,
         collect_dcube_blocks_official,
         collect_mbiz_blocks_official,
@@ -54,14 +53,15 @@ except ModuleNotFoundError:
 # パス設定
 # ---------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 BIN = REPO_ROOT / "apriori_window_md" / "target" / "release" / "md_pipeline"
-DATA_DIR = Path(__file__).resolve().parent / "data"
-OUT_DIR = Path(__file__).resolve().parent / "results" / "ex1_v2"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-
-if not BIN.exists():
-    sys.exit(f"Error: binary not found: {BIN}\nRun: cd apriori_window_md && cargo build --release")
+DATA_DIR = REPO_ROOT / "experiments" / "data"
+OUT_DIR = REPO_ROOT / "experiments" / "results" / "ex1_v2"
+# Import-safe: output directories and binary checks belong to main().
+sys.path.insert(0, str(REPO_ROOT))
+from apriori_window_md.python.exact_reference import dense_starts, iter_exact_starts, read_tsv_events
+from apriori_window_md.python.evaluation import pattern_scores
+from experiments.thesis.baselines_md import STCP_UNAVAILABLE, run as run_md_baseline
 
 # ---------------------------------------------------------------------------
 # データセット設定
@@ -103,7 +103,6 @@ COLOC_TAU_GRID = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 STCP_TAU_GRID = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 STCP_WINDOW_GRID = [4, 8, 13, 26, 54]
 MZOOM_TOP_K = 100
-MZOOM_MAX_ENTRIES = 2_000_000
 MZOOM_DENSITY_MEASURES = ["geo", "ari", "susp"]
 DCUBE_POLICY_GRID = ["density"]
 DCUBE_MASS_THRESHOLD_GRID = [1.0]
@@ -124,11 +123,7 @@ STDBSCAN_FIXED_EPS2 = 8
 STDBSCAN_FIXED_MIN_PTS = 2
 LISA_FIXED_WEIGHT = "knn5"
 
-# EX-1-1 代表パターン数上限（ST-DBSCAN/LISA は時間がかかるため）
-MAX_PATTERNS_STDBSCAN_LISA = 50
-
 TIMEOUT_S = 30 * 60  # 各データセット最大 30 分（警告用）
-EX1_MAX_PATTERN_SIZE = 3
 
 
 # ===========================================================================
@@ -203,7 +198,6 @@ def run_md_pipeline(
     window: str,
     threshold: int,
     n_dims: int = 3,
-    max_length: int | None = None,
 ) -> tuple[dict[tuple, dict], float]:
     """md_pipeline を実行して interval summary 付きパターン辞書を返す。"""
     cmd = [
@@ -213,8 +207,6 @@ def run_md_pipeline(
         "--window", window,
         "--threshold", str(threshold),
     ]
-    if max_length is not None:
-        cmd.extend(["--max-length", str(max_length)])
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     elapsed = time.perf_counter() - t0
@@ -228,8 +220,6 @@ def run_md_pipeline(
         parts = line.split("\t")
         if len(parts) >= 4:
             items = tuple(sorted(int(x) for x in parts[0].split(",")))
-            if max_length is not None and len(items) > max_length:
-                continue
             patterns[items] = {
                 "n_slices": int(parts[1]),
                 "total_intervals": int(parts[2]),
@@ -299,37 +289,8 @@ def compute_gt_dense_cells_3d(
     Wt: int, Wx: int, Wy: int,
     theta: int,
 ) -> set[tuple]:
-    """3D: support_surface[l, sx, sy] >= theta となる窓スタート位置を返す。"""
-    if not occ_cells:
-        return set()
-
-    G = np.zeros((T, X, Y), dtype=np.int32)
-    for (t, x, y) in occ_cells:
-        if 0 <= t < T and 0 <= x < X and 0 <= y < Y:
-            G[t, x, y] = 1
-
-    psum = np.zeros((T + Wt, X + Wx, Y + Wy), dtype=np.int32)
-    psum[Wt:, Wx:, Wy:] = G
-    psum = psum.cumsum(0).cumsum(1).cumsum(2)
-
-    l_hi = np.arange(Wt, T + Wt)
-    l_lo = np.arange(T)
-    x_hi = np.arange(Wx, X + Wx)
-    x_lo = np.arange(X)
-    y_hi = np.arange(Wy, Y + Wy)
-    y_lo = np.arange(Y)
-
-    wsum = (psum[np.ix_(l_hi, x_hi, y_hi)]
-            - psum[np.ix_(l_lo, x_hi, y_hi)]
-            - psum[np.ix_(l_hi, x_lo, y_hi)]
-            - psum[np.ix_(l_hi, x_hi, y_lo)]
-            + psum[np.ix_(l_lo, x_lo, y_hi)]
-            + psum[np.ix_(l_lo, x_hi, y_lo)]
-            + psum[np.ix_(l_hi, x_lo, y_lo)]
-            - psum[np.ix_(l_lo, x_lo, y_lo)])
-
-    dense_locs = np.argwhere(wsum >= theta)
-    return {(int(r[0]), int(r[1]), int(r[2])) for r in dense_locs}
+    """Exact 3D dense starts; window arguments are bin counts."""
+    return dense_starts(occ_cells, [Wt - 1, Wx - 1, Wy - 1], theta)
 
 
 def compute_gt_dense_cells_4d(
@@ -338,43 +299,8 @@ def compute_gt_dense_cells_4d(
     window: list[int],
     theta: int,
 ) -> set[tuple]:
-    """4D: support_surface >= theta となる窓スタート位置を返す (包除原理)。"""
-    if not occ_cells:
-        return set()
-    d = 4
-    G = np.zeros(dim_sizes, dtype=np.int32)
-    for cell in occ_cells:
-        if all(0 <= cell[k] < dim_sizes[k] for k in range(d)):
-            G[tuple(cell)] = 1
-
-    Ws = window
-    padded_shape = [dim_sizes[k] + Ws[k] for k in range(d)]
-    psum = np.zeros(padded_shape, dtype=np.int32)
-    slices = tuple(slice(Ws[k], None) for k in range(d))
-    psum[slices] = G
-    for k in range(d):
-        psum = psum.cumsum(k)
-
-    # 包除原理で窓和を計算
-    # shape of result: dim_sizes[0] x dim_sizes[1] x ... x dim_sizes[d-1]
-    result_shape = dim_sizes
-    wsum = np.zeros(result_shape, dtype=np.int32)
-
-    # 2^d コーナーの符号付き和
-    for mask in range(1 << d):
-        sign = (-1) ** bin(mask).count('1')
-        idx = []
-        for k in range(d):
-            if mask & (1 << k):
-                # low corner: arange(dim_sizes[k])
-                idx.append(np.arange(dim_sizes[k]))
-            else:
-                # high corner: arange(Ws[k], dim_sizes[k] + Ws[k])
-                idx.append(np.arange(Ws[k], dim_sizes[k] + Ws[k]))
-        wsum += sign * psum[np.ix_(*idx)]
-
-    dense_locs = np.argwhere(wsum >= theta)
-    return {tuple(int(r[k]) for k in range(d)) for r in dense_locs}
+    """Exact 4D dense starts; window arguments are bin counts."""
+    return dense_starts(occ_cells, [b - 1 for b in window], theta)
 
 
 def compute_gt_dense_cells_for_pattern(
@@ -387,18 +313,7 @@ def compute_gt_dense_cells_for_pattern(
     occ_cache: dict[tuple[int, ...], set[tuple]] | None = None,
 ) -> set[tuple]:
     occ_list = list(intersect_item_cells(pattern, item_cells_map, occ_cache))
-    if n_dims == 3:
-        return compute_gt_dense_cells_3d(
-            occ_list,
-            dim_sizes[0],
-            dim_sizes[1],
-            dim_sizes[2],
-            window[0],
-            window[1],
-            window[2],
-            theta,
-        )
-    return compute_gt_dense_cells_4d(occ_list, dim_sizes, window, theta)
+    return dense_starts(occ_list, [b - 1 for b in window], theta)
 
 
 def build_exact_gt_regions(
@@ -442,13 +357,7 @@ def build_exact_gt_regions(
 # ===========================================================================
 
 def f1_score(pred: set, gt: set) -> dict:
-    tp = len(pred & gt)
-    prec = tp / len(pred) if pred else 0.0
-    rec = tp / len(gt) if gt else 0.0
-    f1 = 2 * prec * rec / (prec + rec) if prec + rec > 0 else 0.0
-    return {"n_pred": len(pred), "n_tp": tp,
-            "precision": round(prec, 4), "recall": round(rec, 4),
-            "f1": round(f1, 4)}
+    return {"n_pred": len(pred), "n_tp": len(pred & gt), **pattern_scores(pred, gt)}
 
 
 def jaccard(a: set, b: set) -> float:
@@ -478,12 +387,11 @@ def mine_patterns_by_score(
     singleton_items: list[int],
     score_fn,
     threshold: float,
-    max_size: int = EX1_MAX_PATTERN_SIZE,
 ) -> set[tuple[int, ...]]:
     predicted: set[tuple[int, ...]] = {(item,) for item in singleton_items}
     current_level = [(item,) for item in singleton_items]
 
-    while current_level and len(current_level[0]) < max_size:
+    while current_level:
         next_level = []
         for pattern in generate_apriori_candidates(current_level):
             if score_fn(pattern) >= threshold:
@@ -494,20 +402,28 @@ def mine_patterns_by_score(
     return predicted
 
 
-def iter_block_patterns(
-    block: dict,
-    max_size: int = EX1_MAX_PATTERN_SIZE,
-    allowed_items: set[int] | None = None,
-):
-    items = sorted(
-        item for item in block["c_set"]
-        if allowed_items is None or item in allowed_items
-    )
-    for size in range(2, min(max_size, len(items)) + 1):
+def iter_block_patterns(block: dict):
+    """Native block item subsets, including singletons, with no length cap."""
+    items = sorted(block["c_set"])
+    for size in range(1, len(items) + 1):
         yield from combinations(items, size)
 
 
-def grid_search_colocation(
+def grid_search_colocation(cell_items, gt_set: set, min_pattern_size: int = 1) -> dict:
+    """Spatial clique/participation baseline; accepts individual event rows."""
+    events = list(cell_items.items()) if isinstance(cell_items, dict) else list(cell_items)
+    start = time.perf_counter()
+    best = {'f1': -1.0}
+    for tau in COLOC_TAU_GRID:
+        output = run_md_baseline('Colocation', events, {'min_pi': tau, 'radius': 1})
+        predicted = {pattern for pattern in output['patterns'] if len(pattern) >= min_pattern_size}
+        metrics = f1_score(predicted, gt_set)
+        if metrics['f1'] > best['f1']:
+            best = {'tau': tau, 'radius': 1, **metrics}
+    return {'method': 'Colocation', 'elapsed_s': time.perf_counter() - start, 'best': best}
+
+
+def _grid_search_same_cell_pi_legacy(
     cell_items: dict,
     gt_set: set,
     min_pattern_size: int = 1,
@@ -535,7 +451,6 @@ def grid_search_colocation(
             singleton_items,
             pi_score,
             tau,
-            max_size=EX1_MAX_PATTERN_SIZE,
         )
         pred = {
             pattern
@@ -547,14 +462,19 @@ def grid_search_colocation(
             best = {"tau": tau, **ev}
 
     elapsed = time.perf_counter() - t0
-    return {"method": "Colocation", "elapsed_s": round(elapsed, 3), "best": best}
+    return {"method": "Legacy same-cell PI approximation", "elapsed_s": round(elapsed, 3), "best": best}
 
 
 # ---------------------------------------------------------------------------
 # STCP-Miner
 # ---------------------------------------------------------------------------
 
-def grid_search_stcp(
+def grid_search_stcp(cell_items, gt_set, T, min_pattern_size=1):
+    """Do not report the unweighted slice approximation as STCP-Miner."""
+    return {'method': 'STCP-Miner', 'status': 'unavailable', 'reason': STCP_UNAVAILABLE}
+
+
+def _grid_search_unweighted_slice_pi_legacy(
     cell_items: dict,
     gt_set: set,
     T: int,
@@ -603,8 +523,7 @@ def grid_search_stcp(
                 all_singletons,
                 stcp_score,
                 tau,
-                max_size=EX1_MAX_PATTERN_SIZE,
-            )
+                )
             pred = {
                 pattern
                 for pattern in pred_all
@@ -615,7 +534,7 @@ def grid_search_stcp(
                 best = {"tau": tau, "window_t": Wt, **ev}
 
     elapsed = time.perf_counter() - t0
-    return {"method": "STCP-Miner", "elapsed_s": round(elapsed, 3), "best": best}
+    return {"method": "Legacy unweighted slice-PI approximation", "elapsed_s": round(elapsed, 3), "best": best}
 
 
 # ---------------------------------------------------------------------------
@@ -713,32 +632,24 @@ def collect_mzoom_blocks_nd(cell_items: dict[tuple, frozenset],
         for cell, items in cell_items.items()
         for c in items
     ]
-    if len(entries) > MZOOM_MAX_ENTRIES:
-        random.seed(42)
-        entries = random.sample(entries, MZOOM_MAX_ENTRIES)
     return mzoom_greedy_nd(entries, n_dims=n_dims, top_k=top_k)
 
 
 def grid_search_mzoom_f1(blocks: list[dict], gt_set: set) -> dict:
     sorted_blocks = sorted(blocks, key=lambda b: -b["density"])
+    if not sorted_blocks:
+        return {"n_blocks": 0, "min_density": None, **f1_score(set(), gt_set)}
     best = {"f1": -1.0}
-    allowed_items = {pattern[0] for pattern in gt_set if len(pattern) == 1}
-    pred = {(item,) for item in allowed_items}
+    # Predictions depend only on native block outputs; GT is used for scoring only.
+    pred = set()
     for k in range(1, len(sorted_blocks) + 1):
-        pred.update(
-            iter_block_patterns(
-                sorted_blocks[k - 1],
-                max_size=EX1_MAX_PATTERN_SIZE,
-                allowed_items=allowed_items,
-            )
-        )
+        pred.update(iter_block_patterns(sorted_blocks[k - 1]))
         ev = f1_score(pred, gt_set)
         if ev["f1"] > best["f1"]:
             best = {"n_blocks": k, "min_density": round(sorted_blocks[k-1]["density"], 4), **ev}
     return best
 
 
-MAX_BLOCK_POSITIONS = 200_000  # Cartesian product サイズ上限
 
 
 def compute_position_strides(dim_sizes: list[int]) -> list[int]:
@@ -762,18 +673,6 @@ def block_to_window_positions_3d(b: dict, n_dims: int = 3) -> set[tuple]:
     """MZoom ブロックから窓スタート位置集合を返す（全空間次元の直積）。"""
     from itertools import product as iproduct
     spatial = [b["spatial_sets"][d] for d in range(n_dims)]
-    total = 1
-    for s in spatial:
-        total *= len(s)
-    if total > MAX_BLOCK_POSITIONS:
-        # サイズが大きすぎる場合はランダムサブサンプリング
-        import random as _rand
-        rng = _rand.Random(42)
-        result = set()
-        for _ in range(MAX_BLOCK_POSITIONS):
-            pos = tuple(rng.choice(list(s)) for s in spatial)
-            result.add(pos)
-        return result
     return set(iproduct(*spatial))
 
 
@@ -781,10 +680,6 @@ def block_to_window_bitset(b: dict, strides: list[int], n_dims: int = 3) -> int:
     from itertools import product as iproduct
 
     spatial = [list(b["spatial_sets"][d]) for d in range(n_dims)]
-    total = 1
-    for s in spatial:
-        total *= len(s)
-
     def encode(pos: tuple[int, ...]) -> int:
         idx = 0
         for coord, stride in zip(pos, strides):
@@ -792,15 +687,6 @@ def block_to_window_bitset(b: dict, strides: list[int], n_dims: int = 3) -> int:
         return idx
 
     bits = 0
-    if total > MAX_BLOCK_POSITIONS:
-        import random as _rand
-
-        rng = _rand.Random(42)
-        for _ in range(MAX_BLOCK_POSITIONS):
-            pos = tuple(rng.choice(s) for s in spatial)
-            bits |= 1 << encode(pos)
-        return bits
-
     for pos in iproduct(*spatial):
         bits |= 1 << encode(pos)
     return bits
@@ -970,7 +856,6 @@ def occ_to_window_positions(
     return pred
 
 
-MAX_STDBSCAN_CELLS = 500
 
 
 def grid_search_stdbscan(
@@ -978,11 +863,7 @@ def grid_search_stdbscan(
     gt_cells: set[tuple],
     window: list[int],
 ) -> dict:
-    if len(occ_cells) > MAX_STDBSCAN_CELLS:
-        random.seed(42)
-        occ_sample = random.sample(occ_cells, MAX_STDBSCAN_CELLS)
-    else:
-        occ_sample = occ_cells
+    occ_sample = occ_cells
 
     if len(occ_sample) < 2:
         return {"mean_jaccard": 0.0, "note": "too few cells"}
@@ -1047,9 +928,6 @@ def run_stdbscan_fixed(
     min_pts: int = STDBSCAN_FIXED_MIN_PTS,
 ) -> list[list[tuple]]:
     """固定パラメータで ST-DBSCAN を実行してクラスタを返す。"""
-    if len(occ_cells) > MAX_STDBSCAN_CELLS:
-        random.seed(42)
-        occ_cells = random.sample(occ_cells, MAX_STDBSCAN_CELLS)
     return st_dbscan(occ_cells, eps1=eps1, eps2=eps2, min_pts=min_pts)
 
 
@@ -1196,11 +1074,7 @@ def eval_stdbscan_mean_jaccard(
                     occ = list(intersect_item_cells(pattern, item_cells_map, occ_cache))
                     if not occ:
                         continue
-                    if len(occ) > MAX_STDBSCAN_CELLS:
-                        random.seed(42)
-                        occ_sample = random.sample(occ, MAX_STDBSCAN_CELLS)
-                    else:
-                        occ_sample = occ
+                    occ_sample = occ
                     if len(occ_sample) < 2:
                         continue
                     clusters = st_dbscan(occ_sample, eps1=eps1, eps2=eps2, min_pts=min_pts)
@@ -1348,11 +1222,10 @@ def eval_stdbscan_f1(
     gt_set: set,
     window: list[int],
     spatial_sizes: list[int],
-    max_patterns: int = MAX_PATTERNS_STDBSCAN_LISA,
 ) -> dict:
     """
     ST-DBSCAN をパターン検出に適用。
-    GT パターン上位 max_patterns について:
+    全GTパターンについて（既知パターンを与える条件付き診断）:
       - 少なくとも1クラスタが検出 → detected
     detected / not_detected で F1 を計算。
     """
@@ -1364,22 +1237,20 @@ def eval_stdbscan_f1(
         for i in items:
             item_cells_map[i].add(tuple(cell))
 
-    # GT パターンを頻度順でソートして上位 max_patterns に限定
+    # 全GTパターンを頻度順に処理（打切りなし）
     # gt_set は tuple(sorted items) の set
     gt_list = sorted(gt_set)  # 再現性のため sorted
     # 頻度（共起セル数）でソート
     def cooccurrence_count(p):
-        i, j = p[0], p[1]
-        return len(item_cells_map[i] & item_cells_map[j])
+        return len(intersect_item_cells(p, item_cells_map))
 
     gt_sorted = sorted(gt_list, key=cooccurrence_count, reverse=True)
-    eval_patterns = gt_sorted[:max_patterns]
+    eval_patterns = gt_sorted
     n_eval = len(eval_patterns)
 
     detected = set()
     for pattern in eval_patterns:
-        i, j = pattern[0], pattern[1]
-        occ = list(item_cells_map[i] & item_cells_map[j])
+        occ = list(intersect_item_cells(pattern, item_cells_map))
         if not occ:
             continue
         clusters = run_stdbscan_fixed(occ, window)
@@ -1393,6 +1264,7 @@ def eval_stdbscan_f1(
 
     return {
         "method": "ST-DBSCAN",
+        "evaluation": "conditional_known_pattern_detection",
         "elapsed_s": round(elapsed, 3),
         "n_eval_patterns": n_eval,
         "n_full_gt": len(gt_set),
@@ -1407,11 +1279,10 @@ def eval_lisa_f1(
     cell_items: dict[tuple, frozenset],
     gt_set: set,
     spatial_sizes: list[int],
-    max_patterns: int = MAX_PATTERNS_STDBSCAN_LISA,
 ) -> dict:
     """
     LISA をパターン検出に適用。
-    GT パターン上位 max_patterns について:
+    全GTパターンについて（既知パターンを与える条件付き診断）:
       - High-High ホットスポットが1つ以上あれば → detected
     detected / not_detected で F1 を計算。
     """
@@ -1423,18 +1294,16 @@ def eval_lisa_f1(
             item_cells_map[i].add(tuple(cell))
 
     def cooccurrence_count(p):
-        i, j = p[0], p[1]
-        return len(item_cells_map[i] & item_cells_map[j])
+        return len(intersect_item_cells(p, item_cells_map))
 
     gt_list = sorted(gt_set)
     gt_sorted = sorted(gt_list, key=cooccurrence_count, reverse=True)
-    eval_patterns = gt_sorted[:max_patterns]
+    eval_patterns = gt_sorted
     n_eval = len(eval_patterns)
 
     detected = set()
     for pattern in eval_patterns:
-        i, j = pattern[0], pattern[1]
-        occ = list(item_cells_map[i] & item_cells_map[j])
+        occ = list(intersect_item_cells(pattern, item_cells_map))
         if not occ:
             continue
         has_hh = run_lisa_fixed(occ, spatial_sizes)
@@ -1447,6 +1316,7 @@ def eval_lisa_f1(
 
     return {
         "method": "LISA",
+        "evaluation": "conditional_known_pattern_detection",
         "elapsed_s": round(elapsed, 3),
         "n_eval_patterns": n_eval,
         "n_full_gt": len(gt_set),
@@ -1467,7 +1337,7 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
     theta = cfg["threshold"]
 
     print(f"\n{'='*70}")
-    print(f"EX-1: {ds_name} (W={window_str}, θ={theta}, dims={n_dims}, |P|<= {EX1_MAX_PATTERN_SIZE})")
+    print(f"EX-1: {ds_name} (W={window_str}, θ={theta}, dims={n_dims}, pattern length unrestricted)")
     print(f"{'='*70}")
 
     # メタデータ
@@ -1491,16 +1361,18 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
         T = dim_sizes[0]
     print(f"    → {n_cells} セル, dim_sizes={dim_sizes}  ({time.perf_counter()-t_load:.2f}s)")
 
-    # GT 取得
-    print("  GT (md_pipeline) 実行中...")
-    gt_patterns, t_aw = run_md_pipeline(
-        cfg["tsv"],
-        window_str,
-        theta,
-        n_dims=n_dims,
-        max_length=EX1_MAX_PATTERN_SIZE,
-    )
-    gt_set = set(gt_patterns.keys())
+    # Independent exact GT: globally supported itemsets, then direct window counting.
+    print("  独立参照計算でGTを構築中...")
+    t_ref = time.perf_counter()
+    events = read_tsv_events(cfg["tsv"], n_dims)
+    gt_regions = dict(iter_exact_starts(events, [b - 1 for b in window], theta))
+    gt_regions_elapsed = time.perf_counter() - t_ref
+    gt_set = set(gt_regions)
+    total_gt_cells = sum(map(len, gt_regions.values()))
+    print("  提案手法を独立GTと照合中...")
+    proposed_patterns, t_aw = run_md_pipeline(cfg["tsv"], window_str, theta, n_dims=n_dims)
+    if set(proposed_patterns) != gt_set:
+        raise AssertionError("proposed pattern set differs from independent exact GT")
     gt_size_hist = defaultdict(int)
     for pattern in gt_set:
         gt_size_hist[len(pattern)] += 1
@@ -1515,10 +1387,12 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
             "window": window_str,
             "threshold": theta,
             "n_dims": n_dims,
-            "max_pattern_size": EX1_MAX_PATTERN_SIZE,
+            "max_pattern_size": None,
         },
         "gt_n_patterns": len(gt_set),
-        "gt_elapsed_s": round(t_aw, 4),
+        "gt_elapsed_s": round(gt_regions_elapsed, 4),
+        "proposed_elapsed_s": round(t_aw, 4),
+        "region_metric_domain": "dense_starts (legacy DSAA runner)",
         "dim_sizes": dim_sizes,
         "gt_size_hist": dict(sorted(gt_size_hist.items())),
     }
@@ -1529,19 +1403,15 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
     # ---- Colocation ----
     print("  [Colocation] グリッドサーチ中...")
     t0 = time.perf_counter()
-    gs_coloc = grid_search_colocation(cell_items, gt_set)
+    gs_coloc = grid_search_colocation(events, gt_set)
     print(f"    最良: F1={gs_coloc['best']['f1']:.3f} "
           f"(P={gs_coloc['best']['precision']:.3f}, R={gs_coloc['best']['recall']:.3f}) "
           f"τ={gs_coloc['best']['tau']}  ({time.perf_counter()-t0:.2f}s)")
     result["colocation"] = gs_coloc
 
     # ---- STCP-Miner ----
-    print("  [STCP-Miner] グリッドサーチ中...")
-    t0 = time.perf_counter()
     gs_stcp = grid_search_stcp(cell_items, gt_set, T)
-    print(f"    最良: F1={gs_stcp['best']['f1']:.3f} "
-          f"τ={gs_stcp['best'].get('tau', '?')}, Wt={gs_stcp['best'].get('window_t', '?')}  "
-          f"({time.perf_counter()-t0:.2f}s)")
+    print(f"  [STCP-Miner] {gs_stcp['status']}: {gs_stcp['reason']}")
     result["stcp_miner"] = gs_stcp
 
     denseblock_runs: dict[str, list[dict]] = {}
@@ -1667,16 +1537,6 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
     # ---- EX-1-2: 密集領域復元 ----
     if run_ex12:
         print("\n  === EX-1-2: 密集領域復元 ===")
-        gt_pattern_list = sorted(gt_patterns.keys(), key=lambda p: (len(p), p))
-        print(f"  全 GT パターン {len(gt_pattern_list)} 件の exact dense-start 集合を構築中...")
-        gt_regions, total_gt_cells, gt_regions_elapsed = build_exact_gt_regions(
-            gt_pattern_list,
-            item_cells_map,
-            n_dims,
-            dim_sizes,
-            window,
-            theta,
-        )
         strides = compute_position_strides(dim_sizes)
         print("    GT 密集セルを bitset 化中...")
         gt_region_bits = {
@@ -1749,6 +1609,9 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
 # ===========================================================================
 
 def main():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if not BIN.exists():
+        sys.exit(f"Error: binary not found: {BIN}\nRun: cargo build --release --manifest-path apriori_window_md/Cargo.toml")
     print("=" * 70)
     print("EX-1 v2: 比較実験（全4データセット）")
     print("=" * 70)

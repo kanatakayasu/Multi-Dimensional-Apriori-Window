@@ -4,13 +4,14 @@ import collections
 import collections.abc
 import math
 import subprocess
+import sys
 import tempfile
 from itertools import combinations
 from pathlib import Path
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-THIRD_PARTY = Path(__file__).resolve().parent / "third_party"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+THIRD_PARTY = REPO_ROOT / "experiments" / "third_party"
 
 MZOOM_JAR = THIRD_PARTY / "mzoom" / "MZoom-2.0.jar"
 DCUBE_JAR = THIRD_PARTY / "dcube" / "DCube-2.0.jar"
@@ -18,18 +19,19 @@ CATCHCORE_DIR = THIRD_PARTY / "catchcore"
 CATCHCORE_DEPS = THIRD_PARTY / "catchcore_deps"
 
 
-def _iter_entries(cell_items: dict[tuple, frozenset]) -> list[tuple]:
-    return [
-        tuple(list(cell) + [int(item)])
-        for cell, items in sorted(cell_items.items())
-        for item in sorted(items)
-    ]
+def _iter_entries(cell_items) -> list[tuple]:
+    """Accept legacy cell maps or individual event rows without merging baskets."""
+    rows = cell_items.items() if isinstance(cell_items, dict) else cell_items
+    return [tuple(coords) + (int(item),)
+            for coords, items in rows for item in sorted(set(items))]
 
 
 def _write_tensor_csv(entries: list[tuple], out_path: Path) -> None:
+    # Native tensor algorithms aggregate repeated coordinate/item entries as mass.
+    # Preserve their count, including multiple transactions at the same coordinate.
     with open(out_path, "w", encoding="utf-8") as f:
-        for entry in entries:
-            f.write(",".join(map(str, entry)) + ",1\n")
+        for entry, count in sorted(collections.Counter(entries).items()):
+            f.write(",".join(map(str, entry)) + f",{count}\n")
 
 
 def _count_mass(tuple_path: Path, total_dims: int) -> int:
@@ -107,6 +109,10 @@ def _run_java_block_detector(
     n_dims: int,
     *extra_args: str,
 ) -> list[dict]:
+    if not entries:
+        return []
+    if not jar_path.is_file():
+        raise FileNotFoundError(jar_path)
     total_dims = n_dims + 1
     with tempfile.TemporaryDirectory(prefix=f"{class_name.replace('.', '_')}_") as td:
         td_path = Path(td)
@@ -233,6 +239,8 @@ def collect_catchcore_blocks_official(
     eps: float = 1e-6,
 ) -> list[dict]:
     entries = _iter_entries(cell_items)
+    if not entries:
+        return []
     total_dims = n_dims + 1
     with tempfile.TemporaryDirectory(prefix="catchcore_") as td:
         td_path = Path(td)
@@ -241,10 +249,9 @@ def collect_catchcore_blocks_official(
         out_dir.mkdir()
         _write_tensor_csv(entries, tensor_path)
 
-        shim = """
+        shim = r"""
 import collections
 import collections.abc
-import runpy
 import sys
 import numpy as np
 
@@ -254,30 +261,32 @@ np.complex = complex
 np.in1d = np.isin
 collections.Iterable = collections.abc.Iterable
 
-deps, root, script = sys.argv[1:4]
+deps, root, tensor, output = sys.argv[1:5]
+dims, hs = map(int, sys.argv[5:7])
+p, cons, etas, eps = map(float, sys.argv[7:11])
 sys.path.insert(0, deps)
 sys.path.insert(0, root)
-sys.argv = [script] + sys.argv[4:]
-runpy.run_path(script, run_name='__main__')
+from src.hierten import HierTen
+from src.toolz import initialize_tailortens
+from src.utils.ioutils import save_hierten_indicators
+np.random.seed(42)
+# The measurement column is dims, not -1: repeated entries are counted mass.
+tten, _ = initialize_tailortens(tensor, dims, -1, sep=',', usecols=range(dims))
+hrten = HierTen(tten.tosptensor())
+hrten.setting(hs, p, cons, etas=etas)
+xhs = hrten.hieroptimal(max_iters=100, eps=eps, convtol=1e-6)
+_, indices, _, _, _ = hrten.hierarchy_indicator(xhs)
+if indices:
+    mapped = [tten.selectormap(index, range(dims)) for index in indices]
+    save_hierten_indicators(output, mapped)
+else:
+    from pathlib import Path
+    Path(output).write_text('%0,' + str(dims) + '\n\n')
 """
-        script_path = CATCHCORE_DIR / "run_catchcore.py"
         cmd = [
-            "python3",
-            "-c",
-            shim,
-            str(CATCHCORE_DEPS),
-            str(CATCHCORE_DIR),
-            str(script_path),
-            str(tensor_path),
-            str(out_dir) + "/",
-            str(total_dims),
-            "-1",
-            str(hs),
-            str(p),
-            str(cons),
-            str(etas),
-            str(eps),
-            ",",
+            sys.executable, "-B", "-c", shim, str(CATCHCORE_DEPS), str(CATCHCORE_DIR),
+            str(tensor_path), str(out_dir / "hierways.out"), str(total_dims),
+            str(hs), str(p), str(cons), str(etas), str(eps),
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, cwd=CATCHCORE_DIR)
         if proc.returncode != 0:

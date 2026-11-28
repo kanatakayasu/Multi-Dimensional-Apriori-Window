@@ -40,7 +40,6 @@ SEED = 42
 N_ITEMS = 20
 P_ITEM = 0.10
 N_DIMS = 2
-MAX_LENGTH = 3
 WINDOW = "24,4"
 W0, W1 = 24, 4
 
@@ -106,7 +105,6 @@ def run_once(tsv_path, threshold, timeout=RUN_TIMEOUT):
         "--n-dims", str(N_DIMS),
         "--window", WINDOW,
         "--threshold", str(threshold),
-        "--max-length", str(MAX_LENGTH),
     ]
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)

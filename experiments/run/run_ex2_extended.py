@@ -8,7 +8,7 @@ EX-2 Extended: 4-parameter scalability (runtime + peak memory)
 (d) |I|-scalability: vary |I| in {10,20,40,60,80,100}, fix T=1000, S=100, d=2
 
 Metrics per setting: runtime (s) + peak RSS memory (MB) via /usr/bin/time -l
-Base params: W=(24,4,...), theta=15, p_item=0.10, seed=42, max-length=3
+Base params: W=(24,4,...), theta=15, p_item=0.10, seed=42, no pattern-length cap
 """
 
 import json
@@ -38,7 +38,6 @@ P_ITEM = 0.10
 W_T = 24
 W_SP = 4        # window per spatial dim
 THETA = 15
-MAX_LENGTH = 3
 TIMEOUT = 600   # seconds
 
 CHUNK_SIZE = 1_000_000
@@ -107,7 +106,6 @@ def run_with_memory(dims, n_items, timeout=TIMEOUT):
             "--n-dims", str(d),
             "--window", window_str,
             "--threshold", str(THETA),
-            "--max-length", str(MAX_LENGTH),
         ]
 
         t0 = time.perf_counter()
@@ -262,7 +260,7 @@ def main():
 
     results = {
         "params": {"W_T": W_T, "W_SP": W_SP, "theta": THETA,
-                   "p_item": P_ITEM, "seed": SEED, "max_length": MAX_LENGTH},
+                   "p_item": P_ITEM, "seed": SEED, "max_length": None},
         "exp_a": run_exp_a(),
         "exp_b": run_exp_b(),
         "exp_c": run_exp_c(),

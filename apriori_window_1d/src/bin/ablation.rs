@@ -86,13 +86,9 @@ fn generate_synthetic(
     transactions
 }
 
-fn run_variants(
-    transactions: &[Vec<i64>],
-    window_size: i64,
-    threshold: usize,
-    max_length: usize,
-) {
-    type Fn = fn(&[Vec<i64>], i64, usize, usize) -> std::collections::HashMap<Vec<i64>, Vec<(i64, i64)>>;
+fn run_variants(transactions: &[Vec<i64>], window_size: i64, threshold: usize, max_length: usize) {
+    type Fn =
+        fn(&[Vec<i64>], i64, usize, usize) -> std::collections::HashMap<Vec<i64>, Vec<(i64, i64)>>;
     let variants: &[(&str, Fn)] = &[
         ("Naive", find_dense_itemsets_naive),
         ("Stride-only", find_dense_itemsets_stride_only),
@@ -100,15 +96,34 @@ fn run_variants(
         ("Full (proposed)", find_dense_itemsets),
     ];
 
-    println!("{:<18}  {:>10}  {:>10}", "Variant", "Time (ms)", "Patterns");
+    println!(
+        "{:<18}  {:>10}  {:>10}  {:>10}",
+        "Variant", "Time (ms)", "Patterns", "Intervals"
+    );
     println!("{}", "-".repeat(44));
 
+    let mut expected = None;
     for (name, func) in variants {
         let t = Instant::now();
         let result = func(transactions, window_size, threshold, max_length);
         let elapsed_ms = t.elapsed().as_secs_f64() * 1000.0;
-        let num_patterns: usize = result.values().map(|v| v.len()).sum();
-        println!("{:<18}  {:>10.1}  {:>10}", name, elapsed_ms, num_patterns);
+        let num_intervals: usize = result.values().map(|v| v.len()).sum();
+        println!(
+            "{:<18}  {:>10.1}  {:>10}  {:>10}",
+            name,
+            elapsed_ms,
+            result.len(),
+            num_intervals
+        );
+        let mut normalized = result;
+        for intervals in normalized.values_mut() {
+            intervals.sort_unstable();
+        }
+        if let Some(ref baseline) = expected {
+            assert_eq!(&normalized, baseline, "variant output mismatch: {name}");
+        } else {
+            expected = Some(normalized);
+        }
     }
 }
 
@@ -134,8 +149,7 @@ fn main() {
         let step = t_len / n_items;
         let overlap = 100_usize;
         let epoch_len = step + overlap;
-        let transactions =
-            generate_synthetic(t_len, n_items, epoch_len, 0.8, 0.05, overlap, seed);
+        let transactions = generate_synthetic(t_len, n_items, epoch_len, 0.8, 0.05, overlap, seed);
 
         println!("Dataset : synthetic");
         println!(

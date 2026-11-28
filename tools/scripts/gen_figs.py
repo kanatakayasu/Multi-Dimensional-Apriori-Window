@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Generate TAIMMA method illustrations or correct labels in archived AROB figures.
+
+Run from any directory:
+    python3 tools/scripts/gen_figs.py
+
+These are constructed examples, not experimental measurements. Counts are
+computed directly from baskets, independently of the mining implementation.
+
+Use --arob-labels to correct terminology in the existing AROB PDFs without
+regenerating experimental values. This option additionally requires PyMuPDF.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, Rectangle
+
+
+BLUE = "#245780"
+TEAL = "#217567"
+PALE = "#e8f0f5"
+GRAY = "#b3bac1"
+INK = "#252c32"
+
+
+def components(points: list[int]) -> list[list[int]]:
+    result: list[list[int]] = []
+    for point in points:
+        if result and point == result[-1][1] + 1:
+            result[-1][1] = point
+        else:
+            result.append([point, point])
+    return result
+
+
+def ordinary_counts(baskets, items, span):
+    return [
+        sum(items <= baskets[t] for t in range(s, min(s + span + 1, len(baskets))))
+        for s in range(len(baskets))
+    ]
+
+
+def directed_counts(baskets, left, right, span, lag):
+    """Directly check every antecedent and possible consequent in each window."""
+    return [
+        sum(
+            left <= baskets[t]
+            and any(
+                lag[0] <= u - t <= lag[1] and right <= baskets[u]
+                for u in range(s, min(s + span + 1, len(baskets)))
+            )
+            for t in range(s, min(s + span + 1, len(baskets)))
+        )
+        for s in range(len(baskets))
+    ]
+
+
+def checked_contributions(baskets, left, right, span, lag):
+    contributions = []
+    for t, basket in enumerate(baskets):
+        if not left <= basket:
+            continue
+        matches = [
+            u for u, consequent in enumerate(baskets)
+            if lag[0] <= u - t <= lag[1] and right <= consequent
+        ]
+        if matches and matches[0] - t <= span:
+            contributions.append({
+                "antecedent": t,
+                "earliest_consequent": matches[0],
+                "interval": [max(0, matches[0] - span), t],
+            })
+    expected = directed_counts(baskets, left, right, span, lag)
+    recovered = [
+        sum(row["interval"][0] <= s <= row["interval"][1] for row in contributions)
+        for s in range(len(baskets))
+    ]
+    assert recovered == expected, (expected, recovered)
+    return contributions
+
+
+def save(fig, output, name):
+    fig.savefig(output / f"{name}.pdf", bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(output / f"{name}.png", dpi=200, bbox_inches="tight", pad_inches=0.04)
+    plt.close(fig)
+
+
+def support_figure(output):
+    baskets = [set(), set(), {"A"}, {"A"}, {"B"}, set(), {"B"}]
+    span, threshold, lag = 3, 2, (1, 3)
+    counts = directed_counts(baskets, {"A"}, {"B"}, span, lag)
+    starts = [s for s, count in enumerate(counts) if count >= threshold]
+    assert counts == [0, 2, 2, 1, 0, 0, 0]
+    assert components(starts) == [[1, 2]]
+    contributions = checked_contributions(baskets, {"A"}, {"B"}, span, lag)
+    matches = [
+        (t, u) for t in range(len(baskets)) for u in range(len(baskets))
+        if {"A"} <= baskets[t] and {"B"} <= baskets[u]
+        and lag[0] <= u - t <= lag[1]
+    ]
+
+    fig, (top, bottom) = plt.subplots(
+        2, 1, figsize=(6.25, 3.15), gridspec_kw={"height_ratios": [1.25, 1]},
+        layout="constrained",
+    )
+    top.set_title("(a) Event times and valid temporal matches", loc="left", fontsize=11)
+    top.add_patch(Rectangle((0.62, -0.28), 3.76, 0.56, facecolor=PALE,
+                            edgecolor=BLUE, linewidth=1))
+    top.axhline(0, color=GRAY, linewidth=0.8, zorder=0)
+    for t, basket in enumerate(baskets):
+        label = r"$\varnothing$" if not basket else "$" + ",".join(sorted(basket)) + "$"
+        top.text(t, 0, label, ha="center", va="center", fontsize=12,
+                 bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
+        top.text(t, -0.47, str(t), ha="center", va="center", fontsize=10)
+    for (t, u), curvature in zip(matches, [-0.55, -0.65, -0.37]):
+        top.add_patch(FancyArrowPatch(
+            (t, 0.18), (u, 0.18), arrowstyle="-|>", mutation_scale=10,
+            connectionstyle=f"arc3,rad={curvature}", color=INK, linewidth=1,
+        ))
+    top.text(1.85, -0.76, "Window [1, 4]: support = 2", color=BLUE,
+             ha="center", va="center", fontsize=10)
+    top.text(6.25, -0.47, "$t$", ha="left", va="center")
+    top.set(xlim=(-0.55, 6.55), ylim=(-0.93, 1.24))
+    top.axis("off")
+
+    bottom.set_title("(b) Support at each window start", loc="left", fontsize=11)
+    bottom.bar(range(len(baskets)), counts, width=0.58,
+               color=[BLUE if s in starts else GRAY for s in range(len(baskets))])
+    bottom.axhline(threshold, linestyle=(0, (4, 3)), color=INK, linewidth=0.9)
+    bottom.text(6.35, threshold + 0.08, r"$\theta=2$", ha="right", va="bottom", fontsize=10)
+    bottom.set(xlim=(-0.55, 6.55), ylim=(0, 2.85), xticks=range(len(baskets)),
+               yticks=[0, 1, 2], xlabel="Window start $s$", ylabel="$f_P(s)$")
+    bottom.tick_params(labelsize=10)
+    bottom.spines[["top", "right"]].set_visible(False)
+    save(fig, output, "pair_support")
+    return {
+        "baskets": [sorted(b) for b in baskets], "W": span, "theta": threshold,
+        "lag": list(lag), "support": counts, "dense_starts": components(starts),
+        "coverage": [[1, 5]], "valid_matches": matches, "contributions": contributions,
+    }
+
+
+def interval_row(ax, y, ranges, color, label, faded=False):
+    ax.text(-0.75, y, label, ha="right", va="center", fontsize=11)
+    for a, b in ranges:
+        ax.plot([a, b], [y, y], color=color, linewidth=5, alpha=0.5 if faded else 0.9,
+                solid_capstyle="round", zorder=2)
+        ax.scatter(range(a, b + 1), [y] * (b - a + 1), s=21, color=color, zorder=3)
+
+
+def decorate_ranges(ax, title, ticks, low, high):
+    ax.set_title(title, loc="left", fontsize=11, pad=10)
+    ax.set(xlim=(-0.45, 8.5), ylim=(low, high), xticks=ticks, yticks=[])
+    ax.xaxis.tick_top()
+    ax.tick_params(axis="x", labelsize=10, length=0)
+    ax.grid(axis="x", color="#e4e6e8", linewidth=0.6)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+
+def pruning_figure(output):
+    baskets = [{"A", "B"}, {"A"}, {"B"}, {"C"}, set(), set(), {"A", "B"}, {"A", "B"}, {"C"}]
+    span, threshold, lag = 4, 2, (1, 3)
+    dense = lambda values: [s for s, count in enumerate(values) if count >= threshold]
+    ordinary = dense(ordinary_counts(baskets, {"A", "B"}, span))
+    parent_a = dense(directed_counts(baskets, {"A"}, {"C"}, span, lag))
+    parent_b = dense(directed_counts(baskets, {"B"}, {"C"}, span, lag))
+    allowed = sorted(set(ordinary) & set(parent_a) & set(parent_b))
+    counts = directed_counts(baskets, {"A", "B"}, {"C"}, span, lag)
+    result = dense(counts)
+    contributions = checked_contributions(baskets, {"A", "B"}, {"C"}, span, lag)
+    assert ordinary == [3, 4, 5, 6]
+    assert parent_a == parent_b == [0, 4, 5, 6]
+    assert allowed == result == [4, 5, 6]
+    assert [x["interval"] for x in contributions] == [[0, 0], [4, 6], [4, 7]]
+
+    fig, (top, bottom) = plt.subplots(
+        2, 1, figsize=(6.25, 3.95), layout="constrained",
+        gridspec_kw={"height_ratios": [1, 1]},
+    )
+    decorate_ranges(top, "(a) Intersect dense-start sets (coordinate $s$)", range(9), -0.55, 3.6)
+    rows = [
+        (3, ordinary, BLUE, r"$\mathcal{D}_{\{A,B\}}$"),
+        (2, parent_a, BLUE, r"$\mathcal{D}_{\{A\}\to\{C\}}$"),
+        (1, parent_b, BLUE, r"$\mathcal{D}_{\{B\}\to\{C\}}$"),
+        (0, allowed, TEAL, r"$R_P$"),
+    ]
+    for y, points, color, label in rows:
+        interval_row(top, y, components(points), color, label)
+
+    decorate_ranges(bottom, "(b) Clip contributions to $R_P$ and sweep", range(9), -0.5, 3.6)
+    for row, y in zip(contributions, [3, 2, 1]):
+        a, b = row["interval"]
+        label = f"$J_P({row['antecedent']})$"
+        interval_row(bottom, y, [[a, b]], GRAY, label, faded=True)
+        clipped = sorted(set(range(a, b + 1)) & set(allowed))
+        for ca, cb in components(clipped):
+            bottom.plot([ca, cb], [y, y], color=BLUE, linewidth=5,
+                        solid_capstyle="round", zorder=4)
+            bottom.scatter(range(ca, cb + 1), [y] * (cb - ca + 1), s=21, color=BLUE, zorder=5)
+    interval_row(bottom, 0, components(result), TEAL, r"$\mathcal{D}_P$")
+    bottom.set_xlabel("Window start $s$; pale portions are removed by pruning", fontsize=10, labelpad=4)
+    save(fig, output, "pruning_sweep")
+    return {
+        "baskets": [sorted(b) for b in baskets], "W": span, "theta": threshold,
+        "lag": list(lag), "ordinary_antecedent": components(ordinary),
+        "parent_A_to_C": components(parent_a), "parent_B_to_C": components(parent_b),
+        "candidate_ranges": components(allowed), "support": counts,
+        "dense_starts": components(result), "coverage": [[4, 10]],
+        "contributions": contributions,
+    }
+
+
+def main():
+    root = Path(__file__).resolve().parents[2]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path,
+                        default=root / "paper/TAIMMA2027/eng/fig")
+    parser.add_argument("--arob-labels", action="store_true",
+                        help="Correct labels only in the archived AROB figures")
+    parser.add_argument("--arob-report", type=Path,
+                        help="Regenerate AROB measurement figures from a fresh report.json")
+    args = parser.parse_args()
+    if args.arob_report:
+        if args.arob_labels:
+            parser.error("choose either --arob-report or --arob-labels")
+        arob_measurement_figures(args.arob_report, root / "paper/AROB2027/jpn/fig")
+        return
+    if args.arob_labels:
+        correct_arob_labels(root / "paper/AROB2027/jpn/fig")
+        return
+    output = args.output_dir
+    output.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({
+        "font.family": "serif", "font.serif": ["DejaVu Serif"],
+        "mathtext.fontset": "stix", "font.size": 11,
+        "pdf.fonttype": 42, "ps.fonttype": 42, "text.color": INK,
+        "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
+    })
+    records = {"pair_support": support_figure(output), "pruning_sweep": pruning_figure(output)}
+    (output / "example_data.json").write_text(json.dumps(records, indent=2) + "\n")
+    print(f"Generated two figures (PDF and PNG) and checked example data in {output}")
+
+
+def correct_arob_labels(directory):
+    """Preserve the archived plots and tick values; replace terminology only."""
+    import re
+    import pymupdf
+
+    font_path = Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSerif.ttf"
+    font = pymupdf.Font(fontfile=str(font_path))
+    edits = [
+        ("ex1_h_vs_time.pdf", "Scan frequency", "Scan interval Δ"),
+        ("ex2_scalability_N.pdf", "|I|", "N"),
+        ("ex3_speedup.pdf", "Stride+", "Full"),
+    ]
+    for filename, old, new in edits:
+        path = directory / filename
+        with pymupdf.open(path) as doc:
+            page = doc[0]
+            before = page.get_text()
+            if old not in before:
+                assert new in before, f"Unexpected labels in {path}"
+                print(f"Labels already corrected: {path}")
+                continue
+            spans = [span for block in page.get_text("dict")["blocks"]
+                     for line in block.get("lines", []) for span in line["spans"]]
+            if filename.startswith("ex1"):
+                selected = [s for s in spans if old in s["text"] or s["text"] == "∆"]
+            elif filename.startswith("ex2"):
+                selected = [s for s in spans if s["text"] == old]
+            else:
+                selected = [s for s in spans if s["text"] in ("Stride+", "Pruning")]
+            assert len(selected) == (1 if filename.startswith("ex2") else 2), (filename, selected)
+            rect = pymupdf.Rect(selected[0]["bbox"])
+            for span in selected[1:]:
+                rect.include_rect(span["bbox"])
+            # Tighten to glyph height: avoid adjacent tick labels' font boxes.
+            if filename.startswith("ex1"):
+                rect.y0 += 1.2
+            page.add_redact_annot(rect, fill=(1, 1, 1))
+            page.apply_redactions(images=0, graphics=0)
+            page.insert_font(fontname="AuditSerif", fontfile=str(font_path))
+            size = 8 if filename.startswith("ex3") else 10
+            width = font.text_length(new, fontsize=size)
+            if not filename.startswith("ex3"):
+                point = pymupdf.Point((rect.x0 + rect.x1 - width) / 2,
+                                       selected[0]["origin"][1])
+                page.insert_text(point, new, fontsize=size, fontname="AuditSerif")
+            else:
+                point = pymupdf.Point(rect.x1 - width, rect.y0 + 13)
+                page.insert_text(point, new, fontsize=size, fontname="AuditSerif",
+                                 morph=(point, pymupdf.Matrix(30)))
+            after = page.get_text()
+            assert re.findall(r"\d+(?:[.,]\d+)*", before) == re.findall(r"\d+(?:[.,]\d+)*", after)
+            assert old not in after and new in after
+            output_bytes = doc.tobytes(garbage=4, deflate=True)
+        path.write_bytes(output_bytes)
+        print(f"Corrected labels, retained plot values: {path}")
+
+
+def arob_measurement_figures(report_path, output):
+    """Plot measured means and sample standard deviations; no historical values."""
+    report = json.loads(report_path.read_text())
+    if report["status"] != "completed":
+        raise ValueError("A completed measurement report is required")
+    rows = report["conditions"]
+    output.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"],
+                         "font.size": 9, "pdf.fonttype": 42, "mathtext.fontset": "stix"})
+
+    def finish(fig, name):
+        save(fig, output, name)
+
+    stream = sorted((r for r in rows if r["stage"] == "EX-1" and
+                     r["worker"]["mode"] == "stream"), key=lambda r: r["value"])
+    batch = next(r for r in rows if r["id"] == "ex1-batch")
+    fig, ax = plt.subplots(figsize=(3.5, 2.0), layout="constrained")
+    ax.bar(range(len(stream)), [r["mean_ms"] for r in stream],
+           yerr=[r["stdev_ms"] for r in stream], color=BLUE, capsize=2,
+           error_kw={"elinewidth": 0.8})
+    ax.axhline(batch["mean_ms"], color=INK, linestyle="--", linewidth=0.8, label="Batch mean")
+    ax.set(yscale="log", ylabel="Runtime (ms)", xlabel=r"Scan interval $\Delta$",
+           xticks=range(len(stream)), xticklabels=[f'{r["value"]:,}' for r in stream])
+    ax.tick_params(labelsize=8)
+    ax.legend(frameon=False, fontsize=7)
+    ax.spines[["top", "right"]].set_visible(False)
+    finish(fig, "ex1_h_vs_time")
+
+    for axis in ["T", "N"]:
+        data = sorted((r for r in rows if r["stage"] == "EX-2" and r["axis"] == axis),
+                      key=lambda r: r["value"])
+        fig, ax = plt.subplots(figsize=(3.5, 2.0), layout="constrained")
+        x = list(range(len(data)))
+        ax.bar(x, [r["mean_ms"] for r in data], yerr=[r["stdev_ms"] for r in data],
+               color=BLUE, width=0.52, capsize=2, label="Runtime", error_kw={"elinewidth": 0.8})
+        memory = ax.twinx()
+        memory.errorbar(x, [r["mean_rss_bytes"] / 2**20 for r in data],
+                        yerr=[r["stdev_rss_bytes"] / 2**20 for r in data],
+                        color=TEAL, marker="o", markersize=3, linewidth=1, capsize=2, label="RSS")
+        labels = [rf'$10^{{{len(str(r["value"])) - 1}}}$' if axis == "T" else str(r["value"])
+                  for r in data]
+        ax.set(yscale="log", ylabel="Runtime (ms)", xlabel=f'${axis}$', xticks=x, xticklabels=labels)
+        memory.set(yscale="log" if axis == "T" else "linear", ylabel="Peak RSS (MiB)")
+        ax.tick_params(labelsize=8)
+        memory.tick_params(labelsize=8)
+        ax.spines["top"].set_visible(False)
+        memory.spines["top"].set_visible(False)
+        handles_a, labels_a = ax.get_legend_handles_labels()
+        handles_b, labels_b = memory.get_legend_handles_labels()
+        ax.legend(handles_a + handles_b, labels_a + labels_b, frameon=False, fontsize=7, loc="upper left")
+        finish(fig, f"ex2_scalability_{axis}")
+
+    variants = ["Naive", "Stride-only", "Pruning-only", "Full"]
+    ablation = {r["worker"]["variant"]: r for r in rows if r["stage"] == "EX-3"}
+    data = [ablation[v] for v in variants]
+    baseline = ablation["Naive"]["mean_ms"]
+    fig, ax = plt.subplots(figsize=(3.5, 2.1), layout="constrained")
+    ax.bar(variants, [r["mean_ms"] for r in data], yerr=[r["stdev_ms"] for r in data],
+           color=[GRAY, BLUE, BLUE, TEAL], capsize=2, error_kw={"elinewidth": 0.8})
+    for i, row in enumerate(data):
+        ax.text(i, (row["mean_ms"] + row["stdev_ms"]) * 1.17,
+                f'{baseline / row["mean_ms"]:.1f}×', ha="center", fontsize=8)
+    ax.set(yscale="log", ylabel="Runtime (ms)", ylim=(10, baseline * 2.5))
+    ax.tick_params(axis="x", labelsize=8)
+    ax.spines[["top", "right"]].set_visible(False)
+    finish(fig, "ex3_speedup")
+    manifest = {"run_id": report["run_id"], "report": str(report_path),
+                "repetitions": report["repetitions"], "error_bars": "sample standard deviation",
+                "figures": ["ex1_h_vs_time", "ex2_scalability_T", "ex2_scalability_N", "ex3_speedup"]}
+    (output / "measurement_source.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"Generated four AROB measurement figures from {report['run_id']}")
+
+
+if __name__ == "__main__":
+    main()
