@@ -6,11 +6,13 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use itertools::Itertools;
+use apriori_window_1d::compute_dense_intervals_naive_with_candidates;
+use apriori_window_1d::interval::dense_start_ranges;
 use apriori_window_1d::{
     compute_dense_intervals_multiset, compute_dense_intervals_with_candidates_multiset,
     intersect_interval_lists, lower_bound, upper_bound,
 };
+use itertools::Itertools;
 
 // ---------------------------------------------------------------------------
 // Apriori candidate generation and pruning
@@ -216,22 +218,18 @@ fn to_dense_regions(interval_map: &IntervalMapND) -> Vec<DenseRegionND> {
         .collect()
 }
 
-fn retain_min_length(intervals: &mut Vec<(i64, i64)>, window_size: i64) {
-    intervals.retain(|(start, end)| *end - *start >= window_size);
-}
-
 fn intersect_interval_maps(sources: &[&IntervalMapND], window_size: i64) -> IntervalMapND {
     if sources.is_empty() {
         return BTreeMap::new();
     }
 
-    let common_keys: HashSet<Vec<usize>> =
-        sources[1..]
-            .iter()
-            .fold(sources[0].keys().cloned().collect(), |acc: HashSet<Vec<usize>>, source| {
-                let keys: HashSet<Vec<usize>> = source.keys().cloned().collect();
-                acc.intersection(&keys).cloned().collect()
-            });
+    let common_keys: HashSet<Vec<usize>> = sources[1..].iter().fold(
+        sources[0].keys().cloned().collect(),
+        |acc: HashSet<Vec<usize>>, source| {
+            let keys: HashSet<Vec<usize>> = source.keys().cloned().collect();
+            acc.intersection(&keys).cloned().collect()
+        },
+    );
 
     let mut sorted_keys: Vec<Vec<usize>> = common_keys.into_iter().collect();
     sorted_keys.sort();
@@ -240,10 +238,9 @@ fn intersect_interval_maps(sources: &[&IntervalMapND], window_size: i64) -> Inte
     for key in sorted_keys {
         let interval_lists: Vec<Vec<(i64, i64)>> = sources
             .iter()
-            .map(|source| source.get(&key).cloned().unwrap_or_default())
+            .map(|source| dense_start_ranges(&source[&key], window_size))
             .collect();
-        let mut merged = intersect_interval_lists(&interval_lists);
-        retain_min_length(&mut merged, window_size);
+        let merged = intersect_interval_lists(&interval_lists);
         if !merged.is_empty() {
             result.insert(key, merged);
         }
@@ -426,6 +423,7 @@ fn compute_dense_intervals_multiset_naive(
     for left in 0..=ts_last {
         let start_idx = lower_bound(timestamps, left);
         let end_idx = upper_bound(timestamps, left + window_size);
+        apriori_window_1d::metrics::record_window_evaluation();
         if end_idx - start_idx >= threshold {
             dense_lefts.push(left);
         }
@@ -469,13 +467,22 @@ fn compute_interval_map_with_candidates_nd(
         let Some(timestamps) = spatial_t_events.get(spatial_start) else {
             continue;
         };
-        let intervals = compute_dense_intervals_with_candidates_multiset(
-            timestamps,
-            window_size,
-            params.threshold,
-            candidate_ranges,
-            data_length,
-        );
+        let intervals = if params.use_t_stride {
+            compute_dense_intervals_with_candidates_multiset(
+                timestamps,
+                window_size,
+                params.threshold,
+                candidate_ranges,
+                data_length,
+            )
+        } else {
+            compute_dense_intervals_naive_with_candidates(
+                timestamps,
+                window_size,
+                params.threshold,
+                candidate_ranges,
+            )
+        };
         if !intervals.is_empty() {
             interval_map.insert(spatial_start.clone(), intervals);
         }
@@ -498,7 +505,11 @@ pub fn find_dense_itemsets_3d(
         .collect();
     let params_nd = MdNDParams {
         bin_sizes: vec![params.bin_sizes.0, params.bin_sizes.1, params.bin_sizes.2],
-        window_bins: vec![params.window_bins.0, params.window_bins.1, params.window_bins.2],
+        window_bins: vec![
+            params.window_bins.0,
+            params.window_bins.1,
+            params.window_bins.2,
+        ],
         threshold: params.threshold,
         max_length: params.max_length,
         ..Default::default()
@@ -542,7 +553,7 @@ pub fn find_dense_itemsets_nd(
     }
 
     let mut k = 2;
-    while !current_level.is_empty() && params.max_length.map_or(true, |limit| k <= limit) {
+    while !current_level.is_empty() && params.max_length.is_none_or(|limit| k <= limit) {
         let prev_set: HashSet<Vec<i64>> = current_level.iter().cloned().collect();
         let candidates = if params.use_apriori_prune {
             prune_candidates(generate_candidates(&current_level, k), &prev_set)
@@ -556,7 +567,9 @@ pub fn find_dense_itemsets_nd(
                 // Use (k-1)-subset interval maps for tighter pruning
                 let subsets: Vec<Vec<i64>> = (0..pattern.len())
                     .map(|i| {
-                        pattern.iter().enumerate()
+                        pattern
+                            .iter()
+                            .enumerate()
                             .filter(|&(j, _)| j != i)
                             .map(|(_, &v)| v)
                             .collect()
@@ -583,7 +596,11 @@ pub fn find_dense_itemsets_nd(
                 let allowed_spatial_starts: HashSet<Vec<usize>> =
                     candidate_interval_map.keys().cloned().collect();
                 let spatial_t_events = build_spatial_t_events_for_pattern_restricted_nd(
-                    &txns, &pattern, params, &dims, &allowed_spatial_starts,
+                    &txns,
+                    &pattern,
+                    params,
+                    &dims,
+                    &allowed_spatial_starts,
                 );
                 if spatial_t_events.is_empty() {
                     continue;
@@ -596,7 +613,8 @@ pub fn find_dense_itemsets_nd(
                     data_length,
                 )
             } else {
-                let spatial_t_events = build_spatial_t_events_for_pattern_nd(&txns, &pattern, params, &dims);
+                let spatial_t_events =
+                    build_spatial_t_events_for_pattern_nd(&txns, &pattern, params, &dims);
                 if spatial_t_events.is_empty() {
                     continue;
                 }
