@@ -1,0 +1,58 @@
+\definecolor{win1}{RGB}{0,80,160}
+\definecolor{win2}{RGB}{60,130,190}
+\definecolor{win3}{RGB}{120,190,230}
+
+\begin{tikzpicture}[
+  scale=1.20, transform shape,
+  every node/.style={font=\small},
+  event/.style={circle, fill=black!80, inner sep=0pt, minimum size=6pt},
+  timeline/.style={thick, -{Stealth[length=4pt]}}
+]
+% Dense case with duplicate timestamps in the projected multiset.
+\node[font=\bfseries, anchor=west] at (-0.5,2.35)
+  {(a) $c \geq \theta$};
+\node[font=\scriptsize, anchor=west] at (-0.5,1.85)
+  {$c=5\geq\theta=4$, $W_0=3$};
+\node[font=\scriptsize, anchor=west] at (-0.5,1.45)
+  {$l_{\mathrm{dense}}=L[i_{\mathrm{start}}+c-\theta]=L[1]=2$,
+   次の開始点 $l=3$};
+\draw[timeline] (-0.5,0) -- (9.5,0);
+\foreach \x in {0,...,9} {\draw (\x,-0.10)--(\x,0.10);}
+\foreach \x in {0,2,...,8} {\node[below=2pt,font=\tiny] at (\x,0) {\x};}
+\foreach \x in {1,8,9} {\node[event] at (\x,0) {};}
+\node[event] at (2,0) {}; \node[event] at (2,0.20) {};
+\node[event] at (3,0) {}; \node[event] at (3,0.20) {};
+\draw[win1, very thick, fill=win1!10, fill opacity=0.35, rounded corners=1pt]
+  (-0.2,-0.45) rectangle (3.2,0.65);
+\draw[win2, very thick, fill=win2!10, fill opacity=0.35, rounded corners=1pt]
+  (2.8,-0.45) rectangle (6.2,0.65);
+\node[win1,font=\scriptsize] at (1.5,0.95) {$[0,3]$};
+\node[win2,font=\scriptsize] at (4.5,0.95) {$[3,6]$};
+\draw[-{Stealth[length=4pt]},thick] (2.2,0.95)--(3.5,0.95);
+\draw[black!80,very thick] (-0.1,-1.0)--(5.1,-1.0);
+\fill[black!80] (-0.1,-1.0) circle (2pt); \fill[black!80] (5.1,-1.0) circle (2pt);
+\node[font=\scriptsize,below=2pt] at (2.5,-1.0) {密集区間 $[0,5]$};
+
+% Non-dense case: two additional occurrences are required.
+\begin{scope}[shift={(0,-4.2)}]
+\node[font=\bfseries, anchor=west] at (-0.5,2.45)
+  {(b) $c < \theta$};
+\node[font=\scriptsize, anchor=west] at (-0.5,1.65)
+  {$c=2<\theta=4$, $\theta-c=2$};
+\node[font=\scriptsize, anchor=west] at (-0.5,1.15)
+  {$i_{\mathrm{end}}=5$, $l=L[i_{\mathrm{end}}+(\theta-c)-1]-W_0=9-3=6$};
+\draw[timeline] (-0.5,-0.35) -- (9.5,-0.35);
+\foreach \x in {0,...,9} {\draw (\x,-0.45)--(\x,-0.25);}
+\foreach \x in {0,2,...,8} {\node[below=2pt,font=\tiny] at (\x,-0.35) {\x};}
+\foreach \x in {1,8,9} {\node[event] at (\x,-0.35) {};}
+\node[event] at (2,-0.35) {}; \node[event] at (2,-0.15) {};
+\node[event] at (3,-0.35) {}; \node[event] at (3,-0.15) {};
+\draw[win2, very thick, fill=win2!10, fill opacity=0.35, rounded corners=1pt]
+  (2.8,-0.80) rectangle (6.2,0.30);
+\draw[win3, very thick, fill=win3!10, fill opacity=0.35, rounded corners=1pt]
+  (5.8,-0.80) rectangle (9.2,0.30);
+\node[win2,font=\scriptsize] at (4.5,0.65) {$[3,6]$};
+\node[win3!80!black,font=\scriptsize] at (7.5,0.65) {$[6,9]$};
+\draw[-{Stealth[length=4pt]},thick] (5.1,0.65)--(6.5,0.65);
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\definecolor{win2}{RGB}{60,130,190}
+\definecolor{win3}{RGB}{120,190,230}
+\begin{tikzpicture}[scale=1.2,transform shape,every node/.style={font=\small},event/.style={circle,fill=black!80,inner sep=0pt,minimum size=6pt},timeline/.style={thick,-{Stealth[length=4pt]}}]
+\node[font=\scriptsize,anchor=west] at (-0.5,1.65) {$c=2<\theta=4$, $\theta-c=2$};
+\node[font=\scriptsize,anchor=west] at (-0.5,1.15) {$i_{\mathrm{end}}=5$, $l=L[i_{\mathrm{end}}+(\theta-c)-1]-W_0=9-3=6$};
+\draw[timeline] (-0.5,-0.35)--(9.5,-0.35); \foreach \x in {0,...,9}{\draw (\x,-0.45)--(\x,-0.25);}
+\foreach \x in {0,2,...,8}{\node[below=2pt,font=\tiny] at (\x,-0.35){\x};}
+\foreach \x in {1,8,9}{\node[event] at (\x,-0.35){};} \node[event] at (2,-0.35){}; \node[event] at (2,-0.15){}; \node[event] at (3,-0.35){}; \node[event] at (3,-0.15){};
+\draw[win2,very thick,fill=win2!10,fill opacity=0.35,rounded corners=1pt] (2.8,-0.8) rectangle (6.2,0.3); \draw[win3,very thick,fill=win3!10,fill opacity=0.35,rounded corners=1pt] (5.8,-0.8) rectangle (9.2,0.3);
+\node[win2,font=\scriptsize] at (4.5,0.65){$[3,6]$}; \node[win3!80!black,font=\scriptsize] at (7.5,0.65){$[6,9]$}; \draw[-{Stealth[length=4pt]},thick] (5.1,0.65)--(6.5,0.65);
+\end{tikzpicture}

@@ -1,0 +1,156 @@
+\documentclass[a4j,12pt]{jreport}
+\usepackage{setspace}
+\usepackage{color}
+\usepackage[dvipdfmx]{graphicx}
+
+\usepackage{float}
+% master.sty defines \year as a metadata command, shadowing TeX's year register.
+% Save the primitive so it can be restored after setting the thesis year below.
+\let\TeXyear\year
+\usepackage{master}
+\let\thesisyear\year
+\let\year\TeXyear
+
+% 追加パッケージ
+\usepackage{enumerate}
+\usepackage{ascmac}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage{here}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{dcolumn}
+\usepackage{abstract}
+\usepackage{multirow}
+\usepackage{tablefootnote}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{here}
+
+
+% 数式パッケージ
+\usepackage{amsthm}
+\newtheorem{dfn}{定義}
+\newtheorem{thm}{定理}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{varwidth}
+\usepackage{mathtools}
+\mathtoolsset{showonlyrefs=false}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+% 目次・表目次・図目次の見出しとページ番号を両方リンクにする。
+\usepackage[dvipdfmx,bookmarksnumbered=true,linktoc=all,hidelinks,pageanchor=false]{hyperref}
+\usepackage{pxjahyper}
+
+% 追加コマンド
+\renewcommand\eqref[1]{(\ref{#1})式}
+\newcommand\figref{図\ref}
+\newcommand\tabref{表\ref}
+% \newcommand\secref[1]{\ref{#1}章}
+\newcommand\secref[1]{\red{\ref{#1}}}
+% \newcommand\secref[1]{p.\pageref{#1}}
+\newcommand{\argmax}{\mathop{\rm arg~max}\limits}
+
+\thesisyear{2026年度}
+\title{ストリーミング型多次元トランザクションデータに対する密集アイテムセット領域の厳密抽出手法の提案}
+\author{高安 奏多}
+\studentid{82518584}
+\professor{指導教員 教授 栗原聡}
+\date{2027年 3月}
+\affiliation{慶應義塾大学大学院理工学研究科\\ 開放環境科学専攻}
+
+\makeatother
+% \pagestyle{myheadings}
+
+% ヘッダー
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{第\ \thechapter\ 章 #1}{}} 
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\setlength{\headsep}{1.5cm}
+\setlength{\headheight}{16.5pt}
+\setlength{\textheight}{22.5cm}
+\input{table/thesis_results_E_summary}
+
+\begin{document}
+    %表紙
+    \maketitle
+    \newpage
+    
+    % 日本語アブスト
+    \setstretch{1.7}
+    \renewcommand{\abstractname}{\vspace{-3.5cm}\Huge{論文要旨}}
+    \begin{abstract}
+本研究では、Apriori-Windowを基盤として、多次元トランザクションデータに対する密集アイテムセット領域の厳密抽出を扱う。データ全体が利用可能なバッチ処理を基本設定とし、時間順にデータが逐次到着するストリーミング処理を特殊ケースとして扱う。従来の頻出パターンマイニングはデータ全体での出現頻度を評価するため、特定の時間や場所に局所的に集中するパターンを捉えにくい。また、局所的なパターンや領域を扱う既存手法は、密集性の定義や出力形式が異なる。
+
+まず、スライディングウィンドウ内の出現数に基づき、1次元時系列から密集アイテムセットとその区間を厳密に列挙するApriori-Windowを出発点とする。固定した空間開始点ごとの時間多重集合への還元と、部分集合の密集区間を利用する枝刈りにより、多次元グリッド上の密集領域を抽出する。さらに、同じ密集定義を保った多次元ストリーミング処理を構成する。受信完了時刻までに確定する窓を評価し、スキャンをまたぐ未確定区間を保持することで、確定した区間を一度だけ出力する。
+
+新規実験では、提案手法の出力が一次元・多次元の合成データ15条件で独立正解と一致した。一次元の比較手法もパターンF1は1に達したが、最良の区間Jaccardはシード平均で約0.98となり、パターンと領域の再現を分けて評価する必要があった。一次元のアブレーションでは、二つの高速化機構の併用によりNaiveに対して約128.2倍の高速化を観測した。実験Dの多次元ストリーミングは12設定・36反復すべてでバッチの全区間と一致し、更新間隔による計算時間と論理的な確定遅延の関係を確認した。\ThesisRealSummaryJA STCP-Minerとの比較は未評価である。これらの結果は、ウィンドウ定義に沿った厳密抽出と、その計算性能および評価範囲の限界を示す。
+    \end{abstract}
+    \newpage
+    % 英語アブスト
+    \renewcommand{\abstractname}{\vspace{-3.5cm}\Huge{Thesis Abstract}}
+    \begin{abstract}
+        \setstretch{1.7}
+        \begin{center}
+            \LARGE{Exact Extraction of Dense Itemset Regions from Streaming Multi-Dimensional Transaction Data}
+            \vspace{10mm}
+        \end{center}
+    
+
+        This thesis studies exact extraction of dense itemset regions using Apriori-Window. Batch processing is the default; streaming with temporally ordered transactions is a special case. Conventional frequent pattern mining can miss localized patterns, while existing local methods use different density definitions or outputs.
+
+        The multidimensional method reduces fixed spatial windows to temporal multisets and prunes candidates using subset intervals. Streaming preserves the same density definition: watermarks identify complete windows, and open components persist across scans until their intervals can be emitted exactly once.
+
+        Fresh experiments matched an independent exact reference on all 15 synthetic cases. One-dimensional baselines attained pattern F1 of 1 but best interval Jaccard scores averaging approximately 0.98, distinguishing pattern from region recovery. Combined acceleration yielded an observed speedup of approximately 128.2 over Naive in the one-dimensional ablation. In Experiment D, streaming matched all batch intervals across 12 settings and 36 repetitions; scan intervals affected computation time and logical finalization delay. \ThesisRealSummaryEN{} STCP-Miner remained unevaluated. These results support exact extraction while identifying performance limits and incomplete evaluation coverage.
+
+    \end{abstract}
+    \newpage
+
+    %目次
+    \setcounter{tocdepth}{3}
+    \tableofcontents \thispagestyle{empty} \clearpage \addtocounter{page}{-1} \newpage
+
+    %表目次
+    \listoftables \thispagestyle{empty} \clearpage \addtocounter{page}{-1} \newpage
+
+    %図目次
+    \listoffigures \thispagestyle{empty} \clearpage \addtocounter{page}{-1} \newpage
+    \newpage
+
+    % 本文：各章の詳細は sec/ 以下に記述する。
+    \input{sec/1_introduction}
+    \newpage
+    % 関連研究
+    \input{sec/2_related_work}
+    \newpage
+    % 提案手法
+    \input{sec/3_proposed_method}
+    \newpage
+    % 実験
+    \input{sec/4_experiment}
+    \newpage
+    % 結果と考察
+    \input{sec/5_result}
+    \newpage
+    % 結論
+    \input{sec/6_conclusion}
+    \newpage
+    % 謝辞
+    \input{sec/7_acknowledgments}
+    \newpage
+    \bibliographystyle{junsrt}
+    % \bibliographystyle{jplain}
+    \bibliography{master.bib}
+    \newpage
+    \input{sec/8_achievements}
+    \newpage
+    \appendix
+    \input{sec/9_appendix}
+    \newpage
+\end{document}

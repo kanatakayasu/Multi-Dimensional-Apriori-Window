@@ -1,0 +1,15 @@
+\definecolor{win1}{RGB}{0,80,160}
+\definecolor{win2}{RGB}{60,130,190}
+\begin{tikzpicture}[scale=1.2,transform shape,every node/.style={font=\small},event/.style={circle,fill=black!80,inner sep=0pt,minimum size=6pt},timeline/.style={thick,-{Stealth[length=5pt]}}]
+\node[font=\scriptsize,anchor=west] at (-1.5,2.0) {$c=3\geq\theta=2$, $l_{\mathrm{dense}}=L[i_{\mathrm{start}}+c-\theta]=2$, $l\leftarrow3$};
+\draw[timeline] (-0.5,0)--(9.5,0);
+\foreach \x in {0,...,8}{\draw (\x,-0.12)--(\x,0.12);}
+\foreach \x in {0,2,...,8}{\node[below=2pt,font=\tiny] at (\x,0){\x};}
+\foreach \x in {1,2,3,8}{\node[event] at (\x,0){};}
+\draw[win1,very thick,fill=win1!10,fill opacity=0.4,rounded corners=1pt] (-0.2,-0.5) rectangle (3.2,0.8);
+\draw[win2,very thick,fill=win2!10,fill opacity=0.4,rounded corners=1pt] (2.8,-0.5) rectangle (6.2,0.8);
+\node[win1,font=\scriptsize] at (1.5,1.2){$[0,3]$}; \node[win2,font=\scriptsize] at (4.5,1.2){$[3,6]$};
+\draw[-{Stealth[length=4pt]},thick,black!60] (2.3,1.2)--(3.5,1.2);
+\draw[black!80,very thick] (-0.1,-1.2)--(5.1,-1.2); \fill[black!80] (-0.1,-1.2) circle (2.5pt); \fill[black!80] (5.1,-1.2) circle (2.5pt);
+\node[font=\scriptsize,below=2pt] at (2.5,-1.2){出力: $[0,5]$};
+\end{tikzpicture}

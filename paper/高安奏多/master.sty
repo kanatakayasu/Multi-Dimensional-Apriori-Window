@@ -1,0 +1,70 @@
+\setcounter{secnumdepth}{3}
+
+\evensidemargin 5mm
+\oddsidemargin 5mm
+\topmargin 0in
+\textwidth 16cm
+\textheight 25.2cm
+\headheight 0.0in
+\headsep 0.0in
+\topskip 0.0in
+
+\def\title#1{\gdef\@title{#1}}
+\def\entitle#1{\gdef\@entitle{#1}}
+\def\year#1{\gdef\@year{#1}}
+\def\studentid#1{\gdef\@studentid{#1}}
+\def\professor#1{\gdef\@professor{#1}}
+\def\date#1{\gdef\@date{#1}}
+\def\affiliation#1{\gdef\@affiliation{#1} }
+\def\myfigure#1{\gdef\@myfigure{#1} }
+\def\mytable#1{\gdef\@mytable{#1} }
+\def\myeqnarray#1{\gdef\@myeqnarray{#1} }
+\def\WIP#1{\gdef\@WIP{#1} }
+
+% 表紙の構成
+\renewcommand{\maketitle}{
+	\renewcommand{\arraystretch}{1.2}
+	\begin{titlepage}
+			\let\footnotesize\normalsize
+			\let\footnoterule\relax
+			\let\footnote\thanks
+			\renewcommand{\baselinestretch}{0}
+			\begin{center}%
+				{\Large 修士論文\hspace{\fill}\@year\par}
+				\vskip2cm
+				{\Huge\@title\setstretch{1.25}\par}
+				\vskip2.5cm%
+				{\huge\@author\par}
+				\vspace{5pt}
+				{\LARGE (学籍番号：\@studentid）}
+				\vskip2.5cm%
+				{\LARGE \@professor \par}
+				\vskip2cm%
+				{\LARGE \@date \par}
+				\vskip2cm%
+				{\LARGE\@affiliation\setstretch{1.25}\par}
+			\end{center}\par
+	\end{titlepage}%
+}
+
+% 日本語アブスト
+\renewcommand{\abstractname}{\Huge{論文要旨}}
+
+% 英語アブスト
+
+
+% 参考文献のヘッダー
+\renewcommand{\bibname}{参考文献}
+
+% 章のヘッダー
+\renewcommand{\chaptermark}[1]{\markboth{第\ \thechapter\ 章 #1}{}} 
+
+% 節のヘッダー
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+
+% 赤文字
+% \red{赤文字にしたい文章}
+\newcommand{\red}[1]{
+    {\color{red}#1}
+}
