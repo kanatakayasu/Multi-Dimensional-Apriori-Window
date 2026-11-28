@@ -9,6 +9,9 @@ apriori_window_1d/target/
 __pycache__/
 *.pyc
 
+# Fresh experiment inputs, full outputs, source snapshots and per-trial logs
+runs/
+
 # LaTeX build artifacts
 paper/target/
 paper/**/out/

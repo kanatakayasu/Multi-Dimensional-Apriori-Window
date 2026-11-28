@@ -19,9 +19,9 @@ Compatible with Claude Code, Cursor, Copilot, and other AI coding assistants.
 
 ### Coder
 - Implements features following Python → Rust workflow
-- Python prototype in `apriori_window_suite/python/`
-- Rust port in `apriori_window_suite/src/`
-- Must not break test baselines (see CLAUDE.md §7)
+- Python prototypes and independent references in `apriori_window_md/python/`
+- Rust implementations in `apriori_window_1d/src/` and `apriori_window_md/src/`
+- Must not break the Python and Rust tests (see CLAUDE.md §2)
 - Uses `/impl-feature` skill for structured implementation
 
 ### Experimenter
@@ -70,9 +70,11 @@ Cross-check paper algorithm descriptions against `apriori_window_1d/src/`:
 
 **4. Experiment number consistency**
 Verify claimed numbers against actual benchmark output:
-- EX-3 ablation: Full=21.4 ms; Stride Skipping 12.1× vs Naive, Apriori Pruning 7.4×, combined 15.2×
-- EX-4 dataset stats: hh113 T=48,901 θ=14 → 26 patterns; mv001 T=139,033 θ=18 → 34 patterns
-- EX-1/EX-2: any TODO cells must be filled from actual run output before submission
+- Current run: `arob-20261128-streaming-v1`; source: `experiments/reports/arob-20261128-streaming-v1/report.json` (26 conditions × 5 independent processes).
+- EX-3 ablation: Full=23.93 ± 0.59 ms; Stride-only 35.0× vs Naive, Pruning-only 12.8×, Full 133.0× (ratios of mean runtimes).
+- EX-4 dataset stats: hh113 T=48,901 θ=14 → 26 patterns; mv001 T=139,033 θ=18 → 34 patterns (sizes 2–4). Including singletons: 33 patterns/1,069 intervals and 41 patterns/1,283 intervals.
+- EX-1/EX-4: streaming outputs equal batch, compared as complete pattern/interval lists. EX-2 checks repeated Full outputs.
+- Do not reuse historical performance values without the corresponding run metadata.
 
 **5. Abstract format rules**
 - Word count: 400–600 English words
@@ -92,6 +94,6 @@ See `.agents/skills/` for available skills:
 ## Conventions
 
 - Work on `dev_takayasu` branch; PRs target `main`
-- Python tests: `pytest apriori_window_suite/python/tests/`
-- Rust tests: `cd apriori_window_suite && cargo test`
+- Python tests: `python3 -m pytest apriori_window_md/python/tests/ experiments/thesis/tests/`
+- Rust tests: `cargo test --manifest-path apriori_window_1d/Cargo.toml` and `cargo test --manifest-path apriori_window_md/Cargo.toml`
 - 1 commit per intent (prototype / port / test / doc separate)
