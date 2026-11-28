@@ -389,3 +389,45 @@ pub fn find_dense_pairs_in_range(
     Ok(results)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn candidates_intersect_the_full_left_prepass_and_all_directed_parents() {
+        let baskets = vec![
+            vec![1, 2],
+            vec![1],
+            vec![2],
+            vec![3],
+            vec![],
+            vec![],
+            vec![1, 2],
+            vec![1, 2],
+            vec![3],
+        ];
+        let ordinary = dense_itemsets(&baskets, 4, 2, 2);
+        assert_eq!(ordinary.get(&vec![1, 2]), Some(&vec![(3, 6)]));
+        let parents = Level::from([
+            ((vec![1], vec![3]), vec![(0, 0), (4, 6)]),
+            ((vec![2], vec![3]), vec![(0, 0), (4, 6)]),
+        ]);
+        assert_eq!(
+            candidate_ranges(&(vec![1, 2], vec![3]), &ordinary, &parents, 8),
+            [(4, 6)]
+        );
+    }
+
+    #[test]
+    fn missing_full_left_or_missing_directed_parent_rejects_candidate_before_matching() {
+        let pattern = (vec![1, 2], vec![3]);
+        let parents = Level::from([
+            ((vec![1], vec![3]), vec![(0, 5)]),
+            ((vec![2], vec![3]), vec![(0, 5)]),
+        ]);
+        let mut ordinary = DenseStarts::from([(vec![1], vec![(0, 5)]), (vec![2], vec![(0, 5)])]);
+        assert!(candidate_ranges(&pattern, &ordinary, &parents, 8).is_empty());
+        ordinary.insert(vec![1, 2], vec![(1, 3)]);
+        assert!(candidate_ranges(&pattern, &ordinary, &Level::new(), 8).is_empty());
+    }
+}
