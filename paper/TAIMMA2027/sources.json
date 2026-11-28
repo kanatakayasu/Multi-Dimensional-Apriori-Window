@@ -1,0 +1,28 @@
+{
+  "downloaded_on": "2026-11-27",
+  "conference_url": "https://www.taimma-conf.org/",
+  "author_guidelines_url": "https://link.springer.com/series/558/information-for-authors-and-editors",
+  "downloads": [
+    {
+      "path": "template/latex-proceedings-template.zip",
+      "url": "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27851904/data/LaTeX2e%20Proceedings%20Template%20ZIP",
+      "sha256": "257cf011a34a85f569910c5f0cd14d3e308378a83413612919999177e17a3499"
+    },
+    {
+      "path": "doc/instructions-for-authors.pdf",
+      "url": "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27852130/data/Instructions%20for%20Authors%20PDF",
+      "sha256": "5f5768eb18d58e3863045d27ab6ca998c92007854fcca0a4e3ee7d36cac74bcc"
+    }
+  ],
+  "extracted_files": [
+    "DescriptionTexts.txt",
+    "splncs04.bst",
+    "samplepaper.tex",
+    "samplepaper.pdf",
+    "readme.txt",
+    "llncsdoc.pdf",
+    "llncs.cls",
+    "history.txt",
+    "fig1.eps"
+  ]
+}

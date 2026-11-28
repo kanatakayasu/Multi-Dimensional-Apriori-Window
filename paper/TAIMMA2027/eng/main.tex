@@ -1,0 +1,51 @@
+% TAIMMA 2027: manuscript draft, 2026-11-28.
+% Based on the official Springer LNCS samplepaper.tex (version 2.25).
+% Build from this directory: latexmk main.tex
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{rm}
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\begin{document}
+
+\title{Lagged Apriori-Window: Exact Mining of Dense Intervals for Directed Itemset Pairs}
+\titlerunning{Lagged Apriori-Window}
+
+% Author order and university affiliations confirmed unchanged on 2026-11-28.
+% Email addresses follow paper/DSAA/eng/main.tex.
+\author{Kanata Takayasu\inst{1}\fnmsep\thanks{Corresponding author.} \and
+Taihei Takahashi\inst{1} \and
+Satoshi Suga\inst{2} \and
+Satoshi Kurihara\inst{1}}
+\authorrunning{K. Takayasu et al.}
+
+% Retain the confirmed university/city affiliations from the existing papers.
+% Department names, full postal addresses, and ORCIDs are not inferred.
+\institute{Keio University, Yokohama, Japan\\
+\email{\{kanata1222,taihei-t,satoshi\}@keio.jp} \and
+Kansai University, Osaka, Japan\\
+\email{stssg526@gmail.com}}
+
+\maketitle
+
+\input{sec/00_abstract}
+
+\input{sec/01_intro}
+\input{sec/02_related_work}
+\input{sec/03_problem_definition}
+\input{sec/04_proposed_method}
+\input{sec/05_experiments}
+\input{sec/06_conclusion}
+
+\input{sec/07_credits}
+\input{sec/08_appendix}
+\input{sec/09_references}
+
+\end{document}

@@ -1,0 +1,327 @@
+\section{Proposed Method}
+\label{sec:method}
+
+Lagged Apriori-Window has two stages. Ordinary Apriori-Window first finds
+itemsets and their dense-start sets. The directed search then reuses these
+sets to restrict candidate evaluation. We describe the ordinary algorithm
+before deriving the additional pruning and interval computation.
+All interval sets below are stored as sorted, disjoint maximal components
+in window-start coordinates.
+
+\subsection{Ordinary Apriori-Window}
+\label{sec:ordinary-method}
+
+Apriori-Window~\cite{aprioriwindow} combines level-wise itemset generation,
+Apriori Interval Pruning, and Scan Stride Skipping.
+Algorithm~\ref{alg:ordinary} states the procedure for a finite sequence.
+First, build each singleton list $L_{\{i\}}$ from the input.
+For a larger itemset, intersect the sorted lists:
+$L_X=\bigcap_{i\in X}L_{\{i\}}$.
+This intersection enforces simultaneous occurrence and retains each time once.
+
+\paragraph{Apriori Interval Pruning.}
+If $Z\subseteq X$, then $L_X\subseteq L_Z$ and $f_X(s)\leq f_Z(s)$
+for every window. Consequently, $\mathcal{D}_X\subseteq\mathcal{D}_Z$.
+For a candidate $X$ of size $k>1$, it suffices to scan
+\begin{equation}
+  R_X=\bigcap_{\substack{Z\subset X\\|Z|=k-1}}\mathcal{D}_Z.
+  \label{eq:ordinary-pruning}
+\end{equation}
+The level-wise join forms size-$k$ candidates from retained size-$(k-1)$
+itemsets. A candidate is discarded if an immediate subset is absent or
+$R_X$ is empty. For singletons, the scan range is $[0,T-1]$.
+Each remaining candidate is evaluated on its own occurrence list;
+subset density alone does not establish its density.
+
+\begin{algorithm}[t]
+  \caption{Ordinary Apriori-Window (dense-start representation)}
+  \label{alg:ordinary}
+  \begin{algorithmic}[1]
+    \Require Sequence $\mathcal{D}$, span $W$, threshold $\theta$
+    \Ensure Map $F:X\mapsto\mathcal{D}_X$ for all nonempty dense itemsets
+    \State Build singleton occurrence lists; $F\gets\emptyset$
+    \State $C\gets\{\{i\}:i\in\mathcal{I}\}$; $k\gets1$
+    \While{$C\neq\emptyset$}
+      \State $L\gets\emptyset$
+      \For{each $X\in C$}
+        \State $R_X\gets[0,T-1]$ if $k=1$, otherwise Eq.~\eqref{eq:ordinary-pruning}
+        \If{$R_X\neq\emptyset$}
+          \State $L_X\gets\bigcap_{i\in X}L_{\{i\}}$
+          \State $\mathcal{D}_X\gets\Call{StrideScan}{L_X,W,\theta,R_X}$
+          \If{$\mathcal{D}_X\neq\emptyset$}
+            \State $F[X]\gets\mathcal{D}_X$; $L\gets L\cup\{X\}$
+          \EndIf
+        \EndIf
+      \EndFor
+      \State $k\gets k+1$; $C\gets\Call{AprioriJoin}{L}$
+      \State Remove from $C$ any itemset with an immediate subset outside $L$
+    \EndWhile
+    \State \Return $F$
+  \end{algorithmic}
+\end{algorithm}
+
+\paragraph{Scan Stride Skipping.}
+Let $L_X=(\ell_0,\ldots,\ell_{m-1})$.
+At a tested start $s$, binary searches locate the first list index $i$ with
+$\ell_i\geq s$ and the first index $j$ with $\ell_j>s+W$,
+using $m$ when no such entry exists.
+The current count is $c=j-i$.
+Within a candidate component $[a,b]$, the scan uses two safe strides.
+If $c\geq\theta$, let $v=\ell_{i+c-\theta}$.
+For every start between $s$ and $v$, at least $\theta$ of the currently
+contained occurrences remain in the window. The scan records
+$[s,\min(v,b)]$ as dense and resumes at $v+1$ if it remains in the component.
+If $c<\theta$, at least $\theta-c$ future occurrences must enter before
+density becomes possible. Let $q=j+\theta-c-1$. When $q<m$, the next
+tested start is
+\begin{equation}
+  s' = \max\{s+1,\ell_q-W\}.
+  \label{eq:ordinary-sparse-stride}
+\end{equation}
+Every skipped start remains below threshold, even if none of the currently
+contained occurrences leaves. If $q\geq m$, no later start can be dense.
+A jump beyond $b$ ends the current component; the next component is scanned
+from its own left boundary. Adjacent dense blocks are merged in start
+coordinates. These rules skip only windows whose classification is already
+determined and therefore recover all dense-start components.
+For $W=0$, support is at most one: when $\theta=1$, grouping consecutive
+times in $L_X$ gives the result directly; otherwise the result is empty.
+
+\subsection{Pruning the Directed Search}
+\label{sec:directed-pruning}
+
+We run Algorithm~\ref{alg:ordinary} once with the same $W$ and $\theta$
+as the directed task. Its map $F$ provides both the admissible antecedents
+and the intervals in which they need evaluation.
+
+\begin{lemma}[Antecedent bound]
+\label{lem:antecedent}
+For every $P=(X,Y)$ and start $s$,
+$f_P(s)\leq f_X(s)$ and $\mathcal{D}_P\subseteq\mathcal{D}_X$.
+\end{lemma}
+\begin{proof}
+Every time counted by $f_P(s)$ belongs to $L_X\cap[s,s+W]$ and is counted
+once. Dropping the requirement for a consequent gives precisely the set
+counted by $f_X(s)$. Thresholding preserves the inclusion.\qed
+\end{proof}
+
+Thus, an antecedent with $\mathcal{D}_X=\emptyset$ is discarded, and every
+remaining pair is evaluated only within $\mathcal{D}_X$.
+This uses the full simultaneous antecedent: for $\{A,B\}\rightarrow\{C\}$,
+we use $\mathcal{D}_{\{A,B\}}$.
+No lag shift is needed because both supports use the same window start.
+Consequents are drawn from the original occurrence lists without requiring
+ordinary local density. As the $A,A,A,B$ example in
+Section~\ref{sec:intro} shows, one consequent can qualify several antecedents.
+
+\begin{samepage}
+\begin{lemma}[Directed anti-monotonicity]
+\label{lem:directed-monotonicity}
+Let $Q=(X',Y')$ with $\emptyset\neq X'\subseteq X$ and
+$\emptyset\neq Y'\subseteq Y$. Under the same $G$, $W$, and $\theta$,
+$f_P(s)\leq f_Q(s)$ and $\mathcal{D}_P\subseteq\mathcal{D}_Q$.
+\end{lemma}
+\begin{proof}
+If $t$ is counted for $P$, its qualifying consequent $u$ also witnesses $Q$:
+$X'\subseteq D_t$, $Y'\subseteq D_u$, and all time constraints are unchanged.
+Hence every counted start for $P$ is also counted for $Q$.\qed
+\end{proof}
+\end{samepage}
+
+Let $\operatorname{par}(P)$ contain the immediate parents obtained by
+removing one item from either side while keeping both sides nonempty.
+Assuming $g_{\min}<T$, every feasible window start lies in
+$S_G=[0,T-g_{\min}-1]$.
+The candidate range is
+\begin{equation}
+  R_P=S_G\cap\mathcal{D}_X\cap
+      \bigcap_{Q\in\operatorname{par}(P)}\mathcal{D}_Q.
+  \label{eq:directed-pruning}
+\end{equation}
+The parent intersection imposes no restriction for size-two pairs.
+A missing parent or empty intersection rejects the candidate.
+For example, for $P=\{A,B\}\rightarrow\{C\}$ the parent terms are
+$\mathcal{D}_{\{A\}\rightarrow\{C\}}$ and
+$\mathcal{D}_{\{B\}\rightarrow\{C\}}$ (Fig.~\ref{fig:pruning-sweep}).
+Deleting an item preserves the side of every remaining item.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/pruning_sweep.pdf}
+  \caption{Pruning and exact evaluation for
+  $P=\{A,B\}\rightarrow\{C\}$, $W=4$, $\theta=2$, and $G=[1,3]$.
+  The sequence is
+  $(\{A,B\},\{A\},\{B\},\{C\},\emptyset,\emptyset,
+  \{A,B\},\{A,B\},\{C\})$.
+  Intersecting the full antecedent and directed-parent dense-start sets
+  leaves $R_P=[4,6]$. Contributions from antecedents at 6 and 7 overlap
+  throughout this range; the contribution at 0 is excluded.
+  The final dense interval is $[4,10]$.}
+  \label{fig:pruning-sweep}
+\end{figure}
+
+\subsection{Exact Evaluation by Earliest Consequents}
+\label{sec:endpoint-sweep}
+
+The remaining ranges are upper bounds and require exact evaluation.
+For each candidate, obtain $L_X$ and $L_Y$ by intersecting the original
+singleton lists, caching the resulting simultaneous-itemset lists.
+For $t\in L_X$, define the earliest valid consequent
+\begin{equation}
+  e_P(t)=\min\bigl(L_Y\cap[t+g_{\min},t+g_{\max}]\bigr),
+  \label{eq:earliest}
+\end{equation}
+with $e_P(t)=\infty$ if the intersection is empty.
+It is essential to use the candidate's own $L_Y$.
+For example, occurrences of $A$ at 0, $B$ at 1, and $C$ at 2 give both
+$A\rightarrow B$ and $A\rightarrow C$ for $G=[1,2]$, yet no simultaneous
+$\{B,C\}$ occurs. Conversely, adding $\{B,C\}$ at 3 and allowing
+$G=[1,3]$ creates a valid consequent that neither parent's earliest
+consequent records.
+
+\begin{samepage}
+\begin{lemma}[Contribution interval]
+\label{lem:contribution}
+An antecedent time $t$ contributes to exactly the window starts in
+\begin{equation}
+  J_P(t)=
+  \begin{cases}
+    [\max(0,e_P(t)-W),t], & e_P(t)<\infty\ \text{and }e_P(t)-t\leq W,\\
+    \emptyset, & \text{otherwise}.
+  \end{cases}
+  \label{eq:contribution}
+\end{equation}
+\end{lemma}
+\begin{proof}
+If any valid consequent lies in a window containing $t$, the earliest one
+also does: $s\leq t\leq e_P(t)\leq u\leq s+W$, since $g_{\min}\geq0$.
+Conversely, a window containing both $t$ and $e_P(t)$ satisfies the occurrence
+conditions. These two endpoints lie in the window exactly when
+$e_P(t)-W\leq s\leq t$. Intersecting with $s\geq0$ gives the stated
+interval, which is empty when the endpoints are more than $W$ apart.\qed
+\end{proof}
+\end{samepage}
+
+For example, in Fig.~\ref{fig:pair-support}, both antecedents have earliest
+consequent 4, giving $J_P(2)=[1,2]$ and $J_P(3)=[1,3]$.
+The later consequent at 6 adds no contribution to the same antecedent.
+In general,
+\begin{equation}
+  f_P(s)=\sum_{t\in L_X}\mathbf{1}\{s\in J_P(t)\}.
+  \label{eq:sweep-support}
+\end{equation}
+We compute all earliest consequents by advancing two pointers through
+$L_X$ and $L_Y$. Intersect each nonempty $J_P(t)$ with $R_P$.
+For every resulting integer interval $[a,b]$, record a $+1$ change at $a$
+and a $-1$ change at $b+1$. Sort the event coordinates and combine changes
+at equal coordinates. After applying the changes at a coordinate, the running
+count holds until just before the next coordinate.
+Retain segments whose count reaches $\theta$ and merge adjacent retained
+segments. Equation~\eqref{eq:sweep-support} ensures that they are exactly
+the maximal dense-start components. This stage scans endpoints rather than
+each lag value or each individual window start.
+
+\subsection{Complete Enumeration and Correctness}
+\label{sec:enumeration}
+
+Algorithm~\ref{alg:directed} starts with all singleton pairs whose antecedent
+is retained by ordinary Apriori-Window. A consequent singleton only needs an
+occurrence at or after $g_{\min}$.
+At each level, extend either side by an item larger than its current maximum
+under a fixed item order, retaining only extensions whose full antecedent
+belongs to $F$. Remove duplicate candidates and evaluate them using
+Eq.~\eqref{eq:directed-pruning} and the endpoint sweep.
+Shared items across sides remain allowed.
+
+\begin{algorithm}[t]
+  \caption{Lagged Apriori-Window}
+  \label{alg:directed}
+  \begin{algorithmic}[1]
+    \Require $\mathcal{D}$, $W$, $\theta$, $G=[g_{\min},g_{\max}]$
+    \Ensure Map $H:P\mapsto\mathcal{D}_P$ and corresponding coverage intervals
+    \If{$T=0$ or $g_{\min}\geq T$ or $g_{\min}>W$}
+      \State \Return $\emptyset$
+    \EndIf
+    \State $F\gets\Call{OrdinaryAprioriWindow}{\mathcal{D},W,\theta}$
+    \State Build singleton occurrence lists for directed matching
+    \State $I_L\gets\{i:\{i\}\in\operatorname{dom}(F)\}$
+    \State $I_R\gets\{i:L_{\{i\}}\cap[g_{\min},T-1]\neq\emptyset\}$
+    \State $C\gets\{(\{i\},\{j\}):i\in I_L,\ j\in I_R\}$; $H\gets\emptyset$
+    \While{$C\neq\emptyset$}
+      \State $L\gets\emptyset$
+      \For{each $P=(X,Y)\in C$}
+        \State Form $R_P$ by Eq.~\eqref{eq:directed-pruning}, using $F$ and $H$
+        \If{$R_P\neq\emptyset$}
+          \State Obtain $L_X,L_Y$ and match earliest consequents
+          \State $\mathcal{D}_P\gets\Call{EndpointSweep}{\{J_P(t)\cap R_P:t\in L_X\},\theta}$
+          \If{$\mathcal{D}_P\neq\emptyset$}
+            \State $H[P]\gets\mathcal{D}_P$; $L\gets L\cup\{P\}$
+          \EndIf
+        \EndIf
+      \EndFor
+      \State $C\gets$ distinct ordered one-item extensions of $L$ with $X\in\operatorname{dom}(F)$
+    \EndWhile
+    \State \Return $H$ with coverage $[a,b+W]$ for each stored component $[a,b]$
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}[Soundness and completeness]
+\label{thm:exact}
+Algorithm~\ref{alg:directed} enumerates every pattern and dense-start
+component specified in Section~\ref{sec:dense-task}, and no others.
+\end{theorem}
+\begin{proof}
+The ordinary scan skips only starts with a determined density status, and
+ordinary anti-monotonicity preserves every dense itemset, so $F$ is exact.
+By Lemmas~\ref{lem:antecedent} and~\ref{lem:directed-monotonicity},
+no dense start of any directed candidate is removed from $R_P$.
+Lemma~\ref{lem:contribution} and Eq.~\eqref{eq:sweep-support} show that
+the sweep evaluates support exactly on this range. Thus every retained
+pattern and reported component is valid.
+
+For completeness of candidate generation, every dense size-two pair has
+an antecedent in $I_L$ and a consequent in $I_R$, so it is generated.
+For any larger dense pair, choose a side with at least two items and remove
+its largest item. The resulting parent is dense by
+Lemma~\ref{lem:directed-monotonicity}. Inductively, this parent is retained,
+and its ordered extensions include the original pair. Its full antecedent
+is present in $F$ by Lemma~\ref{lem:antecedent}, so it is evaluated.
+There are at most $2|\mathcal{I}|$ item memberships in a pair, which ensures
+termination. The sweep merges exactly adjacent dense starts and therefore
+returns maximal components.\qed
+\end{proof}
+
+\subsection{Computational Cost}
+\label{sec:complexity}
+
+For one candidate, let $m=|L_X|$, $n=|L_Y|$, $r$ be the number of components
+in $R_P$, and $h$ the number of nonempty pieces obtained by intersecting
+all contribution intervals with $R_P$.
+Given the occurrence lists and candidate ranges, earliest-consequent matching
+costs $O(m+n)$. Binary search for the first overlapping candidate component
+followed by sequential traversal costs $O(m\log(r+1)+h)$.
+Ordering and sweeping the at most $2h$ endpoints costs $O(h\log(h+1))$.
+The resulting evaluation bound is
+\begin{equation}
+  O\bigl(m+n+m\log(r+1)+h\log(h+1)\bigr)
+  \label{eq:complexity}
+\end{equation}
+time and $O(h)$ auxiliary space beyond the input lists, candidate ranges,
+and output. The Rust implementation accumulates endpoint changes in an
+ordered map, which satisfies this bound.
+
+For comparison, independently merging $L_X$ and $L_Y$ within each of the
+$T$ potentially nonempty windows gives a direct baseline taking $O(T(m+n))$
+time per candidate, with constant auxiliary space beyond those lists and
+the output. The proposed evaluation replaces repeated window scans with
+interval operations; the benefit depends on the resulting $r$ and $h$.
+
+End-to-end cost also includes the ordinary Apriori-Window pass, construction
+and caching of simultaneous-itemset lists, candidate generation, and
+intersection of parent interval lists. The ordinary pass performs binary
+searches at the starts selected by its strides, together with level-wise
+joins and interval pruning. Its results and the directed results both require
+storage. With $N=|\mathcal{I}|$, the unconstrained pair space contains
+$(2^N-1)^2$ patterns, so worst-case enumeration and output remain exponential.
+The pruning bounds guarantee completeness and restrict evaluation ranges;
+they do not imply a universal runtime improvement after preprocessing.
