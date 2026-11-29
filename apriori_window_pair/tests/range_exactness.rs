@@ -372,3 +372,101 @@ fn zero_and_positive_lags_share_the_same_distinct_start_count() {
     assert_eq!(got, brute_force(&baskets, &params));
     assert_eq!(pair(&got, &[1], &[2]).dense_start_ranges, [(0, 0)]);
 }
+
+#[test]
+fn every_experimental_variant_matches_raw_window_oracle() {
+    use apriori_window_pair::experiment::{
+        mine_with_options, MiningOptions, OrdinaryVariant, Variant,
+    };
+    let alphabet = [vec![], vec![1], vec![2], vec![1, 2]];
+    for length in 0..=3 {
+        for code in 0..4_usize.pow(length) {
+            let baskets: Vec<_> = (0..length)
+                .map(|i| alphabet[(code / 4_usize.pow(i)) % 4].clone())
+                .collect();
+            for width in [0, 1, 3] {
+                for threshold in [1, 2] {
+                    for (min_lag, max_lag) in [(0, 0), (0, 2), (1, 3)] {
+                        let params = RangeParameters::new(width, threshold, min_lag, max_lag);
+                        let expected = brute_force(&baskets, &params);
+                        for variant in [
+                            Variant::Full,
+                            Variant::LeftOnly,
+                            Variant::ParentOnly,
+                            Variant::NoInterval,
+                            Variant::StartScan,
+                        ] {
+                            let run = mine_with_options(
+                                &baskets,
+                                &params,
+                                MiningOptions {
+                                    variant,
+                                    ordinary_variant: OrdinaryVariant::Full,
+                                },
+                            )
+                            .unwrap();
+                            assert_eq!(
+                                run.patterns, expected,
+                                "{variant:?} {params:?} {baskets:?}"
+                            );
+                            if matches!(variant, Variant::ParentOnly | Variant::NoInterval) {
+                                assert_eq!(run.prepass_seconds, 0.0);
+                                if let Some(metrics) = run.metrics {
+                                    assert!(metrics.ordinary_output.is_empty());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn ordinary_prepass_ablations_preserve_complete_directed_output() {
+    use apriori_window_pair::experiment::{
+        mine_with_options, MiningOptions, OrdinaryVariant, Variant,
+    };
+    let mut seed = 20261129_u64;
+    for _ in 0..75 {
+        let mut baskets = Vec::new();
+        for _ in 0..12 {
+            let mut basket = Vec::new();
+            for item in [0, 3, 7] {
+                seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+                if seed >> 62 == 0 {
+                    basket.push(item);
+                }
+            }
+            baskets.push(basket);
+        }
+        for width in [0, 5] {
+            let params = RangeParameters::new(width, 1, 0, 4);
+            let expected = brute_force(&baskets, &params);
+            for ordinary_variant in [
+                OrdinaryVariant::Full,
+                OrdinaryVariant::Naive,
+                OrdinaryVariant::StrideOnly,
+                OrdinaryVariant::PruningOnly,
+            ] {
+                let run = mine_with_options(
+                    &baskets,
+                    &params,
+                    MiningOptions {
+                        variant: Variant::Full,
+                        ordinary_variant,
+                    },
+                )
+                .unwrap();
+                assert_eq!(run.patterns, expected);
+                #[cfg(feature = "experiment-metrics")]
+                assert_eq!(
+                    run.metrics.unwrap().ordinary_output,
+                    apriori_window_pair::find_dense_cooccurrences(&baskets, width, 1, None)
+                        .unwrap()
+                );
+            }
+        }
+    }
+}
