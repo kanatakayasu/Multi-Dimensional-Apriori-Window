@@ -4,7 +4,7 @@ Ordinary dense left itemsets bound the search before two-sided parent pruning.
 A rare consequent can support many starts, so right frequency cannot prune it.
 """
 
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from itertools import product
 
@@ -35,10 +35,15 @@ def _parents(left, right):
             yield left, right[:i] + right[i + 1:]
 
 
-def _candidate_ranges(left, right, ordinary, level, anchors):
-    allowed = _intersect_ranges(ordinary.get(left, []), [(0, anchors - 1)])
+def _candidate_ranges(left, right, ordinary, level, anchors, parent_pruning=True):
+    allowed = [(0, anchors - 1)]
+    if ordinary is not None:
+        allowed = _intersect_ranges(ordinary.get(left, []), allowed)
     for parent in _parents(left, right):
-        allowed = _intersect_ranges(allowed, level.get(parent, []))
+        if parent not in level:
+            return []
+        if parent_pruning:
+            allowed = _intersect_ranges(allowed, level[parent])
         if not allowed:
             break
     return allowed
@@ -80,7 +85,38 @@ def _dense_ranges(left_times, right_times, params, allowed):
     return result
 
 
-def mine(baskets, params: RangeParameters):
+def _start_scan(left_times, right_times, params, allowed):
+    """Evaluate every allowed start with two binary searches, without a sweep."""
+    lows, highs = [], []
+    index = 0
+    for start in left_times:
+        while index < len(right_times) and right_times[index] - start < params.min_lag:
+            index += 1
+        if index == len(right_times):
+            break
+        end = right_times[index]
+        if end - start <= min(params.max_lag, params.window_span):
+            lows.append(max(0, end - params.window_span))
+            highs.append(start)
+    # Both arrays are sorted because antecedents and earliest completions are.
+    result = []
+    for lo, hi in allowed:
+        for start in range(lo, hi + 1):
+            count = bisect_right(lows, start) - bisect_left(highs, start)
+            if count >= params.threshold:
+                if result and result[-1][1] + 1 == start:
+                    result[-1] = (result[-1][0], start)
+                else:
+                    result.append((start, start))
+    return result
+
+
+def mine(baskets, params: RangeParameters, *, variant="full"):
+    """Exact mining; experimental variants remove only specified mechanisms."""
+    if variant not in {"full", "left-only", "parent-only", "no-interval", "start-scan"}:
+        raise ValueError("unknown mining variant")
+    left_pruning = variant in {"full", "left-only", "start-scan"}
+    parent_pruning = variant in {"full", "parent-only", "start-scan"}
     baskets = normalize_input(baskets, params)
     anchors = len(baskets) - params.min_lag
     if anchors <= 0 or params.window_span < params.min_lag:
@@ -91,8 +127,9 @@ def mine(baskets, params: RangeParameters):
     # Every counted start is an ordinary occurrence of the full left itemset
     # in this same window. A nonempty right side needs at least one size slot.
     left_limit = None if params.max_length is None else params.max_length - 1
-    ordinary = dense_itemsets(baskets, params.window_span, params.threshold, left_limit)
-    if not ordinary:
+    ordinary = (dense_itemsets(baskets, params.window_span, params.threshold, left_limit)
+                if left_pruning else None)
+    if left_pruning and not ordinary:
         return []
 
     singleton = defaultdict(list)
@@ -108,20 +145,23 @@ def mine(baskets, params: RangeParameters):
             cache[items] = [t for t in times(items[:-1]) if t in other]
         return cache[items]
 
-    left_items = sorted(items[0] for items in ordinary if len(items) == 1)
+    left_items = (sorted(items[0] for items in ordinary if len(items) == 1)
+                  if left_pruning else
+                  sorted(item for item, ts in singleton.items() if len(ts) >= params.threshold))
     right_items = sorted(item for item, ts in singleton.items() if ts[-1] >= params.min_lag)
     level = {}
     records = []
 
     def evaluate(left, right, allowed):
-        ranges = _dense_ranges(times(left), times(right), params, allowed)
+        solver = _start_scan if variant == "start-scan" else _dense_ranges
+        ranges = solver(times(left), times(right), params, allowed)
         if ranges:
             records.append(make_record_from_ranges(left, right, params, ranges))
         return ranges
 
     for a, b in product(left_items, right_items):
         key = ((a,), (b,))
-        allowed = _candidate_ranges(*key, ordinary, level, anchors)
+        allowed = _candidate_ranges(*key, ordinary, level, anchors, parent_pruning)
         if not allowed:
             continue
         ranges = evaluate(*key, allowed)
@@ -134,11 +174,12 @@ def mine(baskets, params: RangeParameters):
         candidates = set()
         for left, right in level:
             candidates.update((left + (item,), right) for item in left_items
-                              if item > left[-1] and left + (item,) in ordinary)
+                              if item > left[-1]
+                              and (not left_pruning or left + (item,) in ordinary))
             candidates.update((left, right + (item,)) for item in right_items if item > right[-1])
         next_level = {}
         for left, right in sorted(candidates):
-            allowed = _candidate_ranges(left, right, ordinary, level, anchors)
+            allowed = _candidate_ranges(left, right, ordinary, level, anchors, parent_pruning)
             if allowed:
                 ranges = evaluate(left, right, allowed)
                 if ranges:
