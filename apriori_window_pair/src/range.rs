@@ -2,11 +2,31 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
+use std::time::Instant;
 
 use apriori_window_1d::{intersect_interval_lists, intersect_sorted_lists};
 use serde::{Deserialize, Serialize};
 
-use crate::ordinary::{dense_itemsets, DenseStarts};
+use crate::experiment::{Metrics, MiningOptions, MiningRun, Variant};
+use crate::ordinary::{dense_itemsets_with_variant, DenseStarts};
+
+macro_rules! count {
+    ($metrics:expr, $key:ident, $value:expr) => {
+        #[cfg(feature = "experiment-metrics")]
+        {
+            $metrics.counters.$key += $value as u64;
+        }
+    };
+}
+
+macro_rules! by_size {
+    ($metrics:expr, $field:ident, $size:expr) => {
+        #[cfg(feature = "experiment-metrics")]
+        {
+            *$metrics.$field.entry($size).or_default() += 1;
+        }
+    };
+}
 use crate::{Error, Parameters};
 
 /// Inclusive nonnegative lag bounds, shared by every pattern in a mining run.
@@ -100,10 +120,12 @@ impl Postings {
         }
     }
 
-    fn for_items(&mut self, items: &[i64]) -> Rc<Vec<i64>> {
+    fn for_items(&mut self, items: &[i64], _metrics: &mut Metrics) -> Rc<Vec<i64>> {
         if let Some(times) = self.itemsets.get(items) {
+            count!(_metrics, cache_hits, 1);
             return Rc::clone(times);
         }
+        count!(_metrics, cache_misses, 1);
         let sources: Option<Vec<_>> = items
             .iter()
             .map(|item| self.singletons.get(item).map(Rc::as_ref))
@@ -138,16 +160,19 @@ fn dense_ranges(
     right: &[i64],
     params: &RangeParameters,
     allowed: &[(i64, i64)],
+    _metrics: &mut Metrics,
 ) -> Ranges {
     let mut events: BTreeMap<i64, Changes> = BTreeMap::new();
     let mut end_index = 0;
     let max_lag = params.max_lag.min(params.window_span);
     for &start in left {
+        count!(_metrics, antecedents_visited, 1);
         // Subtract bounded timestamps instead of adding a potentially huge lag.
         while end_index < right.len()
             && (right[end_index] < start || right[end_index] - start < params.min_lag)
         {
             end_index += 1;
+            count!(_metrics, consequent_advances, 1);
         }
         let Some(&end) = right.get(end_index) else {
             break;
@@ -157,17 +182,20 @@ fn dense_ranges(
         }
         // Later completions cannot rescue a start when the earliest completion
         // is outside the window. This start contributes once on [end-W,start].
+        count!(_metrics, valid_contributions, 1);
         let lo = (end - params.window_span).max(0);
         let mut i = allowed.partition_point(|&(_, hi)| hi < lo);
         while let Some(&(a, b)) = allowed.get(i) {
             if a > start {
                 break;
             }
+            count!(_metrics, clipped_pieces, 1);
             events.entry(lo.max(a)).or_default().entering += 1;
             events.entry(start.min(b) + 1).or_default().leaving += 1;
             i += 1;
         }
     }
+    count!(_metrics, distinct_endpoints, events.len());
     let mut result = Vec::new();
     let mut count = 0;
     let mut previous = None;
@@ -207,22 +235,40 @@ fn parents((left, right): &Pattern) -> Vec<Pattern> {
 
 fn candidate_ranges(
     pattern: &Pattern,
-    ordinary: &DenseStarts,
+    ordinary: Option<&DenseStarts>,
     level: &Level,
     anchors: i64,
+    parent_pruning: bool,
+    _metrics: &mut Metrics,
 ) -> Ranges {
-    let Some(left_ranges) = ordinary.get(&pattern.0) else {
-        return Vec::new();
-    };
-    let mut allowed = intersect_interval_lists(&[left_ranges.clone(), vec![(0, anchors - 1)]]);
-    for parent in parents(pattern) {
-        let Some(ranges) = level.get(&parent) else {
+    count!(_metrics, generated, 1);
+    by_size!(
+        _metrics,
+        generated_by_size,
+        pattern.0.len() + pattern.1.len()
+    );
+    let mut allowed = vec![(0, anchors - 1)];
+    if let Some(index) = ordinary {
+        let Some(left_ranges) = index.get(&pattern.0) else {
+            count!(_metrics, rejected_left, 1);
             return Vec::new();
         };
-        allowed = intersect_interval_lists(&[allowed, ranges.clone()]);
+        allowed = intersect_interval_lists(&[left_ranges.clone(), allowed]);
+    }
+    for parent in parents(pattern) {
+        let Some(ranges) = level.get(&parent) else {
+            count!(_metrics, rejected_missing_parent, 1);
+            return Vec::new();
+        };
+        if parent_pruning {
+            allowed = intersect_interval_lists(&[allowed, ranges.clone()]);
+        }
         if allowed.is_empty() {
             break;
         }
+    }
+    if allowed.is_empty() {
+        count!(_metrics, rejected_empty_range, 1);
     }
     allowed
 }
@@ -231,7 +277,8 @@ fn extend_patterns(
     level: &Level,
     left_items: &[i64],
     right_items: &[i64],
-    ordinary: &DenseStarts,
+    ordinary: Option<&DenseStarts>,
+    _metrics: &mut Metrics,
 ) -> BTreeSet<Pattern> {
     let mut candidates = BTreeSet::new();
     for (left, right) in level.keys() {
@@ -239,8 +286,11 @@ fn extend_patterns(
             if left.last().is_some_and(|&last| item > last) {
                 let mut extended = left.clone();
                 extended.push(item);
-                if ordinary.contains_key(&extended) {
+                if ordinary.is_none_or(|index| index.contains_key(&extended)) {
                     candidates.insert((extended, right.clone()));
+                } else {
+                    // Extension attempts, before candidate deduplication.
+                    count!(_metrics, rejected_left_extensions, 1);
                 }
             }
         }
@@ -255,17 +305,83 @@ fn extend_patterns(
     candidates
 }
 
+fn start_scan(
+    left: &[i64],
+    right: &[i64],
+    params: &RangeParameters,
+    allowed: &[(i64, i64)],
+    _metrics: &mut Metrics,
+) -> Ranges {
+    let mut lows = Vec::new();
+    let mut highs = Vec::new();
+    let mut index = 0;
+    for &start in left {
+        count!(_metrics, antecedents_visited, 1);
+        while index < right.len() && right[index] - start < params.min_lag {
+            index += 1;
+            count!(_metrics, consequent_advances, 1);
+        }
+        let Some(&end) = right.get(index) else {
+            break;
+        };
+        if end - start <= params.max_lag.min(params.window_span) {
+            count!(_metrics, valid_contributions, 1);
+            lows.push((end - params.window_span).max(0));
+            highs.push(start);
+        }
+    }
+    let mut result = Vec::new();
+    for &(lo, hi) in allowed {
+        for start in lo..=hi {
+            count!(_metrics, start_evaluations, 1);
+            // Both arrays are sorted: earliest completions are nondecreasing.
+            let support =
+                lows.partition_point(|&a| a <= start) - highs.partition_point(|&b| b < start);
+            if support >= params.threshold {
+                append_range(&mut result, start, start);
+            }
+        }
+    }
+    result
+}
+
 fn evaluate(
     pattern: &Pattern,
     allowed: &[(i64, i64)],
     params: &RangeParameters,
     postings: &mut Postings,
+    variant: Variant,
+    metrics: &mut Metrics,
 ) -> Ranges {
-    // Keep original simultaneous-itemset postings. Intersecting only parent
-    // start lists (or their earliest completions) loses the shared witness.
-    let left = postings.for_items(&pattern.0);
-    let right = postings.for_items(&pattern.1);
-    dense_ranges(&left, &right, params, allowed)
+    count!(metrics, evaluated, 1);
+    by_size!(
+        metrics,
+        evaluated_by_size,
+        pattern.0.len() + pattern.1.len()
+    );
+    count!(metrics, candidate_components, allowed.len());
+    count!(
+        metrics,
+        candidate_starts,
+        allowed
+            .iter()
+            .map(|&(a, b)| (b - a + 1) as u64)
+            .sum::<u64>()
+    );
+    // Always intersect simultaneous itemsets before searching for a witness.
+    let left = postings.for_items(&pattern.0, metrics);
+    let right = postings.for_items(&pattern.1, metrics);
+    count!(metrics, left_posting_lengths, left.len());
+    count!(metrics, right_posting_lengths, right.len());
+    let ranges = if variant == Variant::StartScan {
+        start_scan(&left, &right, params, allowed, metrics)
+    } else {
+        dense_ranges(&left, &right, params, allowed, metrics)
+    };
+    if ranges.is_empty() {
+        count!(metrics, rejected_non_dense, 1);
+    }
+    ranges
 }
 
 fn record(pattern: &Pattern, starts: &Ranges, params: &RangeParameters) -> DenseRangePair {
@@ -315,29 +431,91 @@ pub fn find_dense_pairs_in_range(
     baskets: &[Vec<i64>],
     params: &RangeParameters,
 ) -> Result<Vec<DenseRangePair>, Error> {
+    Ok(mine_configured(baskets, params, MiningOptions::default())?.patterns)
+}
+
+pub(crate) fn mine_configured(
+    baskets: &[Vec<i64>],
+    params: &RangeParameters,
+    options: MiningOptions,
+) -> Result<MiningRun, Error> {
     let length = params.validate(baskets.len())?;
+    let mut run = MiningRun::default();
+    let mut metrics = Metrics::default();
+    if cfg!(feature = "experiment-metrics") {
+        run.metrics = Some(Metrics::default());
+    }
     if params.min_lag >= length || params.window_span < params.min_lag {
-        return Ok(Vec::new());
+        return Ok(run);
     }
     let anchors = length - params.min_lag;
     if params.threshold as u128
         > (anchors as u128).min((params.window_span - params.min_lag) as u128 + 1)
     {
-        return Ok(Vec::new());
+        return Ok(run);
     }
-    // Each counted start is a same-window occurrence of the full left itemset.
-    // The right side must be nonempty, so reserve one slot in the size bound.
-    let left_limit = params.max_length.map_or(usize::MAX, |limit| limit - 1);
-    let ordinary = dense_itemsets(baskets, params.window_span, params.threshold, left_limit);
-    if ordinary.is_empty() {
-        return Ok(Vec::new());
+    let ordinary = if options.variant.left_pruning() {
+        let started = Instant::now();
+        let index = dense_itemsets_with_variant(
+            baskets,
+            params.window_span,
+            params.threshold,
+            params.max_length.map_or(usize::MAX, |limit| limit - 1),
+            options.ordinary_variant,
+        );
+        run.prepass_seconds = started.elapsed().as_secs_f64();
+        #[cfg(feature = "experiment-metrics")]
+        {
+            metrics.ordinary_output = index
+                .iter()
+                .map(|(items, starts)| crate::DenseItemset {
+                    items: items.clone(),
+                    dense_start_ranges: starts.clone(),
+                    intervals: starts
+                        .iter()
+                        .map(|&(a, b)| (a, b + params.window_span))
+                        .collect(),
+                })
+                .collect();
+        }
+        count!(metrics, ordinary_patterns, index.len());
+        count!(
+            metrics,
+            ordinary_components,
+            index.values().map(Vec::len).sum::<usize>()
+        );
+        count!(
+            metrics,
+            ordinary_dense_starts,
+            index
+                .values()
+                .flatten()
+                .map(|&(a, b)| (b - a + 1) as u64)
+                .sum::<u64>()
+        );
+        Some(index)
+    } else {
+        None
+    };
+    if ordinary.as_ref().is_some_and(BTreeMap::is_empty) {
+        if cfg!(feature = "experiment-metrics") {
+            run.metrics = Some(metrics);
+        }
+        return Ok(run);
     }
-    let left_items: Vec<_> = ordinary
-        .keys()
-        .filter_map(|items| (items.len() == 1).then_some(items[0]))
-        .collect();
     let mut postings = Postings::new(baskets);
-    // Consequent event frequency is NOT an upper bound on distinct start count.
+    let left_items: Vec<_> = if let Some(index) = &ordinary {
+        index
+            .keys()
+            .filter_map(|items| (items.len() == 1).then_some(items[0]))
+            .collect()
+    } else {
+        postings
+            .singletons
+            .iter()
+            .filter_map(|(&item, times)| (times.len() >= params.threshold).then_some(item))
+            .collect()
+    };
     let right_items: Vec<_> = postings
         .singletons
         .iter()
@@ -348,18 +526,32 @@ pub fn find_dense_pairs_in_range(
                 .then_some(item)
         })
         .collect();
+    count!(metrics, base_pairs, left_items.len() * right_items.len());
     let mut level = Level::new();
-    let mut results = Vec::new();
     for &left in &left_items {
         for &right in &right_items {
             let pattern = (vec![left], vec![right]);
-            let allowed = candidate_ranges(&pattern, &ordinary, &level, anchors);
+            let allowed = candidate_ranges(
+                &pattern,
+                ordinary.as_ref(),
+                &level,
+                anchors,
+                options.variant.parent_pruning(),
+                &mut metrics,
+            );
             if allowed.is_empty() {
                 continue;
             }
-            let ranges = evaluate(&pattern, &allowed, params, &mut postings);
+            let ranges = evaluate(
+                &pattern,
+                &allowed,
+                params,
+                &mut postings,
+                options.variant,
+                &mut metrics,
+            );
             if !ranges.is_empty() {
-                results.push(record(&pattern, &ranges, params));
+                run.patterns.push(record(&pattern, &ranges, params));
                 level.insert(pattern, ranges);
             }
         }
@@ -369,29 +561,63 @@ pub fn find_dense_pairs_in_range(
         .unwrap_or_else(|| postings.singletons.len().saturating_mul(2));
     let mut size = 2;
     while !level.is_empty() && size < limit {
-        let candidates = extend_patterns(&level, &left_items, &right_items, &ordinary);
+        let candidates = extend_patterns(
+            &level,
+            &left_items,
+            &right_items,
+            ordinary.as_ref(),
+            &mut metrics,
+        );
         let mut next_level = Level::new();
         for pattern in candidates {
-            let allowed = candidate_ranges(&pattern, &ordinary, &level, anchors);
+            let allowed = candidate_ranges(
+                &pattern,
+                ordinary.as_ref(),
+                &level,
+                anchors,
+                options.variant.parent_pruning(),
+                &mut metrics,
+            );
             if allowed.is_empty() {
                 continue;
             }
-            let ranges = evaluate(&pattern, &allowed, params, &mut postings);
+            let ranges = evaluate(
+                &pattern,
+                &allowed,
+                params,
+                &mut postings,
+                options.variant,
+                &mut metrics,
+            );
             if !ranges.is_empty() {
-                results.push(record(&pattern, &ranges, params));
+                run.patterns.push(record(&pattern, &ranges, params));
                 next_level.insert(pattern, ranges);
             }
         }
         level = next_level;
         size += 1;
     }
-    results.sort_by(|a, b| a.left.cmp(&b.left).then(a.right.cmp(&b.right)));
-    Ok(results)
+    run.patterns
+        .sort_by(|a, b| a.left.cmp(&b.left).then(a.right.cmp(&b.right)));
+    count!(metrics, output_patterns, run.patterns.len());
+    count!(
+        metrics,
+        output_components,
+        run.patterns
+            .iter()
+            .map(|r| r.dense_start_ranges.len())
+            .sum::<usize>()
+    );
+    if cfg!(feature = "experiment-metrics") {
+        run.metrics = Some(metrics);
+    }
+    Ok(run)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ordinary::dense_itemsets;
 
     #[test]
     fn candidates_intersect_the_full_left_prepass_and_all_directed_parents() {
@@ -413,7 +639,14 @@ mod tests {
             ((vec![2], vec![3]), vec![(0, 0), (4, 6)]),
         ]);
         assert_eq!(
-            candidate_ranges(&(vec![1, 2], vec![3]), &ordinary, &parents, 8),
+            candidate_ranges(
+                &(vec![1, 2], vec![3]),
+                Some(&ordinary),
+                &parents,
+                8,
+                true,
+                &mut Metrics::default()
+            ),
             [(4, 6)]
         );
     }
@@ -426,8 +659,24 @@ mod tests {
             ((vec![2], vec![3]), vec![(0, 5)]),
         ]);
         let mut ordinary = DenseStarts::from([(vec![1], vec![(0, 5)]), (vec![2], vec![(0, 5)])]);
-        assert!(candidate_ranges(&pattern, &ordinary, &parents, 8).is_empty());
+        assert!(candidate_ranges(
+            &pattern,
+            Some(&ordinary),
+            &parents,
+            8,
+            true,
+            &mut Metrics::default()
+        )
+        .is_empty());
         ordinary.insert(vec![1, 2], vec![(1, 3)]);
-        assert!(candidate_ranges(&pattern, &ordinary, &Level::new(), 8).is_empty());
+        assert!(candidate_ranges(
+            &pattern,
+            Some(&ordinary),
+            &Level::new(),
+            8,
+            true,
+            &mut Metrics::default()
+        )
+        .is_empty());
     }
 }

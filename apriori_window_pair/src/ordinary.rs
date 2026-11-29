@@ -3,11 +3,13 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use apriori_window_1d::{
-    compute_item_timestamps_map, find_dense_itemsets, generate_candidates, intersect_sorted_lists,
-    prune_candidates,
+    compute_item_timestamps_map, find_dense_itemsets, find_dense_itemsets_naive,
+    find_dense_itemsets_pruning_only, find_dense_itemsets_stride_only, generate_candidates,
+    intersect_sorted_lists, prune_candidates,
 };
 use serde::{Deserialize, Serialize};
 
+use crate::experiment::OrdinaryVariant;
 use crate::{Error, Parameters};
 
 pub(crate) type DenseStarts = BTreeMap<Vec<i64>, Vec<(i64, i64)>>;
@@ -74,6 +76,22 @@ pub(crate) fn dense_itemsets(
     threshold: usize,
     max_length: usize,
 ) -> DenseStarts {
+    dense_itemsets_with_variant(
+        baskets,
+        window_span,
+        threshold,
+        max_length,
+        OrdinaryVariant::Full,
+    )
+}
+
+pub(crate) fn dense_itemsets_with_variant(
+    baskets: &[Vec<i64>],
+    window_span: i64,
+    threshold: usize,
+    max_length: usize,
+    variant: OrdinaryVariant,
+) -> DenseStarts {
     if threshold as u128 > (baskets.len() as u128).min(window_span as u128 + 1) {
         return DenseStarts::new();
     }
@@ -81,7 +99,13 @@ pub(crate) fn dense_itemsets(
         return mine_zero_span(baskets, max_length).into_iter().collect();
     }
     // The existing 1D miner already deduplicates item IDs within each basket.
-    find_dense_itemsets(baskets, window_span, threshold, max_length)
+    let solver = match variant {
+        OrdinaryVariant::Full => find_dense_itemsets,
+        OrdinaryVariant::Naive => find_dense_itemsets_naive,
+        OrdinaryVariant::StrideOnly => find_dense_itemsets_stride_only,
+        OrdinaryVariant::PruningOnly => find_dense_itemsets_pruning_only,
+    };
+    solver(baskets, window_span, threshold, max_length)
         .into_iter()
         .map(|(items, coverage)| {
             let starts = coverage

@@ -68,6 +68,7 @@ version = "0.1.0"
 dependencies = [
  "apriori_window_1d",
  "clap",
+ "rayon",
  "serde",
  "serde_json",
  "thiserror",
