@@ -292,3 +292,63 @@ pub fn mine(
         .collect())
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_consequent_supports_three_antecedents() {
+        let input = [vec![1, 1], vec![1], vec![1], vec![2]];
+        let p = RangeParameters::new(3, 3, 1, 3);
+        let expected = vec![record((vec![1], vec![2]), vec![(0, 0)], &p)];
+        for method in [Method::WindowApriori, Method::GlobalLocalize] {
+            assert_eq!(mine(&input, &p, method).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn fixed_tag_restores_original_coverage_with_extreme_item_ids() {
+        let input = [
+            vec![i64::MIN],
+            vec![i64::MAX],
+            vec![],
+            vec![i64::MIN],
+            vec![i64::MAX],
+        ];
+        let p = RangeParameters::new(2, 1, 1, 1);
+        let expected = vec![record(
+            (vec![i64::MIN], vec![i64::MAX]),
+            vec![(0, 0), (2, 3)],
+            &p,
+        )];
+        for method in [
+            Method::WindowApriori,
+            Method::GlobalLocalize,
+            Method::FixedTag,
+        ] {
+            assert_eq!(mine(&input, &p, method).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn comparators_validate_even_empty_inputs() {
+        for method in [
+            Method::WindowApriori,
+            Method::GlobalLocalize,
+            Method::FixedTag,
+        ] {
+            assert_eq!(
+                mine(&[], &RangeParameters::new(1, 0, 0, 0), method),
+                Err(Error::InvalidThreshold)
+            );
+        }
+    }
+
+    #[test]
+    fn fixed_tag_rejects_range_lags() {
+        assert_eq!(
+            mine(&[], &RangeParameters::new(1, 1, 0, 1), Method::FixedTag),
+            Err(Error::InvalidLagRange)
+        );
+    }
+}
