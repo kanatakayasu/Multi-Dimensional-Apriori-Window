@@ -138,3 +138,11 @@ EX-1は独立な元窓列挙とRust/Python全構成を照合し，ラグ0では�
 EX-2は5 seed×3反復をseed単位で集計する。`--resume`は凍結したソース・設定・
 バイナリ・入力の一致を要求する。実時計とmonotonic時計の経過差が5秒を超えた試行は
 元記録を残して再測定する。正確性の不一致やworkerエラーは保存後に停止する。
+
+## ICCDE EX-5 and native POERMH (2026-11-30)
+
+- `experiments.iccde.casas` prepares binary room/minute ON events and runs the frozen pilot/main conditions; `casas_report` verifies and selects interpretation cases.
+- `experiments.iccde.poermh` builds the unchanged SPMF Java miner plus the adapter and checks candidate completeness. `poermh_worker` localizes candidates without adding missing pairs.
+- Main results: EX-5 `iccde-20261130-ex5-v1` (80 trials, 16 exact groups); native `iccde-20261130-poermh-v2` (150 trials, 25 exact groups).
+- Native check `iccde-20261130-poermh-check-v3`: 49,318 cases, zero candidate misses, 98,636 exact comparisons.
+- Reproduction commands and resource-accounting boundaries: [EX-5 protocol](../../paper/ICCDE2027/doc/ex5_protocol.md), [POERMH protocol](../../paper/ICCDE2027/doc/poermh_protocol.md). Earlier runs and binaries remain archived.

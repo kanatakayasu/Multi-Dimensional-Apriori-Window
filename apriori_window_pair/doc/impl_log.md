@@ -199,3 +199,15 @@ Rust CLIとPython独立参照の間では60本の乱数系列を、固定シー�
 ラグ範囲の統合、逐次入力は今回の定義には含めない。これらを追加する場合は
 出現の単位・枝刈り・確定条件の再検討が必要。詳細はREADMEと`design.md`に記載。
 実データでの性能や新規性の評価はまだ行っていない。
+# 2026-11-30: external candidate localization
+
+Added Python `comparators.localize_candidates` and the matching Rust API.
+They canonicalize external pairs and use original simultaneous postings and
+window containment for exact localization, without adding missing candidates.
+The separate `poermh_worker` invokes the unchanged native SPMF POERMH through
+an explicit-timestamp Java adapter. Both localizers agree with the independent
+EX-1 oracle for all 49,318 cases; the native candidate superset has no misses.
+The check includes zero lag via time/side tags, shared sides, self-transitions,
+empty times, rare shared consequents, and extreme signed-64-bit item IDs.
+Python adds six focused tests, Rust adds one; Rust default tests and strict
+all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchanged.

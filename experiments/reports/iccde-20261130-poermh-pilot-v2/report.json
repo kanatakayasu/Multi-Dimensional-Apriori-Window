@@ -1,0 +1,1243 @@
+{
+  "run_id": "iccde-20261130-poermh-pilot-v2",
+  "stage": "EX-2-native-pilot",
+  "conditions": [
+    {
+      "id": "localized-1000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.003313041,
+            "worker_wall_seconds": 0.004146458,
+            "wall_seconds": 0.14616841700626537,
+            "peak_rss_bytes": 2981888,
+            "patterns": 89,
+            "components": 246,
+            "output_bytes": 12557,
+            "sampled_peak_tree_rss_bytes": 4079616,
+            "pipeline_peak_rss_upper_bound_bytes": 2981888
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.003313041,
+          "sd": 0,
+          "min": 0.003313041,
+          "max": 0.003313041,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.004146458,
+          "sd": 0,
+          "min": 0.004146458,
+          "max": 0.004146458,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.14616841700626537,
+          "sd": 0,
+          "min": 0.14616841700626537,
+          "max": 0.14616841700626537,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 2981888,
+          "sd": 0,
+          "min": 2981888,
+          "max": 2981888,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 89,
+          "sd": 0,
+          "min": 89,
+          "max": 89,
+          "n": 1
+        },
+        "components": {
+          "mean": 246,
+          "sd": 0,
+          "min": 246,
+          "max": 246,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 12557,
+          "sd": 0,
+          "min": 12557,
+          "max": 12557,
+          "n": 1
+        },
+        "localization_seconds": null,
+        "external_process_seconds": null,
+        "native_seconds": null,
+        "native_candidates": null,
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 4079616,
+          "sd": 0,
+          "min": 4079616,
+          "max": 4079616,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 2981888,
+          "sd": 0,
+          "min": 2981888,
+          "max": 2981888,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 2981888,
+      "max_pipeline_peak_rss_upper_bound_bytes": 2981888
+    },
+    {
+      "id": "localized-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.152368833,
+            "worker_wall_seconds": 0.152947875,
+            "wall_seconds": 0.2816177499771584,
+            "peak_rss_bytes": 68976640,
+            "patterns": 89,
+            "components": 246,
+            "output_bytes": 12557,
+            "localization_seconds": 0.002172958,
+            "external_process_seconds": 0.150189875,
+            "native_seconds": 0.053126083,
+            "native_candidates": 675,
+            "sampled_peak_tree_rss_bytes": 73138176,
+            "pipeline_peak_rss_upper_bound_bytes": 137953280
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.152368833,
+          "sd": 0,
+          "min": 0.152368833,
+          "max": 0.152368833,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.152947875,
+          "sd": 0,
+          "min": 0.152947875,
+          "max": 0.152947875,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.2816177499771584,
+          "sd": 0,
+          "min": 0.2816177499771584,
+          "max": 0.2816177499771584,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 68976640,
+          "sd": 0,
+          "min": 68976640,
+          "max": 68976640,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 89,
+          "sd": 0,
+          "min": 89,
+          "max": 89,
+          "n": 1
+        },
+        "components": {
+          "mean": 246,
+          "sd": 0,
+          "min": 246,
+          "max": 246,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 12557,
+          "sd": 0,
+          "min": 12557,
+          "max": 12557,
+          "n": 1
+        },
+        "localization_seconds": {
+          "mean": 0.002172958,
+          "sd": 0,
+          "min": 0.002172958,
+          "max": 0.002172958,
+          "n": 1
+        },
+        "external_process_seconds": {
+          "mean": 0.150189875,
+          "sd": 0,
+          "min": 0.150189875,
+          "max": 0.150189875,
+          "n": 1
+        },
+        "native_seconds": {
+          "mean": 0.053126083,
+          "sd": 0,
+          "min": 0.053126083,
+          "max": 0.053126083,
+          "n": 1
+        },
+        "native_candidates": {
+          "mean": 675,
+          "sd": 0,
+          "min": 675,
+          "max": 675,
+          "n": 1
+        },
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 73138176,
+          "sd": 0,
+          "min": 73138176,
+          "max": 73138176,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 137953280,
+          "sd": 0,
+          "min": 137953280,
+          "max": 137953280,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 68976640,
+      "max_pipeline_peak_rss_upper_bound_bytes": 137953280
+    },
+    {
+      "id": "misaligned-1000-1-12-full",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.013241958,
+            "worker_wall_seconds": 0.014092,
+            "wall_seconds": 0.1387414580094628,
+            "peak_rss_bytes": 3997696,
+            "patterns": 632,
+            "components": 1582,
+            "output_bytes": 87875,
+            "sampled_peak_tree_rss_bytes": 2818048,
+            "pipeline_peak_rss_upper_bound_bytes": 3997696
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.013241958,
+          "sd": 0,
+          "min": 0.013241958,
+          "max": 0.013241958,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.014092,
+          "sd": 0,
+          "min": 0.014092,
+          "max": 0.014092,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.1387414580094628,
+          "sd": 0,
+          "min": 0.1387414580094628,
+          "max": 0.1387414580094628,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 3997696,
+          "sd": 0,
+          "min": 3997696,
+          "max": 3997696,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 632,
+          "sd": 0,
+          "min": 632,
+          "max": 632,
+          "n": 1
+        },
+        "components": {
+          "mean": 1582,
+          "sd": 0,
+          "min": 1582,
+          "max": 1582,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 87875,
+          "sd": 0,
+          "min": 87875,
+          "max": 87875,
+          "n": 1
+        },
+        "localization_seconds": null,
+        "external_process_seconds": null,
+        "native_seconds": null,
+        "native_candidates": null,
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 2818048,
+          "sd": 0,
+          "min": 2818048,
+          "max": 2818048,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 3997696,
+          "sd": 0,
+          "min": 3997696,
+          "max": 3997696,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 3997696,
+      "max_pipeline_peak_rss_upper_bound_bytes": 3997696
+    },
+    {
+      "id": "misaligned-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.243768875,
+            "worker_wall_seconds": 0.244828417,
+            "wall_seconds": 0.2865562079823576,
+            "peak_rss_bytes": 90308608,
+            "patterns": 632,
+            "components": 1582,
+            "output_bytes": 87875,
+            "localization_seconds": 0.006871666,
+            "external_process_seconds": 0.236891084,
+            "native_seconds": 0.120593416,
+            "native_candidates": 2286,
+            "sampled_peak_tree_rss_bytes": 66617344,
+            "pipeline_peak_rss_upper_bound_bytes": 180617216
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.243768875,
+          "sd": 0,
+          "min": 0.243768875,
+          "max": 0.243768875,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.244828417,
+          "sd": 0,
+          "min": 0.244828417,
+          "max": 0.244828417,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.2865562079823576,
+          "sd": 0,
+          "min": 0.2865562079823576,
+          "max": 0.2865562079823576,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 90308608,
+          "sd": 0,
+          "min": 90308608,
+          "max": 90308608,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 632,
+          "sd": 0,
+          "min": 632,
+          "max": 632,
+          "n": 1
+        },
+        "components": {
+          "mean": 1582,
+          "sd": 0,
+          "min": 1582,
+          "max": 1582,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 87875,
+          "sd": 0,
+          "min": 87875,
+          "max": 87875,
+          "n": 1
+        },
+        "localization_seconds": {
+          "mean": 0.006871666,
+          "sd": 0,
+          "min": 0.006871666,
+          "max": 0.006871666,
+          "n": 1
+        },
+        "external_process_seconds": {
+          "mean": 0.236891084,
+          "sd": 0,
+          "min": 0.236891084,
+          "max": 0.236891084,
+          "n": 1
+        },
+        "native_seconds": {
+          "mean": 0.120593416,
+          "sd": 0,
+          "min": 0.120593416,
+          "max": 0.120593416,
+          "n": 1
+        },
+        "native_candidates": {
+          "mean": 2286,
+          "sd": 0,
+          "min": 2286,
+          "max": 2286,
+          "n": 1
+        },
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 66617344,
+          "sd": 0,
+          "min": 66617344,
+          "max": 66617344,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 180617216,
+          "sd": 0,
+          "min": 180617216,
+          "max": 180617216,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 90308608,
+      "max_pipeline_peak_rss_upper_bound_bytes": 180617216
+    },
+    {
+      "id": "fragmented-1000-1-12-full",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.007431792,
+            "worker_wall_seconds": 0.008195625,
+            "wall_seconds": 0.27508079100516625,
+            "peak_rss_bytes": 3473408,
+            "patterns": 343,
+            "components": 639,
+            "output_bytes": 43062,
+            "sampled_peak_tree_rss_bytes": 1228800,
+            "pipeline_peak_rss_upper_bound_bytes": 3473408
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.007431792,
+          "sd": 0,
+          "min": 0.007431792,
+          "max": 0.007431792,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.008195625,
+          "sd": 0,
+          "min": 0.008195625,
+          "max": 0.008195625,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.27508079100516625,
+          "sd": 0,
+          "min": 0.27508079100516625,
+          "max": 0.27508079100516625,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 3473408,
+          "sd": 0,
+          "min": 3473408,
+          "max": 3473408,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 343,
+          "sd": 0,
+          "min": 343,
+          "max": 343,
+          "n": 1
+        },
+        "components": {
+          "mean": 639,
+          "sd": 0,
+          "min": 639,
+          "max": 639,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 43062,
+          "sd": 0,
+          "min": 43062,
+          "max": 43062,
+          "n": 1
+        },
+        "localization_seconds": null,
+        "external_process_seconds": null,
+        "native_seconds": null,
+        "native_candidates": null,
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 1228800,
+          "sd": 0,
+          "min": 1228800,
+          "max": 1228800,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 3473408,
+          "sd": 0,
+          "min": 3473408,
+          "max": 3473408,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 3473408,
+      "max_pipeline_peak_rss_upper_bound_bytes": 3473408
+    },
+    {
+      "id": "fragmented-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.201332833,
+            "worker_wall_seconds": 0.20196075,
+            "wall_seconds": 0.27809350000461563,
+            "peak_rss_bytes": 75939840,
+            "patterns": 343,
+            "components": 639,
+            "output_bytes": 43062,
+            "localization_seconds": 0.003976333,
+            "external_process_seconds": 0.197350958,
+            "native_seconds": 0.0843685,
+            "native_candidates": 1315,
+            "sampled_peak_tree_rss_bytes": 65454080,
+            "pipeline_peak_rss_upper_bound_bytes": 151879680
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.201332833,
+          "sd": 0,
+          "min": 0.201332833,
+          "max": 0.201332833,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.20196075,
+          "sd": 0,
+          "min": 0.20196075,
+          "max": 0.20196075,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.27809350000461563,
+          "sd": 0,
+          "min": 0.27809350000461563,
+          "max": 0.27809350000461563,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 75939840,
+          "sd": 0,
+          "min": 75939840,
+          "max": 75939840,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 343,
+          "sd": 0,
+          "min": 343,
+          "max": 343,
+          "n": 1
+        },
+        "components": {
+          "mean": 639,
+          "sd": 0,
+          "min": 639,
+          "max": 639,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 43062,
+          "sd": 0,
+          "min": 43062,
+          "max": 43062,
+          "n": 1
+        },
+        "localization_seconds": {
+          "mean": 0.003976333,
+          "sd": 0,
+          "min": 0.003976333,
+          "max": 0.003976333,
+          "n": 1
+        },
+        "external_process_seconds": {
+          "mean": 0.197350958,
+          "sd": 0,
+          "min": 0.197350958,
+          "max": 0.197350958,
+          "n": 1
+        },
+        "native_seconds": {
+          "mean": 0.0843685,
+          "sd": 0,
+          "min": 0.0843685,
+          "max": 0.0843685,
+          "n": 1
+        },
+        "native_candidates": {
+          "mean": 1315,
+          "sd": 0,
+          "min": 1315,
+          "max": 1315,
+          "n": 1
+        },
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 65454080,
+          "sd": 0,
+          "min": 65454080,
+          "max": 65454080,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 151879680,
+          "sd": 0,
+          "min": 151879680,
+          "max": 151879680,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 75939840,
+      "max_pipeline_peak_rss_upper_bound_bytes": 151879680
+    },
+    {
+      "id": "dense-1000-1-12-full",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.170700583,
+            "worker_wall_seconds": 0.173987125,
+            "wall_seconds": 0.2870448750036303,
+            "peak_rss_bytes": 14778368,
+            "patterns": 6780,
+            "components": 21105,
+            "output_bytes": 1035330,
+            "sampled_peak_tree_rss_bytes": 15187968,
+            "pipeline_peak_rss_upper_bound_bytes": 14778368
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.170700583,
+          "sd": 0,
+          "min": 0.170700583,
+          "max": 0.170700583,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.173987125,
+          "sd": 0,
+          "min": 0.173987125,
+          "max": 0.173987125,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.2870448750036303,
+          "sd": 0,
+          "min": 0.2870448750036303,
+          "max": 0.2870448750036303,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 14778368,
+          "sd": 0,
+          "min": 14778368,
+          "max": 14778368,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 6780,
+          "sd": 0,
+          "min": 6780,
+          "max": 6780,
+          "n": 1
+        },
+        "components": {
+          "mean": 21105,
+          "sd": 0,
+          "min": 21105,
+          "max": 21105,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 1035330,
+          "sd": 0,
+          "min": 1035330,
+          "max": 1035330,
+          "n": 1
+        },
+        "localization_seconds": null,
+        "external_process_seconds": null,
+        "native_seconds": null,
+        "native_candidates": null,
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 15187968,
+          "sd": 0,
+          "min": 15187968,
+          "max": 15187968,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 14778368,
+          "sd": 0,
+          "min": 14778368,
+          "max": 14778368,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 14778368,
+      "max_pipeline_peak_rss_upper_bound_bytes": 14778368
+    },
+    {
+      "id": "dense-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 1.715627042,
+            "worker_wall_seconds": 1.719102833,
+            "wall_seconds": 5.01963708299445,
+            "peak_rss_bytes": 535298048,
+            "patterns": 6780,
+            "components": 21105,
+            "output_bytes": 1035330,
+            "localization_seconds": 0.117361833,
+            "external_process_seconds": 1.5982604999999999,
+            "native_seconds": 1.305755875,
+            "native_candidates": 38731,
+            "sampled_peak_tree_rss_bytes": 539049984,
+            "pipeline_peak_rss_upper_bound_bytes": 1070596096
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 1.715627042,
+          "sd": 0,
+          "min": 1.715627042,
+          "max": 1.715627042,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 1.719102833,
+          "sd": 0,
+          "min": 1.719102833,
+          "max": 1.719102833,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 5.01963708299445,
+          "sd": 0,
+          "min": 5.01963708299445,
+          "max": 5.01963708299445,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 535298048,
+          "sd": 0,
+          "min": 535298048,
+          "max": 535298048,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 6780,
+          "sd": 0,
+          "min": 6780,
+          "max": 6780,
+          "n": 1
+        },
+        "components": {
+          "mean": 21105,
+          "sd": 0,
+          "min": 21105,
+          "max": 21105,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 1035330,
+          "sd": 0,
+          "min": 1035330,
+          "max": 1035330,
+          "n": 1
+        },
+        "localization_seconds": {
+          "mean": 0.117361833,
+          "sd": 0,
+          "min": 0.117361833,
+          "max": 0.117361833,
+          "n": 1
+        },
+        "external_process_seconds": {
+          "mean": 1.5982604999999999,
+          "sd": 0,
+          "min": 1.5982604999999999,
+          "max": 1.5982604999999999,
+          "n": 1
+        },
+        "native_seconds": {
+          "mean": 1.305755875,
+          "sd": 0,
+          "min": 1.305755875,
+          "max": 1.305755875,
+          "n": 1
+        },
+        "native_candidates": {
+          "mean": 38731,
+          "sd": 0,
+          "min": 38731,
+          "max": 38731,
+          "n": 1
+        },
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 539049984,
+          "sd": 0,
+          "min": 539049984,
+          "max": 539049984,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 1070596096,
+          "sd": 0,
+          "min": 1070596096,
+          "max": 1070596096,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 535298048,
+      "max_pipeline_peak_rss_upper_bound_bytes": 1070596096
+    },
+    {
+      "id": "localized-10000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.100016458,
+            "worker_wall_seconds": 0.102792292,
+            "wall_seconds": 0.13938212499488145,
+            "peak_rss_bytes": 8699904,
+            "patterns": 2935,
+            "components": 10108,
+            "output_bytes": 507328,
+            "sampled_peak_tree_rss_bytes": 2605056,
+            "pipeline_peak_rss_upper_bound_bytes": 8699904
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.100016458,
+          "sd": 0,
+          "min": 0.100016458,
+          "max": 0.100016458,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.102792292,
+          "sd": 0,
+          "min": 0.102792292,
+          "max": 0.102792292,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13938212499488145,
+          "sd": 0,
+          "min": 0.13938212499488145,
+          "max": 0.13938212499488145,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 8699904,
+          "sd": 0,
+          "min": 8699904,
+          "max": 8699904,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2935,
+          "sd": 0,
+          "min": 2935,
+          "max": 2935,
+          "n": 1
+        },
+        "components": {
+          "mean": 10108,
+          "sd": 0,
+          "min": 10108,
+          "max": 10108,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 507328,
+          "sd": 0,
+          "min": 507328,
+          "max": 507328,
+          "n": 1
+        },
+        "localization_seconds": null,
+        "external_process_seconds": null,
+        "native_seconds": null,
+        "native_candidates": null,
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 2605056,
+          "sd": 0,
+          "min": 2605056,
+          "max": 2605056,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 8699904,
+          "sd": 0,
+          "min": 8699904,
+          "max": 8699904,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 8699904,
+      "max_pipeline_peak_rss_upper_bound_bytes": 8699904
+    },
+    {
+      "id": "localized-10000-1-12-poermh-localize",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 1.325830542,
+            "worker_wall_seconds": 1.329678416,
+            "wall_seconds": 1.4219919159950223,
+            "peak_rss_bytes": 294322176,
+            "patterns": 2935,
+            "components": 10108,
+            "output_bytes": 507328,
+            "localization_seconds": 0.0983795,
+            "external_process_seconds": 1.227442334,
+            "native_seconds": 1.025877958,
+            "native_candidates": 20301,
+            "sampled_peak_tree_rss_bytes": 296370176,
+            "pipeline_peak_rss_upper_bound_bytes": 588644352
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 1.325830542,
+          "sd": 0,
+          "min": 1.325830542,
+          "max": 1.325830542,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 1.329678416,
+          "sd": 0,
+          "min": 1.329678416,
+          "max": 1.329678416,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 1.4219919159950223,
+          "sd": 0,
+          "min": 1.4219919159950223,
+          "max": 1.4219919159950223,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 294322176,
+          "sd": 0,
+          "min": 294322176,
+          "max": 294322176,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2935,
+          "sd": 0,
+          "min": 2935,
+          "max": 2935,
+          "n": 1
+        },
+        "components": {
+          "mean": 10108,
+          "sd": 0,
+          "min": 10108,
+          "max": 10108,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 507328,
+          "sd": 0,
+          "min": 507328,
+          "max": 507328,
+          "n": 1
+        },
+        "localization_seconds": {
+          "mean": 0.0983795,
+          "sd": 0,
+          "min": 0.0983795,
+          "max": 0.0983795,
+          "n": 1
+        },
+        "external_process_seconds": {
+          "mean": 1.227442334,
+          "sd": 0,
+          "min": 1.227442334,
+          "max": 1.227442334,
+          "n": 1
+        },
+        "native_seconds": {
+          "mean": 1.025877958,
+          "sd": 0,
+          "min": 1.025877958,
+          "max": 1.025877958,
+          "n": 1
+        },
+        "native_candidates": {
+          "mean": 20301,
+          "sd": 0,
+          "min": 20301,
+          "max": 20301,
+          "n": 1
+        },
+        "sampled_peak_tree_rss_bytes": {
+          "mean": 296370176,
+          "sd": 0,
+          "min": 296370176,
+          "max": 296370176,
+          "n": 1
+        },
+        "pipeline_peak_rss_upper_bound_bytes": {
+          "mean": 588644352,
+          "sd": 0,
+          "min": 588644352,
+          "max": 588644352,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 294322176,
+      "max_pipeline_peak_rss_upper_bound_bytes": 588644352
+    }
+  ],
+  "statuses": {
+    "ok": 10
+  },
+  "expected_records": 10,
+  "completed_records": 10,
+  "executed_records": 10,
+  "clock_exclusions": 0,
+  "records_sha256": "621cfa46ee606089cf47d9ae56d8e6d32cc11f572974c6724e6d629deff17cd6",
+  "reporter_sha256": "c92bbb411b6b0d69ab27bdb7b24dad6955152d868a0e24b949543ab039bf3bc6",
+  "audit": {
+    "status": "passed",
+    "equality_groups": 5,
+    "archived_outputs_checked": 5,
+    "inputs_checked": 5
+  },
+  "timing_scope": "Pipeline includes JVM startup, input conversion/native reread, native candidates, transfer, and Rust localization. Compare worker_wall_seconds including I/O for both workers; mining_seconds has unequal I/O boundaries.",
+  "memory_scope": "Store sampled aggregate RSS and sum of parent/Java kernel peaks as a conservative upper bound; the sum is not simultaneous peak RSS."
+}

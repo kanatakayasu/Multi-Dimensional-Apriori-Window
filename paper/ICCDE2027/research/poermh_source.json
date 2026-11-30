@@ -10,5 +10,5 @@
     "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.java": "4e4aa27a5c7a7a9e5196d94ae9da2fd9ebf53e0bcb4659e1a11ccf55c9ce7838"
   },
   "local_archive": "runs/iccde-poermh-source-20261130",
-  "scope": "Source audit only; no native performance comparison or candidate-completeness claim."
+  "scope": "Original download provenance. Subsequent unmodified-source adapter and candidate-completeness checks are documented in ../doc/poermh_protocol.md."
 }

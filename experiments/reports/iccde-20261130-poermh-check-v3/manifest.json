@@ -1,0 +1,50 @@
+{
+  "run_id": "iccde-20261130-poermh-check-v3",
+  "created_at": "2026-11-30T12:55:00.771508+00:00",
+  "java": {
+    "native_archive_sha256": "bbfcd5a5c4312614b1a08012af55b321b9ce93c0c2b457d0e21da501171ee2d4",
+    "native_sources": {
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/tools/MemoryLogger.java": "37d9f810d860663f644635120645461af29433b2f699a8a1da6c2fc3ab429114",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.java": "4e4aa27a5c7a7a9e5196d94ae9da2fd9ebf53e0bcb4659e1a11ccf55c9ce7838",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/EventSetAppear.java": "3485d2457ff1e9bddfa29185384588b07a02cfb8290164ef224cbce995f398c6",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/RuleInterval.java": "4f12cfdbf10748b86bfbac53545c47cb894e3690ab017014ec791d6fd67d91c8",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/POERRule.java": "4d4cfe4957581787fca6b584f207998df1c84e16a9695c86f8f29bc0eafd13b2",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/Interval.java": "b75c6a136ae3d3ea1a5382a60f75a9bae64a4ab9ef69dc06c78789b5a286d814",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/POERParas.java": "b9daca033f632d844e63d44e642e41dedc3d852f7245f3a64d5b4665b28fbab8",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/POERRuleOccur.java": "534869ce1fb7c7730d23ec58de569df503c6cc8aec20538b41ac7ce3b3a877aa",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/general/AbstractEpisode.java": "7142f01f24670222ae519c2cce6a2e05600482c7fa6970ea89415b3d86e1a7e7",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/emma/EpisodeEMMA.java": "ad9609c9485acac1165128cb4126db65854e957de598298a0ab88ec578f2f056"
+    },
+    "adapter_sha256": "f3cc4e314cda685491027aa55fa2b66218db5dba87a3e1ec9a5479e7e45b0893",
+    "java": "/opt/homebrew/Cellar/openjdk/23.0.2/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "java_binary_sha256": "5fdedc15c72fe0fd11424a3523cc33a0ff7a1b3da95df542fec1f273c583e0da",
+    "java_version": "openjdk version \"23.0.2\" 2025-01-21\nOpenJDK Runtime Environment Homebrew (build 23.0.2)\nOpenJDK 64-Bit Server VM Homebrew (build 23.0.2, mixed mode, sharing)\n",
+    "java_options": [
+      "-Xms32m",
+      "-Xmx7g",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=1"
+    ],
+    "classes": {
+      "PoermhBridge.class": "0305a75690f2fef1bc5619592d8a548d67d89b38ea593f6fde4b4d266122178f",
+      "ca/pfv/spmf/tools/MemoryLogger.class": "97d96c8b69bcb090003b1e149dc64941ec178d3ca96c22ba0f0e9ed3d7c58675",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator2.class": "53be1d1ee8483841bcf24231d25f298c18a78eebceffa5421dcb3affbb7f30f5",
+      "ca/pfv/spmf/algorithms/episodes/poerm/EventSetAppear.class": "74ef1ca7301f3de8fa62fdc56cc08f6414176da9e6b47a079be21f20886a9b12",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator.class": "40f5ba1f73ccc3d63a58f1a87aeff202472d8c5dd804a66c0f058406e2186fd7",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.class": "8dc9ff332241dfb3380e55a9d7bd13d18660840573722221a93487a94f9f9259",
+      "ca/pfv/spmf/algorithms/episodes/poerm/RuleInterval.class": "cfcd06cc31a45e8bd472c28286684992d4d9e6fedb22f4844dbbab04a8a53e28",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator4.class": "936b846f98a31b737dd4c46b13007f036a4b21efea6ab88e201a40dbf082b2a0",
+      "ca/pfv/spmf/algorithms/episodes/poerm/POERRule.class": "6430c8934ac17c3b4b1f4c2e8f6fc2865f459a7f0775908500ca9c763bba431b",
+      "ca/pfv/spmf/algorithms/episodes/poerm/Interval.class": "0e3b3b204801c3695fe0227b757c7c2768b3267ed4a1979ffae3625dff6f6c43",
+      "ca/pfv/spmf/algorithms/episodes/poerm/POERParas.class": "f784cb8b88628dea1c528d355efcb56bebfc98e0f7ce522c232bce155d8dec7c",
+      "ca/pfv/spmf/algorithms/episodes/poerm/POERRuleOccur.class": "01c96d9843e933eb91b5d79b023feaf26ca552fef5da39c1b484fead50936089",
+      "ca/pfv/spmf/algorithms/episodes/general/AbstractEpisode.class": "0efaf06e0f7d222b19ec6ed713ad7670a3a5dd19fd2d51039707948206add157",
+      "ca/pfv/spmf/algorithms/episodes/emma/EpisodeEMMA.class": "ee4f55b8a8539dc53d74c1fa82bfffd5ed69e1590bb0dfc792c1621973be1556"
+    },
+    "native_changes": "None. The adapter suppresses native debug stdout, transforms input, and exports candidates."
+  },
+  "worker_sha256": "46bd7dca7cd41a4bc00c2ffa36e8325cfa5134914f975261aadad4894112318a",
+  "original_cases": "runs/iccde-20261130-ex1-v1/cases.jsonl.gz",
+  "original_cases_sha256": "086407f70d1507dedbfcc11b68a5db6cf02b4dc617a7c9d0a7a76300a73865cb",
+  "checker_sha256": "c6a27f4ee8a76d3813109a49e2594d9a032f8a67db876cd7fb51ba584dd1f149"
+}

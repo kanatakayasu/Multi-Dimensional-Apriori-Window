@@ -2,7 +2,9 @@
 
 SPMF公式配布のJavaソースを取得した。取得URL・SHA-256と主要ファイルのハッシュは
 [poermh_source.json](poermh_source.json)に記録した。原ソースと配布ZIPは
-`runs/iccde-poermh-source-20261130/`に保持する。原実装の改変や速度測定は行っていない。
+`runs/iccde-poermh-source-20261130/`に保持する。原実装は改変していない。
+以下は初回の静的監査記録である。その後，候補生成器への適応と49,318条件の完全性検証を
+完了した。現行の設定と比較計測は[適応プロトコル](../doc/poermh_protocol.md)を優先する。
 
 対象は`ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.java`と
 `algorithmmanager/descriptions/DescriptionAlgoPOERMH.java`。
@@ -21,7 +23,7 @@ SPMF公式配布のJavaソースを取得した。取得URL・SHA-256と主要�
 | 空時刻 | 時刻自動付与モードでは空行を読み飛ばしてから時刻を増やす（213–253行） | 入力の空時刻が圧縮される。明示時刻形式`items|timestamp`を用いる必要がある |
 | 出力 | 全体の規則と支持度・信頼度 | 密集窓開始位置と被覆成分を求める局所化は別途必要 |
 
-## 今回のEX-2での扱い
+## 初回EX-2時点での扱い（後続の適応実験とは区別）
 
 原実装を実行して得たネイティブ規則を、そのまま本課題と同一の出力として比較することはできない。
 ただし、これは「POERMHは適応できない」という結論ではない。
