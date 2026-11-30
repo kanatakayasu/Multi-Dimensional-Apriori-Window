@@ -67,7 +67,37 @@ def generate():
                                      ('ex2_fixed_rows', 'ExTwoFixedRows', fixed)]:
             write_rows(tables / f'{name}.tex', command, values)
         sources[str(ex2_path.relative_to(ROOT))] = digest(ex2_path)
-    outputs = list(tables.glob('ex*.tex')) + list((paper / 'eng/fig').glob('ex4_*.pdf'))
+    ex5_path = ROOT / 'experiments/reports/iccde-20261130-ex5-v1/report.json'
+    if ex5_path.exists():
+        ex5 = json.loads(ex5_path.read_text())
+        lines = []
+        for row in ex5['conditions']:
+            if row['params'] != dict(window_span=359, threshold=12, min_lag=1, max_lag=30):
+                continue
+            lines.append(f'{row["house"]} & {row["T"]:,} & {timing(row, 3)} & '
+                         f'{row["max_peak_rss_bytes"]/2**20:.1f} & {row["timing"]["patterns"]["mean"]:,.0f}' + r' \\')
+        write_rows(tables / 'ex5_rows.tex', 'ExFiveRows', lines)
+        sources[str(ex5_path.relative_to(ROOT))] = digest(ex5_path)
+        for house in ['hh113', 'mv001']:
+            figure = ex5_path.parent / f'ex5_{house}.pdf'
+            shutil.copy2(figure, paper / 'eng/fig' / figure.name)
+            sources[str(figure.relative_to(ROOT))] = digest(figure)
+    native_path = ROOT / 'experiments/reports/iccde-20261130-poermh-v2/report.json'
+    if native_path.exists():
+        native = json.loads(native_path.read_text())
+        grouped = {}
+        for row in native['conditions']:
+            grouped.setdefault((row['source']['profile'], row['source']['T']), {})[row['method']] = row
+        lines = []
+        for (profile, length), rows in sorted(grouped.items()):
+            values = []
+            for method in ['full', 'poermh-localize']:
+                v = rows[method]['timing']['worker_wall_seconds']
+                values.append(f'${v["mean"]:.4f} \\pm {v["sd"]:.4f}$')
+            lines.append(f'{profile.capitalize()} & {length:,} & ' + ' & '.join(values) + r' \\')
+        write_rows(tables / 'poermh_rows.tex', 'PoermhRows', lines)
+        sources[str(native_path.relative_to(ROOT))] = digest(native_path)
+    outputs = list(tables.glob('ex*.tex')) + list(tables.glob('poermh*.tex')) + list((paper / 'eng/fig').glob('ex[45]_*.pdf'))
     write_json(paper / 'doc/experiment_assets.json', dict(generator='experiments/iccde/paper_assets.py',
         sources=sources, outputs={str(p.relative_to(ROOT)): digest(p) for p in outputs}))
 
