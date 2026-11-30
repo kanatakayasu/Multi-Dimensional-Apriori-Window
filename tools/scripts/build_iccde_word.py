@@ -201,7 +201,15 @@ def convert():
         template.add_paragraph(name, style='Authors'); template.add_paragraph(affiliation, style='Affiliation')
     # Copy body relationships with new IDs; never retain template sample media.
     relationships = {}
+    referenced_ids = {
+        descendant.get(attribute)
+        for descendant in source.element.body.iter()
+        for attribute in [qn('r:id'), qn('r:embed'), qn('r:link')]
+        if descendant.get(attribute)
+    }
     for rel in source.part.rels.values():
+        if rel.rId not in referenced_ids:
+            continue
         if rel.reltype.endswith('/image'):
             relationships[rel.rId] = template.part.get_or_add_image(io.BytesIO(rel.target_part.blob))[0]
         elif rel.is_external:
@@ -257,6 +265,8 @@ def convert():
             p.style = template.styles['DisplayFormula']; previous_heading = False
         else:
             p.style = template.styles['PostHeadPara' if previous_heading else 'Para']; previous_heading = False
+            if re.match(r'^(?:Definition|Lemma|Theorem) \d+\.\d+ ', text):
+                p.paragraph_format.keep_with_next = True
     for node in remove: node.getparent().remove(node)
     # Preserve numbering for template section styles; list paragraphs carry
     # explicit numbers so generated numIds cannot collide with template lists.

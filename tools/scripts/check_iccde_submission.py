@@ -91,7 +91,12 @@ def audit(visual_reviewed=False):
         renderer='LibreOffice 26.8.3 ARM, dedicated profile and explicit Fontconfig directories',
         microsoft_word_render_verified=False,
         visual_reviewed_pages=list(range(1,11)) if visual_reviewed else [],
-        microsoft_word_attempt='Word 16.115.2 responded to version; opening the document timed out (-1712).',
+        microsoft_word_attempt=(
+            'Word 16.115.2 responded to version. The manuscript, official template, and Pandoc '
+            'intermediate could not be confirmed open via AppleScript or LaunchServices; '
+            'some opens timed out (-1712). A minimal DOCX probe did open. UI inspection '
+            'was unavailable; no native Word PDF was generated. The resumed document-name '
+            'query returned missing value. Native pagination remains unverified.'),
         template_styles_unchanged=True, template_page_geometry_unchanged=True,
         geometry_emu={k:getattr(doc.sections[0], k) for k in geometry},
         native_tables=len(doc.tables), numeric_cells_checked=cells,
