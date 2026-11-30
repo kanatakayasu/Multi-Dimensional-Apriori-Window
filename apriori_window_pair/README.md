@@ -15,7 +15,7 @@
 共通部分。右辺Cの通常の密集は要求しない。計数方法と枝刈りの根拠は
 [doc/design.md](doc/design.md) に記載した。
 
-TAIMMAのEX-3・EX-4用の構成切替、独立プロセス計測、再現手順は
+ICCDEのEX-1・EX-2比較器と，旧TAIMMAから引き継いだEX-3・EX-4用の構成切替，独立プロセス計測，再現手順は
 [doc/experiments.md](doc/experiments.md) を参照。
 
 ## 定義と仕様

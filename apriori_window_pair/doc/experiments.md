@@ -67,7 +67,9 @@ Start-scanは最初の後件から寄与区間の下端・上端の整列列を�
 パターン長は無制限。窓は閉区間、出現は前件時刻ごとに1回、空時刻を保持する。
 EX-3はT=10,000で4種類の時間配置と出現数保存のシャッフル対照を評価する。
 EX-4はT=100,000を基準に6軸を一つずつ動かし、Tは最大1,000,000まで扱う。
-EX-2の比較器は今回の対象外なので、EX-4はFullと内部アブレーションParent-onlyの比較とする。
+この凍結済みEX-3/4測定時点ではEX-2の比較器は対象外だったため，
+EX-4はFullと内部アブレーションParent-onlyの比較とする。
+ICCDE移行後のEX-1/2は末尾の別実行手順を参照。
 
 各条件は5入力seed×3回の計時と、seedごとに1回の計数。
 条件・構成・反復の順番は固定seedで無作為化し、workerは常に直列・1スレッドで実行する。
@@ -114,3 +116,25 @@ Start-scanは端点走査を行わないので、その区間片・端点数は0
 通常版の4構成は前処理の全集合・区間出力も比較する。
 SHA-256と、内容を重複排除したgzipアーカイブへの完全バイト照合を併用する。
 空出力も正しい結果として扱い、被覆区間を系列末尾で切り詰めない。
+
+## ICCDE EX-1 / EX-2（追加実験）
+
+[確定プロトコル](../../paper/ICCDE2027/doc/ex12_protocol.md)に従う。
+旧runを上書きせず，別のrun IDとソース・バイナリのスナップショットを作る。
+
+```sh
+CARGO_TARGET_DIR=runs/iccde-build/timing cargo build --manifest-path apriori_window_pair/Cargo.toml --release --bin iccde_worker --locked
+python3 -m experiments.iccde.correctness --run-id iccde-NEW-ex1
+python3 -m experiments.iccde.benchmark --config experiments/configs/iccde2027_ex2.json --run-id iccde-NEW-ex2
+python3 -m experiments.iccde.report iccde-NEW-ex2
+```
+
+`comparators::mine`は`window-apriori`，`global-localize`，`fixed-tag`を提供する。
+いずれも同じ前件時刻単位の支持度，閉窓，同時集合，成分と被覆を返す。
+`fixed-tag`は単一ラグ以外をエラーにする。名称は独自の比較構成名であり，
+POERMH等の外部原実装の測定と混同しない。
+
+EX-1は独立な元窓列挙とRust/Python全構成を照合し，ラグ0では通常版との整合も調べる。
+EX-2は5 seed×3反復をseed単位で集計する。`--resume`は凍結したソース・設定・
+バイナリ・入力の一致を要求する。実時計とmonotonic時計の経過差が5秒を超えた試行は
+元記録を残して再測定する。正確性の不一致やworkerエラーは保存後に停止する。

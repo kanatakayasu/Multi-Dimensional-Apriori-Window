@@ -113,9 +113,10 @@ python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests -q
 論文の閉区間幅 `W` とMD APIのビン数 `B=W+1` を区別する。
 `--window-span` はW，既存の `--window` はBを指定する。
 
-Pairの2026-11-29〜30検証：Rust 44件（通常／計数feature）、Python 97件、実験設備Python 8件通過（再測定選定・集計の検証を含む）。
+Pairの2026-11-30検証：Rust 48件（通常／計数feature）、Python 104件、実験設備Python 13件（旧TAIMMA 8＋ICCDE 5）通過。
+ICCDE EX-1は49,318条件で独立列挙と一致。EX-2の同一課題比較器・固定ラグ還元と再現設備を追加した。
 通常AW前処理・左辺枝刈り・ラグ0・5構成のアブレーションを含む。
-TAIMMAの実験API・worker・runnerは `apriori_window_pair/doc/experiments.md` を参照。
+ICCDEの実験API・worker・runner（旧TAIMMA EX-3/4を含む）は `apriori_window_pair/doc/experiments.md` を参照。
 範囲版は `--min-lag` と `--max-lag` を併記し、`--lag` と併用しない。
 固定・範囲とも元の通常AW密集区間で左辺を枝刈りする。右辺の通常密集は要求しない。
 CLIの `0..0` / `--lag 0` は重複のない共起集合、`0..k`（k>0）は集合ペアを返す。

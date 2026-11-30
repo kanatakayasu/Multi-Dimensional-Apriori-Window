@@ -1,0 +1,14 @@
+{
+  "download_url": "https://philippe-fournier-viger.com/spmf/spmf.zip",
+  "retrieved_at": "2026-11-30T11:49:08.047776+00:00",
+  "archive_sha256": "bbfcd5a5c4312614b1a08012af55b321b9ce93c0c2b457d0e21da501171ee2d4",
+  "documentation_url": "https://www.philippe-fournier-viger.com/spmf/Head_POERM_episode_rules.php",
+  "source_files": {
+    "ca/pfv/spmf/algorithmmanager/descriptions/DescriptionAlgoPOERMH.java": "fb696c20e0a754097e6aff43043d1230dcd622ae65168df6a97aee164d4ff438",
+    "ca/pfv/spmf/algorithms/episodes/poerm/POERRule.java": "4d4cfe4957581787fca6b584f207998df1c84e16a9695c86f8f29bc0eafd13b2",
+    "ca/pfv/spmf/algorithms/episodes/poerm/POERParas.java": "b9daca033f632d844e63d44e642e41dedc3d852f7245f3a64d5b4665b28fbab8",
+    "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.java": "4e4aa27a5c7a7a9e5196d94ae9da2fd9ebf53e0bcb4659e1a11ccf55c9ce7838"
+  },
+  "local_archive": "runs/iccde-poermh-source-20261130",
+  "scope": "Source audit only; no native performance comparison or candidate-completeness claim."
+}
