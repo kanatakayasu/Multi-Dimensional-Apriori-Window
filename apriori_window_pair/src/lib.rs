@@ -99,6 +99,9 @@ pub struct DensePair {
 /// Invalid parameters or input coordinates that cannot be represented safely.
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum Error {
+    /// An externally supplied directed candidate has an empty side.
+    #[error("external candidate sides must be nonempty")]
+    EmptyCandidateSide,
     /// Negative original window span.
     #[error("window_span must be nonnegative")]
     InvalidWindowSpan,

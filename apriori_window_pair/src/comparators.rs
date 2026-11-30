@@ -151,6 +151,51 @@ fn within(times: &[i64], start: i64, end: i64) -> &[i64] {
     &times[times.partition_point(|&t| t < start)..times.partition_point(|&t| t <= end)]
 }
 
+/// Localize an externally generated candidate superset without growing it.
+///
+/// Candidate normalization, deduplication, simultaneous postings, temporal
+/// matching, and output construction are performed here. Completeness is the
+/// caller's responsibility: this function never repairs missing candidates.
+///
+/// # Errors
+/// Returns [`Error`] for invalid parameters, coordinate overflow, or empty sides.
+pub fn localize_candidates(
+    baskets: &[Vec<i64>],
+    params: &RangeParameters,
+    candidates: impl IntoIterator<Item = (Vec<i64>, Vec<i64>)>,
+) -> Result<Vec<DenseRangePair>, Error> {
+    params.validate(baskets.len())?;
+    let mut unique = BTreeSet::new();
+    for (mut left, mut right) in candidates {
+        if left.is_empty() || right.is_empty() {
+            return Err(Error::EmptyCandidateSide);
+        }
+        left.sort_unstable();
+        left.dedup();
+        right.sort_unstable();
+        right.dedup();
+        if params
+            .max_length
+            .is_none_or(|n| left.len() + right.len() <= n)
+        {
+            unique.insert((left, right));
+        }
+    }
+    let mut postings = Postings::new(baskets);
+    let mut metrics = Metrics::default();
+    let mut output = Vec::new();
+    for pair in unique {
+        let left = postings.for_items(&pair.0, &mut metrics);
+        let right = postings.for_items(&pair.1, &mut metrics);
+        let matches: Vec<_> = witnesses(&left, &right, params).collect();
+        let ranges = localize(&matches, params);
+        if !ranges.is_empty() {
+            output.push(record(pair, ranges, params));
+        }
+    }
+    Ok(output)
+}
+
 fn tagged(baskets: &[Vec<i64>], params: &RangeParameters) -> Result<Vec<DenseRangePair>, Error> {
     let items: Vec<_> = baskets
         .iter()
