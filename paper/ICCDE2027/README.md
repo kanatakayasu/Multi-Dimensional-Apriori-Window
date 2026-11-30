@@ -2,6 +2,7 @@
 
 確認日：2026-11-30。投稿先をTAIMMAから **2027 13th International Conference on Computing and Data Engineering（ICCDE 2027）** に変更するための要件・テンプレート。
 対象は [ICCDE公式サイト](https://www.iccde.org/) の会議である。
+**投稿区分はFull Paper（論文集掲載を目指す）に決定。ユーザー確認：2026-11-30。**
 
 2026-11-30に、TAIMMAの日英草稿を **ACM投稿用の1段組** へ移行した。
 現在の執筆先はこのフォルダの`eng/`と`jpn/`。ユーザーの指示により、ページ数による削減は行っていない。
