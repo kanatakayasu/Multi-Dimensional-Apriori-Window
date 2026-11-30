@@ -1,0 +1,2892 @@
+{
+  "run_id": "iccde-20261130-ex2-pilot-v1",
+  "stage": "EX-2-pilot",
+  "conditions": [
+    {
+      "id": "localized-1000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.002658792,
+            "worker_wall_seconds": 0.00327525,
+            "wall_seconds": 0.13895200000843033,
+            "peak_rss_bytes": 2981888,
+            "patterns": 89,
+            "components": 246,
+            "output_bytes": 12557
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.002658792,
+          "sd": 0,
+          "min": 0.002658792,
+          "max": 0.002658792,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.00327525,
+          "sd": 0,
+          "min": 0.00327525,
+          "max": 0.00327525,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13895200000843033,
+          "sd": 0,
+          "min": 0.13895200000843033,
+          "max": 0.13895200000843033,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 2981888,
+          "sd": 0,
+          "min": 2981888,
+          "max": 2981888,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 89,
+          "sd": 0,
+          "min": 89,
+          "max": 89,
+          "n": 1
+        },
+        "components": {
+          "mean": 246,
+          "sd": 0,
+          "min": 246,
+          "max": 246,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 12557,
+          "sd": 0,
+          "min": 12557,
+          "max": 12557,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 2981888
+    },
+    {
+      "id": "localized-1000-1-12-window-apriori",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.135632459,
+            "worker_wall_seconds": 0.13622875,
+            "wall_seconds": 0.2718199170194566,
+            "peak_rss_bytes": 2916352,
+            "patterns": 89,
+            "components": 246,
+            "output_bytes": 12557
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.135632459,
+          "sd": 0,
+          "min": 0.135632459,
+          "max": 0.135632459,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.13622875,
+          "sd": 0,
+          "min": 0.13622875,
+          "max": 0.13622875,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.2718199170194566,
+          "sd": 0,
+          "min": 0.2718199170194566,
+          "max": 0.2718199170194566,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 2916352,
+          "sd": 0,
+          "min": 2916352,
+          "max": 2916352,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 89,
+          "sd": 0,
+          "min": 89,
+          "max": 89,
+          "n": 1
+        },
+        "components": {
+          "mean": 246,
+          "sd": 0,
+          "min": 246,
+          "max": 246,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 12557,
+          "sd": 0,
+          "min": 12557,
+          "max": 12557,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 2916352
+    },
+    {
+      "id": "localized-1000-1-12-global-localize",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.013889833,
+            "worker_wall_seconds": 0.014535916,
+            "wall_seconds": 0.13700016698567197,
+            "peak_rss_bytes": 4866048,
+            "patterns": 89,
+            "components": 246,
+            "output_bytes": 12557
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.013889833,
+          "sd": 0,
+          "min": 0.013889833,
+          "max": 0.013889833,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.014535916,
+          "sd": 0,
+          "min": 0.014535916,
+          "max": 0.014535916,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13700016698567197,
+          "sd": 0,
+          "min": 0.13700016698567197,
+          "max": 0.13700016698567197,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4866048,
+          "sd": 0,
+          "min": 4866048,
+          "max": 4866048,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 89,
+          "sd": 0,
+          "min": 89,
+          "max": 89,
+          "n": 1
+        },
+        "components": {
+          "mean": 246,
+          "sd": 0,
+          "min": 246,
+          "max": 246,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 12557,
+          "sd": 0,
+          "min": 12557,
+          "max": 12557,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4866048
+    },
+    {
+      "id": "localized-10000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.103032416,
+            "worker_wall_seconds": 0.105917209,
+            "wall_seconds": 0.13908966700546443,
+            "peak_rss_bytes": 8667136,
+            "patterns": 2935,
+            "components": 10108,
+            "output_bytes": 507328
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.103032416,
+          "sd": 0,
+          "min": 0.103032416,
+          "max": 0.103032416,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.105917209,
+          "sd": 0,
+          "min": 0.105917209,
+          "max": 0.105917209,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13908966700546443,
+          "sd": 0,
+          "min": 0.13908966700546443,
+          "max": 0.13908966700546443,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 8667136,
+          "sd": 0,
+          "min": 8667136,
+          "max": 8667136,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2935,
+          "sd": 0,
+          "min": 2935,
+          "max": 2935,
+          "n": 1
+        },
+        "components": {
+          "mean": 10108,
+          "sd": 0,
+          "min": 10108,
+          "max": 10108,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 507328,
+          "sd": 0,
+          "min": 507328,
+          "max": 507328,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 8667136
+    },
+    {
+      "id": "localized-10000-1-12-window-apriori",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 8.793647459,
+            "worker_wall_seconds": 8.796568792,
+            "wall_seconds": 8.912973416998284,
+            "peak_rss_bytes": 6619136,
+            "patterns": 2935,
+            "components": 10108,
+            "output_bytes": 507328
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 8.793647459,
+          "sd": 0,
+          "min": 8.793647459,
+          "max": 8.793647459,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 8.796568792,
+          "sd": 0,
+          "min": 8.796568792,
+          "max": 8.796568792,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 8.912973416998284,
+          "sd": 0,
+          "min": 8.912973416998284,
+          "max": 8.912973416998284,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 6619136,
+          "sd": 0,
+          "min": 6619136,
+          "max": 6619136,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2935,
+          "sd": 0,
+          "min": 2935,
+          "max": 2935,
+          "n": 1
+        },
+        "components": {
+          "mean": 10108,
+          "sd": 0,
+          "min": 10108,
+          "max": 10108,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 507328,
+          "sd": 0,
+          "min": 507328,
+          "max": 507328,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 6619136
+    },
+    {
+      "id": "localized-10000-1-12-global-localize",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.516002041,
+            "worker_wall_seconds": 0.518677708,
+            "wall_seconds": 0.5418662499869242,
+            "peak_rss_bytes": 35160064,
+            "patterns": 2935,
+            "components": 10108,
+            "output_bytes": 507328
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.516002041,
+          "sd": 0,
+          "min": 0.516002041,
+          "max": 0.516002041,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.518677708,
+          "sd": 0,
+          "min": 0.518677708,
+          "max": 0.518677708,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.5418662499869242,
+          "sd": 0,
+          "min": 0.5418662499869242,
+          "max": 0.5418662499869242,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 35160064,
+          "sd": 0,
+          "min": 35160064,
+          "max": 35160064,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2935,
+          "sd": 0,
+          "min": 2935,
+          "max": 2935,
+          "n": 1
+        },
+        "components": {
+          "mean": 10108,
+          "sd": 0,
+          "min": 10108,
+          "max": 10108,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 507328,
+          "sd": 0,
+          "min": 507328,
+          "max": 507328,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 35160064
+    },
+    {
+      "id": "misaligned-1000-1-12-full",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.013676583,
+            "worker_wall_seconds": 0.015612375,
+            "wall_seconds": 0.13810316700255498,
+            "peak_rss_bytes": 4046848,
+            "patterns": 632,
+            "components": 1582,
+            "output_bytes": 87875
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.013676583,
+          "sd": 0,
+          "min": 0.013676583,
+          "max": 0.013676583,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.015612375,
+          "sd": 0,
+          "min": 0.015612375,
+          "max": 0.015612375,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13810316700255498,
+          "sd": 0,
+          "min": 0.13810316700255498,
+          "max": 0.13810316700255498,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4046848,
+          "sd": 0,
+          "min": 4046848,
+          "max": 4046848,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 632,
+          "sd": 0,
+          "min": 632,
+          "max": 632,
+          "n": 1
+        },
+        "components": {
+          "mean": 1582,
+          "sd": 0,
+          "min": 1582,
+          "max": 1582,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 87875,
+          "sd": 0,
+          "min": 87875,
+          "max": 87875,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4046848
+    },
+    {
+      "id": "misaligned-1000-1-12-window-apriori",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 1.229363375,
+            "worker_wall_seconds": 1.230242208,
+            "wall_seconds": 1.3431671670114156,
+            "peak_rss_bytes": 3784704,
+            "patterns": 632,
+            "components": 1582,
+            "output_bytes": 87875
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 1.229363375,
+          "sd": 0,
+          "min": 1.229363375,
+          "max": 1.229363375,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 1.230242208,
+          "sd": 0,
+          "min": 1.230242208,
+          "max": 1.230242208,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 1.3431671670114156,
+          "sd": 0,
+          "min": 1.3431671670114156,
+          "max": 1.3431671670114156,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 3784704,
+          "sd": 0,
+          "min": 3784704,
+          "max": 3784704,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 632,
+          "sd": 0,
+          "min": 632,
+          "max": 632,
+          "n": 1
+        },
+        "components": {
+          "mean": 1582,
+          "sd": 0,
+          "min": 1582,
+          "max": 1582,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 87875,
+          "sd": 0,
+          "min": 87875,
+          "max": 87875,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 3784704
+    },
+    {
+      "id": "misaligned-1000-1-12-global-localize",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.053991292,
+            "worker_wall_seconds": 0.054779417,
+            "wall_seconds": 0.13755483299610205,
+            "peak_rss_bytes": 6815744,
+            "patterns": 632,
+            "components": 1582,
+            "output_bytes": 87875
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.053991292,
+          "sd": 0,
+          "min": 0.053991292,
+          "max": 0.053991292,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.054779417,
+          "sd": 0,
+          "min": 0.054779417,
+          "max": 0.054779417,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13755483299610205,
+          "sd": 0,
+          "min": 0.13755483299610205,
+          "max": 0.13755483299610205,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 6815744,
+          "sd": 0,
+          "min": 6815744,
+          "max": 6815744,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 632,
+          "sd": 0,
+          "min": 632,
+          "max": 632,
+          "n": 1
+        },
+        "components": {
+          "mean": 1582,
+          "sd": 0,
+          "min": 1582,
+          "max": 1582,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 87875,
+          "sd": 0,
+          "min": 87875,
+          "max": 87875,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 6815744
+    },
+    {
+      "id": "misaligned-10000-1-12-full",
+      "source": {
+        "profile": "misaligned",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.081562667,
+            "worker_wall_seconds": 0.084390917,
+            "wall_seconds": 0.13740120799047872,
+            "peak_rss_bytes": 7864320,
+            "patterns": 2435,
+            "components": 9131,
+            "output_bytes": 433362
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.081562667,
+          "sd": 0,
+          "min": 0.081562667,
+          "max": 0.081562667,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.084390917,
+          "sd": 0,
+          "min": 0.084390917,
+          "max": 0.084390917,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13740120799047872,
+          "sd": 0,
+          "min": 0.13740120799047872,
+          "max": 0.13740120799047872,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 7864320,
+          "sd": 0,
+          "min": 7864320,
+          "max": 7864320,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2435,
+          "sd": 0,
+          "min": 2435,
+          "max": 2435,
+          "n": 1
+        },
+        "components": {
+          "mean": 9131,
+          "sd": 0,
+          "min": 9131,
+          "max": 9131,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 433362,
+          "sd": 0,
+          "min": 433362,
+          "max": 433362,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 7864320
+    },
+    {
+      "id": "misaligned-10000-1-12-window-apriori",
+      "source": {
+        "profile": "misaligned",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 7.294863416,
+            "worker_wall_seconds": 7.297731291,
+            "wall_seconds": 7.372544582991395,
+            "peak_rss_bytes": 5914624,
+            "patterns": 2435,
+            "components": 9131,
+            "output_bytes": 433362
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 7.294863416,
+          "sd": 0,
+          "min": 7.294863416,
+          "max": 7.294863416,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 7.297731291,
+          "sd": 0,
+          "min": 7.297731291,
+          "max": 7.297731291,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 7.372544582991395,
+          "sd": 0,
+          "min": 7.372544582991395,
+          "max": 7.372544582991395,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 5914624,
+          "sd": 0,
+          "min": 5914624,
+          "max": 5914624,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2435,
+          "sd": 0,
+          "min": 2435,
+          "max": 2435,
+          "n": 1
+        },
+        "components": {
+          "mean": 9131,
+          "sd": 0,
+          "min": 9131,
+          "max": 9131,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 433362,
+          "sd": 0,
+          "min": 433362,
+          "max": 433362,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 5914624
+    },
+    {
+      "id": "misaligned-10000-1-12-global-localize",
+      "source": {
+        "profile": "misaligned",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.431559125,
+            "worker_wall_seconds": 0.435132083,
+            "wall_seconds": 0.5401317499927245,
+            "peak_rss_bytes": 31539200,
+            "patterns": 2435,
+            "components": 9131,
+            "output_bytes": 433362
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.431559125,
+          "sd": 0,
+          "min": 0.431559125,
+          "max": 0.431559125,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.435132083,
+          "sd": 0,
+          "min": 0.435132083,
+          "max": 0.435132083,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.5401317499927245,
+          "sd": 0,
+          "min": 0.5401317499927245,
+          "max": 0.5401317499927245,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 31539200,
+          "sd": 0,
+          "min": 31539200,
+          "max": 31539200,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 2435,
+          "sd": 0,
+          "min": 2435,
+          "max": 2435,
+          "n": 1
+        },
+        "components": {
+          "mean": 9131,
+          "sd": 0,
+          "min": 9131,
+          "max": 9131,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 433362,
+          "sd": 0,
+          "min": 433362,
+          "max": 433362,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 31539200
+    },
+    {
+      "id": "fragmented-1000-1-12-full",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.00736625,
+            "worker_wall_seconds": 0.007898459,
+            "wall_seconds": 0.13355929200770333,
+            "peak_rss_bytes": 3538944,
+            "patterns": 343,
+            "components": 639,
+            "output_bytes": 43062
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.00736625,
+          "sd": 0,
+          "min": 0.00736625,
+          "max": 0.00736625,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.007898459,
+          "sd": 0,
+          "min": 0.007898459,
+          "max": 0.007898459,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13355929200770333,
+          "sd": 0,
+          "min": 0.13355929200770333,
+          "max": 0.13355929200770333,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 3538944,
+          "sd": 0,
+          "min": 3538944,
+          "max": 3538944,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 343,
+          "sd": 0,
+          "min": 343,
+          "max": 343,
+          "n": 1
+        },
+        "components": {
+          "mean": 639,
+          "sd": 0,
+          "min": 639,
+          "max": 639,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 43062,
+          "sd": 0,
+          "min": 43062,
+          "max": 43062,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 3538944
+    },
+    {
+      "id": "fragmented-1000-1-12-window-apriori",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.500036875,
+            "worker_wall_seconds": 0.500641416,
+            "wall_seconds": 0.5340547920204699,
+            "peak_rss_bytes": 3440640,
+            "patterns": 343,
+            "components": 639,
+            "output_bytes": 43062
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.500036875,
+          "sd": 0,
+          "min": 0.500036875,
+          "max": 0.500036875,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.500641416,
+          "sd": 0,
+          "min": 0.500641416,
+          "max": 0.500641416,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.5340547920204699,
+          "sd": 0,
+          "min": 0.5340547920204699,
+          "max": 0.5340547920204699,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 3440640,
+          "sd": 0,
+          "min": 3440640,
+          "max": 3440640,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 343,
+          "sd": 0,
+          "min": 343,
+          "max": 343,
+          "n": 1
+        },
+        "components": {
+          "mean": 639,
+          "sd": 0,
+          "min": 639,
+          "max": 639,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 43062,
+          "sd": 0,
+          "min": 43062,
+          "max": 43062,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 3440640
+    },
+    {
+      "id": "fragmented-1000-1-12-global-localize",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.030029167,
+            "worker_wall_seconds": 0.030762291,
+            "wall_seconds": 0.9461438749858644,
+            "peak_rss_bytes": 5554176,
+            "patterns": 343,
+            "components": 639,
+            "output_bytes": 43062
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.030029167,
+          "sd": 0,
+          "min": 0.030029167,
+          "max": 0.030029167,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.030762291,
+          "sd": 0,
+          "min": 0.030762291,
+          "max": 0.030762291,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.9461438749858644,
+          "sd": 0,
+          "min": 0.9461438749858644,
+          "max": 0.9461438749858644,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 5554176,
+          "sd": 0,
+          "min": 5554176,
+          "max": 5554176,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 343,
+          "sd": 0,
+          "min": 343,
+          "max": 343,
+          "n": 1
+        },
+        "components": {
+          "mean": 639,
+          "sd": 0,
+          "min": 639,
+          "max": 639,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 43062,
+          "sd": 0,
+          "min": 43062,
+          "max": 43062,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 5554176
+    },
+    {
+      "id": "fragmented-10000-1-12-full",
+      "source": {
+        "profile": "fragmented",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.060708959,
+            "worker_wall_seconds": 0.062835792,
+            "wall_seconds": 0.13554658301291056,
+            "peak_rss_bytes": 5898240,
+            "patterns": 888,
+            "components": 7356,
+            "output_bytes": 253121
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.060708959,
+          "sd": 0,
+          "min": 0.060708959,
+          "max": 0.060708959,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.062835792,
+          "sd": 0,
+          "min": 0.062835792,
+          "max": 0.062835792,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13554658301291056,
+          "sd": 0,
+          "min": 0.13554658301291056,
+          "max": 0.13554658301291056,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 5898240,
+          "sd": 0,
+          "min": 5898240,
+          "max": 5898240,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 888,
+          "sd": 0,
+          "min": 888,
+          "max": 888,
+          "n": 1
+        },
+        "components": {
+          "mean": 7356,
+          "sd": 0,
+          "min": 7356,
+          "max": 7356,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 253121,
+          "sd": 0,
+          "min": 253121,
+          "max": 253121,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 5898240
+    },
+    {
+      "id": "fragmented-10000-1-12-window-apriori",
+      "source": {
+        "profile": "fragmented",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 6.162774708,
+            "worker_wall_seconds": 6.164988792,
+            "wall_seconds": 6.174542541994015,
+            "peak_rss_bytes": 4947968,
+            "patterns": 888,
+            "components": 7356,
+            "output_bytes": 253121
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 6.162774708,
+          "sd": 0,
+          "min": 6.162774708,
+          "max": 6.162774708,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 6.164988792,
+          "sd": 0,
+          "min": 6.164988792,
+          "max": 6.164988792,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 6.174542541994015,
+          "sd": 0,
+          "min": 6.174542541994015,
+          "max": 6.174542541994015,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4947968,
+          "sd": 0,
+          "min": 4947968,
+          "max": 4947968,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 888,
+          "sd": 0,
+          "min": 888,
+          "max": 888,
+          "n": 1
+        },
+        "components": {
+          "mean": 7356,
+          "sd": 0,
+          "min": 7356,
+          "max": 7356,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 253121,
+          "sd": 0,
+          "min": 253121,
+          "max": 253121,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4947968
+    },
+    {
+      "id": "fragmented-10000-1-12-global-localize",
+      "source": {
+        "profile": "fragmented",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.6450245,
+            "worker_wall_seconds": 0.647457834,
+            "wall_seconds": 0.6850253749871626,
+            "peak_rss_bytes": 38092800,
+            "patterns": 888,
+            "components": 7356,
+            "output_bytes": 253121
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.6450245,
+          "sd": 0,
+          "min": 0.6450245,
+          "max": 0.6450245,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.647457834,
+          "sd": 0,
+          "min": 0.647457834,
+          "max": 0.647457834,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.6850253749871626,
+          "sd": 0,
+          "min": 0.6850253749871626,
+          "max": 0.6850253749871626,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 38092800,
+          "sd": 0,
+          "min": 38092800,
+          "max": 38092800,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 888,
+          "sd": 0,
+          "min": 888,
+          "max": 888,
+          "n": 1
+        },
+        "components": {
+          "mean": 7356,
+          "sd": 0,
+          "min": 7356,
+          "max": 7356,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 253121,
+          "sd": 0,
+          "min": 253121,
+          "max": 253121,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 38092800
+    },
+    {
+      "id": "dense-1000-1-12-full",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.169500292,
+            "worker_wall_seconds": 0.172754166,
+            "wall_seconds": 0.26534937499673106,
+            "peak_rss_bytes": 14794752,
+            "patterns": 6780,
+            "components": 21105,
+            "output_bytes": 1035330
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.169500292,
+          "sd": 0,
+          "min": 0.169500292,
+          "max": 0.169500292,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.172754166,
+          "sd": 0,
+          "min": 0.172754166,
+          "max": 0.172754166,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.26534937499673106,
+          "sd": 0,
+          "min": 0.26534937499673106,
+          "max": 0.26534937499673106,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 14794752,
+          "sd": 0,
+          "min": 14794752,
+          "max": 14794752,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 6780,
+          "sd": 0,
+          "min": 6780,
+          "max": 6780,
+          "n": 1
+        },
+        "components": {
+          "mean": 21105,
+          "sd": 0,
+          "min": 21105,
+          "max": 21105,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 1035330,
+          "sd": 0,
+          "min": 1035330,
+          "max": 1035330,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 14794752
+    },
+    {
+      "id": "dense-1000-1-12-window-apriori",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 21.633241125,
+            "worker_wall_seconds": 21.636403042,
+            "wall_seconds": 21.72152962500695,
+            "peak_rss_bytes": 10944512,
+            "patterns": 6780,
+            "components": 21105,
+            "output_bytes": 1035330
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 21.633241125,
+          "sd": 0,
+          "min": 21.633241125,
+          "max": 21.633241125,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 21.636403042,
+          "sd": 0,
+          "min": 21.636403042,
+          "max": 21.636403042,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 21.72152962500695,
+          "sd": 0,
+          "min": 21.72152962500695,
+          "max": 21.72152962500695,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 10944512,
+          "sd": 0,
+          "min": 10944512,
+          "max": 10944512,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 6780,
+          "sd": 0,
+          "min": 6780,
+          "max": 6780,
+          "n": 1
+        },
+        "components": {
+          "mean": 21105,
+          "sd": 0,
+          "min": 21105,
+          "max": 21105,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 1035330,
+          "sd": 0,
+          "min": 1035330,
+          "max": 1035330,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 10944512
+    },
+    {
+      "id": "dense-1000-1-12-global-localize",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 1.146925542,
+            "worker_wall_seconds": 1.150148875,
+            "wall_seconds": 1.2102581250073854,
+            "peak_rss_bytes": 69632000,
+            "patterns": 6780,
+            "components": 21105,
+            "output_bytes": 1035330
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 1.146925542,
+          "sd": 0,
+          "min": 1.146925542,
+          "max": 1.146925542,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 1.150148875,
+          "sd": 0,
+          "min": 1.150148875,
+          "max": 1.150148875,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 1.2102581250073854,
+          "sd": 0,
+          "min": 1.2102581250073854,
+          "max": 1.2102581250073854,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 69632000,
+          "sd": 0,
+          "min": 69632000,
+          "max": 69632000,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 6780,
+          "sd": 0,
+          "min": 6780,
+          "max": 6780,
+          "n": 1
+        },
+        "components": {
+          "mean": 21105,
+          "sd": 0,
+          "min": 21105,
+          "max": 21105,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 1035330,
+          "sd": 0,
+          "min": 1035330,
+          "max": 1035330,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 69632000
+    },
+    {
+      "id": "dense-10000-1-12-full",
+      "source": {
+        "profile": "dense",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 1.666970333,
+            "worker_wall_seconds": 1.691341375,
+            "wall_seconds": 1.7513661670091096,
+            "peak_rss_bytes": 60358656,
+            "patterns": 27183,
+            "components": 266534,
+            "output_bytes": 8833576
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 1.666970333,
+          "sd": 0,
+          "min": 1.666970333,
+          "max": 1.666970333,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 1.691341375,
+          "sd": 0,
+          "min": 1.691341375,
+          "max": 1.691341375,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 1.7513661670091096,
+          "sd": 0,
+          "min": 1.7513661670091096,
+          "max": 1.7513661670091096,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 60358656,
+          "sd": 0,
+          "min": 60358656,
+          "max": 60358656,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 27183,
+          "sd": 0,
+          "min": 27183,
+          "max": 27183,
+          "n": 1
+        },
+        "components": {
+          "mean": 266534,
+          "sd": 0,
+          "min": 266534,
+          "max": 266534,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 8833576,
+          "sd": 0,
+          "min": 8833576,
+          "max": 8833576,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 60358656
+    },
+    {
+      "id": "dense-10000-1-12-window-apriori",
+      "source": {
+        "profile": "dense",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 300.571413209,
+            "worker_wall_seconds": 300.596911417,
+            "wall_seconds": 300.7071713329933,
+            "peak_rss_bytes": 34586624,
+            "patterns": 27183,
+            "components": 266534,
+            "output_bytes": 8833576
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 300.571413209,
+          "sd": 0,
+          "min": 300.571413209,
+          "max": 300.571413209,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 300.596911417,
+          "sd": 0,
+          "min": 300.596911417,
+          "max": 300.596911417,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 300.7071713329933,
+          "sd": 0,
+          "min": 300.7071713329933,
+          "max": 300.7071713329933,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 34586624,
+          "sd": 0,
+          "min": 34586624,
+          "max": 34586624,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 27183,
+          "sd": 0,
+          "min": 27183,
+          "max": 27183,
+          "n": 1
+        },
+        "components": {
+          "mean": 266534,
+          "sd": 0,
+          "min": 266534,
+          "max": 266534,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 8833576,
+          "sd": 0,
+          "min": 8833576,
+          "max": 8833576,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 34586624
+    },
+    {
+      "id": "dense-10000-1-12-global-localize",
+      "source": {
+        "profile": "dense",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 33.699468625,
+            "worker_wall_seconds": 33.727266208,
+            "wall_seconds": 33.84996300001512,
+            "peak_rss_bytes": 1166409728,
+            "patterns": 27183,
+            "components": 266534,
+            "output_bytes": 8833576
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 33.699468625,
+          "sd": 0,
+          "min": 33.699468625,
+          "max": 33.699468625,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 33.727266208,
+          "sd": 0,
+          "min": 33.727266208,
+          "max": 33.727266208,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 33.84996300001512,
+          "sd": 0,
+          "min": 33.84996300001512,
+          "max": 33.84996300001512,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 1166409728,
+          "sd": 0,
+          "min": 1166409728,
+          "max": 1166409728,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 27183,
+          "sd": 0,
+          "min": 27183,
+          "max": 27183,
+          "n": 1
+        },
+        "components": {
+          "mean": 266534,
+          "sd": 0,
+          "min": 266534,
+          "max": 266534,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 8833576,
+          "sd": 0,
+          "min": 8833576,
+          "max": 8833576,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 1166409728
+    },
+    {
+      "id": "localized-100000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 100000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 1.035458167,
+            "worker_wall_seconds": 1.0573605,
+            "wall_seconds": 1.0799321249942295,
+            "peak_rss_bytes": 30408704,
+            "patterns": 7776,
+            "components": 124370,
+            "output_bytes": 4152456
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 1.035458167,
+          "sd": 0,
+          "min": 1.035458167,
+          "max": 1.035458167,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 1.0573605,
+          "sd": 0,
+          "min": 1.0573605,
+          "max": 1.0573605,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 1.0799321249942295,
+          "sd": 0,
+          "min": 1.0799321249942295,
+          "max": 1.0799321249942295,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 30408704,
+          "sd": 0,
+          "min": 30408704,
+          "max": 30408704,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 7776,
+          "sd": 0,
+          "min": 7776,
+          "max": 7776,
+          "n": 1
+        },
+        "components": {
+          "mean": 124370,
+          "sd": 0,
+          "min": 124370,
+          "max": 124370,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 4152456,
+          "sd": 0,
+          "min": 4152456,
+          "max": 4152456,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 30408704
+    },
+    {
+      "id": "localized-100000-1-12-window-apriori",
+      "source": {
+        "profile": "localized",
+        "T": 100000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "window-apriori",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 115.404322375,
+            "worker_wall_seconds": 115.427095625,
+            "wall_seconds": 115.56254129100125,
+            "peak_rss_bytes": 23298048,
+            "patterns": 7776,
+            "components": 124370,
+            "output_bytes": 4152456
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 115.404322375,
+          "sd": 0,
+          "min": 115.404322375,
+          "max": 115.404322375,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 115.427095625,
+          "sd": 0,
+          "min": 115.427095625,
+          "max": 115.427095625,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 115.56254129100125,
+          "sd": 0,
+          "min": 115.56254129100125,
+          "max": 115.56254129100125,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 23298048,
+          "sd": 0,
+          "min": 23298048,
+          "max": 23298048,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 7776,
+          "sd": 0,
+          "min": 7776,
+          "max": 7776,
+          "n": 1
+        },
+        "components": {
+          "mean": 124370,
+          "sd": 0,
+          "min": 124370,
+          "max": 124370,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 4152456,
+          "sd": 0,
+          "min": 4152456,
+          "max": 4152456,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 23298048
+    },
+    {
+      "id": "localized-100000-1-12-global-localize",
+      "source": {
+        "profile": "localized",
+        "T": 100000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "global-localize",
+      "auxiliary": false,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 8.953373083,
+            "worker_wall_seconds": 8.975886375,
+            "wall_seconds": 9.040474459005054,
+            "peak_rss_bytes": 273514496,
+            "patterns": 7776,
+            "components": 124370,
+            "output_bytes": 4152456
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 8.953373083,
+          "sd": 0,
+          "min": 8.953373083,
+          "max": 8.953373083,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 8.975886375,
+          "sd": 0,
+          "min": 8.975886375,
+          "max": 8.975886375,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 9.040474459005054,
+          "sd": 0,
+          "min": 9.040474459005054,
+          "max": 9.040474459005054,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 273514496,
+          "sd": 0,
+          "min": 273514496,
+          "max": 273514496,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 7776,
+          "sd": 0,
+          "min": 7776,
+          "max": 7776,
+          "n": 1
+        },
+        "components": {
+          "mean": 124370,
+          "sd": 0,
+          "min": 124370,
+          "max": 124370,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 4152456,
+          "sd": 0,
+          "min": 4152456,
+          "max": 4152456,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 273514496
+    },
+    {
+      "id": "localized-10000-1-1-full",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": true,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.012140334,
+            "worker_wall_seconds": 0.013813333,
+            "wall_seconds": 0.135898582986556,
+            "peak_rss_bytes": 4194304,
+            "patterns": 115,
+            "components": 571,
+            "output_bytes": 23699
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.012140334,
+          "sd": 0,
+          "min": 0.012140334,
+          "max": 0.012140334,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.013813333,
+          "sd": 0,
+          "min": 0.013813333,
+          "max": 0.013813333,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.135898582986556,
+          "sd": 0,
+          "min": 0.135898582986556,
+          "max": 0.135898582986556,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4194304,
+          "sd": 0,
+          "min": 4194304,
+          "max": 4194304,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 115,
+          "sd": 0,
+          "min": 115,
+          "max": 115,
+          "n": 1
+        },
+        "components": {
+          "mean": 571,
+          "sd": 0,
+          "min": 571,
+          "max": 571,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 23699,
+          "sd": 0,
+          "min": 23699,
+          "max": 23699,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4194304
+    },
+    {
+      "id": "localized-10000-1-1-fixed-tag",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "method": "fixed-tag",
+      "auxiliary": true,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.013815708,
+            "worker_wall_seconds": 0.015574,
+            "wall_seconds": 0.13527595798950642,
+            "peak_rss_bytes": 5046272,
+            "patterns": 115,
+            "components": 571,
+            "output_bytes": 23699
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.013815708,
+          "sd": 0,
+          "min": 0.013815708,
+          "max": 0.013815708,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.015574,
+          "sd": 0,
+          "min": 0.015574,
+          "max": 0.015574,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13527595798950642,
+          "sd": 0,
+          "min": 0.13527595798950642,
+          "max": 0.13527595798950642,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 5046272,
+          "sd": 0,
+          "min": 5046272,
+          "max": 5046272,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 115,
+          "sd": 0,
+          "min": 115,
+          "max": 115,
+          "n": 1
+        },
+        "components": {
+          "mean": 571,
+          "sd": 0,
+          "min": 571,
+          "max": 571,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 23699,
+          "sd": 0,
+          "min": 23699,
+          "max": 23699,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 5046272
+    },
+    {
+      "id": "localized-10000-6-6-full",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 6,
+        "max_lag": 6,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": true,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.012629417,
+            "worker_wall_seconds": 0.014440333,
+            "wall_seconds": 0.13498945900937542,
+            "peak_rss_bytes": 4259840,
+            "patterns": 113,
+            "components": 502,
+            "output_bytes": 21837
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.012629417,
+          "sd": 0,
+          "min": 0.012629417,
+          "max": 0.012629417,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.014440333,
+          "sd": 0,
+          "min": 0.014440333,
+          "max": 0.014440333,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13498945900937542,
+          "sd": 0,
+          "min": 0.13498945900937542,
+          "max": 0.13498945900937542,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4259840,
+          "sd": 0,
+          "min": 4259840,
+          "max": 4259840,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 113,
+          "sd": 0,
+          "min": 113,
+          "max": 113,
+          "n": 1
+        },
+        "components": {
+          "mean": 502,
+          "sd": 0,
+          "min": 502,
+          "max": 502,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 21837,
+          "sd": 0,
+          "min": 21837,
+          "max": 21837,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4259840
+    },
+    {
+      "id": "localized-10000-6-6-fixed-tag",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 6,
+        "max_lag": 6,
+        "max_length": null
+      },
+      "method": "fixed-tag",
+      "auxiliary": true,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.013106042,
+            "worker_wall_seconds": 0.014811708,
+            "wall_seconds": 0.137241249991348,
+            "peak_rss_bytes": 4915200,
+            "patterns": 113,
+            "components": 502,
+            "output_bytes": 21837
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.013106042,
+          "sd": 0,
+          "min": 0.013106042,
+          "max": 0.013106042,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.014811708,
+          "sd": 0,
+          "min": 0.014811708,
+          "max": 0.014811708,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.137241249991348,
+          "sd": 0,
+          "min": 0.137241249991348,
+          "max": 0.137241249991348,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4915200,
+          "sd": 0,
+          "min": 4915200,
+          "max": 4915200,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 113,
+          "sd": 0,
+          "min": 113,
+          "max": 113,
+          "n": 1
+        },
+        "components": {
+          "mean": 502,
+          "sd": 0,
+          "min": 502,
+          "max": 502,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 21837,
+          "sd": 0,
+          "min": 21837,
+          "max": 21837,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4915200
+    },
+    {
+      "id": "localized-10000-12-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 12,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": true,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.011779333,
+            "worker_wall_seconds": 0.013495625,
+            "wall_seconds": 0.13591208300204016,
+            "peak_rss_bytes": 4177920,
+            "patterns": 100,
+            "components": 390,
+            "output_bytes": 18263
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.011779333,
+          "sd": 0,
+          "min": 0.011779333,
+          "max": 0.011779333,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.013495625,
+          "sd": 0,
+          "min": 0.013495625,
+          "max": 0.013495625,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13591208300204016,
+          "sd": 0,
+          "min": 0.13591208300204016,
+          "max": 0.13591208300204016,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4177920,
+          "sd": 0,
+          "min": 4177920,
+          "max": 4177920,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 100,
+          "sd": 0,
+          "min": 100,
+          "max": 100,
+          "n": 1
+        },
+        "components": {
+          "mean": 390,
+          "sd": 0,
+          "min": 390,
+          "max": 390,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 18263,
+          "sd": 0,
+          "min": 18263,
+          "max": 18263,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4177920
+    },
+    {
+      "id": "localized-10000-12-12-fixed-tag",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 12,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "fixed-tag",
+      "auxiliary": true,
+      "statuses": {
+        "ok": 1
+      },
+      "complete_seeds": 1,
+      "per_seed": [
+        {
+          "seed": 202700,
+          "values": {
+            "mining_seconds": 0.012140542,
+            "worker_wall_seconds": 0.013799708,
+            "wall_seconds": 0.13643554199370556,
+            "peak_rss_bytes": 4898816,
+            "patterns": 100,
+            "components": 390,
+            "output_bytes": 18263
+          }
+        }
+      ],
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.012140542,
+          "sd": 0,
+          "min": 0.012140542,
+          "max": 0.012140542,
+          "n": 1
+        },
+        "worker_wall_seconds": {
+          "mean": 0.013799708,
+          "sd": 0,
+          "min": 0.013799708,
+          "max": 0.013799708,
+          "n": 1
+        },
+        "wall_seconds": {
+          "mean": 0.13643554199370556,
+          "sd": 0,
+          "min": 0.13643554199370556,
+          "max": 0.13643554199370556,
+          "n": 1
+        },
+        "peak_rss_bytes": {
+          "mean": 4898816,
+          "sd": 0,
+          "min": 4898816,
+          "max": 4898816,
+          "n": 1
+        },
+        "patterns": {
+          "mean": 100,
+          "sd": 0,
+          "min": 100,
+          "max": 100,
+          "n": 1
+        },
+        "components": {
+          "mean": 390,
+          "sd": 0,
+          "min": 390,
+          "max": 390,
+          "n": 1
+        },
+        "output_bytes": {
+          "mean": 18263,
+          "sd": 0,
+          "min": 18263,
+          "max": 18263,
+          "n": 1
+        }
+      },
+      "max_peak_rss_bytes": 4898816
+    }
+  ],
+  "statuses": {
+    "ok": 33
+  },
+  "expected_records": 33,
+  "completed_records": 33,
+  "executed_records": 33,
+  "clock_exclusions": 0,
+  "records_sha256": "6784d12d9c5a6ece6fb9852afdd40b92aa970958e26c28a746b0889eb0f90671",
+  "reporter_sha256": "a3d3ab0d2006506fa41c704f9d638c76e0def763c6d197f878b14e8908482bed",
+  "audit": {
+    "status": "passed",
+    "equality_groups": 12,
+    "archived_outputs_checked": 12,
+    "inputs_checked": 9
+  }
+}
