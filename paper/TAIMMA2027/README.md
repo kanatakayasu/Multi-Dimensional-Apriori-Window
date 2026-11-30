@@ -2,12 +2,16 @@
 
 TAIMMA 2027向けの英文原稿・日本語版原稿と、Springer LNCS形式の公式LaTeXテンプレート。
 テンプレートは2026-11-27にSpringerの配布元から取得した。
+2026-11-30に投稿先をICCDE 2027へ変更した。新しい要件・テンプレートは
+[ICCDE2027](../ICCDE2027/README.md)を参照。このフォルダはACM形式への移行元の原稿として保持する。
 2026-11-28に、範囲ラグと左辺の密集区間枝刈りを扱う論文のタイトル・著者・所属・
 アブストを作成し、続けてIntroduction、Problem Definition、Proposed Method、Related Workを執筆した。
 アブストは、Apriori-Windowによるパターンと密集区間の同時・厳密列挙を基盤とし、
 時間的な関係への拡張と、既存の密集区間を再利用する枝刈りによって枠組みを強化する論調。
 通常Apriori-Windowと有向集合ペア探索を含む全体を本稿の提案手法として扱う。
 通常版もProposed Method内で説明し、既報を引用しながら、通常版と今回追加した部分の貢献を整理する。
+2026-11-29に英日アブストを改訂し、ログ分析での用途、Apriori枝刈り・ストライド調整、
+有向関係への適応、実験の順に整理した。キーワードのSliding windowsはAprioriに置き換えた。
 
 **タイトル案：Lagged Apriori-Window: Exact Mining of Dense Intervals for Directed Itemset Pairs**
 
@@ -33,13 +37,13 @@ Hiragino Sans、Arial、Courier Newを指定し、欧文本文・数式は英語
 
 PDFは英語版が [`eng/out/main.pdf`](eng/out/main.pdf)、
 日本語版が [`jpn/out/main.pdf`](jpn/out/main.pdf)。現時点ではタイトル・著者・所属・
-230語のアブスト・キーワード、Introduction、Related Work、Problem Definition、Proposed Method、
+247語の英文アブストと対応する日本語版・キーワード、Introduction、Related Work、Problem Definition、Proposed Method、
 第5・6章の見出し、
 謝辞・利益相反の記載欄、付録の見出し、本文で引用した参考文献16件を含む。
 Related Workは、頻出集合・局所区間、時刻間パターン、エピソードルールと計数、提案手法全体の位置づけの4節からなる。
 Proposed Methodには通常のApriori-Windowの説明、二段階探索、疑似コード2件、
 補題3件と完全性の定理、計算量を記載した。説明図は2点。
-Experiments、Conclusionと付録の内容は今後執筆する。現在の英語版・日本語版の草稿はともに13ページ。
+Experiments、Conclusionと付録の内容は今後執筆する。現在の草稿は英語版13ページ、日本語版14ページ。
 日本語版は英語版の執筆済み内容を、章構成・数式・引用・参照ラベルを対応させて翻訳した。
 実験・結論・付録の未執筆状態と、謝辞・利益相反の確認欄も英語版に合わせている。
 著者名は確認済みのローマ字表記を維持し、図本体と参考文献データは英語版と共用する。
@@ -58,14 +62,18 @@ Experiments、Conclusionと付録の内容は今後執筆する。現在の英�
 アブレーション、規模・パラメータ感度、CASASの事例分析の5本を整理した。
 通常Apriori-Windowも提案に含め、前処理の費用を含む評価とする。
 比較構成・初期パラメータ・計測指標・追加実装・実施順を記載している。
-これは未実施の性能実験の設計案であり、本文の実験結果にはまだ転記していない。
+EX-3・EX-4の確定条件と予備測定の記録は
+[`doc/ex34_protocol.md`](doc/ex34_protocol.md)、再現手順は
+[`apriori_window_pair/doc/experiments.md`](../../apriori_window_pair/doc/experiments.md) を参照。
+EX-3・EX-4は主測定1,580試行と監査を完了した。[結果と解釈](doc/ex34_results.md)を参照。
+2026-11-30に主測定の結果を日英アブストへ反映した。本文の実験章にはまだ転記していない。
 
 ## ファイル
 
 | パス | 内容 |
 |---|---|
 | `eng/main.tex` | LNCSの設定・タイトル・著者・所属と各セクションの読み込み |
-| `eng/sec/00_abstract.tex` | 英文アブスト（230語）・キーワード |
+| `eng/sec/00_abstract.tex` | 英文アブスト（247語）・キーワード |
 | `eng/sec/01_intro.tex` | Introduction |
 | `eng/sec/02_related_work.tex` | Related Work |
 | `eng/sec/03_problem_definition.tex` | Problem Definition |
@@ -86,6 +94,8 @@ Experiments、Conclusionと付録の内容は今後執筆する。現在の英�
 | `doc/related_work_draft.md` | Related Workの日本語訳・提案手法全体の位置づけ・引用根拠 |
 | `doc/formalization.md` | 問題定義・通常版と拡張版の手順・証明・計算量の日本語説明 |
 | `doc/experiment_design.md` | 実験5本の設計、比較条件、計測・再現性、実施順と残作業 |
+| `doc/ex34_protocol.md` | EX-3・EX-4の確定条件、予備測定、評価範囲 |
+| `doc/ex34_results.md` | 完了した主測定の結果、トレードオフ、論文に記載できる主張 |
 | `eng/fig/pair_support.pdf` | 開始時刻単位の支持度と窓内包含の例 |
 | `eng/fig/pruning_sweep.pdf` | 左辺・有向親による区間枝刈りと寄与区間の例 |
 | `eng/fig/example_data.json` | 図の元系列・支持度・区間の直接列挙結果 |

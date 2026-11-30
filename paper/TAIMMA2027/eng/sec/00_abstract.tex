@@ -1,28 +1,33 @@
 \begin{abstract}
-Identifying which event combinations become locally frequent and when their
-occurrences concentrate is essential for understanding temporal behavior.
-Apriori-Window addresses this task by jointly enumerating itemsets and all dense
-intervals under a sliding-window frequency threshold, using support
-anti-monotonicity to prune candidates and their search intervals. This paper
-strengthens that framework by extending its exact enumeration from simultaneous
-co-occurrence to directed relationships between itemsets. The proposed extension,
-Lagged Apriori-Window, identifies both the relationships and the periods in which
-they are locally concentrated. Support counts distinct antecedent occurrence
-times with a consequent within a specified lag range, requiring both occurrences
-to lie inside the observation window. The central mechanism reuses dense intervals
-obtained by ordinary Apriori-Window to constrain the extended search. Since a
-directed pattern's support cannot exceed the local support of its antecedent, the
-antecedent's dense intervals provide a safe pruning bound before temporal
-matching. Intersections with dense intervals of smaller directed patterns further
-restrict candidate evaluation. An endpoint sweep based on the earliest valid
-consequent recovers all maximal contiguous ranges of dense window starts without
-evaluating each window individually. A lag range containing only zero recovers
-ordinary co-occurrence. Exhaustive comparisons on small sequences and tests on
-randomly generated sequences confirm agreement with direct enumeration. The
-extension broadens the temporal relationships that Apriori-Window can discover
-while preserving its principle of jointly and exactly enumerating locally
-frequent patterns and their dense intervals.
+In sensor and system logs, analysts need to identify both which event
+combinations recur locally and when their occurrences concentrate. Locating
+these patterns helps focus the investigation of changes in activity and system
+behavior. This requires discovering simultaneous combinations as well as
+relationships in which one combination is repeatedly followed by another. We
+propose Lagged Apriori-Window, a framework that jointly and exactly enumerates
+locally frequent patterns and all their dense intervals under a sliding-window
+frequency threshold.
+
+The framework builds on two acceleration mechanisms of Apriori-Window. Apriori
+Interval Pruning reduces candidate patterns and restricts their search to
+overlapping dense intervals of their subsets. Scan Stride Skipping adjusts the
+scan step to bypass windows whose density status can already be determined. We
+adapt these principles to directed itemset pairs within a specified lag range.
+Dense intervals of antecedent itemsets and smaller directed patterns constrain
+the search before temporal matching. Each antecedent occurrence counts once
+when a qualifying consequent occurs within the same observation window. To
+avoid redundant window evaluations under variable delays, we represent each
+occurrence's contribution as an interval and sweep its endpoints.
+
+Exhaustive and randomized comparisons confirm agreement with direct
+enumeration. Across four synthetic regimes, the complete method is
+1.26--1.52 times faster than its ablation without interval restrictions,
+including preprocessing. Sensitivity experiments cover sequence length,
+vocabulary, window width, threshold, and lag range; one million time points
+are processed in 14.86 seconds on average. The framework identifies recurring
+combinations and directed relationships together with the periods requiring
+investigation.
 
 \keywords{Data mining \and Frequent pattern mining \and
-Temporal pattern mining \and Sliding windows}
+Temporal pattern mining \and Apriori}
 \end{abstract}
