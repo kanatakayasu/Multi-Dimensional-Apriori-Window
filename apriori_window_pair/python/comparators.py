@@ -70,6 +70,24 @@ def _localize(matches, params):
     return ranges
 
 
+def localize_candidates(baskets, params, candidates):
+    """Filter an external candidate superset; do not generate missing pairs."""
+    baskets = normalize_input(baskets, params)
+    cache, records = {}, []
+    for left, right in sorted({(tuple(sorted(set(a))), tuple(sorted(set(b)))) for a,b in candidates}):
+        if not left or not right:
+            raise ValueError('candidate sides must be nonempty')
+        if params.max_length is not None and len(left) + len(right) > params.max_length:
+            continue
+        for items in [left, right]:
+            if items not in cache:
+                cache[items] = [t for t,basket in enumerate(baskets) if set(items) <= basket]
+        ranges = _localize(_matches(cache[left], cache[right], params), params)
+        if ranges:
+            records.append(make_record_from_ranges(left, right, params, ranges))
+    return sort_records(records)
+
+
 def mine(baskets, params, *, method):
     """Window-Apriori, Global-Match + Localize, or fixed-lag tagging."""
     if method not in {"window-apriori", "global-localize", "fixed-tag"}:
