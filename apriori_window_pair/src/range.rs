@@ -56,7 +56,7 @@ impl RangeParameters {
         }
     }
 
-    fn validate(&self, input_length: usize) -> Result<i64, Error> {
+    pub(crate) fn validate(&self, input_length: usize) -> Result<i64, Error> {
         let length = Parameters {
             window_span: self.window_span,
             threshold: self.threshold,
@@ -92,13 +92,13 @@ type Ranges = Vec<(i64, i64)>;
 type Pattern = (Vec<i64>, Vec<i64>);
 type Level = BTreeMap<Pattern, Ranges>;
 
-struct Postings {
-    singletons: BTreeMap<i64, Rc<Vec<i64>>>,
+pub(crate) struct Postings {
+    pub(crate) singletons: BTreeMap<i64, Rc<Vec<i64>>>,
     itemsets: BTreeMap<Vec<i64>, Rc<Vec<i64>>>,
 }
 
 impl Postings {
-    fn new(baskets: &[Vec<i64>]) -> Self {
+    pub(crate) fn new(baskets: &[Vec<i64>]) -> Self {
         let mut singletons: BTreeMap<i64, Vec<i64>> = BTreeMap::new();
         for (time, basket) in baskets.iter().enumerate() {
             for item in basket.iter().copied().collect::<BTreeSet<_>>() {
@@ -120,7 +120,7 @@ impl Postings {
         }
     }
 
-    fn for_items(&mut self, items: &[i64], _metrics: &mut Metrics) -> Rc<Vec<i64>> {
+    pub(crate) fn for_items(&mut self, items: &[i64], _metrics: &mut Metrics) -> Rc<Vec<i64>> {
         if let Some(times) = self.itemsets.get(items) {
             count!(_metrics, cache_hits, 1);
             return Rc::clone(times);
