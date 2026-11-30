@@ -342,6 +342,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn external_localization_counts_shared_witness_and_never_grows_candidates() {
+        let data = [vec![1, 1], vec![1], vec![1], vec![2]];
+        let p = RangeParameters::new(3, 3, 1, 3);
+        assert_eq!(
+            localize_candidates(&data, &p, [(vec![1, 1], vec![2]), (vec![1], vec![2])]).unwrap(),
+            vec![record((vec![1], vec![2]), vec![(0, 0)], &p)]
+        );
+        assert!(localize_candidates(&data, &p, []).unwrap().is_empty());
+        assert_eq!(
+            localize_candidates(&data, &p, [(vec![], vec![2])]),
+            Err(Error::EmptyCandidateSide)
+        );
+    }
+
+    #[test]
     fn one_consequent_supports_three_antecedents() {
         let input = [vec![1, 1], vec![1], vec![1], vec![2]];
         let p = RangeParameters::new(3, 3, 1, 3);
