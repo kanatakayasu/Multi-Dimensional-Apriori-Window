@@ -1,0 +1,50 @@
+{
+  "stage": "EX-2-native",
+  "base": {
+    "N": 24,
+    "W": 120,
+    "theta": 10,
+    "min_lag": 1,
+    "max_lag": 12
+  },
+  "profiles": [
+    "localized",
+    "misaligned",
+    "fragmented",
+    "dense"
+  ],
+  "lengths": [
+    1000
+  ],
+  "extra_localized_lengths": [
+    10000
+  ],
+  "methods": [
+    "full",
+    "poermh-localize"
+  ],
+  "fixed_lags": [],
+  "fixed_length": 10000,
+  "fixed_methods": [
+    "full",
+    "fixed-tag"
+  ],
+  "seeds": [
+    202701,
+    202702,
+    202703,
+    202704,
+    202705
+  ],
+  "repetitions": 3,
+  "order_seed": 20261130,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "clock_discontinuity_seconds": 5,
+  "pilot_selection": {
+    "rule": "Use the same five EX-2 range settings regardless of pilot timing; apply the fixed 600s/8GiB limits and retain resource failures."
+  },
+  "pilot_run_id": "iccde-20261130-poermh-pilot-v2",
+  "native_completeness_run": "iccde-20261130-poermh-check-v3",
+  "adapter_revision": "Filter native global head support < theta before candidate transfer; native mining source unchanged."
+}

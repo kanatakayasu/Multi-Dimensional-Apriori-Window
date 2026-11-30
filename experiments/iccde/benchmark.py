@@ -5,6 +5,7 @@ import fcntl
 import json
 from pathlib import Path
 import random
+import shutil
 import signal
 
 from experiments.iccde.common import ROOT, freeze, publish_metadata
@@ -47,6 +48,22 @@ def run(config_path, run_id, resume=False):
             raise RuntimeError('frozen worker changed')
     else:
         folder, manifest = freeze(run_id, cfg, config_path)
+        if 'poermh-localize' in cfg['methods']:
+            from experiments.iccde.poermh import BUILD, JAVA
+            verified = ROOT / 'experiments/reports' / cfg.get('native_completeness_run', 'iccde-20261130-poermh-check-v2')
+            audit = json.loads((verified / 'report.json').read_text())
+            java = json.loads((BUILD / 'java_manifest.json').read_text())
+            assert audit['status'] == 'passed' and audit['missing_candidates'] == 0
+            assert json.loads((verified / 'manifest.json').read_text())['java'] == java
+            shutil.copytree(BUILD / 'classes', folder / 'classes')
+            shutil.copy2(BUILD / 'rust/release/poermh_worker', folder / 'poermh_worker')
+            shutil.copy2(ROOT / 'experiments/iccde/java/PoermhBridge.java', folder / 'PoermhBridge.java')
+            assert digest(folder / 'poermh_worker') == json.loads((verified / 'manifest.json').read_text())['worker_sha256']
+            manifest.update(java=java, java_path=str(JAVA), native_completeness_run=verified.name,
+                poermh_worker_sha256=digest(folder / 'poermh_worker'),
+                full_binary_source_archive='runs/iccde-20261130-ex2-v1/source',
+                native_timing='Pipeline includes JVM startup, input conversion/native reread, native candidates, transfer, and Rust localization. Compare worker_wall_seconds including I/O for both workers; mining_seconds has unequal I/O boundaries.',
+                native_memory='Store sampled aggregate RSS and sum of parent/Java kernel peaks as a conservative upper bound; the sum is not simultaneous peak RSS.')
         rows = conditions(cfg)
         inputs = {}
         (folder / 'inputs').mkdir()
@@ -86,10 +103,26 @@ def run(config_path, run_id, resume=False):
             trial_dir = folder / 'trials' / key(job) / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')
             trial_dir.mkdir(parents=True)
             worker_cfg = dict(input=source['path'], params=row['params'], method=row['method'])
+            worker = folder / 'worker'
+            if row['method'] == 'poermh-localize':
+                worker = folder / 'poermh_worker'
+                worker_cfg = dict(input=source['path'], params=row['params'],
+                                  java=manifest['java_path'], class_path=str(folder / 'classes'))
             write_json(trial_dir / 'config.json', worker_cfg)
             output = trial_dir / 'patterns.jsonl'
-            measurement = execute([folder / 'worker', trial_dir / 'config.json', output], trial_dir,
+            measurement = execute([worker, trial_dir / 'config.json', output], trial_dir,
                                   cfg['timeout_seconds'], cfg['memory_limit_bytes'], threads=1)
+            if 'OutOfMemoryError' in measurement.get('error_tail', ''):
+                measurement['status'] = 'memory_limit'
+            if measurement['status'] == 'ok' and row['method'] == 'poermh-localize':
+                from experiments.run.thesis_ablation import peak_rss_bytes
+                native_peak = peak_rss_bytes(output.with_suffix('.java-resource.txt').read_text(), 'darwin')
+                measurement.update(native_peak_rss_bytes=native_peak,
+                    pipeline_peak_rss_upper_bound_bytes=native_peak + measurement['peak_rss_bytes'],
+                    native_seconds=measurement['native']['native_seconds'],
+                    native_candidates=measurement['native']['candidates'])
+            elif measurement['status'] == 'ok':
+                measurement['pipeline_peak_rss_upper_bound_bytes'] = measurement['peak_rss_bytes']
             ended = datetime.now(timezone.utc)
             civil = (ended - datetime.fromisoformat(measurement['started_at'])).total_seconds()
             drift = civil - measurement['wall_seconds']

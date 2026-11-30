@@ -22,7 +22,9 @@ def aggregate(manifest, records):
         raise ValueError('incomplete or duplicate selected jobs')
     result = []
     numeric = ['mining_seconds', 'worker_wall_seconds', 'wall_seconds', 'peak_rss_bytes',
-               'patterns', 'components', 'output_bytes']
+               'patterns', 'components', 'output_bytes', 'localization_seconds',
+               'external_process_seconds', 'native_seconds', 'native_candidates',
+               'sampled_peak_tree_rss_bytes', 'pipeline_peak_rss_upper_bound_bytes']
     for condition in manifest['conditions']:
         trials = [r for r in selected if r['job']['condition'] == condition['id']]
         per_seed = []
@@ -35,7 +37,9 @@ def aggregate(manifest, records):
         result.append(condition | dict(statuses=dict(Counter(r['status'] for r in trials)),
             complete_seeds=len(per_seed), per_seed=per_seed,
             timing={k: describe(s['values'][k] for s in per_seed if k in s['values']) for k in numeric},
-            max_peak_rss_bytes=max((r.get('peak_rss_bytes') or 0 for r in trials if r['status'] == 'ok'), default=0)))
+            max_peak_rss_bytes=max((r.get('peak_rss_bytes') or 0 for r in trials if r['status'] == 'ok'), default=0),
+            max_pipeline_peak_rss_upper_bound_bytes=max((r.get('pipeline_peak_rss_upper_bound_bytes') or 0
+                for r in trials if r['status'] == 'ok'), default=0)))
     return selected, result
 
 
@@ -89,6 +93,9 @@ def report(folder):
         completed_records=len(selected), executed_records=len(records),
         clock_exclusions=len(records) - len(selected), records_sha256=digest(folder / 'records.jsonl'),
         reporter_sha256=digest(Path(__file__)), audit=audited)
+    native = 'java' in manifest
+    if native:
+        result.update(timing_scope=manifest['native_timing'], memory_scope=manifest['native_memory'])
     target = publish_metadata(folder, ['manifest.json', 'records.jsonl'])
     write_json(target / 'report.json', result)
     write_json(target / 'audit.json', audited)
@@ -101,13 +108,16 @@ def report(folder):
              'Mean ± sample SD across seeds after averaging repetitions within each seed.', '',
              '| Profile | T | G | Method | Seconds | Max RSS MiB | Mean patterns |',
              '|---|---:|---|---|---:|---:|---:|']
+    if native:
+        lines[6:6] = [manifest['native_timing'], '', manifest['native_memory'], '']
+        lines = [line.replace('Seconds | Max RSS MiB', 'Worker wall seconds | Max RSS upper bound MiB') for line in lines]
     for row in rows:
-        value = row['timing']['mining_seconds']
+        value = row['timing']['worker_wall_seconds' if native else 'mining_seconds']
         timing = f'{value["mean"]:.6f} ± {value["sd"]:.6f}' if value else str(row['statuses'])
         output = row['timing']['patterns']
         lines.append(f'| {row["source"]["profile"]} | {row["source"]["T"]} | '
             f'[{row["params"]["min_lag"]},{row["params"]["max_lag"]}] | {row["method"]} | '
-            f'{timing} | {row["max_peak_rss_bytes"]/2**20:.2f} | {output["mean"] if output else "--"} |')
+            f'{timing} | {row["max_pipeline_peak_rss_upper_bound_bytes" if native else "max_peak_rss_bytes"]/2**20:.2f} | {output["mean"] if output else "--"} |')
     (target / 'summary.md').write_text('\n'.join(lines) + '\n')
     print(json.dumps({k:v for k,v in result.items() if k != 'conditions'}, indent=2))
 
