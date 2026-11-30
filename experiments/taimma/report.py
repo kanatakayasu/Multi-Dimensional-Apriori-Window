@@ -79,6 +79,7 @@ def plots(folder, rows):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import NullLocator
     import numpy as np
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
     main = [r for r in rows if r['stage'] == 'EX-3' and r['ordinary_variant'] == 'full']
@@ -116,6 +117,11 @@ def plots(folder, rows):
                             color=color, marker='o', capsize=3)
             if axis in ('T', 'N'):
                 ax.set_xscale('log')
+            if axis == 'N':
+                ticks = sorted({a['value'] for r in rows if r['stage'] == 'EX-4'
+                                for a in r['axes'] if a['axis'] == axis})
+                ax.set_xticks(ticks, [str(x) for x in ticks])
+                ax.xaxis.set_minor_locator(NullLocator())
             ax.set_xlabel({'theta': 'Threshold θ', 'max_lag': 'Upper lag (lower = 1)',
                            'min_lag': 'Lower lag (upper = 24)'}.get(axis, axis))
             ax.set_ylabel(ylabel)
@@ -129,24 +135,35 @@ def plots(folder, rows):
 
 def report(run_folder):
     manifest = json.loads((run_folder / 'manifest.json').read_text())
-    records = [json.loads(line) for line in (run_folder / 'records.jsonl').read_text().splitlines()]
+    record_path = run_folder / 'analysis_records.jsonl'
+    if not record_path.exists():
+        record_path = run_folder / 'records.jsonl'
+    records = [json.loads(line) for line in record_path.read_text().splitlines()]
+    remeasurements = manifest.get('remeasurements')
     rows = aggregate(manifest, records)
     folder = ROOT / 'experiments/reports' / manifest['run_id']
     folder.mkdir(parents=True, exist_ok=True)
     summaries = dict(run_id=manifest['run_id'], pilot=manifest['pilot'],
+        reporter_sha256=digest(Path(__file__)),
         statuses=dict(Counter(r['status'] for r in records)), expected_records=len(manifest['execution_order']),
-        completed_records=len(records), records_sha256=digest(run_folder / 'records.jsonl'), conditions=rows,
+        completed_records=len(records), records_sha256=digest(record_path), conditions=rows,
+        remeasurements=remeasurements,
         exact_comparisons=dict(directed=sum(r.get('exact_output_equal', False) for r in records),
                               ordinary=sum(r.get('ordinary_equal', False) for r in records)),
         failures=[dict(job=r['job'], status=r['status'], error=r.get('error_tail'))
                   for r in records if r['status'] != 'ok'])
     write_json(folder / 'report.json', summaries)
     shutil.copy2(run_folder / 'manifest.json', folder / 'manifest.json')
-    shutil.copy2(run_folder / 'records.jsonl', folder / 'records.jsonl')
+    shutil.copy2(record_path, folder / 'records.jsonl')
+    if remeasurements:
+        shutil.copy2(run_folder / 'records.jsonl', folder / 'original_records.jsonl')
+        for name in ('replacement_records.jsonl', 'remeasurements.json', 'compile_overlap.json'):
+            shutil.copy2(run_folder / name, folder / name)
     trials = []
     counts = []
     for record in records:
         row = dict(**record['job'], stage=record['stage'], status=record['status'],
+                   remeasured=record.get('remeasured', False),
                    input_sha256=record['input_sha256'], output_sha256=record.get('output_sha256'))
         for field in ['mining_seconds', 'prepass_seconds', 'worker_wall_seconds', 'wall_seconds',
                       'peak_rss_bytes', 'sampled_peak_tree_rss_bytes', 'patterns', 'components',
@@ -164,7 +181,9 @@ def report(run_folder):
     plots(folder, rows)
     lines = [f'# TAIMMA EX-3 / EX-4: {manifest["run_id"]}', '',
         f'**{"Pilot; not main results" if manifest["pilot"] else "Main measurement"}.** '
-        f'{len(records)}/{len(manifest["execution_order"])} processes recorded. Statuses: `{summaries["statuses"]}`.', '',
+        f'{len(records)}/{len(manifest["execution_order"])} planned trials selected for analysis. Statuses: `{summaries["statuses"]}`. '
+        f'{len(remeasurements["replacement_jobs"]) if remeasurements else 0} additional timing trials were run as replacements; '
+        'all original records are retained.', '',
         'Each successful condition is averaged within each input seed first, then summarized as mean ± sample SD between seeds. '
         'A seed contributes to runtime summaries only when all its timing repetitions complete. '
         'Instrumented runs are separate and are never included in runtime summaries.', '',
@@ -183,6 +202,9 @@ def report(run_folder):
         '## EX-3: directed mechanisms', '',
         f'All profiles use T={manifest["config"]["ex3"].get("T", manifest["config"]["base"]["T"])}; '
         'N=24, W=120, θ=10, G=[1,12]. The shuffled control preserves exact item counts and the basket-size histogram.', '',
+        'Shuffling also changes directed witnesses and output size, so this is a marginal-frequency control, '
+        'not an isolation of locality alone. Misaligned changes the background of reserved items. '
+        'Mechanism comparisons therefore use the same input within each profile.', '',
         '| Profile | Variant | Total s | Prepass s | Max RSS MiB | Patterns (mean) | Complete seeds |',
         '|---|---|---:|---:|---:|---:|---:|']
     for row in rows:
@@ -235,6 +257,20 @@ def report(run_folder):
         '- `--report-only` rebuilds tables/figures; `--resume` requires unchanged frozen sources, binaries and config.', '',
         'Failure records are retained, including resource limit and stderr. No threshold or pattern cap is changed to hide a failure. '
         'See the implementation documentation for exact build commands and counter definitions.', '']
+    if remeasurements:
+        lines += ['## Measurement interruptions', '',
+            f'{len(remeasurements["replacement_jobs"])} timing trials overlapped the declared manuscript compilation/verification '
+            'interval or showed a difference exceeding 5 seconds between civil elapsed time and the monotonic execution clock. '
+            'They were repeated after the main run with the same frozen binary, inputs and settings. '
+            'All original trials are retained in [original_records.jsonl](original_records.jsonl); '
+            'the primary tables use the replacement for every affected job, selected solely by these timing-integrity rules. '
+            'The counter runs remain unchanged. '
+            'The [selection ledger](remeasurements.json) and [replacement trials](replacement_records.jsonl) record this adjustment.', '']
+    if (folder / 'audit.json').exists():
+        lines += ['## Output audit', '',
+            'The [audit record](audit.json) verifies complete compressed outputs, input statistics, '
+            'timing selection, counter accounting, parameter monotonicity and paired per-size candidate counts. '
+            'Its hashes identify the audited records and audit script.', '']
     (folder / 'summary.md').write_text('\n'.join(lines))
     if not manifest['pilot']:
         update_registry(manifest, records, folder)
