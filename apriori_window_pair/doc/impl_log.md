@@ -1,5 +1,40 @@
 # 実装ログ
 
+## 2026-11-30 — 測定監査と再測定選定
+
+- コンパイル負荷とホスト時計の不連続を、保存時刻に基づいて検出し、対象55計時試行を再測定した。元試行・選定理由を保存する。
+- 完全出力・入力統計・計数の整合性・パラメータ単調性・サイズ別生成候補数を監査し、主測定1,580試行の監査を通過した。
+- 選定・置換・seed別集計のテスト3件を追加し、実験設備のPythonテストは合計8件通過。
+- 集計と解釈は [実験結果](../../paper/TAIMMA2027/doc/ex34_results.md) に記録。投稿先はICCDE 2027へ変更し、凍結済みrun IDは維持する。
+
+## 2026-11-29 — TAIMMAの正確なアブレーション・性能測定設備
+
+- PythonにFull / Left-only / Parent-only / No-interval / Start-scanを追加し、
+  独立総当たりとの97テストを確認してRustの共通探索エンジンへ移植した。
+  Parent-only / No-intervalは通常前処理も初期左辺・拡張の制限も省く。
+  全構成で有向親の存在検査・同時集合・前件時刻単位の計数を維持する。
+- 通常前処理はNaive / Stride-only / Pruning-only / Fullを選べる。
+  Start-scanは最初の後件を保ち、許容窓開始位置ごとに二分探索で支持度を求める。
+- `taimma_worker`、featureで除外できる固定整数カウンタ、合成生成器、直列runner、
+  出力の完全一致検査、反復・seed別の集計と図を追加した。
+  詳細は [experiments.md](experiments.md)。既存CLIはdefault-runを明示して維持した。
+
+### 検証結果
+
+| 対象 | 結果 |
+|---|---|
+| Pair Rust | 44 passed（単体2・固定16・通常3・範囲20・doc-test 3）、通常／計数featureの両方 |
+| Pair Python | 97 passed |
+| 実験設備Python | 5 passed。計時用・計数用release workerの5構成を独立Python参照と照合 |
+| 既存1D Rust | 21 passed（all-features、doc-testを含む） |
+| 既存MD Rust | 28 passed（doc-testを含む） |
+| 既存Python（MD・修論） | 291 passed、既存依存ライブラリの非推奨警告2件 |
+| Pair Clippy | `--all-targets --all-features --locked -- -D warnings` 通過 |
+
+通常前処理の全集合・区間と最終有向出力の両方を確認する。
+空出力を許し、出力被覆の末尾超過・密集開始位置の隙間もそのまま照合する。
+性能数値はこの検証件数から推測せず、各runの報告に保存する。
+
 ## 2026-11-28 — 通常AWの左辺前処理・二段階枝刈り・ラグ0共起
 
 - 変更ファイル：`src/ordinary.rs`（追加）、`src/range.rs`・`src/lib.rs`・`src/main.rs`、
