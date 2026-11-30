@@ -9,7 +9,9 @@ Apriori Interval Pruning and Scan Stride Skipping reduce candidate and window
 evaluation while preserving the complete output.
 
 We include this ordinary algorithm in a framework that also finds directed
-relationships between simultaneous event combinations. An example is a door
+relationships between simultaneous event combinations. The new component is
+the directed support model and its exact interval search; the ordinary mining
+mechanisms remain the framework's foundation. An example is a door
 opening together with motion, followed by light activation. The task is to
 identify every combination and period where qualifying preceding events are
 locally frequent, with both endpoints inside the same observation window.

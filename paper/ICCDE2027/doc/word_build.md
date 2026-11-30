@@ -31,6 +31,9 @@ and conversion check record. The output uses:
 - One paragraph with line breaks for the algorithm, preventing a split inside it.
   Script math letters are encoded as the corresponding Unicode script letters in OMML
   to preserve them in LibreOffice as well as Word.
+- Only body-referenced relationships are copied, excluding unused sample images
+  retained in the Pandoc intermediate. Definition, lemma and theorem headings stay
+  with the following paragraph to avoid isolated headings at page ends.
 
 The converter asserts canonical XML equality of all style definitions and checks
 US Letter dimensions and all four margins. It does not reduce font sizes or margins
@@ -40,9 +43,18 @@ renderers can differ in their handling of equation size.
 ## Rendering and inspection
 
 The checked PDF is rendered locally with LibreOffice 26.8.3 (ARM), using a separate
-user profile. Microsoft Word 16.115.2 responded to a version query, but document opening timed out
-again (-1712); native Word pagination has not been established. The renderer and checks for the final file
-are recorded in `experiment_build_checks.json`.
+user profile. All ten current pages were visually inspected after the final content
+changes and the heading-pagination fix. The renderer, hashes and checks for the
+final file are recorded in `experiment_build_checks.json`.
+
+Microsoft Word 16.115.2 responded to a version query. AppleScript and LaunchServices
+attempts did not establish that the manuscript, unchanged official template or
+Pandoc intermediate had opened; some timed out (-1712). A minimal DOCX probe did
+open, so this evidence establishes neither a general Word failure nor manuscript
+corruption. Accessibility inspection was unavailable. On resuming, a read-only
+document-name query returned `missing value`. No native Word PDF was generated,
+and native pagination remains unverified. Confirmation from the user in Word is
+pending; no unknown document was closed or altered.
 
 A typical render command is:
 
@@ -78,8 +90,18 @@ After visual inspection and copying the checked PDF into `submission/`, run:
 ```
 
 The current audit verifies 70 numeric cells, four equation numbers, four table
-captions, two figure captions, and all 17 references. DOCX is 449,508 bytes and
-PDF is 641,524 bytes (10 pages); current hashes are in `experiment_build_checks.json`.
-The source tests also pass: Pair Rust 49, Pair/ICCDE Python 120, ICCDE/TAIMMA
+captions, two figure captions, all 17 references, and 199 editable math objects.
+DOCX is 209,863 bytes and PDF is 645,708 bytes (10 pages); current hashes are in
+`experiment_build_checks.json`. Both TeX companions compile to ten pages without
+undefined references, missing glyphs or overfull boxes. The English skill format
+check also reports no issues.
+
+The previously completed source checks pass: Pair Rust 49, Pair/ICCDE Python 120, ICCDE/TAIMMA
 equipment 18 (the ICCDE tests overlap these two Python commands), 1D Rust 20,
 MD Rust 28, and MD/thesis Python 291. Strict Pair Clippy passes.
+The current review changes manuscripts and document-conversion scripts only;
+algorithm implementations and frozen experiment outputs are unchanged.
+
+See `final_content_review.md` for content corrections and
+`submission_conditions_review.md` for public requirements and the three unresolved
+submission conditions. No paper or inquiry email has been sent.

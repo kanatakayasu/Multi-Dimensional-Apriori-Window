@@ -21,8 +21,10 @@ Four planted directed pairs have side sizes $(1,1),(2,1),(1,2),(2,2)$;
 antecedents occur with probability 0.2 in active periods and simultaneous
 consequents at uniform lags 1--12. Localized periods last 1,200 positions per
 6,000-position cycle; fragmented periods last 60 per 300; dense periods cover
-the sequence. Misaligned inputs place $AB$, $A\rightarrow C$, and
-$B\rightarrow C$ in separate phases without background on these three items.
+the sequence. Periodic placements have seeded random phase offsets.
+Misaligned inputs replace the first two planted pairs with separate phases for
+$AB$, $A\rightarrow C$, and $B\rightarrow C$, suppressing background on
+these three items and retaining the other two planted pairs.
 A shuffled control preserves complete baskets, but not directed support.
 Empty positions remain and overlapping insertions unite as sets.
 
@@ -30,7 +32,7 @@ An independent Python oracle enumerates original windows and all endpoint
 choices. We test 49,104 exhaustive cases over two items and lengths 0--4,
 200 random cases, and 14 boundary cases, including shared consequents,
 self/shared sides, later joint witnesses, empty times, and inclusive endpoints.
-All 871,276 complete pair comparisons agree; all 163,900 additional zero-lag
+All 871,276 complete-output comparisons for directed mining agree; all 163,900 additional zero-lag
 comparisons with ordinary output agree. These finite checks support the proofs.
 
 \subsection{Same-Task Comparisons (EX-2)}
@@ -57,8 +59,8 @@ comparisons, succeed with exact output agreement in 40 groups.
  \end{tabular}
 \end{table}
 Full is 59.6--124.9 times faster than Window and 3.69--6.56 times faster than
-Global. Its maximum RSS is lower than Global's but not always Window's:
-dense inputs use 21.0, 99.7, and 14.0\,MiB, respectively.
+Global. On dense inputs, maximum RSS is 21.0\,MiB for Full,
+99.7\,MiB for Global, and 14.0\,MiB for Window.
 For fixed lags 1, 6, and 12 at localized $T=10,000$, a side-tagged ordinary
 Apriori-Window reduction produces identical output in similar time
 (12--14\,ms). Fixed-lag outputs cannot simply be united or their counts added
@@ -76,7 +78,8 @@ Thus consequent preprocessing retains even one occurrence, and every
 antecedent count $A\leq M$ satisfies $A\,\mathrm{confidence}\leq\theta$.
 Rules with native global head support below $\theta$ are discarded before
 exact Rust localization; missing candidates are never repaired.
-For zero-lag cases, left/right tags at $2t+1$/$2t+2$ map lag $d$ to $2d+1$.
+For zero-lag cases, left/right tags at $2t+1$/$2t+2$ map lag $d$ to $2d+1$,
+using $\mathrm{Winlen}=2\min(g_{\max},W)+2$.
 All 49,318 EX-1 cases have zero candidate misses and agree after Python/Rust
 localization (98,636 comparisons).
 
@@ -91,7 +94,7 @@ localization (98,636 comparisons).
  \end{tabular}
 \end{table}
 All 150 trials on EX-2's five settings succeed; 25 input groups have identical
-outputs. Full's end-to-end time is 9.66--23.58 times lower
+outputs. POERMH + Localize takes 9.66--23.57 times Full's worker wall time
 (Table~\ref{tab:poermh}). For dense $T=1,000$, native mining takes 1.641\,s
 and localization 0.133\,s; 42,831.2 candidates yield 7,806 local patterns on
 average. This is a cold-JVM Java/Rust pipeline comparison, including OpenJDK

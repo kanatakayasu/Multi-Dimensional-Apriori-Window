@@ -46,6 +46,7 @@ nonempty. For $g_{\min}<T$, evaluate only
  \bigcap_{Q\in\operatorname{par}(P)}\mathcal D_Q.
  \label{eq:directed-pruning}
 \end{equation}
+For singleton pairs, the parent intersection imposes no restriction.
 Missing parents or empty intersections reject a candidate.
 For $AB\rightarrow C$, use the full $AB$ antecedent and parents
 $A\rightarrow C$ and $B\rightarrow C$. The right side need not be ordinarily
@@ -84,7 +85,8 @@ This adapts safe window skipping to variable delays without scanning each lag.
 \begin{figure}[t]
  \centering
  \includegraphics[width=.9\linewidth]{fig/pruning_sweep.pdf}
- \caption{For $AB\rightarrow C$, $W=4$, $\theta=2$, and $G=[1,3]$, antecedent
+ \caption{Input $(AB,A,B,C,\emptyset,\emptyset,AB,AB,C)$, where $AB=\{A,B\}$.
+ For $AB\rightarrow C$, $W=4$, $\theta=2$, and $G=[1,3]$, antecedent
  and parent restrictions leave $R_P=[4,6]$. Antecedents at 6 and 7 support
  those starts; the contribution at 0 is excluded. Coverage is $[4,10]$.}
  \label{fig:pruning-sweep}
@@ -94,6 +96,7 @@ This adapts safe window skipping to variable delays without scanning each lag.
 
 \subsection{Enumeration, Correctness, and Cost}
 \label{sec:enumeration}
+Fix a total item order; extend either side only by an item larger than its last item.
 \begin{algorithm}[t]
  \caption{Lagged Apriori-Window}
  \label{alg:directed}

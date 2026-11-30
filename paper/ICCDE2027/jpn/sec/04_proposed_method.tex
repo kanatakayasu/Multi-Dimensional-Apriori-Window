@@ -44,6 +44,7 @@ $g_{\min}<T$のとき、次の範囲だけを評価する。
  \bigcap_{Q\in\operatorname{par}(P)}\mathcal D_Q.
  \label{eq:directed-pruning}
 \end{equation}
+単一アイテム同士のペアでは、親の共通部分による制限はない。
 親が欠けるか共通部分が空なら候補を棄却する。
 $AB\rightarrow C$では、前件全体$AB$と、親$A\rightarrow C$、$B\rightarrow C$を用いる。
 右辺の通常密集は要求しない。すべて同じ窓開始点の上界なので、ラグによる区間の移動は不要である。
@@ -79,7 +80,8 @@ $f_P(s)=\sum_{t\in L_X}\mathbf1\{s\in J_P(t)\}$を厳密に評価する。
 \begin{figure}[t]
  \centering
  \includegraphics[width=.9\linewidth]{fig/pruning_sweep.pdf}
- \caption{$AB\rightarrow C$、$W=4$、$\theta=2$、$G=[1,3]$の場合。
+ \caption{入力は$(AB,A,B,C,\emptyset,\emptyset,AB,AB,C)$、$AB=\{A,B\}$とする。
+ $AB\rightarrow C$、$W=4$、$\theta=2$、$G=[1,3]$の場合。
  前件と親による制限で$R_P=[4,6]$が残る。時刻6と7の前件がその開始点を支え、
  時刻0の寄与は除外される。被覆は$[4,10]$となる。}
  \label{fig:pruning-sweep}
@@ -88,6 +90,7 @@ $f_P(s)=\sum_{t\in L_X}\mathbf1\{s\in J_P(t)\}$を厳密に評価する。
 
 \subsection{列挙・正確性・計算コスト}
 \label{sec:enumeration}
+アイテムに全順序を固定し、各辺の末尾より大きいアイテムだけを追加する。
 \begin{algorithm}[t]
  \caption{Lagged Apriori-Window}
  \label{alg:directed}
