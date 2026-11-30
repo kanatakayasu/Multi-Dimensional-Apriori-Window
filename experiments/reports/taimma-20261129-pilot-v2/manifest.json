@@ -1,0 +1,2107 @@
+{
+  "run_id": "taimma-20261129-pilot-v2",
+  "created_at": "2026-11-29T02:11:08.395977+00:00",
+  "pilot": true,
+  "config": {
+    "schema_version": 1,
+    "seeds": [
+      202701,
+      202702,
+      202703,
+      202704,
+      202705
+    ],
+    "pilot_seed": 202699,
+    "repetitions": 3,
+    "order_seed": 20261129,
+    "timeout_seconds": 600,
+    "memory_limit_bytes": 8589934592,
+    "threads": 1,
+    "base": {
+      "T": 100000,
+      "N": 24,
+      "W": 120,
+      "theta": 10,
+      "min_lag": 1,
+      "max_lag": 12
+    },
+    "ex3": {
+      "profiles": [
+        "localized",
+        "misaligned",
+        "fragmented",
+        "dense"
+      ],
+      "variants": [
+        "no-interval",
+        "left-only",
+        "parent-only",
+        "full",
+        "start-scan"
+      ],
+      "ordinary_variants": [
+        "naive",
+        "stride-only",
+        "pruning-only"
+      ],
+      "frequency_control": "shuffled",
+      "T": 10000
+    },
+    "ex4": {
+      "variants": [
+        "full",
+        "parent-only"
+      ],
+      "axes": {
+        "T": [
+          1000,
+          10000,
+          100000,
+          1000000
+        ],
+        "N": [
+          12,
+          24,
+          48,
+          96
+        ],
+        "W": [
+          30,
+          60,
+          120,
+          240
+        ],
+        "theta": [
+          5,
+          10,
+          20,
+          40
+        ],
+        "max_lag": [
+          1,
+          3,
+          6,
+          12,
+          24,
+          60
+        ],
+        "min_lag": [
+          0,
+          1,
+          6,
+          12
+        ]
+      }
+    },
+    "notes": [
+      "No maximum pattern size. Empty timestamps retained. Windows are closed [s,s+W].",
+      "EX-4 compares Full with Parent-only because EX-2 external comparators are outside this run.",
+      "Primary timing includes all ordinary prepass and directed mining work; I/O is outside mining time.",
+      "Counters are separate feature-enabled processes; no counter-run timing enters primary summaries.",
+      "Background p=1/N. Four disjoint motifs have sizes (1,1),(2,1),(1,2),(2,2).",
+      "Localized duty=.2, active length=1200, motif probability=.2, planted lag=uniform 1..12.",
+      "Fragmented active length=60 and period=300, with the same probability and duty.",
+      "Dense motif activity lasts the whole sequence. Misaligned reserves A,B,C without background.",
+      "Shuffled permutes localized baskets, preserving exact item counts and basket-size histogram.",
+      "EX-3 uses T=10000 in every regime after pilot feasibility checks; EX-4 retains the original T=100000 baseline and sweep through 1000000."
+    ]
+  },
+  "conditions": [
+    {
+      "id": "ex-3-localized-no-interval-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "no-interval",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-left-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "left-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-parent-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-full-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-start-scan-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "start-scan",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-full-naive",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "naive",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-full-stride-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "stride-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-localized-full-pruning-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "pruning-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-no-interval-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "no-interval",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-left-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "left-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-parent-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-full-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-start-scan-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "start-scan",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-full-naive",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "naive",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-full-stride-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "stride-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-misaligned-full-pruning-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "misaligned"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "pruning-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-no-interval-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "no-interval",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-left-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "left-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-parent-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-full-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-start-scan-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "start-scan",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-full-naive",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "naive",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-full-stride-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "stride-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-fragmented-full-pruning-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "fragmented"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "pruning-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-no-interval-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "no-interval",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-left-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "left-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-parent-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-full-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-start-scan-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "start-scan",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-full-naive",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "naive",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-full-stride-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "stride-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-dense-full-pruning-only",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "pruning-only",
+      "axes": []
+    },
+    {
+      "id": "ex-3-shuffled-no-interval-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "shuffled"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "no-interval",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-shuffled-left-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "shuffled"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "left-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-shuffled-parent-only-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "shuffled"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-shuffled-full-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "shuffled"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-3-shuffled-start-scan-full",
+      "stage": "EX-3",
+      "source": {
+        "T": 10000,
+        "N": 24,
+        "profile": "shuffled"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "start-scan",
+      "ordinary_variant": "full",
+      "axes": []
+    },
+    {
+      "id": "ex-4-54fcf02a9d8ce97d33d2-full-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 1000000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "T",
+          "value": 1000000
+        }
+      ]
+    },
+    {
+      "id": "ex-4-54fcf02a9d8ce97d33d2-parent-only-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 1000000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "T",
+          "value": 1000000
+        }
+      ]
+    },
+    {
+      "id": "ex-4-ed77eeb43030c524ab3e-full-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 100000,
+        "N": 96,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "N",
+          "value": 96
+        }
+      ]
+    },
+    {
+      "id": "ex-4-ed77eeb43030c524ab3e-parent-only-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 100000,
+        "N": 96,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "N",
+          "value": 96
+        }
+      ]
+    },
+    {
+      "id": "ex-4-037a9a990251207c7149-full-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 100000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 240,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "W",
+          "value": 240
+        }
+      ]
+    },
+    {
+      "id": "ex-4-037a9a990251207c7149-parent-only-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 100000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 240,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "W",
+          "value": 240
+        }
+      ]
+    },
+    {
+      "id": "ex-4-eccb64b2cc797362a315-full-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 100000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 5,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "full",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "theta",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "ex-4-eccb64b2cc797362a315-parent-only-full",
+      "stage": "EX-4",
+      "source": {
+        "T": 100000,
+        "N": 24,
+        "profile": "localized"
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 5,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "variant": "parent-only",
+      "ordinary_variant": "full",
+      "axes": [
+        {
+          "axis": "theta",
+          "value": 5
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "experiments/configs/taimma2027.json": "dfa860a64ff529e38403d5a0186e1ef91ccaac76fec257fba8c060832706d83e",
+    "experiments/run/taimma_experiments.py": "16cc0bc165ade2dab453260f5f4b1449da2f65ecdd19ea69850232091f2ea5f2",
+    "experiments/thesis/runtime.py": "1146683c1fc0b3fb30eaa0ca583fe3479937e32067b4d24b462a414ec943f7d9",
+    "experiments/run/thesis_ablation.py": "fa7bc0c0af7e7fd1adbf6c273417a3a583b78315b7efcb701f2cd74d7c64c666",
+    "apriori_window_pair/Cargo.toml": "08946032e4c71b52850083401bd3b35fe475ca597e5cbb3bd59c2e2e29a15c25",
+    "apriori_window_pair/Cargo.lock": "c86a0c8b2f8b2127537919758c70faa9d3defc8102c663ce300f663506fe8685",
+    "apriori_window_pair/src/bin/taimma_worker.rs": "7c908a332f2e820dad9cd35c77a900f47539e16f6170a30f488245b38a143573",
+    "apriori_window_pair/src/experiment.rs": "6f5d868a3122bd85b9ffa6b3a8ae5aa66767fb80a14f180282723797c50bfd69",
+    "apriori_window_pair/src/io.rs": "2ce9c61cb00257f3913567fd25939cb8251b12d18d15e329b70519205631fc02",
+    "apriori_window_pair/src/lib.rs": "1e9910b78d1553c7c3e5a03b5682484c9eb245e82345ead67f227bd9390f219f",
+    "apriori_window_pair/src/main.rs": "0f5c4c47214822d32389e9edec1bdce08c01c8ac0df6b2ee61c70ab027092822",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367",
+    "apriori_window_pair/src/range.rs": "e783f5dc2bb6f7a2ddb79ea259056fef7d65a003b47da347fb2e718d4cceadc1",
+    "apriori_window_pair/tests/exactness.rs": "e289bf916ac860c9377fd12d626b738d077fbea897b0adca8ee0b821ed89048a",
+    "apriori_window_pair/tests/ordinary_exactness.rs": "a964854421879d081376aff4d74e660328c8f1ee567fa1d530a13d06edbfcfcf",
+    "apriori_window_pair/tests/range_exactness.rs": "515fc49caeb3022d5cd3889205a68685fc497124c343805492870a5e05c223f8",
+    "apriori_window_1d/Cargo.toml": "2fd3b2f5011d02ebc95bfc98fda81e7e3cc41ff41758d001d319136da50fb099",
+    "apriori_window_1d/Cargo.lock": "a76c24f1257898dee142f3bc9a0f573f1c362bfa3a978d736084e69f8f64d077",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/bin/ablation.rs": "08f8db90f25c63ce7a7da54ec2b2eeecb70fb3f9f30fdb28d79178564810b468",
+    "apriori_window_1d/src/bin/ablation_worker.rs": "40df5748b7ee34924e6293cf3135453326d378ddce89521c20b9377f44b33f18",
+    "apriori_window_1d/src/bin/arob_worker.rs": "278d0d69323d081e93c7739ef9baa7736a7eaaa10eaa0643876c7c1bd39b3b4e",
+    "apriori_window_1d/src/bin/aw_stream.rs": "1b19fd54f9311585b597dc1185c748ad6fae1b9bbbd8870498c78f6ddee45602",
+    "apriori_window_1d/src/bin/scalability.rs": "0a731742f067f4d9cf0ad372311d5f43e26f612426ed03f7c32884d8be7e1b98",
+    "apriori_window_1d/src/bin/streaming_benchmark.rs": "364d942d9fab8da3db89b52b26dc982a60a272de07a4445b741160c23daf827a",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "apriori_window_1d/src/io.rs": "8ec183923b849e97f7fe56d7d06e01ccd99b0e7d101c5979f5c820f8fe999ae8",
+    "apriori_window_1d/src/lib.rs": "f595c909415b86de55222716eace20aa91404976331177fece7231ac8a1391c3",
+    "apriori_window_1d/src/main.rs": "a3eacd75d441b19926d3488089dccc252c4adb25f15781291400a2527f029c0a",
+    "apriori_window_1d/src/metrics.rs": "c2a88d091a4ee1af68504790a1eed87b1912802240fe4f326565baeed92730dd",
+    "apriori_window_1d/src/streaming.rs": "29e0e9a8703bedeb50bac850f5190d0fccffddfe4a6b1f81bc703d310fda3cc3",
+    "apriori_window_1d/src/util.rs": "82670d85dc02ec6693f4a58c30c5f233a1754933ce1fe508312a96371052052e",
+    "apriori_window_1d/tests/ablation_equivalence.rs": "271170fb0cf0c2c7ce6431fa0017cdf4a0e9c63984e22921a036d5681e11077f",
+    "apriori_window_1d/tests/pruning_metrics.rs": "98a6552f685ef8f23ef2c8bd06ce6650a2133b3115aa0664ce939a170f5201f5",
+    "apriori_window_1d/tests/streaming.rs": "a1f47ff1174d4a3b6634f673d3ff9cd0b68df175b9d3f9141bf64924ada3c0f6",
+    "apriori_window_pair/python/__init__.py": "4abfbdc1963efbac881f0dc56a789cabcdc26a3d4c61ecf73dad90b89e697abc",
+    "apriori_window_pair/python/__main__.py": "9c4ee8ecd6482778c2151a268f3251f1960ad39528302152328cfb35c4af2f7a",
+    "apriori_window_pair/python/common.py": "05c7e72aa8bb3b18d68db1bfec3b99e4eaa54297dd5466a77d76bcaef3bcc488",
+    "apriori_window_pair/python/ordinary_prototype.py": "99a7f9cae0e0c6461fd90b19c8797a5475d6e19bd5226f6ddfe5399e7add58ad",
+    "apriori_window_pair/python/prototype.py": "109ee8d7e492c4cec84272d6734977be0cdcb42bd855e4d8def8e09f5fb979c4",
+    "apriori_window_pair/python/range_prototype.py": "2940c4a13c0aa55e3643ccb8a71cd08068767e4a0fcd05c5068b4350d2b82a2d",
+    "apriori_window_pair/python/reference.py": "76ea6f7d379ba6b292590d60b2bdd03f69f67328327db6d41a49e49ad19e8436",
+    "apriori_window_pair/python/tests/test_cli.py": "41005d54c560059fd0191e88f056e1d5bb1d719cc39b4afec0b6f9d53034fb2a",
+    "apriori_window_pair/python/tests/test_ordinary.py": "a5bfaa9dc955f5f609a620c41e6994deec492f048b35f56631b2f0ba073bbe90",
+    "apriori_window_pair/python/tests/test_pair.py": "e4d762f52011e747c1043b58fe4012764e53aaa0e141bd9726b015dc486c7441",
+    "apriori_window_pair/python/tests/test_range.py": "bdf8bdd84b15d4a48237e0f003e7f6944baef75918fe3f2077366a2be2fa4756",
+    "apriori_window_pair/python/tests/test_variants.py": "45facff81dc85a034d023c4d58556f8935d6a9107d2ff24f2cb501b1145cd998",
+    "experiments/taimma/generate.py": "3e98f40aacf3e98f21ebeecfdfb7665adabdc8edc380145ee79edf05be311caa",
+    "experiments/taimma/runner.py": "d1e2b8cb7b1a27ce3de54ece9852a78884892253ba8e5ef23a161d120ee7ebd4"
+  },
+  "binaries": {
+    "timing": {
+      "sha256": "5f6271a78e1fdef7190110bc27d63bcbc0bdf2556d3d2e7b0d1185e774765ffd",
+      "source": "runs/taimma-build/timing/release/taimma_worker"
+    },
+    "metrics": {
+      "sha256": "fd618499ac1743139c8c6f8214d245d9760521c27efb070a6cdf780d3f80d6e8",
+      "source": "runs/taimma-build/metrics/release/taimma_worker"
+    }
+  },
+  "git_head": "66ba602e68bf750e4e55d0c3b0b73294b8bca6ea",
+  "git_status": "M apriori_window_pair/Cargo.lock\n M apriori_window_pair/Cargo.toml\n M apriori_window_pair/python/range_prototype.py\n M apriori_window_pair/src/lib.rs\n M apriori_window_pair/src/ordinary.rs\n M apriori_window_pair/src/range.rs\n M apriori_window_pair/tests/range_exactness.rs\n?? apriori_window_pair/python/tests/test_variants.py\n?? apriori_window_pair/src/bin/\n?? apriori_window_pair/src/experiment.rs\n?? experiments/configs/taimma2027.json\n?? experiments/reports/taimma-20261129-pilot-v1/\n?? experiments/run/taimma_experiments.py\n?? experiments/taimma/",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)\nbinary: rustc\ncommit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc\ncommit-date: 2025-06-23\nhost: aarch64-apple-darwin\nrelease: 1.88.0\nLLVM version: 20.1.5",
+    "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+    "cpu": "Apple M2 Max",
+    "memory": "68719476736",
+    "cpus": 12,
+    "threads": 1,
+    "cache_policy": "No cache flush, no hidden warmup. Inputs generated before measurement; all process orders randomized."
+  },
+  "inputs": {
+    "4fad28d8fbffcbffc8e2": {
+      "T": 10000,
+      "N": 24,
+      "profile": "localized",
+      "seed": 202699,
+      "occurrences": 13631,
+      "nonempty": 7109,
+      "mean_basket_size": 1.3631,
+      "max_basket_size": 9,
+      "item_counts": [
+        737,
+        657,
+        783,
+        810,
+        743,
+        734,
+        723,
+        705,
+        702,
+        736,
+        656,
+        710,
+        406,
+        427,
+        424,
+        405,
+        405,
+        415,
+        394,
+        401,
+        403,
+        427,
+        404,
+        424
+      ],
+      "basket_size_histogram": [
+        2891,
+        3292,
+        2126,
+        1000,
+        456,
+        165,
+        55,
+        13,
+        1,
+        1
+      ],
+      "sha256": "f04f14c246beea38a676828f0b58efba97cec77e163cceaefc666d6b6fea5754",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/4fad28d8fbffcbffc8e2.txt"
+    },
+    "eadb55ad561244f90bce": {
+      "T": 10000,
+      "N": 24,
+      "profile": "misaligned",
+      "seed": 202699,
+      "occurrences": 13207,
+      "nonempty": 7079,
+      "mean_basket_size": 1.3207,
+      "max_basket_size": 7,
+      "item_counts": [
+        765,
+        695,
+        893,
+        408,
+        386,
+        675,
+        667,
+        644,
+        800,
+        824,
+        738,
+        777,
+        406,
+        427,
+        424,
+        405,
+        405,
+        415,
+        394,
+        401,
+        403,
+        427,
+        404,
+        424
+      ],
+      "basket_size_histogram": [
+        2921,
+        3326,
+        2167,
+        1036,
+        369,
+        132,
+        40,
+        9
+      ],
+      "sha256": "ab7c13af7171b1cdddc467d60c52cf0759f9d10c53e94ba87a54d0aa05c4adf6",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/eadb55ad561244f90bce.txt"
+    },
+    "19fc44bed21344fc5d79": {
+      "T": 10000,
+      "N": 24,
+      "profile": "fragmented",
+      "seed": 202699,
+      "occurrences": 14134,
+      "nonempty": 7233,
+      "mean_basket_size": 1.4134,
+      "max_basket_size": 8,
+      "item_counts": [
+        826,
+        745,
+        770,
+        790,
+        734,
+        771,
+        758,
+        749,
+        775,
+        797,
+        718,
+        766,
+        406,
+        427,
+        424,
+        405,
+        405,
+        415,
+        394,
+        401,
+        403,
+        427,
+        404,
+        424
+      ],
+      "basket_size_histogram": [
+        2767,
+        3232,
+        2169,
+        1086,
+        514,
+        164,
+        50,
+        14,
+        4
+      ],
+      "sha256": "fd85b5f1f04f5995389c7d6e5052d0e7107297595afb010fc03e8510dfb5d261",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/19fc44bed21344fc5d79.txt"
+    },
+    "be28fb0643fb4baaa5c8": {
+      "T": 10000,
+      "N": 24,
+      "profile": "dense",
+      "seed": 202699,
+      "occurrences": 31671,
+      "nonempty": 9346,
+      "mean_basket_size": 3.1671,
+      "max_basket_size": 12,
+      "item_counts": [
+        2356,
+        2154,
+        2349,
+        2359,
+        2136,
+        2341,
+        2183,
+        2176,
+        2262,
+        2274,
+        2049,
+        2097,
+        406,
+        427,
+        424,
+        405,
+        405,
+        415,
+        394,
+        401,
+        403,
+        427,
+        404,
+        424
+      ],
+      "basket_size_histogram": [
+        654,
+        1377,
+        1970,
+        2020,
+        1658,
+        1121,
+        662,
+        322,
+        140,
+        55,
+        17,
+        2,
+        2
+      ],
+      "sha256": "510588c9e43282fc349ac5d5a31c454cdeb164435420aaf300cbacab43fb3d52",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/be28fb0643fb4baaa5c8.txt"
+    },
+    "60210d19bb9fd18dfdd5": {
+      "T": 10000,
+      "N": 24,
+      "profile": "shuffled",
+      "seed": 202699,
+      "occurrences": 13631,
+      "nonempty": 7109,
+      "mean_basket_size": 1.3631,
+      "max_basket_size": 9,
+      "item_counts": [
+        737,
+        657,
+        783,
+        810,
+        743,
+        734,
+        723,
+        705,
+        702,
+        736,
+        656,
+        710,
+        406,
+        427,
+        424,
+        405,
+        405,
+        415,
+        394,
+        401,
+        403,
+        427,
+        404,
+        424
+      ],
+      "basket_size_histogram": [
+        2891,
+        3292,
+        2126,
+        1000,
+        456,
+        165,
+        55,
+        13,
+        1,
+        1
+      ],
+      "sha256": "4ec4f55aedbf1409e9cc938dc10e76bed7c543001085076fd86b74c76c15ab4d",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/60210d19bb9fd18dfdd5.txt"
+    },
+    "1a5a6a2cf927b92306a5": {
+      "T": 1000000,
+      "N": 24,
+      "profile": "localized",
+      "seed": 202699,
+      "occurrences": 1441634,
+      "nonempty": 727662,
+      "mean_basket_size": 1.441634,
+      "max_basket_size": 10,
+      "item_counts": [
+        79590,
+        76457,
+        80379,
+        80529,
+        77087,
+        79743,
+        76502,
+        76836,
+        79892,
+        80331,
+        76745,
+        76759,
+        41407,
+        41361,
+        41587,
+        41903,
+        42098,
+        41515,
+        41744,
+        42016,
+        41756,
+        41730,
+        41944,
+        41723
+      ],
+      "basket_size_histogram": [
+        272338,
+        319792,
+        217361,
+        113132,
+        49910,
+        19107,
+        6393,
+        1604,
+        309,
+        49,
+        5
+      ],
+      "sha256": "bc166b950a3ca2a24504063502c20598bb5224770c87d6862cb91df40e6ee600",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/1a5a6a2cf927b92306a5.txt"
+    },
+    "934db0ff648721db1200": {
+      "T": 100000,
+      "N": 96,
+      "profile": "localized",
+      "seed": 202699,
+      "occurrences": 145225,
+      "nonempty": 72229,
+      "mean_basket_size": 1.45225,
+      "max_basket_size": 10,
+      "item_counts": [
+        4768,
+        4531,
+        5095,
+        5030,
+        4701,
+        5009,
+        4642,
+        4619,
+        4976,
+        5055,
+        4653,
+        4656,
+        1002,
+        1033,
+        1024,
+        1069,
+        1068,
+        1077,
+        936,
+        1087,
+        1099,
+        1086,
+        1049,
+        1077,
+        1016,
+        1011,
+        1051,
+        1078,
+        1047,
+        1023,
+        1023,
+        1099,
+        1055,
+        1067,
+        1062,
+        952,
+        1120,
+        1021,
+        1037,
+        1070,
+        1061,
+        982,
+        1040,
+        1032,
+        1098,
+        1049,
+        1049,
+        1024,
+        1037,
+        1030,
+        1028,
+        1124,
+        1056,
+        1012,
+        1054,
+        1015,
+        1053,
+        1018,
+        1077,
+        973,
+        983,
+        1009,
+        955,
+        1054,
+        1071,
+        1042,
+        1063,
+        1044,
+        1074,
+        1075,
+        1041,
+        1057,
+        1032,
+        1053,
+        1020,
+        1064,
+        1036,
+        1010,
+        1054,
+        1150,
+        1020,
+        1032,
+        1060,
+        1045,
+        1032,
+        1032,
+        1087,
+        1006,
+        1029,
+        974,
+        981,
+        976,
+        1048,
+        1061,
+        1084,
+        985
+      ],
+      "basket_size_histogram": [
+        27771,
+        31569,
+        21120,
+        11204,
+        5239,
+        2075,
+        750,
+        221,
+        34,
+        16,
+        1
+      ],
+      "sha256": "fb16acfb8bd9d05d2f3daa9aefc07f16f7cd7cfb879a772036b969928cc80915",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/934db0ff648721db1200.txt"
+    },
+    "e08b967a3087772b3887": {
+      "T": 100000,
+      "N": 24,
+      "profile": "localized",
+      "seed": 202699,
+      "occurrences": 143797,
+      "nonempty": 72703,
+      "mean_basket_size": 1.43797,
+      "max_basket_size": 9,
+      "item_counts": [
+        7890,
+        7551,
+        7990,
+        8048,
+        7726,
+        7975,
+        7620,
+        7545,
+        7924,
+        8058,
+        7609,
+        7650,
+        4163,
+        4127,
+        4171,
+        4179,
+        4196,
+        4208,
+        4081,
+        4309,
+        4174,
+        4262,
+        4183,
+        4158
+      ],
+      "basket_size_histogram": [
+        27297,
+        32023,
+        21941,
+        11063,
+        4843,
+        1944,
+        673,
+        166,
+        39,
+        11
+      ],
+      "sha256": "63e747ae6a34d18ddb6f85c16ab3cbdd15c271faa143f67570bb3adcdd5275bd",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/taimma-20261129-pilot-v2/inputs/e08b967a3087772b3887.txt"
+    }
+  },
+  "frequency_controls": [
+    {
+      "seed": 202699,
+      "exact_item_counts_and_basket_sizes": true
+    }
+  ],
+  "execution_order": [
+    {
+      "condition": "ex-4-037a9a990251207c7149-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-pruning-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-no-interval-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-start-scan-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-naive",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-naive",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-no-interval-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-stride-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-stride-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-left-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-ed77eeb43030c524ab3e-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-ed77eeb43030c524ab3e-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-start-scan-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-no-interval-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-left-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-stride-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-start-scan-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-037a9a990251207c7149-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-stride-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-naive",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-no-interval-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-start-scan-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-left-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-stride-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-037a9a990251207c7149-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-start-scan-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-ed77eeb43030c524ab3e-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-pruning-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-naive",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-pruning-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-pruning-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-pruning-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-eccb64b2cc797362a315-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-eccb64b2cc797362a315-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-stride-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-naive",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-start-scan-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-left-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-start-scan-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-pruning-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-no-interval-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-no-interval-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-naive",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-no-interval-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-ed77eeb43030c524ab3e-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-start-scan-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-stride-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-pruning-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-left-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-start-scan-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-no-interval-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-eccb64b2cc797362a315-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-naive",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-no-interval-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-shuffled-left-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-no-interval-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-full-pruning-only",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-left-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-stride-only",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-naive",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-left-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-start-scan-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-037a9a990251207c7149-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-full-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-left-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-misaligned-parent-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-parent-only-full",
+      "seed": 202699,
+      "mode": "metrics",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-eccb64b2cc797362a315-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-left-only-full",
+      "seed": 202699,
+      "mode": "timing",
+      "repeat": 0
+    }
+  ],
+  "finished_at": "2026-11-29T02:13:32.852111+00:00",
+  "records_sha256": "dc04a5e1dac67c017fa6d21a1d040922758343d6f5611aea8ae4dc334ad3bd13",
+  "completed_records": 90
+}

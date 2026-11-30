@@ -1,0 +1,23 @@
+{
+  "kind": "manuscript_compile",
+  "reason": "User requested compiling both papers while experiments continue.",
+  "policy": "Replace all timing trials whose harness intervals overlap this compile interval; preserve original records. Metrics remain usable.",
+  "started_at": "2026-11-29T02:27:28.514877+00:00",
+  "start_epoch": 1795919248.5150871,
+  "commands": [
+    {
+      "language": "eng",
+      "returncode": 0,
+      "log": "/tmp/taimma-eng-compile.log"
+    },
+    {
+      "language": "jpn",
+      "returncode": 0,
+      "log": "/tmp/taimma-jpn-compile.log"
+    }
+  ],
+  "end_epoch": 1795919344.476337,
+  "finished_at": "2026-11-29T02:29:04.476340+00:00",
+  "compilation_finished_epoch": 1795919253.919192,
+  "verification": "Includes PDF text extraction and first-page rendering."
+}

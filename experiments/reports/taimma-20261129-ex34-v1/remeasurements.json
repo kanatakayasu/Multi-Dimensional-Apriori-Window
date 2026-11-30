@@ -1,0 +1,530 @@
+{
+  "reason": {
+    "kind": "manuscript_compile",
+    "reason": "User requested compiling both papers while experiments continue.",
+    "policy": "Replace all timing trials whose harness intervals overlap this compile interval; preserve original records. Metrics remain usable.",
+    "started_at": "2026-11-29T02:27:28.514877+00:00",
+    "start_epoch": 1795919248.5150871,
+    "commands": [
+      {
+        "language": "eng",
+        "returncode": 0,
+        "log": "/tmp/taimma-eng-compile.log"
+      },
+      {
+        "language": "jpn",
+        "returncode": 0,
+        "log": "/tmp/taimma-jpn-compile.log"
+      }
+    ],
+    "end_epoch": 1795919344.476337,
+    "finished_at": "2026-11-29T02:29:04.476340+00:00",
+    "compilation_finished_epoch": 1795919253.919192,
+    "verification": "Includes PDF text extraction and first-page rendering."
+  },
+  "original_records_sha256": "8e68cc62c3fe35bfd5b8a77a65a13c83b002708de9635f061dff4a5867637290",
+  "clock_difference_threshold_seconds": 5,
+  "selection_reasons": {
+    "617f632245fe6d194f21": [
+      "manuscript_compile_overlap"
+    ],
+    "b4526beb6f07f1d10a96": [
+      "manuscript_compile_overlap"
+    ],
+    "1838d9df6cccb0c2b0db": [
+      "manuscript_compile_overlap"
+    ],
+    "3697016b7fda91d9c1dc": [
+      "manuscript_compile_overlap"
+    ],
+    "654d143be79b8aef3d2b": [
+      "manuscript_compile_overlap"
+    ],
+    "2bc5bf3dd5b8f1eb37b6": [
+      "manuscript_compile_overlap"
+    ],
+    "70dd1c5e754f32e77954": [
+      "manuscript_compile_overlap"
+    ],
+    "2e06c77f8baee0c7588b": [
+      "manuscript_compile_overlap"
+    ],
+    "0fdeae277fbd6fd0660c": [
+      "manuscript_compile_overlap"
+    ],
+    "8f87e7459525814b4aab": [
+      "manuscript_compile_overlap"
+    ],
+    "1ab6cfeb3a5f71d07e99": [
+      "manuscript_compile_overlap"
+    ],
+    "9f814478850222d2b9e2": [
+      "manuscript_compile_overlap"
+    ],
+    "67c43629228272f7baad": [
+      "manuscript_compile_overlap"
+    ],
+    "b33a2da4e529e00da61b": [
+      "manuscript_compile_overlap"
+    ],
+    "d0c0ca8ad5436972a593": [
+      "manuscript_compile_overlap"
+    ],
+    "779ef33e1201f916bae0": [
+      "manuscript_compile_overlap"
+    ],
+    "22459ee7b41f6d4e8861": [
+      "manuscript_compile_overlap"
+    ],
+    "09c3e7ba4a24f276d63a": [
+      "manuscript_compile_overlap"
+    ],
+    "a550ec2b99e2412095a3": [
+      "manuscript_compile_overlap"
+    ],
+    "7c65dd2523dbc85270bf": [
+      "manuscript_compile_overlap"
+    ],
+    "7317899f0404e329a802": [
+      "manuscript_compile_overlap"
+    ],
+    "f67fff5c9771aff418a8": [
+      "manuscript_compile_overlap"
+    ],
+    "6ba9932a2529d8820648": [
+      "manuscript_compile_overlap"
+    ],
+    "7e8b75da0e7122987d62": [
+      "manuscript_compile_overlap"
+    ],
+    "84ea2a480b8938dd5b9c": [
+      "manuscript_compile_overlap"
+    ],
+    "624863584f3322395987": [
+      "manuscript_compile_overlap"
+    ],
+    "1dcb0904e9cc37ad7efa": [
+      "manuscript_compile_overlap"
+    ],
+    "401843f5390d52d923f2": [
+      "manuscript_compile_overlap"
+    ],
+    "01fdb50406f12b234772": [
+      "manuscript_compile_overlap"
+    ],
+    "6ff38941270b67af9e51": [
+      "manuscript_compile_overlap"
+    ],
+    "17f40d3e3dce688d382b": [
+      "manuscript_compile_overlap"
+    ],
+    "3d83e3b609d8ed909c39": [
+      "manuscript_compile_overlap"
+    ],
+    "06a7db5a14b4fc958cd4": [
+      "manuscript_compile_overlap"
+    ],
+    "b7a9f59957ab7aaa50e0": [
+      "manuscript_compile_overlap"
+    ],
+    "6eb635614632551553a3": [
+      "manuscript_compile_overlap"
+    ],
+    "c7763793cc3bd7223901": [
+      "manuscript_compile_overlap"
+    ],
+    "f3255b6b5dc0f96b0ab7": [
+      "manuscript_compile_overlap"
+    ],
+    "c7c777cb6315b9c60411": [
+      "clock_difference_over_5_seconds"
+    ],
+    "6e4f819de2a8678eca51": [
+      "clock_difference_over_5_seconds"
+    ],
+    "7e51da9ba530821a9329": [
+      "clock_difference_over_5_seconds"
+    ],
+    "e60d0a2cb9b1edbe0f2b": [
+      "clock_difference_over_5_seconds"
+    ],
+    "f13a2f36ddbd15386acc": [
+      "clock_difference_over_5_seconds"
+    ],
+    "8dcc20e2209420b5b1c4": [
+      "clock_difference_over_5_seconds"
+    ],
+    "7966b71edd340557804c": [
+      "clock_difference_over_5_seconds"
+    ],
+    "a105d584b8a9eb24c097": [
+      "clock_difference_over_5_seconds"
+    ],
+    "5d438f1c5509fa56af19": [
+      "clock_difference_over_5_seconds"
+    ],
+    "f50f013eda63fa9b3d55": [
+      "clock_difference_over_5_seconds"
+    ],
+    "8aa73fbf5f299088d029": [
+      "clock_difference_over_5_seconds"
+    ],
+    "8d8e7e6570cb36e5925d": [
+      "clock_difference_over_5_seconds"
+    ],
+    "b1e230c742f529cf5f05": [
+      "clock_difference_over_5_seconds"
+    ],
+    "1db5c18c5f3f776f211e": [
+      "clock_difference_over_5_seconds"
+    ],
+    "6d8366af6e28b15b0034": [
+      "clock_difference_over_5_seconds"
+    ],
+    "e9899bfb2d433a24fae8": [
+      "clock_difference_over_5_seconds"
+    ],
+    "ee695e2cfd00728bad76": [
+      "clock_difference_over_5_seconds"
+    ],
+    "20e93179f4d272e85180": [
+      "clock_difference_over_5_seconds"
+    ]
+  },
+  "script_sha256": "22e6c5d17df3a13aabedbe4ba7da5018e33bacd4aa271c11da04b47cc390256b",
+  "replacement_jobs": [
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-parent-only-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-e6318810aee72948e2b8-parent-only-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-dense-full-pruning-only",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-eccb64b2cc797362a315-parent-only-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-left-only-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-3-dense-full-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-9ad5801b19051bd7fc46-parent-only-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-localized-no-interval-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-2e796cfb37f369955cfe-parent-only-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-786549f03af6cc535b72-full-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-273b08deac19c1afcd88-full-full",
+      "seed": 202701,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-eccb64b2cc797362a315-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-2e796cfb37f369955cfe-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-full-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-1042b85406a716d76b0c-full-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-273b08deac19c1afcd88-full-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-05a87e95ad214de3cc64-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-localized-full-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-9ad5801b19051bd7fc46-parent-only-full",
+      "seed": 202701,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-3-fragmented-full-naive",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-272170d055f805fd61b3-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-dense-start-scan-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-037a9a990251207c7149-parent-only-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-037a9a990251207c7149-parent-only-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-left-only-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-localized-full-pruning-only",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-9ad5801b19051bd7fc46-full-full",
+      "seed": 202701,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-3-dense-full-naive",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-shuffled-parent-only-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-037a9a990251207c7149-parent-only-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-3-localized-start-scan-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-ed77eeb43030c524ab3e-parent-only-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-3-fragmented-full-stride-only",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-full-pruning-only",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-786549f03af6cc535b72-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-2e796cfb37f369955cfe-full-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-aed6cc1159d86d69a9f0-parent-only-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-shuffled-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-misaligned-start-scan-full",
+      "seed": 202701,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-fragmented-left-only-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-dense-parent-only-full",
+      "seed": 202701,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-full-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-3-localized-full-pruning-only",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-aed6cc1159d86d69a9f0-full-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-54fcf02a9d8ce97d33d2-parent-only-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-aed6cc1159d86d69a9f0-parent-only-full",
+      "seed": 202701,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-3-dense-no-interval-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-9ad5801b19051bd7fc46-full-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-384f154ffdeed5f85b25-full-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-localized-start-scan-full",
+      "seed": 202705,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-3-misaligned-left-only-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 1
+    },
+    {
+      "condition": "ex-4-05a87e95ad214de3cc64-full-full",
+      "seed": 202704,
+      "mode": "timing",
+      "repeat": 0
+    },
+    {
+      "condition": "ex-4-1042b85406a716d76b0c-full-full",
+      "seed": 202702,
+      "mode": "timing",
+      "repeat": 2
+    },
+    {
+      "condition": "ex-4-aed6cc1159d86d69a9f0-parent-only-full",
+      "seed": 202703,
+      "mode": "timing",
+      "repeat": 2
+    }
+  ],
+  "completed_at": "2026-11-30T05:34:34.864522+00:00",
+  "replacement_records_sha256": "0e769ed5caba321be0a350c85a440359a17ecd3a1a5bfa6f470fe9aadaaf8794",
+  "analysis_records_sha256": "c27cc58c4d98d9dbfb2d4405d0a88ae34bfe4ae288ca9e62f1f2d7739fd56123"
+}
