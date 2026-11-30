@@ -65,6 +65,7 @@ python3 tools/scripts/gen_figs.py
 | 項目 | 確認結果 |
 |---|---|
 | 投稿区分 | 論文集掲載を希望する場合はFull paper。Abstractのみは口頭発表用で、論文集には掲載されない |
+| Short Paper | 2026-11-30にSubmission・CFP・Registrationを再確認したが、独立したShort Paper区分やそのページ制限は記載されていない |
 | ページ数 | **最大10ページ、8ページ超**。原文は “should be more than 8 pages”。整数ページで準備するなら9〜10ページがこの記述に合う |
 | ページ数に含むもの | 図・表・参考文献をすべて含む |
 | ファイル容量 | **4 MB以下** |
@@ -98,8 +99,9 @@ ICCDEが投稿時に`sigconf`を指定した事実は確認できていない。
 | [sources.json](sources.json) | 出典URL・取得日・SHA-256・ZIP展開ファイル一覧 |
 
 ZIPの展開内容は未改変。クラスは`acmart.ins`、サンプルは`samples/samples.ins`から生成する配布方式。
-同梱サンプルが示す投稿時の設定は`\documentclass[manuscript,screen]{acmart}`であり、
+同梱サンプルが示す投稿時の設定は`\documentclass[manuscript,screen,review]{acmart}`であり、
 これはACM標準の説明で、ICCDEによるLaTeX受入可否や匿名化の指定を確定するものではない。
+本作業稿では`review`を外し、赤い査読用行番号を表示しない設定にしている。
 
 ACM本体のテンプレート・著者案内ページは今回の取得環境ではHTTP 403だったため、
 LaTeXはCTANの安定配布版を取得した。会議が直接配布するWord原本を優先資料とする。
