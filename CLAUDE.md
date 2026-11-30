@@ -3,13 +3,13 @@
 ## 0. リポジトリ概要
 
 スライディングウィンドウを用いた密集アイテムセット区間の厳密列挙アルゴリズム群。
-3つのクレートと，AROB・DSAA・修士論文の原稿、およびTAIMMAの投稿準備資料で構成される。
+3つのクレートと，AROB・DSAA・修士論文の原稿、およびICCDE（旧投稿先TAIMMA）の投稿準備資料で構成される。
 
 | クレート | 説明 | 対応論文 |
 |---------|------|---------|
 | `apriori_window_1d/` | 1次元（時系列）ストリーミング対応 | AROB 2027 |
 | `apriori_window_md/` | 多次元（時空間）バッチ処理と時間順入力のストリーミング処理 | DSAA 2026・修士論文 |
-| `apriori_window_pair/` | 固定ラグ・範囲ラグの2時点集合ペアと密集区間 | TAIMMA 2027 検討用 |
+| `apriori_window_pair/` | 固定ラグ・範囲ラグの2時点集合ペアと密集区間 | ICCDE 2027 検討用（旧TAIMMA） |
 
 `apriori_window_md` と `apriori_window_pair` は `apriori_window_1d` をライブラリ依存として使用する。
 
@@ -67,7 +67,8 @@ experiments/                ← DSAA 2026 実験スクリプト・結果
 paper/
   AROB2027/                 ← AROB 2027（eng/・jpn/・doc/）
   DSAA/                     ← DSAA 2026（eng/・jpn/・Presentation/）
-  TAIMMA2027/               ← 公式LNCSテンプレート・執筆要領
+  TAIMMA2027/               ← LNCS形式の英日原稿・実験設計（ICCDEへ移行予定）
+  ICCDE2027/                ← ICCDE公式Word・ACM標準LaTeXテンプレート・投稿要件
   高安奏多/                 ← 修士論文（main.tex・sec/・master.bib）
   高橋/                     ← 高橋氏の修論資料・テンプレート元
   research/                 ← 文献調査・ギャップ分析
@@ -112,7 +113,9 @@ python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests -q
 論文の閉区間幅 `W` とMD APIのビン数 `B=W+1` を区別する。
 `--window-span` はW，既存の `--window` はBを指定する。
 
-Pairの2026-11-28検証：Rust 42件、Python 92件通過。通常AW前処理・左辺枝刈り・ラグ0を含む。
+Pairの2026-11-29〜30検証：Rust 44件（通常／計数feature）、Python 97件、実験設備Python 8件通過（再測定選定・集計の検証を含む）。
+通常AW前処理・左辺枝刈り・ラグ0・5構成のアブレーションを含む。
+TAIMMAの実験API・worker・runnerは `apriori_window_pair/doc/experiments.md` を参照。
 範囲版は `--min-lag` と `--max-lag` を併記し、`--lag` と併用しない。
 固定・範囲とも元の通常AW密集区間で左辺を枝刈りする。右辺の通常密集は要求しない。
 CLIの `0..0` / `--lag 0` は重複のない共起集合、`0..k`（k>0）は集合ペアを返す。

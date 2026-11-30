@@ -1,0 +1,127 @@
+{
+  "checked_date": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://www.iccde.org/",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:36:21.914764+00:00",
+      "saved_as": null,
+      "bytes": 55866,
+      "sha256": "5fdfa43d4b51475cbf21e5b5324623c9655e3798158e034d6b3547ab1f96921c",
+      "note": "Conference dates and deadlines"
+    },
+    {
+      "url": "https://www.iccde.org/submission.html",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:38:41.530381+00:00",
+      "saved_as": null,
+      "bytes": 19927,
+      "sha256": "d9f63dafc768095a4c5c7267043b24e0423b3bc01dad8580ca3f429cf1a481cf",
+      "note": "Paper requirements"
+    },
+    {
+      "url": "https://www.iccde.org/cfp.html",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:38:41.524079+00:00",
+      "saved_as": null,
+      "bytes": 17473,
+      "sha256": "a819a60801339592a88faaafde09adc507c2aecf795ad411a7d29586f0f79835",
+      "note": "Tracks"
+    },
+    {
+      "url": "https://www.iccde.org/registration.html",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:38:41.524968+00:00",
+      "saved_as": null,
+      "bytes": 22347,
+      "sha256": "1ca31b067d01047b990bf42e762cf2f23bd59eead3183b9934b0a5b0a1a4e190",
+      "note": "Registration and separate APC"
+    },
+    {
+      "url": "https://confsys.iconf.org/submission/iccde2027",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:38:58.784273+00:00",
+      "saved_as": null,
+      "bytes": 15615,
+      "sha256": "70d0177c44d49d6133a8d60d6ebf3afefa76bf67eaa8037c9364bacea11e7a93",
+      "note": "Submission portal, public page only"
+    },
+    {
+      "url": "https://www.iccde.org/acm_template.docx",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:38:59.579456+00:00",
+      "saved_as": "template/acm_template.docx",
+      "bytes": 320013,
+      "sha256": "c465800167d2d9700cf96f755f2b8a27bfced2bf40fd55dfbcf8b3186ee4ccc5",
+      "note": "Conference-linked, single-column Word submission template"
+    },
+    {
+      "url": "https://ctan.org/pkg/acmart",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:39:45.392379+00:00",
+      "saved_as": null,
+      "bytes": 17193,
+      "sha256": "2d18220de357bfe4ebfc91d53c71d6622a4f4cf4124e81d8d30e98e7ca338e9c",
+      "note": "Stable ACM class distribution"
+    },
+    {
+      "url": "https://mirrors.ctan.org/macros/latex/contrib/acmart.zip",
+      "checked_date": "2026-11-30",
+      "downloaded_at_utc": "2026-11-30T05:40:08.590264+00:00",
+      "saved_as": "template/acmart.zip",
+      "bytes": 9902386,
+      "sha256": "dca99bd254bb40a419dc9fe034d7db39b1a22e428604e241c0474c31463f9574",
+      "note": "Generic ACM class; no ICCDE-specific LaTeX link found",
+      "resolved_url": "https://mirror.aria-on-the-planet.es/CTAN/macros/latex/contrib/acmart.zip"
+    }
+  ],
+  "archive_members": [
+    "template/acmart/README",
+    "template/acmart/acmguide.pdf",
+    "template/acmart/acmart.pdf",
+    "template/acmart/Makefile",
+    "template/acmart/acmart.ins",
+    "template/acmart/acmauthoryear.bbx",
+    "template/acmart/acmart.bib",
+    "template/acmart/ACM-Reference-Format.bst",
+    "template/acmart/samples/acmtog.pdf",
+    "template/acmart/samples/acmengage.pdf",
+    "template/acmart/samples/sampleteaser.pdf",
+    "template/acmart/samples/acmmanuscript.pdf",
+    "template/acmart/samples/acmsmall-biblatex.pdf",
+    "template/acmart/samples/sigconf.pdf",
+    "template/acmart/samples/sigplan.pdf",
+    "template/acmart/samples/Makefile",
+    "template/acmart/samples/samples.ins",
+    "template/acmart/samples/acmsmall-submission.pdf",
+    "template/acmart/samples/sample-franklin.png",
+    "template/acmart/samples/acmlarge.pdf",
+    "template/acmart/samples/acmtog-conf.pdf",
+    "template/acmart/samples/software.bib",
+    "template/acmart/samples/sigconf-authordraft.pdf",
+    "template/acmart/samples/acmengage.dtx",
+    "template/acmart/samples/sigconf-i13n.pdf",
+    "template/acmart/samples/sample-base.bib",
+    "template/acmart/samples/sigconf-biblatex.pdf",
+    "template/acmart/samples/samples.dtx",
+    "template/acmart/samples/acmsmall.pdf",
+    "template/acmart/samples/abbrev.bib",
+    "template/acmart/samples/acmcp.pdf",
+    "template/acmart/samples/acmsmall-conf.pdf",
+    "template/acmart/acm-jdslogo.png",
+    "template/acmart/acmdatamodel.dbx",
+    "template/acmart/acmnumeric.cbx",
+    "template/acmart/acmart.dtx",
+    "template/acmart/acmnumeric.bbx",
+    "template/acmart/acmauthoryear.cbx"
+  ],
+  "acm_pages_unavailable": {
+    "status": 403,
+    "urls": [
+      "https://www.acm.org/publications/proceedings-template",
+      "https://www.acm.org/publications/icps/author-guidance",
+      "https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex",
+      "https://portalparts.acm.org/hippo/latex_templates/acmart-primary.zip"
+    ]
+  }
+}
