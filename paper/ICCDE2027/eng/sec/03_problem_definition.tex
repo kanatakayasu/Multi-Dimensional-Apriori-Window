@@ -1,119 +1,46 @@
 \section{Problem Definition}
 \label{sec:problem}
-
-\subsection{Event Sequence and Ordinary Local Support}
 \label{sec:ordinary-definition}
-
-Let $\mathcal{D}=(D_0,\ldots,D_{T-1})$ be a finite event sequence, where
-$D_t\subseteq\mathcal{I}$ is the set of items present at discrete time $t$,
-and $\mathcal{I}=\bigcup_{t=0}^{T-1}D_t$.
-Each item has binary presence at each time; repeated records of the same item
-at one time contribute only once. Empty positions are retained, so time
-differences are measured in the original coordinates.
-For a nonempty itemset $X$, its sorted occurrence list is
+Let $\mathcal D=(D_0,\ldots,D_{T-1})$ be a finite event sequence with
+$D_t\subseteq\mathcal I$ and $\mathcal I=\bigcup_t D_t$.
+Presence is binary per item and time; duplicate records are removed and empty
+positions retained. For a nonempty simultaneous itemset $X$, let
+$L_X=\{t:X\subseteq D_t\}$.
+A closed window $[s,s+W]$ contains $W+1$ integer positions, where $W\geq0$.
+Starts satisfy $s\geq0$; unobserved positions after $T-1$ are empty.
+With threshold $\theta\geq1$, ordinary support and dense starts are
 \begin{equation}
-  L_X=\{t\in\{0,\ldots,T-1\}:X\subseteq D_t\}.
-  \label{eq:postings}
+ f_X(s)=|L_X\cap[s,s+W]|,\qquad
+ \mathcal D_X=\{s\geq0:f_X(s)\geq\theta\}.
+ \label{eq:ordinary-support}
 \end{equation}
-All items in $X$ must occur at the same time.
 
-Fix an integer window span $W\geq0$ and an integer threshold $\theta\geq1$.
-The observation window $[s,s+W]$ contains $W+1$ discrete positions.
-We allow every integer start $s\geq0$ and treat positions beyond the input
-as empty. Consequently, a reported window may extend beyond $T-1$.
-Throughout, intervals denote sets of integer coordinates.
-
-\begin{definition}[Ordinary local support]
-\label{def:ordinary-support}
-Following Apriori-Window~\cite{aprioriwindow}, the ordinary local support
-and dense-start set of $X$ are
-\begin{equation}
-  f_X(s)=|L_X\cap[s,s+W]|,\qquad
-  \mathcal{D}_X=\{s\geq0:f_X(s)\geq\theta\}.
-  \label{eq:ordinary-support}
-\end{equation}
-\end{definition}
-
-For example, consider
-$\mathcal{D}=(\emptyset,\emptyset,\{A\},\{A\},\{B\},\emptyset,\{B\})$.
-Then $L_{\{A\}}=\{2,3\}$ and $L_{\{B\}}=\{4,6\}$.
-With $W=3$ and $\theta=2$, $\mathcal{D}_{\{A\}}=[0,2]$ and
-$\mathcal{D}_{\{B\}}=[3,4]$.
-
-\subsection{Directed Itemset Pairs and Their Support}
 \label{sec:pair-definition}
-
-A directed pattern is an ordered pair $P=(X,Y)$, written $X\rightarrow Y$,
-of nonempty subsets of $\mathcal{I}$. Its size is $|P|=|X|+|Y|$.
-The two sides may overlap, including self-transitions such as
-$\{A\}\rightarrow\{A\}$. A common inclusive lag range
-$G=[g_{\min},g_{\max}]$, with $0\leq g_{\min}\leq g_{\max}$,
-is fixed for the mining task. An occurrence uses $t\in L_X$ and $u\in L_Y$
-with $u-t\in G$. Each side is simultaneous, and $u=t$ is allowed when
-$g_{\min}=0$.
-
+A directed pattern $P=(X,Y)$, written $X\rightarrow Y$, has two nonempty
+simultaneous sides and size $|X|+|Y|$. Shared items and self-transitions are
+allowed. A common inclusive lag range $G=[g_{\min},g_{\max}]$ with
+$0\leq g_{\min}\leq g_{\max}$ is fixed for mining.
 \begin{definition}[Directed local support]
 \label{def:directed-support}
-The support of $P=(X,Y)$ at window start $s$ is
 \begin{equation}
-  f_P(s)=\bigl|\{t\in L_X\cap[s,s+W]:
-  L_Y\cap[t+g_{\min},t+g_{\max}]\cap[s,s+W]\neq\emptyset\}\bigr|.
-  \label{eq:directed-support}
+ f_P(s)=\bigl|\{t\in L_X\cap[s,s+W]:
+ L_Y\cap[t+g_{\min},t+g_{\max}]\cap[s,s+W]\ne\emptyset\}\bigr|.
+ \label{eq:directed-support}
 \end{equation}
-Each qualifying antecedent time contributes one, regardless of how many
-consequents match it. Different antecedents may share a consequent.
+Each qualifying antecedent time counts once, regardless of the number of
+matching consequents. Different antecedents may share a consequent.
 \end{definition}
+For $A,A,B,B$, $W=3$, and $G=[1,3]$, support at start zero is two, not four.
+For $A,A,A,B$, it is three despite only one consequent.
+The lag range defines an occurrence; $W$ and $\theta$ define its concentration.
 
-In the sequence above, take $P=\{A\}\rightarrow\{B\}$ and $G=[1,3]$.
-Within $[1,4]$, both antecedents at 2 and 3 match the consequent at 4,
-giving $f_P(1)=2$. Within $[3,6]$, the antecedent at 3 matches consequents
-at both 4 and 6 but contributes only one, giving $f_P(3)=1$.
-Within $[0,3]$, neither consequent is inside the window, so $f_P(0)=0$.
-Thus, support measures the number of antecedent occurrences with a qualifying
-consequent in the same window.
-
-\subsection{Dense Intervals and the Enumeration Task}
 \label{sec:dense-task}
-
-\begin{definition}[Directed dense-start set and dense intervals]
-\label{def:directed-dense}
-Let $\mathcal{D}_P=\{s\geq0:f_P(s)\geq\theta\}$.
-For each maximal contiguous component $[a,b]$ of $\mathcal{D}_P$, the
-corresponding dense interval is its window coverage $[a,b+W]$.
-The output preserves both $[a,b]$ and $[a,b+W]$.
-\end{definition}
-
-For the running example, $\mathcal{D}_P=[1,2]$, and its dense interval is
-$[1,5]$ (Fig.~\ref{fig:pair-support}). Start 3 lies within that coverage
-but is not dense. Therefore, all pruning uses dense \emph{starts}.
-Distinct start components remain separate even if their coverage intervals
-overlap. Coverage endpoints are not clipped at $T-1$.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig/pair_support.pdf}
-  \caption{Support of $\{A\}\rightarrow\{B\}$ for $W=3$, $\theta=2$,
-  and $G=[1,3]$. Arrows show all valid temporal matches. The shaded window
-  $[1,4]$ contains two qualifying antecedent times sharing one consequent.
-  The support at each window start yields the dense-start component $[1,2]$
-  and its coverage $[1,5]$.}
-  \label{fig:pair-support}
-  \Description{Timeline and bar chart. A occurs at times 2 and 3; B occurs at times 4 and 6. The support values for window starts 0 through 6 are 0, 2, 2, 1, 0, 0, and 0. Starts 1 and 2 reach the threshold of two even though multiple temporal matches can share an antecedent or a consequent.}
-\end{figure}
-
-Given $(\mathcal{D},W,\theta,G)$, the task is to enumerate every directed
-pattern $P$ with $\mathcal{D}_P\neq\emptyset$ and every maximal component
-of its dense-start set. No pattern-size cap is assumed.
-Because $\theta\geq1$, starts at or beyond $T$ cannot be dense, so the
-output is finite. The task concerns a fully observed finite sequence.
-
-If $G=[0,0]$, the two occurrences must share a time and
-\begin{equation}
-  f_{(X,Y)}(s)=f_{X\cup Y}(s),\qquad
-  \mathcal{D}_{(X,Y)}=\mathcal{D}_{X\cup Y}.
-  \label{eq:zero-lag}
-\end{equation}
-For example, $\{A\}\rightarrow\{B\}$ and
-$\{B\}\rightarrow\{A\}$ then describe the same co-occurrence itemset.
-Identifying pairs with the same union recovers ordinary Apriori-Window output,
-including singleton itemsets through self-pairs.
+Let $\mathcal D_P=\{s\geq0:f_P(s)\geq\theta\}$.
+The output contains every pattern with nonempty $\mathcal D_P$, all maximal
+contiguous dense-start components $[a,b]$, and their coverage $[a,b+W]$.
+Pruning uses starts, not coverage: separate components remain separate even
+when coverage overlaps. Coverage is not clipped at $T-1$.
+There is no pattern-size cap; output is finite because starts $s\geq T$ cannot
+reach a positive threshold.
+For $G=[0,0]$, $f_{(X,Y)}(s)=f_{X\cup Y}(s)$; collapsing pairs by their union
+recovers ordinary output, including singletons through self-pairs.

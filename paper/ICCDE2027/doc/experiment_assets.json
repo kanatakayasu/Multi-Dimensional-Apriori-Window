@@ -5,16 +5,24 @@
     "experiments/reports/taimma-20261129-ex34-v1/ex4_time.pdf": "dd55c54018ff291e17b8d96c0e72bae94e88c79e9ee131e23ef5046363d73daf",
     "experiments/reports/taimma-20261129-ex34-v1/ex4_memory.pdf": "ec62bf453c1e7014219fad01490498b8db1fb66f1f0bc963a177d834135547f7",
     "experiments/reports/taimma-20261129-ex34-v1/ex4_output.pdf": "649d7ce98ccf0c235c9a53c730b68c7fae6567bf22418d2a9993bfa7b0a02a6f",
-    "experiments/reports/iccde-20261130-ex2-v1/report.json": "3b6e0013dbf515a13a2decc0ec293a101219007fce50ad219604805b01134e5c"
+    "experiments/reports/iccde-20261130-ex2-v1/report.json": "3b6e0013dbf515a13a2decc0ec293a101219007fce50ad219604805b01134e5c",
+    "experiments/reports/iccde-20261130-ex5-v1/report.json": "92cc87967bfe7e74b4a8a568753a144962b40068745fbdf2c150c4e73a6491ba",
+    "experiments/reports/iccde-20261130-ex5-v1/ex5_hh113.pdf": "67a41ecf6e655ff8091f6149d5461930eab88512e35e4df689429ff8f4b6dd2f",
+    "experiments/reports/iccde-20261130-ex5-v1/ex5_mv001.pdf": "a3db340d2fb8f33cf4b932fb4108e08ce2adb394dd686bcd82f2d80f3bdfb379",
+    "experiments/reports/iccde-20261130-poermh-v2/report.json": "abe42129194c3b9889dee9dab99f79adc75d9d4ddc16a7ffab067bf21dbd4f5f"
   },
   "outputs": {
     "paper/ICCDE2027/tables/ex2_fixed_rows.tex": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e",
     "paper/ICCDE2027/tables/ex2_rows.tex": "685ddf028d36e6c2329213b699850102ed28c1fb2c49a843660d6bb5f6cfbc6d",
     "paper/ICCDE2027/tables/ex3_rows.tex": "768034a90cbab429236b6d5460f91ea7daadc45130031fb81ef46ad0b11b7df7",
+    "paper/ICCDE2027/tables/ex5_rows.tex": "0b0e6bd12597ac676a68e3867ec187ad68c097e08c1b5609114368829645b8d5",
     "paper/ICCDE2027/tables/ex4_rows.tex": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8",
     "paper/ICCDE2027/tables/ex2_memory_rows.tex": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e",
+    "paper/ICCDE2027/tables/poermh_rows.tex": "280518fd411af4e991ca2b40b60991ec2d0b8646d0a561ae0a3c4e42dcaf1615",
     "paper/ICCDE2027/eng/fig/ex4_output.pdf": "649d7ce98ccf0c235c9a53c730b68c7fae6567bf22418d2a9993bfa7b0a02a6f",
+    "paper/ICCDE2027/eng/fig/ex5_mv001.pdf": "a3db340d2fb8f33cf4b932fb4108e08ce2adb394dd686bcd82f2d80f3bdfb379",
     "paper/ICCDE2027/eng/fig/ex4_memory.pdf": "ec62bf453c1e7014219fad01490498b8db1fb66f1f0bc963a177d834135547f7",
-    "paper/ICCDE2027/eng/fig/ex4_time.pdf": "dd55c54018ff291e17b8d96c0e72bae94e88c79e9ee131e23ef5046363d73daf"
+    "paper/ICCDE2027/eng/fig/ex4_time.pdf": "dd55c54018ff291e17b8d96c0e72bae94e88c79e9ee131e23ef5046363d73daf",
+    "paper/ICCDE2027/eng/fig/ex5_hh113.pdf": "67a41ecf6e655ff8091f6149d5461930eab88512e35e4df689429ff8f4b6dd2f"
   }
 }

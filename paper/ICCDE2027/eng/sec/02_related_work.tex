@@ -1,87 +1,32 @@
 \section{Related Work}
 \label{sec:related}
-
-\subsection{Frequent Itemsets and Local Pattern Intervals}
-
 Apriori~\cite{agrawal1994apriori} and FP-Growth~\cite{han2000fpgrowth}
-enumerate itemsets using support over a database. A global relative-support
-threshold can omit itemsets that are frequent only locally.
-LPFIM~\cite{mahanta2005local} groups occurrences using an inter-occurrence
-gap threshold and retains intervals satisfying local support and duration
-conditions. GLFMiner~\cite{local2014} discovers global and local frequent
-patterns with their temporal intervals.
-LPPM~\cite{fournier2021lppm} extracts local periodic intervals using
-cumulative spillover to tolerate occasional long gaps, while
-RP-growth~\cite{kiran2015recurring} uses periodic support and recurrence
-criteria to identify patterns that stop and reappear.
-Our framework defines density directly by occurrence counts in fixed-span
-windows and enumerates every maximal contiguous range of window starts
-meeting the threshold. This output must be distinguished from intervals
-defined by occurrence gaps, duration, or periodicity.
+use database-wide support, which can hide local frequency.
+LPFIM~\cite{mahanta2005local} combines occurrence-gap, support, and duration
+conditions; GLFMiner~\cite{local2014} discovers local frequent intervals.
+LPPM~\cite{fournier2021lppm} uses cumulative spillover for local periodicity,
+and RP-growth~\cite{kiran2015recurring} identifies recurring periodic patterns.
+Our density criterion instead counts occurrences in each fixed-span window
+and returns every maximal contiguous range of dense window starts.
 
-\subsection{Intertransaction and Time-Constrained Patterns}
+Intertransaction associations~\cite{lu2000inter} use relative positions;
+FITI~\cite{tung2003fiti} mines frequent intratransaction itemsets before
+intertransaction patterns. GSP~\cite{srikant1996gsp} supports gap constraints
+while counting database sequences. Precise-positioning episode
+rules~\cite{ao2018precise} specify fixed delays.
+CP-growth~\cite{lorpunmanee2019cpgrowth} combines relative-offset occurrence
+lists with recurring periodic intervals. Its gap and recurrence criteria
+differ from our common-window antecedent count.
 
-Lu et al.~\cite{lu2000inter} study associations among items in different
-transactions using relative positions.
-FITI~\cite{tung2003fiti}, or \emph{first intra then inter}, uses frequent
-intratransaction itemsets to mine intertransaction associations.
-Time constraints are also studied in sequential pattern mining:
-GSP~\cite{srikant1996gsp} supports minimum and maximum gaps between sequence
-elements, with support counting database sequences containing a pattern.
-Precise-positioning episode rules~\cite{ao2018precise} use fixed gaps to
-specify when subsequent events occur.
+Episode mining offers window, head, and non-overlapping frequency
+measures~\cite{ouarem2024survey}. EMMA~\cite{huang2008emma} handles
+simultaneous events. POERM~\cite{fournier2021poerm} permits bounded spans
+on each side and evaluates non-overlapping occurrences and confidence;
+POERMH~\cite{chen2021poermh} uses distinct-head support. We adapt unchanged
+SPMF POERMH to our simultaneous-side, local-output contract for comparison.
 
-CP-growth~\cite{lorpunmanee2019cpgrowth} is particularly relevant because
-it combines intertransaction patterns with localized output.
-It constructs occurrence lists labelled by relative time offsets and
-extracts recurring periodic intervals using a bound on successive
-occurrence gaps, minimum periodic support, and minimum recurrence.
-Our target intervals instead depend on the number of qualifying antecedent
-times within each observation window. The lag range constrains one
-relationship occurrence, whereas the observation-window span and threshold
-determine the local concentration of such occurrences.
-
-\subsection{Episode Rules and Occurrence Counting}
-
-Episode mining provides several frequency measures, including window
-frequency, head frequency, and non-overlapping occurrence
-counts~\cite{ouarem2024survey}.
-EMMA~\cite{huang2008emma} mines episodes from complex sequences that
-allow simultaneous events.
-POERM~\cite{fournier2021poerm} discovers partially ordered rules
-$X\rightarrow Y$, permitting events on each side to occur across a bounded
-time interval, and evaluates non-overlapping occurrences and confidence.
-POERMH~\cite{chen2021poermh} uses head support, counting occurrences with
-distinct starting points, and mines antecedents before extending them with
-consequents.
-
-In our formulation, every item on a
-given side must occur at the same time, both sides must lie inside the
-observation window, and different antecedents may share a consequent.
-The output consists of patterns and all their dense intervals under a local
-count threshold. Confidence and prediction accuracy are separate objectives
-from this enumeration task.
-
-\subsection{Positioning of the Proposed Framework}
-
-The proposed framework comprises ordinary Apriori-Window and the directed
-search that uses its results.
-Apriori-Window, introduced in our preliminary study~\cite{aprioriwindow},
-is the ordinary component of this method: it jointly enumerates locally
-frequent itemsets and all their dense intervals under a direct window-count
-criterion. Scan Stride Skipping and Apriori Interval Pruning preserve this
-output while reducing evaluation. We describe this component as part of
-the proposed method in Section~\ref{sec:ordinary-method}.
-
-The directed component extends the same enumeration principle to itemset
-relationships. Because directed support cannot exceed the ordinary support
-of its antecedent, ordinary dense-start intervals constrain both the
-antecedent candidates and their evaluation ranges. Intersections with
-dense-start intervals of smaller directed patterns further restrict the
-search. Earliest valid consequents then determine contribution intervals
-whose endpoints can be swept to recover the exact result, including the
-window-boundary and distinct-antecedent counting conditions.
-The framework therefore reuses local interval information across ordinary
-and directed pattern discovery. Ordinary co-occurrence is recovered when
-the lag range contains only zero, as formalized in
-Section~\ref{sec:dense-task}.
+Ordinary Apriori-Window, introduced in our preliminary
+study~\cite{aprioriwindow}, is part of the proposed framework, not an external
+competitor. The extension reuses its local interval information, combines
+antecedent and directed-parent bounds, and computes exact contribution
+intervals. Confidence, prediction, and periodicity remain distinct objectives.

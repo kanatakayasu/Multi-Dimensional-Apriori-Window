@@ -32,8 +32,8 @@ Kanata Takayasuを責任著者として表示する。部局・ORCIDは推測し
 ## アブストと分類
 
 英文は[00_abstract.tex](../eng/sec/00_abstract.tex)、対応する日本語は
-[日本語00_abstract.tex](../jpn/sec/00_abstract.tex)。現在の英文は270語。
-EX-1・EX-2の完了に合わせて結果部分を更新した。
+[日本語00_abstract.tex](../jpn/sec/00_abstract.tex)。現在の英文は298語（空白区切り）。
+EX-1〜5とPOERMH比較の完了に合わせて結果部分を更新した。
 
 1. センサ・システムログでイベントの組合せと集中期間を特定する用途。
 2. Apriori-Windowによるパターン・密集区間の同時かつ厳密な列挙。
@@ -43,8 +43,9 @@ EX-1・EX-2の完了に合わせて結果部分を更新した。
    主要4合成配置で区間制限なしの構成に対し1.26〜1.52倍，100万時刻で平均14.86秒という実測結果。
 
 数値の根拠は[EX-1・EX-2の結果](ex12_results.md)と[EX-3・EX-4の結果](ex34_results.md)。
-通常版のストライドルールを範囲ラグへ
-そのまま適用したとは主張しない。外部手法に対する速度優位や実データでの有用性も未評価である。
+さらに[POERMH適応比較](poermh_results.md)と[CASAS解釈事例](ex5_results.md)を反映した。
+通常版のストライドルールを範囲ラグへそのまま適用したとは主張しない。
+POERMHの比較は起動・変換・局所化込みの処理全体として解釈し、実データは記述的な事例として扱う。
 
 キーワードはData mining、Frequent pattern mining、Temporal pattern mining、Apriori。
 ACMではコンマ区切りの`keywords{...}`をabstract環境の外、`maketitle`の前に置く。
@@ -56,10 +57,9 @@ CCSは`Information systems~Data mining`。日英の[共通CCSファイル](../fr
 `00_abstract`、`01_intro`、`02_related_work`、`03_problem_definition`、`04_proposed_method`、
 `05_experiments`、`06_conclusion`、`07_credits`、`08_references`、`09_appendix`の順。
 
-Introduction、Related Work、Problem Definition、Proposed Method、説明図2点、
-疑似コード2件、定義・補題・定理と証明、引用16文献を引き継いだ。
-実験章・結論・付録はEX-1〜4の実測に基づいて執筆し，実験表5点と感度図3点を追加した。
-謝辞・開示欄は確認待ちの表示を保持する。
+通常アルゴリズムの説明と定義・補題・定理・証明を残し、EX-1〜5とPOERMHの実測を反映した。
+短縮版は疑似コード1件、図2点、表4点、引用17文献。詳細稿は`archive/expanded-20261130/`に保存した。
+謝辞・開示の仮表示を削除し、未確認の資金提供や開示内容は記載していない。
 参考文献はACMのBibTeXスタイル、付録は参考文献の後へ変更した。
 
 会議名・日付は[venue.tex](../frontmatter/venue.tex)に集約する。
@@ -68,6 +68,7 @@ DOI・ISBN・権利許諾は未割当として扱い、採択・出版済みと�
 ## ビルド
 
 各言語ディレクトリで`latexmk main.tex`を実行する。英語はpdfLaTeX、日本語はXeLaTeX。
-PDFはそれぞれ`out/main.pdf`。現在は日英とも18ページで，ページ数による削減は行っていない。
+PDFはそれぞれ`out/main.pdf`。日英の短縮稿はともに10ページ。公式WordもLibreOffice出力で10ページ。
+Word変換の記録は[word_build.md](word_build.md)に保持する。
 最新の照合結果は[experiment_build_checks.json](experiment_build_checks.json)，
 書式移行時の記録は[migration_checks.json](migration_checks.json)に保持する。

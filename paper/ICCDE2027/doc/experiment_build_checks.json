@@ -1,32 +1,33 @@
 {
   "eng": {
-    "pages": 18,
-    "bytes": 665493,
-    "pdf_sha256": "2b36c583af3fae522ddbe274385a35f3f731d999a4b3d3e6ebe288617e29e0ef",
+    "pages": 10,
+    "bytes": 569868,
+    "pdf_sha256": "72dd74a64d6151c863d3454e26616d9b0ac13a47898d68dd55bfd24080fad61f",
     "undefined_references": false,
     "missing_glyphs": false,
     "overfull_boxes": false,
     "final_latex_warnings": []
   },
   "jpn": {
-    "pages": 18,
-    "bytes": 534335,
-    "pdf_sha256": "62a7e5c191c584aeb3d0b3e88ad9d454a40ef24b59d94c0481ee09e9535fd52b",
+    "pages": 10,
+    "bytes": 394867,
+    "pdf_sha256": "a892be8c3191c3365efe3cb331312f80ed021db24f8526f39547c1d6657f68d1",
     "undefined_references": false,
     "missing_glyphs": false,
     "overfull_boxes": false,
     "final_latex_warnings": []
   },
-  "english_abstract_whitespace_words": 270,
+  "english_abstract_whitespace_words": 298,
   "shared_tables": {
     "ex2_fixed_rows.tex": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e",
     "ex2_memory_rows.tex": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e",
     "ex2_rows.tex": "685ddf028d36e6c2329213b699850102ed28c1fb2c49a843660d6bb5f6cfbc6d",
     "ex3_rows.tex": "768034a90cbab429236b6d5460f91ea7daadc45130031fb81ef46ad0b11b7df7",
-    "ex4_rows.tex": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8"
+    "ex4_rows.tex": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8",
+    "ex5_rows.tex": "0b0e6bd12597ac676a68e3867ec187ad68c097e08c1b5609114368829645b8d5",
+    "poermh_rows.tex": "280518fd411af4e991ca2b40b60991ec2d0b8646d0a561ae0a3c4e42dcaf1615"
   },
   "checked_numbers_in_both_experiment_sections": [
-    "49,318",
     "871,276",
     "163,900",
     "315",
@@ -38,7 +39,87 @@
     "1.52",
     "14.858",
     "236.0",
-    "1,580"
+    "1,580",
+    "49,318",
+    "98,636",
+    "332,035",
+    "337,456",
+    "967,282",
+    "850,357"
   ],
-  "scope": "Final LaTeX logs and PDF text checked; rendered abstract, experiment tables and sensitivity figure reviewed. Underfull layout notices remain; BibTeX retains preexisting missing-address/preprint-field notices."
+  "submission": {
+    "pages": 10,
+    "bytes": 641524,
+    "pdf_sha256": "9c3ab802d9499b2efe1d516f5a592fe762b28233b0227ef5f9feebaf86c759a9",
+    "docx_bytes": 449508,
+    "docx_sha256": "f59c0628917efe8823139e79b74208b1f722831364cdefa4aac958d95fb2cca2",
+    "renderer": "LibreOffice 26.8.3 ARM, dedicated profile and explicit Fontconfig directories",
+    "microsoft_word_render_verified": false,
+    "visual_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "microsoft_word_attempt": "Word 16.115.2 responded to version; opening the document timed out (-1712).",
+    "template_styles_unchanged": true,
+    "template_page_geometry_unchanged": true,
+    "geometry_emu": {
+      "page_width": 7772400,
+      "page_height": 10058400,
+      "top_margin": 1117600,
+      "bottom_margin": 1803400,
+      "left_margin": 914400,
+      "right_margin": 1295400
+    },
+    "native_tables": 4,
+    "numeric_cells_checked": 70,
+    "editable_math_objects": 196,
+    "figures": 2,
+    "references": 17,
+    "equation_numbers_checked": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unresolved_markers": false,
+    "source_sha256": {
+      "paper/ICCDE2027/eng/main.tex": "354201006f87eb02d740090758049219005d2374f506891d8e5826e25cf01136",
+      "paper/ICCDE2027/eng/sec/00_abstract.tex": "2fd11470452a208e3f6fe222946c160c260ceb0c5b590baedc9bd5724e3abc1f",
+      "paper/ICCDE2027/eng/sec/01_intro.tex": "73d281dbcb0e51a186ab59cb6612595420b3853e4b17c3e8eaf994e3b66dc7e8",
+      "paper/ICCDE2027/eng/sec/02_related_work.tex": "434a3b23d8c10cf65aaf1fd430a4ed056c1a46b14375047ca5688e7b4aba7ad9",
+      "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "fd7ca0957d65d49f84ace12ded00354dc65b5cd1d98135366b3dd426c668a229",
+      "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "b9a1e4e64ab52ee102f7a961b8c33ba03f4660c178c12ee8ac73212f7d3aef20",
+      "paper/ICCDE2027/eng/sec/05_experiments.tex": "7fa05475c88b554892c964b54c3378a4da2dbd491624ff74c643e0d3a5e5801a",
+      "paper/ICCDE2027/eng/sec/06_conclusion.tex": "5cccfe438725a8a03f604f85bedd99450f231411a79f9675916fcd803fb82ed3",
+      "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+      "paper/ICCDE2027/eng/sec/08_references.tex": "906d82a90018d683cf79f5092f247f4d5b230bd7bcf90ed69d0a6f8b0a0932f0",
+      "paper/ICCDE2027/eng/sec/09_appendix.tex": "2a7995bab31cf82f5473a15a20f733d0b4fa891b2a4250fbb3959977d5ac6645",
+      "paper/ICCDE2027/research/refs.bib": "19e2bf6e1e675ad2bea667ea805415a0e77363e58ccb137a51b0780e9477a158",
+      "paper/ICCDE2027/style/association-for-computing-machinery.csl": "085a33eac864b8a88cfcac2ff25929d038d82a5227b15bdd3b23309d1c418771",
+      "paper/ICCDE2027/tables/ex2_fixed_rows.tex": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e",
+      "paper/ICCDE2027/tables/ex2_memory_rows.tex": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e",
+      "paper/ICCDE2027/tables/ex2_rows.tex": "685ddf028d36e6c2329213b699850102ed28c1fb2c49a843660d6bb5f6cfbc6d",
+      "paper/ICCDE2027/tables/ex3_rows.tex": "768034a90cbab429236b6d5460f91ea7daadc45130031fb81ef46ad0b11b7df7",
+      "paper/ICCDE2027/tables/ex4_rows.tex": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8",
+      "paper/ICCDE2027/tables/ex5_rows.tex": "0b0e6bd12597ac676a68e3867ec187ad68c097e08c1b5609114368829645b8d5",
+      "paper/ICCDE2027/tables/poermh_rows.tex": "280518fd411af4e991ca2b40b60991ec2d0b8646d0a561ae0a3c4e42dcaf1615",
+      "paper/ICCDE2027/template/acm_template.docx": "c465800167d2d9700cf96f755f2b8a27bfced2bf40fd55dfbcf8b3186ee4ccc5",
+      "tools/scripts/build_iccde_word.py": "92203777e0da536dfb4a106a0b1d4fea661116ac063251993fed2e70e4312267"
+    },
+    "dependencies": {
+      "pypandoc_binary": "1.17",
+      "python-docx": "1.2.0",
+      "PyMuPDF": "2.2",
+      "lxml": "6.2.1"
+    }
+  },
+  "scope": "Bilingual final LaTeX logs and source numbers checked; Word XML styles and geometry, PDF pages/size, equation/caption/reference numbers and every numeric table cell checked. Underfull/BibTeX missing-address and preprint-field notices remain nonfatal."
 }

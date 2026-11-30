@@ -1,0 +1,55 @@
+% ICCDE 2027: Japanese companion, migrated 2026-11-30.
+% Build from this directory with XeLaTeX: latexmk main.tex
+% TeX is the editing source; the final English paper will use the Word template.
+% No page reduction here.
+\documentclass[manuscript,screen]{acmart}
+
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.5,ItalicFont={Hiragino Mincho ProN},SmallCapsFont={Hiragino Mincho ProN}]{Hiragino Mincho ProN}
+\setCJKsansfont{Hiragino Sans}
+\setCJKmonofont{Hiragino Sans}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\graphicspath{{../eng/}}
+\input{../frontmatter/venue}
+
+% Keep ACM theorem styles/counters, translating only the displayed names.
+\theoremstyle{acmplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\theoremstyle{acmdefinition}
+\newtheorem{definition}[theorem]{定義}
+\AtBeginDocument{%
+  \renewcommand{\abstractname}{概要}
+  \renewcommand{\keywordsname}{キーワード}
+  \renewcommand{\proofname}{証明}
+  \renewcommand{\figurename}{図}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\appendixname}{付録}
+  \renewcommand{\acksname}{謝辞}
+}
+\floatname{algorithm}{アルゴリズム}
+\algrenewcommand{\algorithmicrequire}{\textbf{入力：}}
+\algrenewcommand{\algorithmicensure}{\textbf{出力：}}
+
+\begin{document}
+
+\title[Lagged Apriori-Window]{Lagged Apriori-Window：有向アイテム集合ペアの密集区間の厳密抽出}
+\input{../frontmatter/authors}
+
+\input{../archive/expanded-20261130/jpn/sec/00_abstract}
+\input{../frontmatter/ccs}
+\maketitle
+
+\input{../archive/expanded-20261130/jpn/sec/01_intro}
+\input{../archive/expanded-20261130/jpn/sec/02_related_work}
+\input{../archive/expanded-20261130/jpn/sec/03_problem_definition}
+\input{../archive/expanded-20261130/jpn/sec/04_proposed_method}
+\input{../archive/expanded-20261130/jpn/sec/05_experiments}
+\input{../archive/expanded-20261130/jpn/sec/06_conclusion}
+\input{../archive/expanded-20261130/jpn/sec/07_credits}
+\input{../archive/expanded-20261130/jpn/sec/08_references}
+\input{../archive/expanded-20261130/jpn/sec/09_appendix}
+
+\end{document}

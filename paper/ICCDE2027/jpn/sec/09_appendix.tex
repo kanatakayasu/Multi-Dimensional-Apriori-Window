@@ -1,36 +1,10 @@
 \appendix
-\section{補足資料}
-
-\subsection{再現性}
-実験記録には，入力とソースのハッシュ，凍結したworkerバイナリ，完全な圧縮出力，
-各試行のログ，seedごとの集計を保持する．EX-1の実行IDは
-\texttt{iccde-20261130-ex1-v1}，EX-2は\texttt{iccde-20261130-ex2-v1}であり，
-EX-3・EX-4は投稿先変更後も元のID
-\texttt{taimma-20261129-ex34-v1}を維持する．性能評価の5入力seedは202701〜202705である．
-リポジトリの\texttt{experiments/configs/}に設定，\texttt{experiments/reports/}に報告を置く．
-日英で共有する表の数値行は，機械可読な報告から
-\texttt{experiments.iccde.paper\_assets}によって生成し，個別には編集しない．
-
-\subsection{追加の感度結果}
-図\ref{fig:ex4-memory}と図\ref{fig:ex4-output}に，実行時間を補足する結果を示す．
-誤差棒は，反復を平均した後の独立な入力間のばらつきを表す．これらの図のメモリは
-各プロセスのPeak RSSのseed間平均であり，表\ref{tab:ex4-scale}の全試行中の最大値とは
-集計方法が異なる．出力はパラメータと生成系列の両方に依存し，両構成で一致する．
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{../eng/fig/ex4_memory.pdf}
-  \caption{EX-4のPeak RSS感度．平均$\pm$seed間標準偏差を示す．}
-  \label{fig:ex4-memory}
-  \Description{系列長，アイテム数，窓幅，閾値，ラグの両端に対するFullとParent-onlyの
-  常駐メモリを比較する6図．出力の大きい設定では両構成のメモリが増加する．}
-\end{figure}
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{../eng/fig/ex4_output.pdf}
-  \caption{EX-4の出力パターン数．平均$\pm$seed間標準偏差を示す．
-  出力が一致するため，両構成の曲線は重なる．}
-  \label{fig:ex4-output}
-  \Description{各パラメータを変えたときの平均出力パターン数を示す6図．窓やラグ上限の
-  拡大，閾値の低下によって出力が増え得る．FullとParent-onlyの件数は一致する．}
-\end{figure}
+\section{再現性}
+リポジトリに設定、入力・ソースのハッシュ、凍結バイナリ、完全出力のアーカイブ、
+試行記録、全感度結果・選択事例を保存する。
+Run IDは\path{iccde-20261130-ex1-v1}、\path{iccde-20261130-ex2-v1}、
+\path{taimma-20261129-ex34-v1}、\path{iccde-20261130-ex5-v1}、
+\path{iccde-20261130-poermh-v2}である。
+原実装の完全性検証は\path{iccde-20261130-poermh-check-v3}である。
+報告とプロトコルは\path{experiments/reports/}および
+\path{paper/ICCDE2027/doc/}にあり、数値表はこれらの報告から生成する。

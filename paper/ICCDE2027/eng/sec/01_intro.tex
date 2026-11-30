@@ -1,99 +1,31 @@
 \section{Introduction}
 \label{sec:intro}
+Event logs often contain combinations that recur during particular periods but
+remain rare globally. Analysts need both the combinations and their periods of
+concentration to focus investigations of activity or system changes.
+Apriori-Window~\cite{aprioriwindow} addresses this need by exactly enumerating
+itemsets and dense intervals under a direct window-count threshold. Its
+Apriori Interval Pruning and Scan Stride Skipping reduce candidate and window
+evaluation while preserving the complete output.
 
-Event sequences record how activities and system states evolve over time.
-In sensor monitoring, for example, a combination of events may occur repeatedly
-during a particular activity and remain rare throughout the rest of the record.
-Understanding such behavior requires identifying both the event combination and
-the periods in which its occurrences concentrate. A frequency aggregated over
-the entire sequence can obscure this local structure, while a list of frequent
-patterns alone leaves the timing of their concentration unspecified.
+We include this ordinary algorithm in a framework that also finds directed
+relationships between simultaneous event combinations. An example is a door
+opening together with motion, followed by light activation. The task is to
+identify every combination and period where qualifying preceding events are
+locally frequent, with both endpoints inside the same observation window.
 
-Apriori-Window~\cite{aprioriwindow} addresses this need by jointly enumerating
-locally frequent itemsets and their dense intervals. It directly evaluates
-occurrence counts within a sliding window under a frequency threshold, providing
-an explicit criterion for identifying dense periods. Support anti-monotonicity
-allows the method to prune candidate itemsets and restrict their evaluation to
-intervals in which their subsets are dense. Its central contribution is thus
-the exact recovery of both \emph{which patterns} are locally frequent and
-\emph{when} they are frequent. This principle provides the foundation for the
-present work.
+Intertransaction mining~\cite{tung2003fiti}, episode rules with head
+support~\cite{chen2021poermh}, and recurring intertransaction
+patterns~\cite{lorpunmanee2019cpgrowth} provide related temporal models.
+Our contribution concerns exact local intervals and their reuse for acceleration;
+counting distinct antecedent times alone is not new.
+For the sequence $A,A,A,B$, one $B$ can qualify three antecedents.
+Requiring ordinary density on the right would therefore discard valid results.
 
-We extend that principle to relationships between event combinations at
-different times. For example, an analyst may seek periods in which occurrences
-of a door opening together with motion are repeatedly followed by a light
-activation. Simultaneous co-occurrence describes the events at each time,
-whereas this question also concerns the relationship between the two times.
-The desired output consists of the event combinations on both sides and every
-period in which the relationship occurs densely. Such output can help an
-analyst locate recurring activity sequences and compare their periods of
-concentration.
-
-Temporal relationships have been studied in intertransaction association
-mining~\cite{tung2003fiti} and episode mining over sequences that allow
-simultaneous events~\cite{huang2008emma}. Counting distinct occurrence starts
-also has precedents in episode mining, including rules with head
-support~\cite{chen2021poermh}. Local frequent patterns with temporal
-intervals~\cite{local2014} and recurring intertransaction
-patterns~\cite{lorpunmanee2019cpgrowth} address related forms of temporal
-locality. Building on these lines of work, we focus on extending
-Apriori-Window's exact sliding-window formulation and reusing its dense
-intervals to constrain the search for temporal relationships.
-
-Specifically, we consider a directed pair $X\rightarrow Y$, where $X$ and $Y$
-are nonempty itemsets, each occurring simultaneously at its respective time.
-Given a common nonnegative lag range $[g_{\min},g_{\max}]$, an occurrence of $X$
-qualifies when at least one occurrence of $Y$ has an offset in that range.
-Both occurrences must lie inside the observation window $[s,s+W]$.
-Support counts qualifying antecedent times once each, even if several
-consequents match the same antecedent. A window is dense when this count
-reaches a threshold $\theta$. The lag range specifies an individual
-relationship occurrence; $W$ and $\theta$ specify its local concentration.
-When the lag range contains only zero, this support equals the ordinary
-co-occurrence count of $X\cup Y$.
-
-This counting rule determines which dense intervals can safely restrict the
-search. Consider four consecutive positions containing $A,A,A,B$, with lag
-range $[1,3]$ and observation window $[0,3]$. The support of
-$\{A\}\rightarrow\{B\}$ is three because the single occurrence of $B$ qualifies
-all three antecedent times. At threshold $\theta=3$, requiring $B$ itself to be
-locally frequent would discard a valid pattern. In contrast, every counted
-antecedent is an ordinary occurrence of $X$ in the same window. The directed
-support is therefore bounded above by the ordinary support of $X$, and every
-dense window for $X\rightarrow Y$ must also be dense for $X$.
-
-We use this property in a two-stage algorithm, \emph{Lagged Apriori-Window}.
-The first stage runs ordinary Apriori-Window on the original sequence with the
-same window span and threshold. The second stage searches directed pairs only
-within their antecedents' dense intervals. Adding an item to either side
-cannot increase support, so dense intervals of smaller directed patterns
-provide additional bounds. All bounds are intersected in window-start
-coordinates. Within the remaining ranges, the earliest valid consequent for
-each antecedent determines the window starts to which that antecedent
-contributes. Sweeping the endpoints of these contribution intervals recovers
-all maximal contiguous ranges of dense window starts without evaluating every
-window separately.
-
-The contributions of this work are as follows:
-\begin{enumerate}
-  \item \textbf{Extension of exact dense pattern mining.}
-        We extend Apriori-Window's joint enumeration of patterns and dense
-        intervals to directed itemset pairs with explicit temporal and window
-        containment conditions. The formulation includes ordinary co-occurrence
-        as the zero-lag case.
-  \item \textbf{Reuse of ordinary dense intervals for safe pruning.}
-        We derive an antecedent support bound and combine it with bounds from
-        smaller directed patterns. This allows ordinary Apriori-Window results
-        to restrict the extended search while preserving completeness.
-  \item \textbf{Exact interval computation and correctness validation.}
-        We compute dense intervals using earliest valid consequents and an
-        endpoint sweep. Exhaustive comparisons on short sequences and tests on
-        randomly generated sequences confirm agreement with independent direct
-        enumeration.
-\end{enumerate}
-
-Section~\ref{sec:related} discusses related work.
-Section~\ref{sec:problem} formalizes the mining task, and
-Section~\ref{sec:method} presents the algorithm and its correctness arguments.
-Section~\ref{sec:experiments} describes the evaluation, and
-Section~\ref{sec:conclusion} concludes the paper.
+We contribute (1) an Apriori-Window framework extending ordinary dense-itemset
+enumeration to directed pairs with explicit lag and common-window conditions;
+(2) safe restrictions using the complete antecedent's ordinary dense starts and
+smaller directed patterns; and (3) exact localization by earliest consequents
+and endpoint sweeps. We prove completeness, compare with an independent oracle
+and a validated native POERMH adaptation, and evaluate acceleration, scale,
+and real-event interpretation.
