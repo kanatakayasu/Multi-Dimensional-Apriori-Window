@@ -3,7 +3,7 @@
 TAIMMA 2027向けの英文原稿・日本語版原稿と、Springer LNCS形式の公式LaTeXテンプレート。
 テンプレートは2026-11-27にSpringerの配布元から取得した。
 2026-11-30に投稿先をICCDE 2027へ変更した。新しい要件・テンプレートは
-[ICCDE2027](../ICCDE2027/README.md)を参照。このフォルダはACM形式への移行元の原稿として保持する。
+[ICCDE2027](../ICCDE2027/README.md)を参照。同日に英日原稿をACM形式へ移行済み。以降の編集はICCDE側で行い、このフォルダは移行前の原稿として保持する。
 2026-11-28に、範囲ラグと左辺の密集区間枝刈りを扱う論文のタイトル・著者・所属・
 アブストを作成し、続けてIntroduction、Problem Definition、Proposed Method、Related Workを執筆した。
 アブストは、Apriori-Windowによるパターンと密集区間の同時・厳密列挙を基盤とし、
@@ -135,7 +135,7 @@ CP-growthは本文まで確認し、相対時刻付きパターンの周期的�
 リポジトリルートで実行する。Python 3とMatplotlibが必要。
 
 ```sh
-python3 tools/scripts/gen_figs.py
+python3 tools/scripts/gen_figs.py --output-dir paper/TAIMMA2027/eng/fig
 ```
 
 図のPDFと確認用PNGを `eng/fig/` に生成する。図は説明のために構成した系列を用い、

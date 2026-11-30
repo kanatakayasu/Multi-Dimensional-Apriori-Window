@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "f82300a",
+  "status": "passed",
+  "purpose": "TeX working source; final English paper will be transferred to the official Word template",
+  "page_reduction": false,
+  "languages": {
+    "eng": {
+      "pages": 12,
+      "pdf_bytes": 554664,
+      "pdf_sha256": "8944a7f8604d94439b02215b4a236b25353f22556261fa98dde507f3e64449ef",
+      "bib_entries": 16,
+      "abstract_unchanged": true,
+      "core_sections": {
+        "01_intro": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "02_related_work": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "03_problem_definition": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "04_proposed_method": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "05_experiments": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "06_conclusion": "preserved; only ACM figure descriptions and automatic proof markers differ"
+      },
+      "labels_citations_refs_unchanged": true,
+      "display_equations_unchanged": true,
+      "red_line_numbers": false,
+      "tex_warnings": [],
+      "pinned_acmart_loaded": true,
+      "old_venue_build_dependency": false
+    },
+    "jpn": {
+      "pages": 12,
+      "pdf_bytes": 380202,
+      "pdf_sha256": "3ab4239c736ff87e2dc9d29499fa3a43f75105c4b6e35cd03780bc4fc63cc70c",
+      "bib_entries": 16,
+      "abstract_unchanged": true,
+      "core_sections": {
+        "01_intro": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "02_related_work": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "03_problem_definition": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "04_proposed_method": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "05_experiments": "preserved; only ACM figure descriptions and automatic proof markers differ",
+        "06_conclusion": "preserved; only ACM figure descriptions and automatic proof markers differ"
+      },
+      "labels_citations_refs_unchanged": true,
+      "display_equations_unchanged": true,
+      "red_line_numbers": false,
+      "tex_warnings": [],
+      "pinned_acmart_loaded": true,
+      "old_venue_build_dependency": false
+    }
+  },
+  "shared_bibliography_unchanged": true,
+  "figures_unchanged": true,
+  "figure_generator_example_check": "passed"
+}

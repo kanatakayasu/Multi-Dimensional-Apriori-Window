@@ -67,8 +67,8 @@ experiments/                ← DSAA 2026 実験スクリプト・結果
 paper/
   AROB2027/                 ← AROB 2027（eng/・jpn/・doc/）
   DSAA/                     ← DSAA 2026（eng/・jpn/・Presentation/）
-  TAIMMA2027/               ← LNCS形式の英日原稿・実験設計（ICCDEへ移行予定）
-  ICCDE2027/                ← ICCDE公式Word・ACM標準LaTeXテンプレート・投稿要件
+  TAIMMA2027/               ← 移行前のLNCS原稿・公式テンプレートの保管
+  ICCDE2027/                ← 現行ACM形式の英日原稿・実験設計・投稿要件・公式テンプレート
   高安奏多/                 ← 修士論文（main.tex・sec/・master.bib）
   高橋/                     ← 高橋氏の修論資料・テンプレート元
   research/                 ← 文献調査・ギャップ分析

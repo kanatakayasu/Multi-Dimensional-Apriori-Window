@@ -3,6 +3,48 @@
 確認日：2026-11-30。投稿先をTAIMMAから **2027 13th International Conference on Computing and Data Engineering（ICCDE 2027）** に変更するための要件・テンプレート。
 対象は [ICCDE公式サイト](https://www.iccde.org/) の会議である。
 
+2026-11-30に、TAIMMAの日英草稿を **ACM投稿用の1段組** へ移行した。
+現在の執筆先はこのフォルダの`eng/`と`jpn/`。ユーザーの指示により、ページ数による削減は行っていない。
+**TeXを執筆・管理の正本とし、最終稿は会議公式Wordテンプレートへ移す**方針を確認済み。
+このTeXは編集用の近似書式であり、LaTeX版をそのまま提出する前提にはしない。
+
+## 原稿とビルド
+
+リポジトリルートから、それぞれ実行する。
+
+```sh
+cd paper/ICCDE2027/eng
+latexmk main.tex
+```
+
+```sh
+cd paper/ICCDE2027/jpn
+latexmk main.tex
+```
+
+- [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
+- [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
+- どちらも現在12ページ。現在の章・数式・図・証明・アブストの内容を保持した。
+- 実験章・結論・付録は移行前と同様に執筆待ち。EX-3・EX-4の結果はアブストと[実験記録](doc/ex34_results.md)へ反映済み。
+
+英語版は`\documentclass[manuscript,screen]{acmart}`を使い、ページ番号を表示する。会議指定にない赤い査読用行番号は表示しない。
+日本語版も同じ設定を使い、見出しと定理名を日本語化した。
+日本語フォントはmacOSのHiragino Mincho ProN／Hiragino Sans。別OSではフォント指定の変更が必要。
+クラス・BibTeXスタイルは`.latexmkrc`が`style/`の固定版を読み込み、参考文献は`research/refs.bib`を共用する。
+クラスとスタイルの原本は変更していない。詳細は[移行記録](doc/migration.md)。
+
+`sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
+`08_references.tex`、`09_appendix.tex`を各`main.tex`から読み込む。
+ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、参考文献を付録の前へ配置した。
+著者・所属・メール、会議情報、CCSは`frontmatter/`で日英共用。匿名化の指定は未確定なので、確認済みの著者情報を表示する。
+DOI・ISBN・権利情報は未割当として空欄／`none`にしている。ACM Reference Formatは草稿のメタデータによる自動表示で、採択・出版済みを意味しない。
+
+説明図は`eng/fig/`に置き、日本語版からも参照する。再生成はリポジトリルートで実行する。
+
+```sh
+python3 tools/scripts/gen_figs.py
+```
+
 ## 日程・投稿先
 
 | 項目 | 公式案内 |
@@ -56,7 +98,7 @@ ICCDEが投稿時に`sigconf`を指定した事実は確認できていない。
 | [sources.json](sources.json) | 出典URL・取得日・SHA-256・ZIP展開ファイル一覧 |
 
 ZIPの展開内容は未改変。クラスは`acmart.ins`、サンプルは`samples/samples.ins`から生成する配布方式。
-同梱サンプルが示す投稿時の設定は`\documentclass[manuscript,screen,review]{acmart}`であり、
+同梱サンプルが示す投稿時の設定は`\documentclass[manuscript,screen]{acmart}`であり、
 これはACM標準の説明で、ICCDEによるLaTeX受入可否や匿名化の指定を確定するものではない。
 
 ACM本体のテンプレート・著者案内ページは今回の取得環境ではHTTP 403だったため、
@@ -73,13 +115,16 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
 会議が示す参照先は [ACM ICPS author guidance](https://www.acm.org/publications/icps/author-guidance)。
 カメラレディ締切、発表時間、オンライン発表可否、欠席時の出版扱いは、確認した公開ページでは確定できていない。
 
-## 現在の原稿・実験から引き継ぐもの
+## 研究内容・実験の継承
 
-- 日英原稿は [TAIMMA2027](../TAIMMA2027/README.md) にある。現在のLNCS版は英語13ページ、日本語14ページで、ICCDEへの書式移行前の草稿。
+- 移行元の [TAIMMA2027](../TAIMMA2027/README.md) は履歴として保管し、以降の執筆はこのフォルダで行う。
 - 通常Apriori-Windowを提案全体に含め、Apriori枝刈り・ストライド調整から有向集合ペアへ拡張する論調を維持する。
-- EX-3・EX-4は完了。[結果の解釈](../TAIMMA2027/doc/ex34_results.md)、[全測定](../../experiments/reports/taimma-20261129-ex34-v1/summary.md)、[監査](../../experiments/reports/taimma-20261129-ex34-v1/audit.json)を利用する。
+- EX-3・EX-4は完了。[結果の解釈](doc/ex34_results.md)、[全測定](../../experiments/reports/taimma-20261129-ex34-v1/summary.md)、[監査](../../experiments/reports/taimma-20261129-ex34-v1/audit.json)を利用する。
 - 投稿先変更後も凍結済みのrun ID、入力、バイナリ、計測条件を保持する。名前に`taimma`が残っていても、測定の対象は同じアルゴリズムである。
 
-次の原稿編集では、ACMのタイトル・所属・CCS分類・参考文献形式へ移し、実験結果を本文へ入れたうえでページ数を再測定する。
-LNCS版とACM版のページ数は直接換算できない。現在の草稿には実験章・結論の本文がまだないため、
-9〜10ページに向けて関連研究・証明・疑似コードの説明量も整理する必要がある。
+次の内容編集では、実験結果を本文へ入れ、結論を執筆する。
+投稿上限に合わせた削減はユーザーの指定どおり後の編集で行う。
+
+最終Word化では本文・数式・図表・参考文献を変換したうえで、会議配布テンプレートのスタイルを適用する。
+自動変換だけでの完全再現は前提とせず、Word上で数式、図表の配置、引用・相互参照、改ページ、ページ数を確認する。
+変換後のWordを提出稿として仕上げる段階までは、日英TeXで内容を管理する。
