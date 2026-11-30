@@ -30,6 +30,9 @@ latexmk main.tex
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
   Microsoft Wordによる改ページの確認は未実施。[変換・確認記録](doc/word_build.md)を参照。
+- [最終内容点検](doc/final_content_review.md)：定義・枝刈り・実験説明・再現性の修正を日英に反映。
+  [投稿条件の再確認](doc/submission_conditions_review.md)：匿名化・提出拡張子・締切時刻の3点は未確定。
+  公式出典と未送信の問い合わせ案を記録した。
 - 詳細な日英稿は[保存先](archive/expanded-20261130/README.md)を参照。
   `eng/expanded.tex`と`jpn/expanded.tex`で再コンパイルできる。
 - EX-1〜5とPOERMH比較の条件・結果・限界を日英の実験章に反映し，結論と付録も執筆した。
@@ -154,5 +157,6 @@ POERMHは49,318条件で候補欠落0、局所化98,636比較で不一致0。
 
 本文・編集可能な数式・Word表・図・参考文献を変換し、会議配布テンプレートのスタイルを適用した。
 スタイル定義とページ寸法・余白の一致を検査し、LibreOffice出力の全ページを確認した。
-Microsoft Wordの自動操作は応答待ちでタイムアウトしたため、Wordでの表示確認済みとは扱わない。
+Microsoft Wordでは原稿・公式テンプレートを開けたことを自動操作で確認できず、表示確認済みとは扱わない。
+最小DOCXの試験は開けたため、原稿の破損やWord全体の不調とは断定していない。
 修正の正本は引き続き日英TeXとし、変換スクリプトから英語Wordを再生成する。
