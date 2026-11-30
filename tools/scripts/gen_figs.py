@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate TAIMMA method illustrations or correct labels in archived AROB figures.
+"""Generate ICCDE method illustrations or correct labels in archived AROB figures.
 
 Run from any directory:
     python3 tools/scripts/gen_figs.py
@@ -223,7 +223,7 @@ def main():
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path,
-                        default=root / "paper/TAIMMA2027/eng/fig")
+                        default=root / "paper/ICCDE2027/eng/fig")
     parser.add_argument("--arob-labels", action="store_true",
                         help="Correct labels only in the archived AROB figures")
     parser.add_argument("--arob-report", type=Path,

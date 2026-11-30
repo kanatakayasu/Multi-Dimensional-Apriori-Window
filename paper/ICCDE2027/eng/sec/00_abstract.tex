@@ -1,0 +1,33 @@
+\begin{abstract}
+In sensor and system logs, analysts need to identify both which event
+combinations recur locally and when their occurrences concentrate. Locating
+these patterns helps focus the investigation of changes in activity and system
+behavior. This requires discovering simultaneous combinations as well as
+relationships in which one combination is repeatedly followed by another. We
+propose Lagged Apriori-Window, a framework that jointly and exactly enumerates
+locally frequent patterns and all their dense intervals under a sliding-window
+frequency threshold.
+
+The framework builds on two acceleration mechanisms of Apriori-Window. Apriori
+Interval Pruning reduces candidate patterns and restricts their search to
+overlapping dense intervals of their subsets. Scan Stride Skipping adjusts the
+scan step to bypass windows whose density status can already be determined. We
+adapt these principles to directed itemset pairs within a specified lag range.
+Dense intervals of antecedent itemsets and smaller directed patterns constrain
+the search before temporal matching. Each antecedent occurrence counts once
+when a qualifying consequent occurs within the same observation window. To
+avoid redundant window evaluations under variable delays, we represent each
+occurrence's contribution as an interval and sweep its endpoints.
+
+Exhaustive and randomized comparisons confirm agreement with direct
+enumeration. Across four synthetic regimes, the complete method is
+1.26--1.52 times faster than its ablation without interval restrictions,
+including preprocessing. Sensitivity experiments cover sequence length,
+vocabulary, window width, threshold, and lag range; one million time points
+are processed in 14.86 seconds on average. The framework identifies recurring
+combinations and directed relationships together with the periods requiring
+investigation.
+\end{abstract}
+
+\keywords{Data mining, Frequent pattern mining,
+Temporal pattern mining, Apriori}

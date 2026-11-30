@@ -123,5 +123,23 @@
       "https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex",
       "https://portalparts.acm.org/hippo/latex_templates/acmart-primary.zip"
     ]
+  },
+  "derived_styles": {
+    "generated_date": "2026-11-30",
+    "command": "latex -interaction=nonstopmode -halt-on-error acmart.ins",
+    "files": [
+      {
+        "file": "style/acmart.cls",
+        "source": "template/acmart/acmart.dtx",
+        "operation": "unmodified docstrip output",
+        "sha256": "240f8f02aeda394e2912b75751d0cbb671f59159001fc09d6bef682093df4f1b"
+      },
+      {
+        "file": "style/ACM-Reference-Format.bst",
+        "source": "template/acmart/ACM-Reference-Format.bst",
+        "operation": "byte-identical copy",
+        "sha256": "7a1307213cd4bb8661530587293578fe9b32fcd47040bebd2de0b423135b8765"
+      }
+    ]
   }
 }
