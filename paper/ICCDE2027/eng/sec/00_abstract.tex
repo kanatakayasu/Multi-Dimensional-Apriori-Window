@@ -19,10 +19,12 @@ when a qualifying consequent occurs within the same observation window. To
 avoid redundant window evaluations under variable delays, we represent each
 occurrence's contribution as an interval and sweep its endpoints.
 
-Exhaustive and randomized comparisons confirm agreement with direct
-enumeration. Across four synthetic regimes, the complete method is
-1.26--1.52 times faster than its ablation without interval restrictions,
-including preprocessing. Sensitivity experiments cover sequence length,
+Complete outputs agree with direct enumeration on 49,318 test cases.
+On five synthetic input settings, the complete method is 3.69--6.56 times
+faster than a comparison implementation using global matching followed by
+localization. Across four synthetic regimes, it is 1.26--1.52 times faster
+than its ablation without interval restrictions. These times include
+preprocessing. Sensitivity experiments cover sequence length,
 vocabulary, window width, threshold, and lag range; one million time points
 are processed in 14.86 seconds on average. The framework identifies recurring
 combinations and directed relationships together with the periods requiring

@@ -1,7 +1,44 @@
 \appendix
 \section{Supplementary Material}
 
-% Optional supplementary material: longer proofs, implementation details,
-% experimental settings, and additional results referenced from the main text.
-% Keep essential definitions and correctness arguments in the main paper.
-% Follow the ACM sample: appendices appear after the references.
+\subsection{Reproducibility}
+The experiment archives retain input and source hashes, frozen worker
+binaries, complete compressed outputs, individual trial logs, and
+seed-level aggregates. EX-1 uses run identifier
+\texttt{iccde-20261130-ex1-v1}, and EX-2 uses
+\texttt{iccde-20261130-ex2-v1}; the EX-3/EX-4 measurements retain their
+original identifier \texttt{taimma-20261129-ex34-v1} after the venue change.
+The five performance-data seeds are 202701--202705.
+The source repository contains configurations under
+\texttt{experiments/configs/} and reports under
+\texttt{experiments/reports/}. Shared numeric table rows for both language
+versions are generated from the machine-readable reports by
+\texttt{experiments.iccde.paper\_assets}; they are not separately edited.
+
+\subsection{Additional Sensitivity Results}
+Figures~\ref{fig:ex4-memory} and~\ref{fig:ex4-output} complement the runtime
+plots. Their error bars describe variation across independently generated
+inputs, after averaging repetitions. Memory in these plots is the
+between-seed mean of process peak RSS, whereas Table~\ref{tab:ex4-scale}
+reports the maximum across trials. Output depends on both parameters and
+the generated sequence, and is identical between the two configurations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/ex4_memory.pdf}
+  \caption{EX-4 peak-RSS sensitivity (mean $\pm$ between-seed SD).}
+  \label{fig:ex4-memory}
+  \Description{Six plots of resident memory for Full and Parent-only against
+  sequence length, item count, window span, threshold, and the two lag bounds.
+  Both configurations increase memory with the largest output settings.}
+\end{figure}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/ex4_output.pdf}
+  \caption{EX-4 output-pattern counts (mean $\pm$ between-seed SD).
+  The identical outputs make the two configurations' curves overlap.}
+  \label{fig:ex4-output}
+  \Description{Six plots show mean output-pattern counts as each parameter
+  changes. Wider windows and lag upper bounds and lower thresholds can
+  increase output. Full and Parent-only have identical counts.}
+\end{figure}

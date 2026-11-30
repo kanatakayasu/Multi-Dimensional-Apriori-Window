@@ -1,8 +1,325 @@
 \section{Experiments}
 \label{sec:experiments}
+\input{../tables/ex2_rows}
+\input{../tables/ex2_memory_rows}
+\input{../tables/ex2_fixed_rows}
+\input{../tables/ex3_rows}
+\input{../tables/ex4_rows}
 
-% Draft scope: agreement with independent exhaustive enumeration, runtime and
-% memory including the prepass, pruning ablations, and real-data interpretation.
-% EX-3/EX-4 measurements and output audit are complete; see doc/ex34_results.md.
-% The results section remains to be written. External comparisons and real-data
-% experiments have not been conducted for this version.
+We evaluate exactness (EX-1), alternative implementations of the same task
+(EX-2), the contributions of the acceleration mechanisms (EX-3), and scale
+and parameter sensitivity (EX-4). Ordinary Apriori-Window is part of our
+framework throughout these experiments. Its variants and the directed
+ablations are internal comparisons.
+
+\subsection{Experimental Setup}
+All performance measurements use Rust release builds with one Rayon thread
+on an Apple M2 Max with 64\,GiB memory, running macOS 26.6.2 and Rust 1.88.0.
+Each trial starts a fresh process, and trials execute serially in a seeded
+random order. Mining time includes the ordinary prepass, posting and cache
+construction, directed search, and collection and sorting of the complete
+output. Input parsing, normalization, thread-pool initialization, and output
+serialization are outside this timer. Peak resident set size (RSS) includes
+input and retained output; it is not a measurement of auxiliary space alone.
+Each configuration has five independently generated inputs and three timing
+repetitions per input. We average repetitions within each seed, then report
+the mean and sample standard deviation across the five seeds. Speed ratios
+are ratios of these means. All configurations use the same limits of 600\,s
+and 8\,GiB per worker, with no pattern-size cap. Mechanism counters are
+collected in separate instrumented processes.
+
+Synthetic sequences contain $N$ items with independent background
+probability $1/N$ per item and time, yielding one background item in
+expectation. Four disjoint planted directed patterns have side sizes
+$(1,1)$, $(2,1)$, $(1,2)$, and $(2,2)$. Within each active period, an antecedent
+is inserted with probability 0.2 and its simultaneous consequent at a
+uniformly sampled lag from 1 to 12, if that consequent remains inside the
+sequence. Overlapping insertions are combined as sets, and empty positions
+are preserved. In the \emph{localized} regime, active periods last 1,200
+positions in cycles of 6,000 with seeded phases; \emph{fragmented} uses
+60 positions in cycles of 300; \emph{dense} activates the entire sequence.
+The \emph{misaligned} regime reserves three items without background noise
+and places $A\rightarrow C$, $B\rightarrow C$, and simultaneous $AB$ in
+separate phases, while retaining the other two motifs. An additional
+\emph{shuffled} control permutes complete localized baskets, exactly
+preserving item counts and the basket-size histogram. It does not preserve
+directed support or the output set. Comparisons of acceleration mechanisms
+therefore use identical inputs within each regime, rather than attributing
+all differences between regimes to locality alone.
+
+\subsection{EX-1: Exactness and Co-occurrence Consistency}
+An independent Python oracle directly enumerates nonempty left and right
+itemsets, original windows, antecedent times, and possible consequent times.
+It uses neither Apriori pruning nor earliest-consequent matching nor
+endpoint sweeps. We enumerate every sequence of lengths 0--4 over two items,
+including empty baskets, with $W\in\{0,1,2,3,4,5\}$,
+$\theta\in\{1,2,3,4\}$, and
+$G\in\{[0,0],[0,1],[1,1],[1,3],[2,4],[0,4]\}$.
+These yield 49,104 input--parameter cases. We add 200 seeded random
+sequences with three or four items and lengths 8--30, and 14 named boundary
+cases, for a total of 49,318 cases.
+
+The boundary cases cover shared consequents, repeated item identifiers,
+self-transitions, overlapping sides, a later simultaneous joint consequent,
+inclusive lag and window endpoints, empty trailing positions, and disjoint
+dense-start components with overlapping coverage. For example,
+$A,A,B,B$ supports two antecedents for $A\rightarrow B$, whereas
+$A,A,A,B$ can support three using one consequent. The tests also distinguish
+$A,B,C$ from a sequence containing a later simultaneous $\{B,C\}$.
+
+All five directed configurations including Full, the three alternative ordinary
+prepasses, and both same-task comparison methods are checked in Rust;
+the directed configurations and comparison methods are also checked in
+Python. The fixed-lag reduction is checked whenever the lag range is a
+singleton. Across 871,276 complete pair-output comparisons, missing and
+extra patterns, dense-start component mismatches, and coverage mismatches
+are all zero. For $G=[0,0]$, we additionally collapse pair outputs by
+$X\cup Y$ and compare them with both ordinary Apriori-Window and independent
+ordinary enumeration, including singletons. All 163,900 such comparisons
+agree. These are finite experimental checks supporting the derivations,
+not a proof for all inputs.
+
+\subsection{EX-2: Comparisons under Identical Output Semantics}
+\label{sec:ex2}
+We implement two alternatives in Rust. \emph{Window-Apriori} performs
+Apriori search separately in every original window and joins consecutive
+dense starts into components. It shares cached simultaneous postings across
+windows, uses two-pointer matching, and stops a support check once the
+threshold is reached. It does not reuse the frequent-pair lattice across
+windows. \emph{Global-Match + Localize} grows pairs whose global number of
+qualifying antecedents reaches $\theta$, using the effective lag range
+$G\cap[0,W]$. This global support safely bounds local support. Globally
+frequent parents remain eligible even when they have no dense local window.
+Earliest matches are retained and reused for endpoint-sweep localization.
+These are our comparison implementations of standard exploration choices,
+not native implementations of named external algorithms.
+
+For a fixed lag $G=[g,g]$, we also evaluate a side-tag reduction:
+$D'_t=\{i@L:i\in D_t\}\cup\{j@R:j\in D_{t+g}\}$.
+Ordinary Apriori-Window runs with span $W-g$; results containing both sides
+are reconstructed with the original coverage span $W$.
+Transformation, mining, and reconstruction are all timed. This auxiliary
+comparison uses another configuration of our framework and applies only
+to fixed lags.
+
+The main comparison uses $N=24$, $W=120$, $\theta=10$, and $G=[1,12]$,
+with $T=1,000$ in all four main regimes and an additional $T=10,000$
+localized setting. A separate pilot seed was used before fixing this scope.
+We selected the largest common pilot length at which every method finished
+within 30\,s in all four regimes, and retained larger localized lengths
+satisfying the same criterion. Window-Apriori took 300.57\,s for the dense
+$T=10,000$ pilot and 115.40\,s for the localized $T=100,000$ pilot.
+These pilot results remain archived but are excluded from the repeated
+main measurements. The runtime limit for actual trials remains 600\,s.
+The fixed-lag auxiliary comparison uses localized sequences of length
+10,000 and $g\in\{1,6,12\}$. Thus, the main experiment comprises
+21 configurations and 315 timing trials.
+
+\begin{table}[t]
+  \caption{EX-2 mining time in seconds (mean $\pm$ between-seed SD).
+  Window and Global denote Window-Apriori and Global-Match + Localize.}
+  \label{tab:ex2-time}
+  \centering\small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Regime & $T$ & Full & Window & Global \\
+    \midrule
+    \ExTwoRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{table}[t]
+  \caption{EX-2 maximum process peak RSS (MiB) and mean output-pattern count.
+  Counts are identical across the three methods for each input.}
+  \label{tab:ex2-memory}
+  \centering\small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Regime & $T$ & Full & Window & Global & Patterns \\
+    \midrule
+    \ExTwoMemoryRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All 315 trials finish successfully, and complete outputs agree in all
+40 input--parameter groups. Across the five range-lag settings,
+Full is 59.6--124.9 times faster than Window-Apriori and 3.69--6.56 times
+faster than Global-Match + Localize, using ratios of mean mining times
+(Table~\ref{tab:ex2-time}). For localized $T=10,000$, the corresponding
+times are $0.119\pm0.062$\,s, $11.206\pm6.539$\,s, and
+$0.695\pm0.369$\,s. Thus, the benefit extends beyond avoiding a new
+Apriori search in every window: Full also improves on the global-support
+search that reuses matches and applies endpoint localization.
+
+Full has lower maximum RSS than Global-Match + Localize in all five
+settings, but does not minimize memory across every method
+(Table~\ref{tab:ex2-memory}). For example, in the dense regime, Full uses
+21.0\,MiB versus 99.7\,MiB for Global and 14.0\,MiB for Window.
+Window's smaller retained state in this case comes with substantially
+more repeated computation. These measurements concern our explicit
+comparison implementations at the tested sizes, rather than all possible
+implementations of these search strategies.
+
+The fixed-lag reduction produces identical outputs and has similar
+runtime to Full, approximately 12--14\,ms in these settings
+(Table~\ref{tab:ex2-fixed}). At $g=12$, its mean of 0.012061\,s is slightly
+below Full's 0.012158\,s; we do not claim a significant difference.
+Tagging is therefore a useful alternative for fixed delays. Combining
+independently dense fixed-lag outputs would not solve the range-lag task:
+one antecedent may match several lags, and contributions below the
+threshold at individual lags can jointly make a window dense.
+
+\begin{table}[t]
+  \caption{Fixed-lag auxiliary comparison at $T=10,000$: mining time in
+  seconds (mean $\pm$ between-seed SD) and mean output-pattern count.}
+  \label{tab:ex2-fixed}
+  \centering
+  \begin{tabular}{rrrr}
+    \toprule
+    $g$ & Full & Fixed-tag & Patterns \\
+    \midrule
+    \ExTwoFixedRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{EX-3: Contributions of the Acceleration Mechanisms}
+We set $T=10,000$, $N=24$, $W=120$, $\theta=10$, and $G=[1,12]$.
+\emph{No-interval} disables ordinary-left restrictions and directed-parent
+interval intersections; \emph{Left-only} retains only the former;
+\emph{Parent-only} retains only the latter; and \emph{Full} uses both.
+All configurations retain directed-parent existence checks and count
+distinct antecedent times. Left pruning restricts both candidate growth
+and allowed starts using the ordinary dense itemset of the complete left
+side. \emph{Start-scan} uses Full's restrictions and earliest matches but
+evaluates each allowed start individually instead of sweeping endpoints.
+
+\begin{table}[t]
+  \caption{EX-3 mining time in seconds, including preprocessing (mean $\pm$
+  sample SD across five seeds). All configurations produce identical outputs
+  for a given input.}
+  \label{tab:ex3}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Regime & No-interval & Left-only & Parent-only & Full & Start-scan \\
+    \midrule
+    \ExThreeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Across the four main regimes, Full reduces mean mining time relative to
+No-interval by factors of 1.26--1.52 (Table~\ref{tab:ex3}). In the localized
+regime, mean generated candidates decrease from 90,970 to 44,105,
+exactly evaluated candidates from 11,830 to 7,411, and the summed number of
+allowed candidate starts from approximately 118.29 million to 4.14 million.
+These counters support reductions in both candidate generation and start
+domains. Their candidate populations differ because ordinary-left pruning
+also limits candidate growth. Moreover, the current matcher scans the
+entire posting lists of surviving candidates, so the reduction in allowed
+starts must not be interpreted as an equal reduction in posting reads or
+runtime.
+
+We separately replace the ordinary prepass with its Naive, Stride-only,
+and Pruning-only variants while retaining the complete directed search.
+Ordinary Full, combining Scan Stride Skipping and Apriori Interval Pruning,
+is 7.85--14.62 times faster than ordinary Naive in prepass time across the
+four main regimes. Its direct prepass time represents 0.9--5.6\% of total
+mining time. This fraction excludes subsequent posting-cache and interval
+management costs. Both ordinary and directed outputs agree across these
+prepass configurations.
+
+Full is not always the fastest configuration. In the misaligned regime,
+Left-only takes 0.094\,s versus Full's 0.100\,s; in the shuffled control,
+Parent-only takes 0.059\,s versus 0.060\,s. Full and Start-scan are essentially
+tied at 1.611\,s in the dense regime. We do not claim statistical significance
+for these small differences. Thus, combining the restrictions is useful
+on the tested inputs but is not a universal runtime improvement over every
+partial configuration.
+
+\subsection{EX-4: Scale and Parameter Sensitivity}
+The base setting is $T=100,000$, $N=24$, $W=120$, $\theta=10$, and $G=[1,12]$
+in the localized regime. We vary one axis at a time: $T$ from $10^3$ to
+$10^6$; $N\in\{12,24,48,96\}$; $W\in\{30,60,120,240\}$;
+$\theta\in\{5,10,20,40\}$; $g_{\max}\in\{1,3,6,12,24,60\}$ with
+$g_{\min}=1$; and $g_{\min}\in\{0,1,6,12\}$ with $g_{\max}=24$.
+Repeated settings are measured once. The comparator is the internal
+Parent-only configuration, fixed before these measurements to examine
+the value of the ordinary-left prepass.
+
+\begin{table}[t]
+  \caption{EX-4 sequence-length scaling of Full. Time is mean $\pm$ sample SD;
+  RSS is the maximum across all timing trials; output is the mean number of
+  directed patterns across five inputs.}
+  \label{tab:ex4-scale}
+  \centering
+  \begin{tabular}{rrrr}
+    \toprule
+    $T$ & Time (s) & Peak RSS (MiB) & Patterns \\
+    \midrule
+    \ExFourRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Full processes one million positions in $14.858\pm4.631$\,s, with a maximum
+RSS of 236.0\,MiB and a mean of 17,825.8 output patterns
+(Table~\ref{tab:ex4-scale}). Parent-only takes $15.788\pm6.215$\,s and up to
+257.5\,MiB. Output size grows with sequence length in this experiment;
+these results demonstrate feasibility at the tested scale rather than
+a linear-time guarantee for arbitrary sequences.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/ex4_time.pdf}
+  \caption{EX-4 mining-time sensitivity of Full and Parent-only.
+  Each panel changes one parameter; error bars show between-seed SD after
+  averaging the three repetitions within each seed.}
+  \label{fig:ex4-time}
+  \Description{Six plots compare complete mining time against sequence length,
+  item count, window span, threshold, and lower and upper lag bounds.
+  Full is faster for several settings, including high thresholds and wide lag
+  ranges, but Parent-only is faster at the lowest threshold and at fixed lag one.}
+\end{figure}
+
+The remaining axes expose trade-offs (Fig.~\ref{fig:ex4-time}). With $N=96$,
+Full takes 1.202\,s versus 1.732\,s for Parent-only, whereas at $N=12$ it
+takes 1.500\,s versus 1.403\,s. At $W=240$, the times are 1.918\,s and
+1.736\,s. At $\theta=40$, Full takes 0.060\,s versus 0.312\,s; at
+$\theta=5$, this reverses to 6.299\,s versus 4.835\,s. For $G=[1,1]$,
+the times are 0.131\,s and 0.095\,s, whereas $G=[1,60]$ gives
+9.029\,s and 11.097\,s. The latter setting produces 173,254.8 patterns
+on average, with maximum RSS of 403.4\,MiB for Full and 646.2\,MiB for
+Parent-only. Widening the lag range also changes output size, so these
+measurements do not isolate the cost of lag width at fixed output.
+The combined design must recover the costs of constructing, retaining,
+and intersecting additional information; the prepass duration alone
+does not explain all cases where Full is slower.
+
+\subsection{Validation and Scope}
+EX-3 and EX-4 comprise 37 and 42 configurations, respectively, with
+1,580 successful selected trials including separate counter runs.
+All complete outputs agree in 125 groups sharing the same input and
+mining parameters. A further audit checks input statistics, all 395
+counter runs, parameter monotonicity, and candidate counts by size.
+We retain 55 additional successful measurements: 37 replace trials
+overlapping manuscript compilation, and 18 replace trials with a difference
+greater than 5\,s between civil and monotonic elapsed time. These exclusions
+depend on measurement integrity rather than observed speed; pilot runs
+are excluded from the main aggregates.
+
+The evaluation concerns exact batch mining on synthetic sequences.
+It does not establish real-world predictive accuracy, causal relations,
+or streaming performance. A CASAS interpretation study remains outside
+the completed evaluation. We inspected the SPMF implementation of
+POERMH~\cite{chen2021poermh}: it produces global rules selected by support
+and confidence, rather than our dense-start components, and its
+automatic-timestamp input mode skips empty positions. A candidate-generation
+adapter would therefore require explicit timestamps, compatible selection
+settings, and completeness checks before numerical comparison. Such an
+adapter is not evaluated here. The present same-task comparisons alone do
+not establish superiority over native external episode-rule or
+periodic-pattern miners.

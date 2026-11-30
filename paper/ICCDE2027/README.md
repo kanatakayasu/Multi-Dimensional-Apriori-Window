@@ -25,8 +25,12 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- どちらも現在12ページ。現在の章・数式・図・証明・アブストの内容を保持した。
-- 実験章・結論・付録は移行前と同様に執筆待ち。EX-3・EX-4の結果はアブストと[実験記録](doc/ex34_results.md)へ反映済み。
+- どちらも現在18ページ。ページ数による圧縮は行っていない。
+- EX-1〜4の条件・結果・限界を日英の実験章に反映し，結論と付録も執筆した。
+  EX-1・2の新結果はアブストにも反映済み。[EX-1/2の結果](doc/ex12_results.md)，
+  [EX-3/4の結果](doc/ex34_results.md)，[ビルド・数値照合](doc/experiment_build_checks.json)を参照。
+- 日英とも未定義参照・欠字・はみ出しはない。既存の配置由来のUnderfull通知と，
+  書誌データの住所・プレプリント巻号等に関するBibTeX通知は記録に残す。
 
 英語版は`\documentclass[manuscript,screen]{acmart}`を使い、ページ番号を表示する。会議指定にない赤い査読用行番号は表示しない。
 日本語版も同じ設定を使い、見出しと定理名を日本語化した。
@@ -44,6 +48,12 @@ DOI・ISBN・権利情報は未割当として空欄／`none`にしている。A
 
 ```sh
 python3 tools/scripts/gen_figs.py
+```
+
+実験表とEX-4の図は，測定報告から再生成する。表の数値は日英で共用する。
+
+```sh
+python3 -m experiments.iccde.paper_assets
 ```
 
 ## 日程・投稿先
@@ -74,7 +84,7 @@ python3 tools/scripts/gen_figs.py
 | Word原本の設定 | US Letter（8.5×11インチ）。本文`Para`スタイルはLinux Libertine O、9 pt。これは取得ファイルの設定であり、LaTeXへ手動で転記する独立規定ではない |
 | 査読 | “blind peer-reviewing”。single-blind / double-blind の区別は明記されていない |
 | 匿名化 | 会議としての要否は未確認。テンプレートの「double-blindなら著者情報を除く」は条件付きの汎用説明 |
-| アブストの語数 | 会議ページには指定なし。現在の英文247語を出発点とし、LNCSの150〜250語をICCDEの規定とは扱わない |
+| アブストの語数 | 会議ページには指定なし。現在の英文270語。LNCSの150〜250語をICCDEの規定とは扱わない |
 | 章構成 | 会議独自の固定章構成は見当たらない。現在のIntroduction〜Conclusionの構成を出発点にできる |
 | ファイル形式 | 公開ページでは投稿可能な拡張子を明記していない。Wordテンプレートは配布されているが、PDF必須・LaTeXソース必須とは断定できない |
 | 独創性・重複投稿 | 未発表で、査読中に他会議・雑誌へ同時投稿しない。既発表の自著を再利用する場合は引用し、今回の追加貢献とその意義を明示する |
@@ -123,9 +133,14 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
 - 移行元の [TAIMMA2027](../TAIMMA2027/README.md) は履歴として保管し、以降の執筆はこのフォルダで行う。
 - 通常Apriori-Windowを提案全体に含め、Apriori枝刈り・ストライド調整から有向集合ペアへ拡張する論調を維持する。
 - EX-3・EX-4は完了。[結果の解釈](doc/ex34_results.md)、[全測定](../../experiments/reports/taimma-20261129-ex34-v1/summary.md)、[監査](../../experiments/reports/taimma-20261129-ex34-v1/audit.json)を利用する。
+- EX-1は49,318条件で不一致0。EX-2は21条件・315試行がすべて成功し，40群で完全出力が一致した。
+  [確定条件](doc/ex12_protocol.md)，[結果の解釈](doc/ex12_results.md)，
+  [全測定](../../experiments/reports/iccde-20261130-ex2-v1/summary.md)を参照。
 - 投稿先変更後も凍結済みのrun ID、入力、バイナリ、計測条件を保持する。名前に`taimma`が残っていても、測定の対象は同じアルゴリズムである。
 
-次の内容編集では、実験結果を本文へ入れ、結論を執筆する。
+日英の実験章・結論・付録への反映は完了した。
+EX-5のCASAS解釈事例と，POERMH原実装を適応させた数値比較は未実施。
+POERMHは[原実装の仕様照合](research/poermh_audit.md)まで行った。
 投稿上限に合わせた削減はユーザーの指定どおり後の編集で行う。
 
 最終Word化では本文・数式・図表・参考文献を変換したうえで、会議配布テンプレートのスタイルを適用する。

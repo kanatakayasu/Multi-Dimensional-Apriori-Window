@@ -32,15 +32,18 @@ Kanata Takayasuを責任著者として表示する。部局・ORCIDは推測し
 ## アブストと分類
 
 英文は[00_abstract.tex](../eng/sec/00_abstract.tex)、対応する日本語は
-[日本語00_abstract.tex](../jpn/sec/00_abstract.tex)。英文247語の内容は変更していない。
+[日本語00_abstract.tex](../jpn/sec/00_abstract.tex)。現在の英文は270語。
+EX-1・EX-2の完了に合わせて結果部分を更新した。
 
 1. センサ・システムログでイベントの組合せと集中期間を特定する用途。
 2. Apriori-Windowによるパターン・密集区間の同時かつ厳密な列挙。
 3. Apriori Interval PruningとScan Stride Skipping。
 4. 前件・有向親の密集区間と寄与区間の端点走査による拡張。
-5. 正確性検証、主要4合成条件で1.26〜1.52倍、100万時刻で平均14.86秒という実測結果。
+5. 49,318条件での正確性，5設定で全体照合＋局所化の比較実装に対し3.69〜6.56倍，
+   主要4合成配置で区間制限なしの構成に対し1.26〜1.52倍，100万時刻で平均14.86秒という実測結果。
 
-数値の根拠は[EX-3・EX-4の結果](ex34_results.md)。通常版のストライドルールを範囲ラグへ
+数値の根拠は[EX-1・EX-2の結果](ex12_results.md)と[EX-3・EX-4の結果](ex34_results.md)。
+通常版のストライドルールを範囲ラグへ
 そのまま適用したとは主張しない。外部手法に対する速度優位や実データでの有用性も未評価である。
 
 キーワードはData mining、Frequent pattern mining、Temporal pattern mining、Apriori。
@@ -55,7 +58,8 @@ CCSは`Information systems~Data mining`。日英の[共通CCSファイル](../fr
 
 Introduction、Related Work、Problem Definition、Proposed Method、説明図2点、
 疑似コード2件、定義・補題・定理と証明、引用16文献を引き継いだ。
-実験章・結論・付録は執筆待ちで、謝辞・開示欄も確認待ちの表示を保持する。
+実験章・結論・付録はEX-1〜4の実測に基づいて執筆し，実験表5点と感度図3点を追加した。
+謝辞・開示欄は確認待ちの表示を保持する。
 参考文献はACMのBibTeXスタイル、付録は参考文献の後へ変更した。
 
 会議名・日付は[venue.tex](../frontmatter/venue.tex)に集約する。
@@ -64,5 +68,6 @@ DOI・ISBN・権利許諾は未割当として扱い、採択・出版済みと�
 ## ビルド
 
 各言語ディレクトリで`latexmk main.tex`を実行する。英語はpdfLaTeX、日本語はXeLaTeX。
-PDFはそれぞれ`out/main.pdf`。現在は日英とも12ページで、ページ数による削減は行っていない。
-具体的な照合結果は[migration_checks.json](migration_checks.json)に記録する。
+PDFはそれぞれ`out/main.pdf`。現在は日英とも18ページで，ページ数による削減は行っていない。
+最新の照合結果は[experiment_build_checks.json](experiment_build_checks.json)，
+書式移行時の記録は[migration_checks.json](migration_checks.json)に保持する。

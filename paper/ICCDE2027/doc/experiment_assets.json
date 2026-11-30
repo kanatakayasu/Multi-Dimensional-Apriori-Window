@@ -1,0 +1,20 @@
+{
+  "generator": "experiments/iccde/paper_assets.py",
+  "sources": {
+    "experiments/reports/taimma-20261129-ex34-v1/report.json": "2bd6f94d0a9aff2ed371f231b8697ec6ae5e1ae10b03bbfbcb969fb00b17c4c1",
+    "experiments/reports/taimma-20261129-ex34-v1/ex4_time.pdf": "dd55c54018ff291e17b8d96c0e72bae94e88c79e9ee131e23ef5046363d73daf",
+    "experiments/reports/taimma-20261129-ex34-v1/ex4_memory.pdf": "ec62bf453c1e7014219fad01490498b8db1fb66f1f0bc963a177d834135547f7",
+    "experiments/reports/taimma-20261129-ex34-v1/ex4_output.pdf": "649d7ce98ccf0c235c9a53c730b68c7fae6567bf22418d2a9993bfa7b0a02a6f",
+    "experiments/reports/iccde-20261130-ex2-v1/report.json": "3b6e0013dbf515a13a2decc0ec293a101219007fce50ad219604805b01134e5c"
+  },
+  "outputs": {
+    "paper/ICCDE2027/tables/ex2_fixed_rows.tex": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e",
+    "paper/ICCDE2027/tables/ex2_rows.tex": "685ddf028d36e6c2329213b699850102ed28c1fb2c49a843660d6bb5f6cfbc6d",
+    "paper/ICCDE2027/tables/ex3_rows.tex": "768034a90cbab429236b6d5460f91ea7daadc45130031fb81ef46ad0b11b7df7",
+    "paper/ICCDE2027/tables/ex4_rows.tex": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8",
+    "paper/ICCDE2027/tables/ex2_memory_rows.tex": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e",
+    "paper/ICCDE2027/eng/fig/ex4_output.pdf": "649d7ce98ccf0c235c9a53c730b68c7fae6567bf22418d2a9993bfa7b0a02a6f",
+    "paper/ICCDE2027/eng/fig/ex4_memory.pdf": "ec62bf453c1e7014219fad01490498b8db1fb66f1f0bc963a177d834135547f7",
+    "paper/ICCDE2027/eng/fig/ex4_time.pdf": "dd55c54018ff291e17b8d96c0e72bae94e88c79e9ee131e23ef5046363d73daf"
+  }
+}

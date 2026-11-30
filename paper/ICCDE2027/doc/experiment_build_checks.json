@@ -1,0 +1,44 @@
+{
+  "eng": {
+    "pages": 18,
+    "bytes": 665493,
+    "pdf_sha256": "2b36c583af3fae522ddbe274385a35f3f731d999a4b3d3e6ebe288617e29e0ef",
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "final_latex_warnings": []
+  },
+  "jpn": {
+    "pages": 18,
+    "bytes": 534335,
+    "pdf_sha256": "62a7e5c191c584aeb3d0b3e88ad9d454a40ef24b59d94c0481ee09e9535fd52b",
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "final_latex_warnings": []
+  },
+  "english_abstract_whitespace_words": 270,
+  "shared_tables": {
+    "ex2_fixed_rows.tex": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e",
+    "ex2_memory_rows.tex": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e",
+    "ex2_rows.tex": "685ddf028d36e6c2329213b699850102ed28c1fb2c49a843660d6bb5f6cfbc6d",
+    "ex3_rows.tex": "768034a90cbab429236b6d5460f91ea7daadc45130031fb81ef46ad0b11b7df7",
+    "ex4_rows.tex": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8"
+  },
+  "checked_numbers_in_both_experiment_sections": [
+    "49,318",
+    "871,276",
+    "163,900",
+    "315",
+    "3.69",
+    "6.56",
+    "59.6",
+    "124.9",
+    "1.26",
+    "1.52",
+    "14.858",
+    "236.0",
+    "1,580"
+  ],
+  "scope": "Final LaTeX logs and PDF text checked; rendered abstract, experiment tables and sensitivity figure reviewed. Underfull layout notices remain; BibTeX retains preexisting missing-address/preprint-field notices."
+}
