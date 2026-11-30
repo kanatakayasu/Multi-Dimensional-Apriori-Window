@@ -1,0 +1,22 @@
+{
+  "stage": "EX-2",
+  "base": {"N": 24, "W": 120, "theta": 10, "min_lag": 1, "max_lag": 12},
+  "profiles": ["localized", "misaligned", "fragmented", "dense"],
+  "lengths": [1000],
+  "extra_localized_lengths": [10000],
+  "methods": ["full", "window-apriori", "global-localize"],
+  "fixed_lags": [1, 6, 12],
+  "fixed_length": 10000,
+  "fixed_methods": ["full", "fixed-tag"],
+  "seeds": [202701, 202702, 202703, 202704, 202705],
+  "repetitions": 3,
+  "order_seed": 20261130,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "clock_discontinuity_seconds": 5,
+  "pilot_selection": {
+    "run_id": "iccde-20261130-ex2-pilot-v1",
+    "target_seconds_per_pilot_trial": 30,
+    "rule": "Use the largest common pilot T whose methods finish within 30 s in all four regimes; also retain larger localized T satisfying the same bound. This selects T=1000 for all regimes and T=10000 for localized. Pilot outputs are excluded from main aggregates."
+  }
+}
