@@ -1,6 +1,6 @@
 # English Word Full Paper build
 
-Updated 2026-11-30. The compact English TeX is the editing source. The full
+Updated 2026-12-01. The compact English TeX is the editing source. The full
 pre-compression bilingual manuscript is retained in `../archive/expanded-20261130/`.
 The submission artifacts are `../submission/iccde2027_full_paper.docx` and `.pdf`.
 This is preparation only; no submission has been sent.
@@ -43,9 +43,11 @@ renderers can differ in their handling of equation size.
 ## Rendering and inspection
 
 The checked PDF is rendered locally with LibreOffice 26.8.3 (ARM), using a separate
-user profile. All ten current pages were visually inspected after the final content
-changes and the heading-pagination fix. The renderer, hashes and checks for the
-final file are recorded in `experiment_build_checks.json`.
+user profile. All ten pages were visually inspected after the 2026-11-30 content
+changes and heading-pagination fix. For the 2026-12-01 abstract revision, page 1
+was inspected again; rendered pages 2–10 are pixel-identical to that reviewed PDF
+at scale 1.4. The renderer, hashes and checks for the current file are recorded
+in `experiment_build_checks.json`.
 
 Microsoft Word 16.115.2 responded to a version query. AppleScript and LaunchServices
 attempts did not establish that the manuscript, unchanged official template or
@@ -77,7 +79,7 @@ all four equation numbers, all tables and captions, all 17 references, and legib
 Inspect all pages for clipping and unintended page breaks. Both compact TeX companions
 must also compile without undefined references, missing glyphs or overfull boxes.
 
-The abstract is 298 whitespace-delimited words; ICCDE's public page does not specify
+The abstract is 317 whitespace-delimited words; ICCDE's public page does not specify
 an abstract word limit. Known nonfatal BibTeX notices concern missing conference-address
 fields and the preliminary arXiv study's volume/pages. They are not fabricated to silence warnings.
 
@@ -91,7 +93,7 @@ After visual inspection and copying the checked PDF into `submission/`, run:
 
 The current audit verifies 70 numeric cells, four equation numbers, four table
 captions, two figure captions, all 17 references, and 199 editable math objects.
-DOCX is 209,863 bytes and PDF is 645,708 bytes (10 pages); current hashes are in
+DOCX is 209,913 bytes and PDF is 645,790 bytes (10 pages); current hashes are in
 `experiment_build_checks.json`. Both TeX companions compile to ten pages without
 undefined references, missing glyphs or overfull boxes. The English skill format
 check also reports no issues.

@@ -1,8 +1,8 @@
 {
   "eng": {
     "pages": 10,
-    "bytes": 570909,
-    "pdf_sha256": "934fda06e83e98cac4418be7fbdb70e156011a7c8e64b8383737f2b6fa49c25c",
+    "bytes": 570985,
+    "pdf_sha256": "3a34a5747c12b84753c2785c7c398ed2f8a691c4526e110d443458117dedfb3a",
     "undefined_references": false,
     "missing_glyphs": false,
     "overfull_boxes": false,
@@ -10,14 +10,14 @@
   },
   "jpn": {
     "pages": 10,
-    "bytes": 398120,
-    "pdf_sha256": "72463cc7718d3dc5af1da3df805e42fc4f3fa9ad540e5bc95ff45697e44888a4",
+    "bytes": 403182,
+    "pdf_sha256": "1ae7e98380dacdabc6106a133513ba5c53db6f2e898a4dcc64f62120c1c355db",
     "undefined_references": false,
     "missing_glyphs": false,
     "overfull_boxes": false,
     "final_latex_warnings": []
   },
-  "english_abstract_whitespace_words": 298,
+  "english_abstract_whitespace_words": 317,
   "shared_tables": {
     "ex2_fixed_rows.tex": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e",
     "ex2_memory_rows.tex": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e",
@@ -49,10 +49,10 @@
   ],
   "submission": {
     "pages": 10,
-    "bytes": 645708,
-    "pdf_sha256": "6bfee6e589e0f212e66e8e82cbaea08625a15d687bdd3b9d2cca6838885c0927",
-    "docx_bytes": 209863,
-    "docx_sha256": "52a3011f82cd41399fb8635218010b4a5af80a11a462ff5d8fc29c7bb32d1c27",
+    "bytes": 645790,
+    "pdf_sha256": "a0b3a29d89e35ef2e80194b5f6645e41fe99a27faef8d7e9ef9733896ad4e0bf",
+    "docx_bytes": 209913,
+    "docx_sha256": "b55937f8dd0d95eb2319f39feead7dc1ad314036c461034f5ac0b8c75ef097e7",
     "renderer": "LibreOffice 26.8.3 ARM, dedicated profile and explicit Fontconfig directories",
     "microsoft_word_render_verified": false,
     "visual_reviewed_pages": [
@@ -92,7 +92,7 @@
     "unresolved_markers": false,
     "source_sha256": {
       "paper/ICCDE2027/eng/main.tex": "354201006f87eb02d740090758049219005d2374f506891d8e5826e25cf01136",
-      "paper/ICCDE2027/eng/sec/00_abstract.tex": "2fd11470452a208e3f6fe222946c160c260ceb0c5b590baedc9bd5724e3abc1f",
+      "paper/ICCDE2027/eng/sec/00_abstract.tex": "24d208c09c5c2391c0221ccfa36fe44dfa1b6fefa26ebc12bd1132db3d150ae8",
       "paper/ICCDE2027/eng/sec/01_intro.tex": "d8f740aabf99e0f1aff69c9d030f22bffdfe49e2824c8429d603abe234ca62ae",
       "paper/ICCDE2027/eng/sec/02_related_work.tex": "434a3b23d8c10cf65aaf1fd430a4ed056c1a46b14375047ca5688e7b4aba7ad9",
       "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "a40c0130115adec33b147f6683bd352327d2ebd62f5809971d5cd056fc7d93ac",
