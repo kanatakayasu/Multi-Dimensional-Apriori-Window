@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Antecedent-only observation windows, lag posting lists and Scan Stride Skipping; Japanese manuscript only.",
+  "scope": "Japanese abstract pruning explanation and named contributions clarified; antecedent-window-v2 algorithm unchanged.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -11,8 +11,8 @@
   ],
   "japanese_pdf": {
     "pages": 8,
-    "bytes": 330260,
-    "sha256": "2f4f918faee3f0b2576177271977948aa636a4f3d84ca7a9c8924f818eb6c6cc"
+    "bytes": 332569,
+    "sha256": "2247fee6bf1312d08f4736bd4d92549684597c3fb12da591ebdcefb51c717fef"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -58,8 +58,8 @@
   "source_sha256": {
     "paper/ICCDE2027/jpn/expanded.tex": "60548a1b072b011b89db2b16596ea09261e7001044ac9646a3f80a0609e263c0",
     "paper/ICCDE2027/jpn/main.tex": "ab8b891d33688bbb7ee87207543918e3c88b6ba86123629b11bd138f1a62f955",
-    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "856798448f2bda0745e138f40f1f6d78c55578715d1d00f77b832e9c695dba85",
-    "paper/ICCDE2027/jpn/sec/01_intro.tex": "bd866ae93c7fb9d704764429ac5cf6016cff91cc8571a0e49b06f0d96957bcb5",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
     "paper/ICCDE2027/jpn/sec/02_related_work.tex": "43d849c5f01c469ba4b69f2d4bc876e8fe1a724d92c2dd0021e47fa7e7113e5b",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5c22176d720812714fe1b2116b3b12d5e6c01851913bcc9fa894a21d4dde9619",
     "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "13dafb6be96c08d6df6e501bce0d98d6bf59fb7a3a78318d6ce72cae26ec4b05",
@@ -74,5 +74,13 @@
     "paper/ICCDE2027/jpn/fig/antecedent_stride.pdf": "5e78943dddde5299f5fcb3f99408da0250f3d06a5ca619bbbe1cfd55aad5d7c6",
     "paper/ICCDE2027/jpn/fig/antecedent_stride.png": "b6cb00c6a2e46a94bf9fad095b11340969d9ff13ab6a658be45620d2aac156a1"
   },
-  "validation_limit": "Development correctness tests only; no new benchmark runs, native POERMH integration runs, or real-data analysis. English and Word remain at their previous definition until explicitly synchronized."
+  "validation_limit": "Japanese manuscript compiled and visually reviewed. No algorithm changes or test reruns; correctness test counts are retained from 0ce2b72. No experiments or English/Word synchronization.",
+  "latest_manuscript_revision": {
+    "base_commit": "0ce2b72",
+    "abstract_pruning_rationale_expanded": true,
+    "shared_consequent_example_removed_from_introduction": true,
+    "contribution_method_names_and_extensions_explicit": true,
+    "algorithm_tests_rerun": false,
+    "previous_correctness_tests_basis": "0ce2b72; algorithm unchanged"
+  }
 }
