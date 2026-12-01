@@ -20,7 +20,7 @@ struct Args {
     /// Closed window span W: [s,s+W] contains W+1 positions.
     #[arg(long)]
     window_span: i64,
-    /// Minimum number of occurrences whose two endpoints lie inside the window.
+    /// Minimum number of qualifying antecedent times inside the window.
     #[arg(long)]
     threshold: usize,
     /// Nonnegative fixed lag; 0 emits ordinary itemsets. Default: 1.

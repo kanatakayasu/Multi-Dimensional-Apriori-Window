@@ -82,7 +82,13 @@ fn main() -> Result<(), Box<dyn Error>> {
         .arg("PoermhBridge")
         .arg(&c.input)
         .arg(c.params.threshold.to_string())
-        .arg(c.params.max_lag.min(c.params.window_span).to_string())
+        // Only observed lags matter; W no longer limits consequent matching.
+        .arg(
+            c.params
+                .max_lag
+                .min(baskets.len().saturating_sub(1) as i64)
+                .to_string(),
+        )
         .arg((c.params.min_lag == 0).to_string())
         .arg(&candidates_path)
         .output()?;

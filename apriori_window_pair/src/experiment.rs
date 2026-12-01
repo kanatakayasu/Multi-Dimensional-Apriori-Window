@@ -13,7 +13,7 @@ use crate::{DenseRangePair, Error, RangeParameters};
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Variant {
-    /// Ordinary left restrictions and directed-parent interval intersection.
+    /// Ordinary left restrictions, directed-parent intersection and stride skipping.
     #[default]
     Full,
     /// Ordinary left restrictions only; directed parents must still exist.
@@ -76,11 +76,11 @@ pub struct Counters {
     pub candidate_components: u64,
     /// Allowed integer window starts over evaluated candidates.
     pub candidate_starts: u64,
-    /// Nonempty contribution pieces after clipping to allowed starts.
+    /// Legacy endpoint-sweep counter; zero for the antecedent stride implementation.
     pub clipped_pieces: u64,
     /// Consequent pointer advances during earliest matching.
     pub consequent_advances: u64,
-    /// Distinct event coordinates over endpoint-swept candidates.
+    /// Legacy endpoint-sweep counter; zero for the antecedent stride implementation.
     pub distinct_endpoints: u64,
     /// Candidates sent to exact matching.
     pub evaluated: u64,
@@ -112,7 +112,11 @@ pub struct Counters {
     pub right_posting_lengths: u64,
     /// Individual window starts evaluated by Start-scan.
     pub start_evaluations: u64,
-    /// Antecedents with a feasible earliest consequent before clipping.
+    /// Window supports actually evaluated by lag-stage Scan Stride Skipping.
+    pub stride_evaluations: u64,
+    /// Allowed starts whose individual support evaluation was skipped.
+    pub stride_skipped_starts: u64,
+    /// Qualifying antecedents in the lag posting list before window evaluation.
     pub valid_contributions: u64,
 }
 
@@ -144,7 +148,7 @@ pub struct MiningRun {
 /// Run the same exact miner with selected mechanisms disabled.
 ///
 /// All variants retain distinct antecedent counting, simultaneous itemsets,
-/// parent existence checks, and both-endpoints-inside-window semantics.
+/// parent existence checks, and antecedent-only observation windows.
 ///
 /// # Errors
 /// Returns [`Error`] for invalid parameters or coordinate overflow.

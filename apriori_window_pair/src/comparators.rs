@@ -96,7 +96,7 @@ fn witnesses<'a>(
         right
             .get(j)
             .copied()
-            .filter(|&e| e - t <= params.max_lag.min(params.window_span))
+            .filter(|&e| e - t <= params.max_lag)
             .map(|e| (t, e))
     })
 }
@@ -113,8 +113,8 @@ fn append(ranges: &mut Ranges, lo: i64, hi: i64) {
 
 fn localize(matches: &[(i64, i64)], params: &RangeParameters) -> Ranges {
     let mut events: BTreeMap<i64, (usize, usize)> = BTreeMap::new();
-    for &(t, e) in matches {
-        events.entry((e - params.window_span).max(0)).or_default().0 += 1;
+    for &(t, _) in matches {
+        events.entry((t - params.window_span).max(0)).or_default().0 += 1;
         events.entry(t + 1).or_default().1 += 1;
     }
     let mut ranges = Vec::new();
@@ -224,7 +224,7 @@ fn tagged(baskets: &[Vec<i64>], params: &RangeParameters) -> Result<Vec<DenseRan
     let mut results = Vec::new();
     for row in find_dense_cooccurrences(
         &transformed,
-        params.window_span - params.min_lag,
+        params.window_span,
         params.threshold,
         params.max_length,
     )? {
@@ -264,13 +264,11 @@ pub fn mine(
     if matches!(method, Method::FixedTag) && params.min_lag != params.max_lag {
         return Err(Error::InvalidLagRange);
     }
-    if params.min_lag >= length || params.window_span < params.min_lag {
+    if params.min_lag >= length {
         return Ok(Vec::new());
     }
     let anchors = length - params.min_lag;
-    if params.threshold as u128
-        > (anchors as u128).min((params.window_span - params.min_lag) as u128 + 1)
-    {
+    if params.threshold as u128 > (anchors as u128).min((params.window_span) as u128 + 1) {
         return Ok(Vec::new());
     }
     if matches!(method, Method::FixedTag) {
@@ -312,15 +310,11 @@ pub fn mine(
                 .iter()
                 .filter_map(|(&i, ts)| (within(ts, s, end).len() >= params.threshold).then_some(i))
                 .collect();
-            let right_items: Vec<_> = postings
-                .singletons
-                .iter()
-                .filter_map(|(&i, ts)| (!within(ts, s, end).is_empty()).then_some(i))
-                .collect();
+            let right_items: Vec<_> = postings.singletons.keys().copied().collect();
             search(&left_items, &right_items, limit, |pattern| {
                 let left = postings.for_items(&pattern.0, &mut metrics);
                 let right = postings.for_items(&pattern.1, &mut metrics);
-                let frequent = witnesses(within(&left, s, end), within(&right, s, end), params)
+                let frequent = witnesses(within(&left, s, end), &right, params)
                     .take(params.threshold)
                     .count()
                     == params.threshold;

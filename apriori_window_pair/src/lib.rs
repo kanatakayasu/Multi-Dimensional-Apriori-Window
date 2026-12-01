@@ -1,8 +1,9 @@
 //! Exact dense intervals for two nonempty itemsets with a fixed lag or lag range.
 //!
 //! Each input basket occupies one integer position. An occurrence of `X -> Y`
-//! at `t` requires `X` in basket `t` and `Y` in basket `t + lag`. Both positions
-//! must lie inside the original closed window `[s, s + window_span]`.
+//! at `t` requires `X` in basket `t` and `Y` in basket `t + lag`. Only `t`
+//! must lie inside the closed window `[s, s + window_span]`; the observed
+//! consequent may lie beyond its right boundary.
 //! Windows may extend beyond the observed stream; unobserved positions are empty.
 //! Duplicate items within one basket count once; identical items on opposite
 //! sides remain distinct requirements. See `doc/design.md` for the definitions.
@@ -129,8 +130,8 @@ pub enum Error {
 ///
 /// Runs ordinary Apriori-Window on the original baskets first, then restricts
 /// lag matching to dense windows of the full left itemset and two-sided parents.
-/// Both endpoints must be in the window; every matching start counts once.
-/// `W < lag`, empty input, or an unattainable threshold yields an empty result.
+/// Only the antecedent must be in the window; every matching start counts once.
+/// Lags may exceed W. Empty input or an unattainable threshold yields no result.
 /// There is no default pattern-length cap. Results can be exponential.
 ///
 /// At lag 0 this typed pair API still returns pairs. Use

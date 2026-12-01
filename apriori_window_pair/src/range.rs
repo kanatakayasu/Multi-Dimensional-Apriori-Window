@@ -1,4 +1,4 @@
-//! Ordinary left prepass, two-sided Apriori and candidate-restricted sweeps.
+//! Ordinary left prepass, two-sided Apriori and antecedent Scan Stride Skipping.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
@@ -34,7 +34,7 @@ use crate::{Error, Parameters};
 pub struct RangeParameters {
     /// Closed span W of the original observation window `[s,s+W]`.
     pub window_span: i64,
-    /// Minimum number of distinct starts with a completion inside the window.
+    /// Minimum number of qualifying antecedent times inside the window.
     pub threshold: usize,
     /// Inclusive minimum distance from the earlier basket to the later basket.
     pub min_lag: i64,
@@ -139,12 +139,6 @@ impl Postings {
     }
 }
 
-#[derive(Default)]
-struct Changes {
-    entering: usize,
-    leaving: usize,
-}
-
 fn append_range(ranges: &mut Ranges, lo: i64, hi: i64) {
     if let Some((_, previous_hi)) = ranges.last_mut() {
         if *previous_hi + 1 == lo {
@@ -155,63 +149,85 @@ fn append_range(ranges: &mut Ranges, lo: i64, hi: i64) {
     ranges.push((lo, hi));
 }
 
-fn dense_ranges(
+// Matching is independent of the observation window. The earliest qualifying
+// consequent suffices to decide existence, but only its antecedent is retained.
+fn matching_starts(
     left: &[i64],
     right: &[i64],
     params: &RangeParameters,
-    allowed: &[(i64, i64)],
     _metrics: &mut Metrics,
-) -> Ranges {
-    let mut events: BTreeMap<i64, Changes> = BTreeMap::new();
+) -> Vec<i64> {
+    let mut result = Vec::new();
     let mut end_index = 0;
-    let max_lag = params.max_lag.min(params.window_span);
     for &start in left {
         count!(_metrics, antecedents_visited, 1);
-        // Subtract bounded timestamps instead of adding a potentially huge lag.
-        while end_index < right.len()
-            && (right[end_index] < start || right[end_index] - start < params.min_lag)
-        {
+        // Subtract bounded coordinates instead of adding an arbitrarily large lag.
+        while end_index < right.len() && right[end_index] - start < params.min_lag {
             end_index += 1;
             count!(_metrics, consequent_advances, 1);
         }
         let Some(&end) = right.get(end_index) else {
             break;
         };
-        if end - start > max_lag {
-            continue;
+        if end - start <= params.max_lag {
+            count!(_metrics, valid_contributions, 1);
+            result.push(start);
         }
-        // Later completions cannot rescue a start when the earliest completion
-        // is outside the window. This start contributes once on [end-W,start].
-        count!(_metrics, valid_contributions, 1);
-        let lo = (end - params.window_span).max(0);
-        let mut i = allowed.partition_point(|&(_, hi)| hi < lo);
-        while let Some(&(a, b)) = allowed.get(i) {
-            if a > start {
-                break;
-            }
-            count!(_metrics, clipped_pieces, 1);
-            events.entry(lo.max(a)).or_default().entering += 1;
-            events.entry(start.min(b) + 1).or_default().leaving += 1;
-            i += 1;
-        }
-    }
-    count!(_metrics, distinct_endpoints, events.len());
-    let mut result = Vec::new();
-    let mut count = 0;
-    let mut previous = None;
-    for (point, changes) in events {
-        if let Some(lo) = previous {
-            if count >= params.threshold {
-                append_range(&mut result, lo, point - 1);
-            }
-        }
-        // Every clipped interval is nonempty, so departures were active before
-        // this point. Apply all changes together, including tied endpoints.
-        count -= changes.leaving;
-        count += changes.entering;
-        previous = Some(point);
     }
     result
+}
+
+// The ordinary surplus/deficit rules, with local lag-stage metrics and W=0
+// support. Keeping these counters separate avoids changing the 1D prepass count.
+fn stride_ranges(
+    times: &[i64],
+    params: &RangeParameters,
+    allowed: &[(i64, i64)],
+    _metrics: &mut Metrics,
+) -> Ranges {
+    let mut result = Vec::new();
+    for &(lo, hi) in allowed {
+        let mut start = lo;
+        while start <= hi {
+            count!(_metrics, stride_evaluations, 1);
+            let i = times.partition_point(|&t| t < start);
+            let j = times.partition_point(|&t| t <= start + params.window_span);
+            let support = j - i;
+            if support >= params.threshold {
+                // At least threshold of the current occurrences remain through end.
+                let end = times[j - params.threshold].min(hi);
+                append_range(&mut result, start, end);
+                count!(_metrics, stride_skipped_starts, end - start);
+                start = end + 1;
+            } else {
+                let deficit = params.threshold - support;
+                // Check before adding to avoid overflow for very large thresholds.
+                if deficit > times.len() - j {
+                    count!(_metrics, stride_skipped_starts, hi - start);
+                    break;
+                }
+                let next = (start + 1).max(times[j + deficit - 1] - params.window_span);
+                count!(
+                    _metrics,
+                    stride_skipped_starts,
+                    next.min(hi + 1) - start - 1
+                );
+                start = next;
+            }
+        }
+    }
+    result
+}
+
+fn dense_ranges(
+    left: &[i64],
+    right: &[i64],
+    params: &RangeParameters,
+    allowed: &[(i64, i64)],
+    metrics: &mut Metrics,
+) -> Ranges {
+    let times = matching_starts(left, right, params, metrics);
+    stride_ranges(&times, params, allowed, metrics)
 }
 
 fn parents((left, right): &Pattern) -> Vec<Pattern> {
@@ -312,31 +328,13 @@ fn start_scan(
     allowed: &[(i64, i64)],
     _metrics: &mut Metrics,
 ) -> Ranges {
-    let mut lows = Vec::new();
-    let mut highs = Vec::new();
-    let mut index = 0;
-    for &start in left {
-        count!(_metrics, antecedents_visited, 1);
-        while index < right.len() && right[index] - start < params.min_lag {
-            index += 1;
-            count!(_metrics, consequent_advances, 1);
-        }
-        let Some(&end) = right.get(index) else {
-            break;
-        };
-        if end - start <= params.max_lag.min(params.window_span) {
-            count!(_metrics, valid_contributions, 1);
-            lows.push((end - params.window_span).max(0));
-            highs.push(start);
-        }
-    }
+    let times = matching_starts(left, right, params, _metrics);
     let mut result = Vec::new();
     for &(lo, hi) in allowed {
         for start in lo..=hi {
             count!(_metrics, start_evaluations, 1);
-            // Both arrays are sorted: earliest completions are nondecreasing.
-            let support =
-                lows.partition_point(|&a| a <= start) - highs.partition_point(|&b| b < start);
+            let support = times.partition_point(|&t| t <= start + params.window_span)
+                - times.partition_point(|&t| t < start);
             if support >= params.threshold {
                 append_range(&mut result, start, start);
             }
@@ -402,12 +400,13 @@ fn record(pattern: &Pattern, starts: &Ranges, params: &RangeParameters) -> Dense
 ///
 /// Each start contributes at most once, even if several completions exist.
 /// Different starts may share a completion. Both sides are simultaneous sets,
-/// both endpoints must be inside the original window, and self-transitions are
-/// permitted. First, ordinary Apriori-Window supplies the dense starts of every
-/// possible left itemset. Each candidate is restricted to those windows, then
+/// only the antecedent must be inside the window, and self-transitions are
+/// permitted. Consequents must be observed within the lag bounds. Ordinary
+/// Apriori-Window supplies the dense starts of every possible left itemset.
+/// Each candidate is restricted to those windows, then
 /// to the dense starts of its two-sided parents with the same lag bounds.
-/// Dense starts are computed by sweeping clipped occurrence-interval endpoints,
-/// without visiting every observation-window start or every lag value.
+/// Dense starts are computed by Scan Stride Skipping on qualifying antecedents,
+/// skipping guaranteed dense/sparse starts without enumerating each lag value.
 /// Output is sorted by left then right. There is no default pattern-size cap.
 /// At `0..0`, this API retains the pair representation. Use
 /// [`crate::find_dense_cooccurrences`] for distinct ordinary itemsets, as the CLI does.
@@ -445,13 +444,11 @@ pub(crate) fn mine_configured(
     if cfg!(feature = "experiment-metrics") {
         run.metrics = Some(Metrics::default());
     }
-    if params.min_lag >= length || params.window_span < params.min_lag {
+    if params.min_lag >= length {
         return Ok(run);
     }
     let anchors = length - params.min_lag;
-    if params.threshold as u128
-        > (anchors as u128).min((params.window_span - params.min_lag) as u128 + 1)
-    {
+    if params.threshold as u128 > (anchors as u128).min(params.window_span as u128 + 1) {
         return Ok(run);
     }
     let ordinary = if options.variant.left_pruning() {
