@@ -4,10 +4,11 @@ Exact mining of dense itemset intervals using a sliding window — in one dimens
 
 [Apriori-Window Pair](apriori_window_pair/README.md) adds fixed-lag and lag-range
 relations between two itemsets, such as `{A,C} → B`. Each start counts once,
-with both endpoints required inside the observation window. Both modes first run
+requiring only the antecedent time inside the observation window. The consequent
+may occur outside it, within the specified lag range. Both modes first run
 ordinary Apriori-Window, then prune by dense windows of the left itemset and
-smaller directed patterns. Lag matching uses earliest completions and endpoint
-sweeps. At lag 0, the CLI returns distinct ordinary co-occurring itemsets.
+smaller directed patterns. Lag matching filters antecedent posting lists, then
+applies Scan Stride Skipping. At lag 0, the CLI returns distinct ordinary co-occurring itemsets.
 
 ---
 

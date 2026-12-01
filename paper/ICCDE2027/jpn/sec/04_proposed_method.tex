@@ -52,45 +52,55 @@ $AB\rightarrow C$では、前件全体$AB$と、部分パターン$A\rightarrow 
 後件だけで通常の密集条件を満たすことは要求しない。
 各集合は同じ窓開始点の座標で探索範囲の上界を与えるため、ラグによる区間の移動は不要である。
 
-\label{sec:endpoint-sweep}
-各前件の出現時刻$t\in L_X$について、ラグ条件を満たす後件の最初の出現時刻
-$e_P(t)=\min(L_Y\cap[t+g_{\min},t+g_{\max}])$を求め、存在しなければ$\infty$とする。
+\subsection{ラグ条件による出現位置列の構築とストライドスキップ}
+\label{sec:lag-postings}
+各前件の出現時刻$t\in L_X$について、ラグ条件を満たす後件が存在するかを調べ、
+成立する前件時刻だけを昇順の列に残す。
+\begin{equation}
+ L_P=\{t\in L_X:L_Y\cap[t+g_{\min},t+g_{\max}]\ne\emptyset\}.
+ \label{eq:lag-postings}
+\end{equation}
 後件の全アイテムが同じ時刻に現れる位置列$L_Y$を使う。
 別々の時刻に現れる$B$と$C$では、後件$\{B,C\}$は成立しない。
-\begin{lemma}[支持度への寄与区間]
+$L_X$を昇順に走査し、$L_Y$上のポインタを$t+g_{\min}$以上の最初の位置まで進める。
+その位置が$t+g_{\max}$以下なら$t$を残す。どちらのポインタも後退しない。
+同じ後件を複数の前件が共有できるため、成立しても後件のポインタを強制的に一つ進めることはしない。
+後件の存在を判定した後は、密集区間の探索に後件時刻を保持する必要はない。
+
+\begin{lemma}[通常の出現位置列への還元]
 \label{lem:contribution}
-時刻$t$の前件が支持度に数えられる窓開始点の範囲は、厳密に次の区間である。
-\begin{equation}
- J_P(t)=
- \begin{cases}
- [\max(0,e_P(t)-W),t],&e_P(t)<\infty\text{ and }e_P(t)-t\leq W,\\
- \emptyset,&\text{otherwise}.
- \end{cases}
- \label{eq:contribution}
-\end{equation}
+任意の開始点$s$について、$f_P(s)=|L_P\cap[s,s+W]|$である。
 \end{lemma}
 \begin{proof}
-前件時刻$t$とラグ条件を満たす任意の後件時刻$u$を含む窓では、$s\leq t\leq e_P(t)\leq u\leq s+W$なので
-最初の後件時刻も含まれる。逆に、$t$と$e_P(t)$を含めば十分である。
-両端点を含む条件は$e_P(t)-W\leq s\leq t$かつ$s\geq0$である。
+式~\eqref{eq:lag-postings}は、定義~\ref{def:directed-support}で必要な後件の存在条件を
+窓位置に依存せず判定する。残された前件のうち、窓内にある時刻を一度ずつ数えれば支持度と一致する。
 \end{proof}
-二つのポインタで、各前件に対してラグ条件を満たす最初の後件の出現を求める。
-各$J_P(t)$と$R_P$の共通部分を取り、その各成分$[a,b]$について$a$に$+1$、$b+1$に$-1$を加える。
-整列した端点の走査で、枝刈り後の探索対象となる窓開始点上の
-$f_P(s)=\sum_{t\in L_X}\mathbf1\{s\in J_P(t)\}$を厳密に評価する。
-閾値判定後、隣接する区間を統合する（図~\ref{fig:pruning-sweep}）。
-これは、各ラグを走査せずに、変動する遅延へ安全な窓評価の省略を適応させたものである。
+したがって、通常の出現位置列$L_X$を$L_P$に置き換え、窓幅$W$と閾値$\theta$を保ったまま、
+前節のScan Stride Skippingを$R_P$の各区間に適用できる。
+各出現$t\in L_P$が数えられる窓開始点は$[\max(0,t-W),t]$であるが、
+実装ではその端点イベントを構築せず、整列済みの$L_P$から密集・非密集の安全な移動先を求める。
+窓幅をラグの分だけ縮める必要もない。
+
+例えば、$L_P=(10,12,14,16,18)$、$W=8$、$\theta=3$の場合、
+開始点10では支持度5であり、開始点14までは少なくとも3出現が残る。
+よって開始点10から14までを密集として記録し、15から再評価できる（図~\ref{fig:antecedent-stride}）。
+候補区間の終端が14より前にあれば、そこで記録を止める。
+非密集時には、不足する数の出現が窓に入り得る位置まで移動してから再評価する。
+移動先でも既存の出現が窓を出ている場合があるので、密集を保証するものではない。
+枝刈り後の各区間を個別に処理し、区間間の隙間を密集として結合しない。
 
 \begin{figure}[t]
  \centering
- \includegraphics[width=.9\linewidth]{fig/pruning_sweep.pdf}
- \caption{入力は$(AB,A,B,C,\emptyset,\emptyset,AB,AB,C)$、$AB=\{A,B\}$とする。
- $AB\rightarrow C$、$W=4$、$\theta=2$、$G=[1,3]$の場合。
- 前件と部分パターンによる制限で$R_P=[4,6]$が残る。時刻6と7の前件がその開始点の窓で数えられ、
- 時刻0の寄与は除外される。窓全体が覆う期間は$[4,10]$となる。}
- \label{fig:pruning-sweep}
- \Description{前件と1アイテムを除いた部分パターンの密集区間で探索範囲を絞り、
- 支持度への寄与区間を評価する。すべて窓の開始点を座標とする。}
+ \includegraphics[width=.9\linewidth]{fig/antecedent_stride.pdf}
+ \caption{$G=[2,10]$、$W=8$、$\theta=3$の例。
+ 時刻10、12、14、16、18の$A$には条件を満たす$B$が後に存在するため、$L_P$に残る。
+ 時刻23の$A$には対応する$B$がなく、列から除かれる。
+ 上段の窓$[10,18]$には$B$がないが、支持度は5である。
+ 下段の横軸は窓開始点であり、密集開始点の全区間は$[6,14]$となる。
+ 開始点10での判定から14までの密集を保証でき、その間の個別評価を省く。}
+ \label{fig:antecedent-stride}
+ \Description{観測系列から後にBを伴うAの位置だけを残す。
+ Bの時刻を窓内に制限せず、Aの位置列に通常のストライドスキップを適用する。}
 \end{figure}
 
 \subsection{列挙・正確性・計算コスト}
@@ -100,13 +110,14 @@ $f_P(s)=\sum_{t\in L_X}\mathbf1\{s\in J_P(t)\}$を厳密に評価する。
  \caption{Lagged Apriori-Window}
  \label{alg:directed}
  \begin{algorithmic}[1]
- \Require $\mathcal D,W,\theta,G$。$T=0$、$g_{\min}\geq T$、$g_{\min}>W$のいずれかなら空を返す
+ \Require $\mathcal D,W,\theta,G$。$T=0$または$g_{\min}\geq T$なら空を返す
  \State $F\gets\Call{OrdinaryAprioriWindow}{\mathcal D,W,\theta}$; $H\gets\emptyset$
  \State $C\gets$ 前件が$F$にあり、後件が観測される、両側が単一アイテムのパターン
  \While{$C\ne\emptyset$}
    \State $L\gets\emptyset$
    \For{式~\eqref{eq:directed-pruning}の$R_P$が空でない各$P=(X,Y)\in C$}
-     \State $L_X,L_Y$から条件を満たす最初の後件を求め、$J_P(t)\cap R_P$の端点を走査
+     \State $L_X,L_Y$から式~\eqref{eq:lag-postings}の前件の出現位置列$L_P$を構築
+     \State $L_P,W,\theta,R_P$に通常のScan Stride Skippingを適用
      \State 密集開始点があれば$H$に保存し、$P$を$L$に残す
    \EndFor
    \State $C\gets$ $L$に定めた順序で1アイテムを追加した、前件全体が$F$にある重複のない候補
@@ -120,7 +131,10 @@ $f_P(s)=\sum_{t\in L_X}\mathbf1\{s\in J_P(t)\}$を厳密に評価する。
 \end{theorem}
 \begin{proof}
 通常走査と部分集合による上界は、すべての密集アイテム集合を保持する。
-補題~\ref{lem:antecedent}は時間差を伴うパターンの密集開始点をすべて保持し、補題~\ref{lem:contribution}は厳密な評価を与える。
+補題~\ref{lem:antecedent}は時間差を伴うパターンの密集開始点をすべて保持する。
+補題~\ref{lem:contribution}により通常の支持度計算に還元でき、
+密集時の移動は少なくとも$\theta$個の残存出現、非密集時の移動は新たに必要な出現数に基づくため、
+Scan Stride Skippingは密集開始点を取りこぼさず、非密集開始点を出力しない。
 前件と後件がともに単一アイテムである密集パターンは、すべて初期候補に含まれる。
 より多くのアイテムを含む密集パターンでは、複数アイテムを持つ一方の集合から最大アイテムを除くと、密集する部分パターンが得られる。
 帰納的に、その部分パターンに定めた順序でアイテムを追加すると元のパターンが生成され、前件全体も$F$に含まれる。
@@ -129,11 +143,13 @@ $f_P(s)=\sum_{t\in L_X}\mathbf1\{s\in J_P(t)\}$を厳密に評価する。
 \end{proof}
 
 \label{sec:complexity}
-一つの候補について$m=|L_X|$、$n=|L_Y|$、探索範囲に残った区間の数を$r$、
-支持度への寄与区間を探索範囲で切り出した後の区間の数を$h$とする。
-これらの出現列と範囲が与えられると、照合は$O(m+n)$、二分探索による切り出しは
-$O(m\log(r+1)+h)$、整列した端点走査は$O(h\log(h+1))$時間を要し、
-追加空間は$O(h)$である。
+一つの候補について$m=|L_X|$、$n=|L_Y|$、$k=|L_P|$とする。
+出現位置列が与えられれば、ラグ条件による絞り込みは$O(m+n)$時間、追加空間は$O(k)$である。
+探索範囲に残った区間の数を$r$、実際に支持度を評価した窓開始点数を$q$とすると、
+ストライドスキップは$O(r+q\log(k+1))$時間を要する。
+出力区間数を$z$とすると、この段階の出力を含む追加空間は$O(k+z)$である。
+探索対象となる整数開始点数を$S=|R_P|$としたとき、逐次評価は$S$回の支持度計算を行うが、
+本手法では$q\leq S$となる。毎回の移動が1にとどまる場合もあり、厳密な高速化倍率は入力に依存する。
 処理全体には通常Apriori-Windowによる探索、出現列キャッシュ、候補拡張、部分パターンの密集区間の共通部分計算も含まれる。
 制約前のパターン数は$(2^{|\mathcal I|}-1)^2$であり、最悪時の出力は指数的となる。
 前処理がすべての入力で実行時間を改善するとは限らない。

@@ -13,7 +13,9 @@
 **2026-12-01以降の編集は日本語版を先行する。** 英語への反映を指示された時点で、
 日本語の累積修正をすべて英語版へ反映する。それまでは英語原稿・英語Word稿を自動更新しない。
 同期基準は`8a423bc`。[編集方針](AGENTS.md)と[日本語の用語点検・反映状況](doc/terminology_review_jpn.md)を参照。
-日本語版にはタイトル・アブスト・本文の用語整理を反映済みで、これらは英語への反映待ちである。
+日本語版にはタイトル・アブスト・本文の用語整理に加え、**前件のみの窓内計数とラグ出現位置列への
+Scan Stride Skipping**を反映済み。これらは英語への累積反映待ちである。
+[定義・実装・原稿の改訂記録](doc/antecedent_window_revision.md)を参照。
 
 ## 原稿とビルド
 
@@ -31,7 +33,7 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは11ページ、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
+- 日本語TeXは8ページ（旧実験結果を外し、再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
   [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
@@ -41,8 +43,9 @@ latexmk main.tex
   公式出典と未送信の問い合わせ案を記録した。
 - 詳細な日英稿は[保存先](archive/expanded-20261130/README.md)を参照。
   `eng/expanded.tex`と`jpn/expanded.tex`で再コンパイルできる。
-- EX-1〜5とPOERMH比較の条件・結果・限界を日英の実験章に反映し，結論と付録も執筆した。
-  EX-1・2の新結果はアブストにも反映済み。[EX-1/2の結果](doc/ex12_results.md)，
+- 旧定義のEX-1〜5・POERMH結果は英語版と凍結記録に残す。現行日本語版では旧性能値や
+  旧出力件数を新定義の結果として掲載しない。実験は未再実行。旧日本語実験章は
+  [保存先](archive/both-endpoints-20261201/README.md)に保持した。[EX-1/2の結果](doc/ex12_results.md)，
   [EX-3/4の結果](doc/ex34_results.md)，[ビルド・数値照合](doc/experiment_build_checks.json)を参照。
 - 日英とも未定義参照・欠字・はみ出しはない。既存の配置由来のUnderfull通知と，
   書誌データの住所・プレプリント巻号等に関するBibTeX通知は記録に残す。
@@ -59,10 +62,11 @@ ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、�
 著者・所属・メール、会議情報、CCSは`frontmatter/`で日英共用。匿名化の指定は未確定なので、確認済みの著者情報を表示する。
 DOI・ISBN・権利情報は未割当として空欄／`none`にしている。ACM Reference Formatは草稿のメタデータによる自動表示で、採択・出版済みを意味しない。
 
-説明図は`eng/fig/`に置き、日本語版からも参照する。再生成はリポジトリルートで実行する。
+新定義の説明図は日本語専用の`jpn/fig/antecedent_stride.pdf`。旧英語図は更新していない。
+構成例の再生成（実験ではない）はリポジトリルートで実行する。
 
 ```sh
-python3 tools/scripts/gen_figs.py
+python3 tools/scripts/gen_figs.py --iccde-antecedent
 ```
 
 実験表とEX-4の図は，測定報告から再生成する。表の数値は日英で共用する。

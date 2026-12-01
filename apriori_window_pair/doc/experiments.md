@@ -1,4 +1,19 @@
-# TAIMMA EX-3 / EX-4 の再現
+# 実験APIの現行仕様と旧測定の再現
+
+## 2026-12-01の定義改訂
+
+現行APIは `antecedent-window-v2`：前件のみを窓内で数え、ラグ段階でScan Stride Skippingを使う。
+**現行定義での性能測定・実データ再評価は未実施。** この文書の既存run・プロトコル・数値は旧定義の記録である。
+旧定義の再現には凍結ソース・バイナリを使い、現行Fullを旧Fullと同じ測定対象として扱わない。
+実験runner、設定、測定記録、レジストリは今回変更・実行していない。
+再開時には `experiments/iccde/` の直接支持度・ラグ上限・固定ラグ還元・監査条件・事例選択を
+現行定義に合わせ、POERMH候補の完全性も再検証してから新run IDで測定する。
+ライブラリ内の比較APIは現行定義へ変更済み。`poermh_worker`のラグ上限もWでは切らないが、
+Java原実装との新定義での統合検証は未実施。
+
+以下の「比較構成」「カウンタ」は現行コードを説明する。
+その他の実験実行手順・凍結runの記述は旧定義の記録として保存する。
+
 
 通常Apriori-Windowは提案フレームワークの構成要素として評価する。
 この実験は有限系列のバッチ採掘であり、AROBの逐次処理の測定とは異なる。
@@ -46,18 +61,19 @@ Python参照プロトタイプは `range_prototype.mine(..., variant="...")` で
 
 | Variant | 通常前処理・左辺制限 | 有向親の区間交差 | 支持度評価 |
 |---|---|---|---|
-| `full` | あり | あり | 端点走査 |
-| `left-only` | あり | なし | 端点走査 |
-| `parent-only` | なし | あり | 端点走査 |
-| `no-interval` | なし | なし | 端点走査 |
+| `full` | あり | あり | Scan Stride Skipping |
+| `left-only` | あり | なし | Scan Stride Skipping |
+| `parent-only` | なし | あり | Scan Stride Skipping |
+| `no-interval` | なし | なし | Scan Stride Skipping |
 | `start-scan` | あり | あり | 許容される窓開始位置を1個ずつ評価 |
 
 全構成で有向親の**存在検査**は維持する。左辺制限なしでは通常前処理を実行せず、
 その出力で初期左辺や左辺拡張を制限しない。系列全体でθ回未満の左辺単項だけは除外する。
 右辺にはθ回以上の出現を要求しない。
 
-Start-scanは最初の後件から寄与区間の下端・上端の整列列を作り、各許容開始位置で
-二つの二分探索から支持度を求める。全後件を毎回列挙する実装ではない。
+全構成でラグ条件を満たす前件の出現位置列L_Pを構築する。
+Start-scanは各候補開始位置sで二つの二分探索によりL_P∩[s,s+W]の個数を求める。
+その他の構成は通常と同じ余剰・不足に基づくスキップを適用する。
 通常前処理の補助アブレーションは `ordinary_variant` の
 `naive` / `stride-only` / `pruning-only` / `full` を使い、有向段階をFullに固定する。
 
@@ -100,14 +116,18 @@ Peak RSSは入力・保持結果を含むプロセスの値であり、補助空
 | `left_posting_lengths`, `right_posting_lengths` | 評価候補の左右位置列の長さの合計 |
 | `antecedents_visited`, `consequent_advances` | 最初の後件を探す際に訪れた前件数・後件ポインタの進行数 |
 | `valid_contributions` | 許容区間で切る前の、有効な最初の後件を持つ前件数 |
-| `clipped_pieces`, `distinct_endpoints` | 交差後の寄与区間片数h・候補ごとの異なる端点数の合計 |
+| `clipped_pieces`, `distinct_endpoints` | 旧端点走査のフィールドを維持。現行コードでは0 |
 | `start_evaluations` | Start-scanで個別評価した窓開始位置の数 |
+| `stride_evaluations` | ラグ段階のScan Stride Skippingで実際に評価した窓開始点数 |
+| `stride_skipped_starts` | 候補開始点のうち個別評価を省いた数。上記との和がcandidate_startsになる |
 | `cache_hits`, `cache_misses` | 同時アイテム集合の位置列の再利用・新規構築回数 |
 | `output_patterns`, `output_components` | 最終有向出力のパターン数・密集開始位置成分数 |
 
 候補母集団は構成ごとに異なる。開始位置の削減率を、出現列読込の削減率と同一視しない。
 現在の照合は生き残った候補の位置列全体を走査する。
-Start-scanは端点走査を行わないので、その区間片・端点数は0になる。
+現行の全構成で端点イベントは構築しない。前処理の窓計数とラグ段階の窓計数は別に保持する。
+`stride_evaluations + stride_skipped_starts = candidate_starts` はスキップ使用構成で成立し、
+Start-scanでは `start_evaluations = candidate_starts` となる。
 
 ## 検証
 

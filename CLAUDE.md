@@ -42,7 +42,7 @@ apriori_window_md/          ← 多次元アルゴリズム（DSAA・修論）
   tests/, doc/              ← 検証・API/評価の説明
 
 apriori_window_pair/        ← 固定ラグ・範囲ラグの2時点集合ペア
-  src/                     ← ordinary.rsの通常AW前処理・range.rsの左辺枝刈り/端点走査・CLI
+  src/                     ← ordinary.rsの通常AW前処理・range.rsの左辺枝刈り/出現列ストライドスキップ・CLI
   python/                  ← プロトタイプ・独立GT・CLI一致検証
   tests/, doc/, examples/  ← 正当性検証・仕様・サンプル入力
 
@@ -113,12 +113,12 @@ python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests -q
 論文の閉区間幅 `W` とMD APIのビン数 `B=W+1` を区別する。
 `--window-span` はW，既存の `--window` はBを指定する。
 
-Pairの2026-11-30検証：Rust 49件（通常／全feature）、Python 110件、実験設備Python 18件（旧TAIMMA 8＋ICCDE 10）通過。
-ICCDE EX-1は49,318条件で独立列挙と一致。EX-2の同一課題比較器・固定ラグ還元と再現設備を追加した。
-POERMH原実装の適応も49,318条件で候補欠落0・98,636局所化比較で不一致0、採用v2は150試行・25群一致。
-EX-5 CASASは80試行・16群一致。日英の短縮稿と公式テンプレートの英語Word稿に結果を反映済み。
-通常AW前処理・左辺枝刈り・ラグ0・5構成のアブレーションを含む。
-ICCDEの実験API・worker・runner（旧TAIMMA EX-3/4を含む）は `apriori_window_pair/doc/experiments.md` を参照。
+Pairは2026-12-01に「前件だけが窓内」の定義へ改訂し、ラグ条件を満たす前件の
+出現位置列にScan Stride Skippingを適用する。固定・範囲ラグともWより長いラグを許す。
+最新テストは `apriori_window_pair/doc/impl_log.md` を参照。
+以前のICCDE EX-1〜5・POERMH測定は両時点窓内条件の凍結記録で、現行定義の結果ではない。
+現行定義の実験は未実施。日本語原稿のみ更新し、英語・Wordへの累積同期は指示待ち。
+実験APIの現行仕様と旧runの区別は `apriori_window_pair/doc/experiments.md` に記載。
 範囲版は `--min-lag` と `--max-lag` を併記し、`--lag` と併用しない。
 固定・範囲とも元の通常AW密集区間で左辺を枝刈りする。右辺の通常密集は要求しない。
 CLIの `0..0` / `--lag 0` は重複のない共起集合、`0..k`（k>0）は集合ペアを返す。

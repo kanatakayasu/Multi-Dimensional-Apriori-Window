@@ -1,11 +1,13 @@
 \appendix
-\section{再現性}
-コード、設定、入力・ソースのハッシュ、試行記録、全感度結果・選択事例を
+\section{再現性と定義の改訂}
+コードと原稿は
 \url{https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window}で管理する。
-元入力、凍結バイナリ、完全出力はローカルの\path{runs/}に保持し、Gitには含めない。
-Run IDは\path{iccde-20261130-ex1-v1}、\path{iccde-20261130-ex2-v1}、
-\path{taimma-20261129-ex34-v1}、\path{iccde-20261130-ex5-v1}、
-\path{iccde-20261130-poermh-v2}である。
-原実装の完全性検証は\path{iccde-20261130-poermh-check-v3}である。
-報告とプロトコルは\path{experiments/reports/}および
-\path{paper/ICCDE2027/doc/}にあり、数値表はこれらの報告から生成する。
+現行実装は\path{apriori_window_pair/}にあり、Pythonの直接列挙を独立参照とする。
+変更履歴と正当性テストの記録は同ディレクトリの\path{doc/impl_log.md}に保存する。
+
+2026年12月1日に窓内の包含条件を前件のみへ変更し、ラグ段階を出現位置列上の
+Scan Stride Skippingへ変更した。以前のEX-1〜EX-5およびPOERMH比較は、
+前件・後件の両方を同じ窓に要求した定義に対する測定である。
+その測定記録、入力・ソースのハッシュ、凍結バイナリは保存し、現行定義の結果として扱わない。
+旧実験章は\path{paper/ICCDE2027/archive/both-endpoints-20261201/}に保存した。
+新定義の実験は未実施であり、再評価後に対応するrun IDと再現手順を記載する。

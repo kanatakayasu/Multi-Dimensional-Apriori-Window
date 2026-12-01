@@ -222,13 +222,16 @@ def pruning_figure(output):
 def main():
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path,
-                        default=root / "paper/ICCDE2027/eng/fig")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--iccde-antecedent", action="store_true",
+                        help="Generate the current antecedent-window example in Japanese assets only")
     parser.add_argument("--arob-labels", action="store_true",
                         help="Correct labels only in the archived AROB figures")
     parser.add_argument("--arob-report", type=Path,
                         help="Regenerate AROB measurement figures from a fresh report.json")
     args = parser.parse_args()
+    if args.iccde_antecedent and (args.arob_report or args.arob_labels):
+        parser.error("ICCDE and AROB figure modes are separate")
     if args.arob_report:
         if args.arob_labels:
             parser.error("choose either --arob-report or --arob-labels")
@@ -237,7 +240,8 @@ def main():
     if args.arob_labels:
         correct_arob_labels(root / "paper/AROB2027/jpn/fig")
         return
-    output = args.output_dir
+    output = args.output_dir or root / (
+        "paper/ICCDE2027/jpn/fig" if args.iccde_antecedent else "paper/ICCDE2027/eng/fig")
     output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({
         "font.family": "serif", "font.serif": ["DejaVu Serif"],
@@ -245,9 +249,55 @@ def main():
         "pdf.fonttype": 42, "ps.fonttype": 42, "text.color": INK,
         "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
     })
+    if args.iccde_antecedent:
+        record = antecedent_stride_figure(output)
+        (output / "antecedent_example.json").write_text(json.dumps(record, indent=2) + "\n")
+        print(f"Generated and checked antecedent-window illustration in {output}")
+        return
     records = {"pair_support": support_figure(output), "pruning_sweep": pruning_figure(output)}
     (output / "example_data.json").write_text(json.dumps(records, indent=2) + "\n")
     print(f"Generated two figures (PDF and PNG) and checked example data in {output}")
+
+
+def antecedent_stride_figure(output):
+    """Constructed example; direct raw-window counts, no mining or timing run."""
+    left, right = [10, 12, 14, 16, 18, 23], [20, 22]
+    width, threshold, lag = 8, 3, (2, 10)
+    times = [t for t in left if any(lag[0] <= u - t <= lag[1] for u in right)]
+    support = [sum(s <= t <= s + width and
+                   any(lag[0] <= u - t <= lag[1] for u in right)
+                   for t in left) for s in range(24)]
+    dense = components([s for s, c in enumerate(support) if c >= threshold])
+    assert times == [10, 12, 14, 16, 18] and dense == [[6, 14]]
+    assert support == [sum(s <= t <= s + width for t in times) for s in range(24)]
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7.0, 3.9), layout="constrained")
+    top.add_patch(Rectangle((10, -.25), 8, 1.5, color=PALE, zorder=0))
+    for t in times:
+        top.annotate("", xy=(20, .05), xytext=(t, .95),
+                     arrowprops={"arrowstyle": "->", "color": GRAY, "lw": .8})
+    top.scatter(times, [1] * len(times), color=BLUE, zorder=3)
+    top.scatter([23], [1], color=GRAY, marker="x", zorder=3)
+    top.scatter(right, [0] * len(right), color=TEAL, marker="s", zorder=3)
+    top.text(14, 1.45, r"$[s,s+W]=[10,18]$", ha="center", fontsize=10)
+    top.text(20.8, 1.45, r"$G=[2,10]$", ha="center", fontsize=10)
+    top.set(xlim=(8.5, 24), ylim=(-.4, 1.9), yticks=[0, 1], yticklabels=["B", "A"],
+            xticks=[10, 12, 14, 16, 18, 20, 22, 23], xlabel=r"$t$")
+    top.spines[["top", "right", "left"]].set_visible(False)
+    bottom.step(range(24), support, where="post", color=BLUE, lw=1.6)
+    bottom.axhline(threshold, color=GRAY, linestyle="--", lw=1)
+    bottom.text(23, 3.15, r"$\theta=3$", ha="right", fontsize=10)
+    bottom.axvspan(6, 14, color=PALE, zorder=0)
+    bottom.annotate("", xy=(14, 5.75), xytext=(10, 5.75),
+                    arrowprops={"arrowstyle": "|-|", "color": TEAL, "lw": 1.5})
+    bottom.text(12, 6, r"$s=10\;\longrightarrow\;v=14$", ha="center", fontsize=10)
+    bottom.set(xlim=(0, 23.5), ylim=(-.2, 6.8), xticks=[0, 6, 10, 14, 18, 23],
+               yticks=[0, 1, 2, 3, 4, 5], xlabel=r"$s$", ylabel=r"$f_{A\rightarrow B}(s)$")
+    bottom.spines[["top", "right"]].set_visible(False)
+    save(fig, output, "antecedent_stride")
+    return {"semantics": "antecedent-window-v2", "left": left, "right": right,
+            "window_span": width, "threshold": threshold, "lag": lag,
+            "qualifying_antecedents": times, "support": support, "dense_starts": dense,
+            "example_kind": "constructed illustration; not an experiment"}
 
 
 def correct_arob_labels(directory):

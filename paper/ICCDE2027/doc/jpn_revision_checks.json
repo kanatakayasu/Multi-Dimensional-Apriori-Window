@@ -1,13 +1,18 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese abstract wording and manuscript terminology revision; English synchronization deferred by user.",
+  "scope": "Antecedent-only observation windows, lag posting lists and Scan Stride Skipping; Japanese manuscript only.",
+  "support_semantics": "antecedent-window-v2",
+  "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
   "english_sync_pending": true,
-  "pending_changes_record": "paper/ICCDE2027/doc/terminology_review_jpn.md",
+  "pending_changes_records": [
+    "paper/ICCDE2027/doc/terminology_review_jpn.md",
+    "paper/ICCDE2027/doc/antecedent_window_revision.md"
+  ],
   "japanese_pdf": {
-    "pages": 11,
-    "bytes": 409983,
-    "sha256": "53b9d085ddb060771862a0ddfd136041e52b54c1c7eded70f0a5044bec303a7c"
+    "pages": 8,
+    "bytes": 330260,
+    "sha256": "2f4f918faee3f0b2576177271977948aa636a4f3d84ca7a9c8924f818eb6c6cc"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -23,37 +28,51 @@
     5,
     6,
     7,
-    8,
-    9,
-    10,
-    11
+    8
   ],
   "requested_abstract_sentence_verified": true,
-  "displayed_equations_unchanged": 4,
-  "citation_reference_and_input_keys_unchanged": true,
-  "existing_abstract_and_experiment_numerical_literals_retained": true,
-  "reviewed_old_terms_absent_from_current_japanese_manuscript": true,
+  "old_experiment_chapter_archived": "paper/ICCDE2027/archive/both-endpoints-20261201/05_experiments.tex",
+  "old_experiment_chapter_matches_previous_commit": true,
+  "old_experiment_results_claimed_for_current_semantics": false,
+  "new_experiments_run": false,
   "frozen_english_and_shared_paths_unchanged": [
     "eng",
     "submission",
     "frontmatter",
     "tables",
     "style",
-    "research/refs.bib"
+    "research"
   ],
   "english_pdf_matches_last_bilingual_build_record": true,
+  "english_word_artifacts_match_last_bilingual_build_record": true,
+  "frozen_experiment_records_unchanged": true,
+  "correctness_tests": {
+    "pair_rust_default": 53,
+    "pair_rust_all_features": 53,
+    "pair_python": 116,
+    "one_d_rust": 20,
+    "md_rust": 28,
+    "md_thesis_python": 291,
+    "strict_clippy": true
+  },
   "source_sha256": {
-    "paper/ICCDE2027/jpn/main.tex": "7c478b951c15f2f90efca1a45de76a620aadf5951e6e3018f7f8c85b7627b7ac",
-    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "6d76ea79d9ecc0abff806e9085ac948271d5fa1582a3d06f084f0583a5a1e6ee",
-    "paper/ICCDE2027/jpn/sec/01_intro.tex": "f365b6f58d8e7dde9e75187f2968117e6631c7d699cd76f7560d96e1834f1e30",
-    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "86432236ecc5b1ae61f77eb7800342b44c5b9dbef2c559e00e1c693a43056726",
-    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5fec3565a1ac9f38bc2b802986c5e71b0b8104e70c581537e2d35107380c8343",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "94e067e0d1f293274df2bd0f27d2415ad5da1468dea9efa1a82e524bb0c7a791",
-    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "6a91f7024b88a599366731bc4113e315b7d9dfc247284099471c60438c0dadee",
-    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "7ee6dea7d2daf88bc638a3a8f8c67add52ba54fca86922d09113119adb6deaa5",
+    "paper/ICCDE2027/jpn/expanded.tex": "60548a1b072b011b89db2b16596ea09261e7001044ac9646a3f80a0609e263c0",
+    "paper/ICCDE2027/jpn/main.tex": "ab8b891d33688bbb7ee87207543918e3c88b6ba86123629b11bd138f1a62f955",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "856798448f2bda0745e138f40f1f6d78c55578715d1d00f77b832e9c695dba85",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "bd866ae93c7fb9d704764429ac5cf6016cff91cc8571a0e49b06f0d96957bcb5",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "43d849c5f01c469ba4b69f2d4bc876e8fe1a724d92c2dd0021e47fa7e7113e5b",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5c22176d720812714fe1b2116b3b12d5e6c01851913bcc9fa894a21d4dde9619",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "13dafb6be96c08d6df6e501bce0d98d6bf59fb7a3a78318d6ce72cae26ec4b05",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
     "paper/ICCDE2027/jpn/sec/08_references.tex": "cf7958b3b3c5b1efd9a64ac15bb79dc4faeacf9d39deb0b447650d2d90f1a047",
-    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "e79cfc011aaa730303f166fc199ee0dab6a1f77c6eddce3c0cd1b66ff24bb17f"
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "177d6ad73e6cccc6053b0c98ac2671df249bfa743f6a3c367dff567a59e6652d"
   },
-  "validation_limit": "No algorithm changes or experiment reruns. Shared numeric tables are unchanged. Existing bilingual/Word build record remains a record of the last synchronized revision."
+  "figure_sha256": {
+    "paper/ICCDE2027/jpn/fig/antecedent_example.json": "5d46739529f347d067a325de14976995b9d98d6920722d089d0220836f027eb7",
+    "paper/ICCDE2027/jpn/fig/antecedent_stride.pdf": "5e78943dddde5299f5fcb3f99408da0250f3d06a5ca619bbbe1cfd55aad5d7c6",
+    "paper/ICCDE2027/jpn/fig/antecedent_stride.png": "b6cb00c6a2e46a94bf9fad095b11340969d9ff13ab6a658be45620d2aac156a1"
+  },
+  "validation_limit": "Development correctness tests only; no new benchmark runs, native POERMH integration runs, or real-data analysis. English and Word remain at their previous definition until explicitly synchronized."
 }
