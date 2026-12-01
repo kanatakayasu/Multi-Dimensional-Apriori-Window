@@ -17,8 +17,11 @@ def test_two_baskets_grow_on_each_side():
     ]
 
 
-def test_both_endpoints_must_be_inside_window():
-    assert mine([[1], [2]], Parameters(0, 1)) == []
+def test_only_antecedent_must_be_inside_window():
+    assert mine([[1], [2]], Parameters(0, 1)) == [
+        {"left": [1], "right": [2], "lag": 1,
+         "dense_start_ranges": [[0, 0]], "intervals": [[0, 0]]}
+    ]
     assert mine([[1], [2]], Parameters(1, 1)) == [
         {"left": [1], "right": [2], "lag": 1,
          "dense_start_ranges": [[0, 0]], "intervals": [[0, 1]]}
@@ -26,9 +29,9 @@ def test_both_endpoints_must_be_inside_window():
 
 
 def test_covered_overlap_does_not_merge_separate_dense_start_components():
-    assert mine([[1], [2], [], [1], [2]], Parameters(2, 1)) == [
+    assert mine([[1], [2], [], [], [1], [2]], Parameters(2, 1)) == [
         {"left": [1], "right": [2], "lag": 1,
-         "dense_start_ranges": [[0, 0], [2, 3]], "intervals": [[0, 2], [2, 5]]}
+         "dense_start_ranges": [[0, 0], [2, 4]], "intervals": [[0, 2], [2, 6]]}
     ]
 
 

@@ -29,7 +29,7 @@ def mine(baskets, params: Parameters | RangeParameters | CooccurrenceParameters)
                 records.append(make_itemset_record(items, params, consecutive_ranges(starts)))
         return sorted(records, key=lambda row: row["items"])
     min_lag, max_lag = params.lag_bounds
-    if min_lag >= len(baskets) or params.window_span < min_lag:
+    if min_lag >= len(baskets):
         return []
     left_items = set().union(*baskets[:len(baskets) - min_lag])
     right_items = set().union(*baskets[min_lag:])
@@ -40,10 +40,10 @@ def mine(baskets, params: Parameters | RangeParameters | CooccurrenceParameters)
         starts = []
         for start in range(len(baskets)):
             count = sum(
-                start <= time and left <= baskets[time]
+                start <= time <= start + params.window_span and left <= baskets[time]
                 and any(right <= baskets[end] for end in range(
                     time + min_lag,
-                    min(time + max_lag, start + params.window_span, len(baskets) - 1) + 1,
+                    min(time + max_lag, len(baskets) - 1) + 1,
                 ))
                 for time in range(len(baskets) - min_lag)
             )

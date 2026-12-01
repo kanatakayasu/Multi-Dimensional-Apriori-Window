@@ -7,7 +7,7 @@ use apriori_window_pair::{find_dense_pairs, io::read_baskets, DensePair, Error, 
 // window, without tags, posting-list joins, subset pruning, or the 1D solver.
 fn brute_force(baskets: &[Vec<i64>], params: &Parameters) -> Vec<DensePair> {
     let lag = params.lag as usize;
-    if lag >= baskets.len() || params.window_span < params.lag {
+    if lag >= baskets.len() {
         return Vec::new();
     }
     let items: Vec<_> = baskets
@@ -40,7 +40,7 @@ fn brute_force(baskets: &[Vec<i64>], params: &Parameters) -> Vec<DensePair> {
                 let count = (0..baskets.len() - lag)
                     .filter(|&time| {
                         start <= time as i64
-                            && (time + lag) as i64 <= start + params.window_span
+                            && time as i64 <= start + params.window_span
                             && left.iter().all(|item| baskets[time].contains(item))
                             && right.iter().all(|item| baskets[time + lag].contains(item))
                     })
@@ -85,11 +85,12 @@ fn grows_itemsets_on_both_sides_without_adding_a_third_time() {
 }
 
 #[test]
-fn requires_both_endpoints_inside_the_original_window() {
+fn requires_only_the_antecedent_inside_the_window() {
     let baskets = vec![vec![1], vec![2]];
-    assert!(find_dense_pairs(&baskets, &Parameters::new(0, 1))
-        .unwrap()
-        .is_empty());
+    let zero = find_dense_pairs(&baskets, &Parameters::new(0, 1)).unwrap();
+    assert_eq!(zero.len(), 1);
+    assert_eq!(zero[0].dense_start_ranges, [(0, 0)]);
+    assert_eq!(zero[0].intervals, [(0, 0)]);
     assert_eq!(
         find_dense_pairs(&baskets, &Parameters::new(1, 1)).unwrap(),
         vec![DensePair {
@@ -103,10 +104,10 @@ fn requires_both_endpoints_inside_the_original_window() {
 }
 
 #[test]
-fn zero_reduced_span_cannot_hold_two_occurrences() {
+fn zero_span_cannot_hold_two_distinct_antecedents() {
     assert!(find_dense_pairs(
         &[vec![1], vec![2], vec![1], vec![2]],
-        &Parameters::new(1, 2)
+        &Parameters::new(0, 2)
     )
     .unwrap()
     .is_empty());
@@ -115,7 +116,7 @@ fn zero_reduced_span_cannot_hold_two_occurrences() {
 #[test]
 fn preserves_dense_start_gaps_even_when_coverage_overlaps() {
     let got = find_dense_pairs(
-        &[vec![1], vec![2], vec![], vec![1], vec![2]],
+        &[vec![1], vec![2], vec![], vec![], vec![1], vec![2]],
         &Parameters::new(2, 1),
     )
     .unwrap();
@@ -125,8 +126,8 @@ fn preserves_dense_start_gaps_even_when_coverage_overlaps() {
             left: vec![1],
             right: vec![2],
             lag: 1,
-            dense_start_ranges: vec![(0, 0), (2, 3)],
-            intervals: vec![(0, 2), (2, 5)],
+            dense_start_ranges: vec![(0, 0), (2, 4)],
+            intervals: vec![(0, 2), (2, 6)],
         }]
     );
 }

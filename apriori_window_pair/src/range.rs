@@ -617,6 +617,58 @@ mod tests {
     use crate::ordinary::dense_itemsets;
 
     #[test]
+    fn stride_matches_direct_counts_with_fragmented_candidates() {
+        for mask in 0..256 {
+            let times: Vec<i64> = (0..8).filter(|t| mask & (1 << t) != 0).collect();
+            for allowed in [vec![(0, 7)], vec![(0, 1), (3, 4), (6, 6)]] {
+                for width in [0, 1, 4, 16] {
+                    for threshold in [1, 2, 3, 9] {
+                        let params = RangeParameters::new(width, threshold, 0, 0);
+                        let mut expected = Vec::new();
+                        for &(lo, hi) in &allowed {
+                            for s in lo..=hi {
+                                if times.iter().filter(|&&t| s <= t && t <= s + width).count()
+                                    >= threshold
+                                {
+                                    append_range(&mut expected, s, s);
+                                }
+                            }
+                        }
+                        assert_eq!(
+                            stride_ranges(&times, &params, &allowed, &mut Metrics::default()),
+                            expected,
+                            "{times:?} {params:?} {allowed:?}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn stride_skips_both_dense_and_sparse_starts() {
+        let mut metrics = Metrics::default();
+        assert_eq!(
+            stride_ranges(
+                &[100, 101, 102, 103, 104],
+                &RangeParameters::new(100, 3, 0, 0),
+                &[(0, 104)],
+                &mut metrics
+            ),
+            [(2, 102)]
+        );
+        #[cfg(feature = "experiment-metrics")]
+        {
+            assert!(metrics.counters.stride_evaluations < 10);
+            assert_eq!(
+                metrics.counters.stride_evaluations + metrics.counters.stride_skipped_starts,
+                105
+            );
+            assert_eq!(metrics.counters.distinct_endpoints, 0);
+        }
+    }
+
+    #[test]
     fn candidates_intersect_the_full_left_prepass_and_all_directed_parents() {
         let baskets = vec![
             vec![1, 2],

@@ -35,11 +35,11 @@ def test_multiple_starts_can_share_a_single_completion():
     }]
 
 
-def test_earliest_completion_controls_both_window_boundaries():
+def test_antecedent_controls_window_boundaries_even_with_outside_consequent():
     baskets = [[], [], [], [], [1], [], [2], [], [2]]
     got = pattern(mine(baskets, RangeParameters(5, 1, 1, 5)), [1], [2])
-    assert got["dense_start_ranges"] == [[1, 4]]
-    assert got["intervals"] == [[1, 9]]
+    assert got["dense_start_ranges"] == [[0, 4]]
+    assert got["intervals"] == [[0, 9]]
 
 
 def test_minimum_lag_is_inclusive_and_earlier_consequents_are_ignored():
@@ -90,9 +90,9 @@ def test_self_transitions_duplicates_and_direction():
 
 
 def test_dense_start_gaps_are_preserved_despite_overlapping_coverage():
-    got = pattern(mine([[1], [2], [], [1], [2]], RangeParameters(2, 1, 1, 2)), [1], [2])
-    assert got["dense_start_ranges"] == [[0, 0], [2, 3]]
-    assert got["intervals"] == [[0, 2], [2, 5]]
+    got = pattern(mine([[1], [2], [], [], [1], [2]], RangeParameters(2, 1, 1, 2)), [1], [2])
+    assert got["dense_start_ranges"] == [[0, 0], [2, 4]]
+    assert got["intervals"] == [[0, 2], [2, 6]]
 
 
 def test_no_implicit_size_limit_and_explicit_limit_is_respected():
@@ -171,10 +171,10 @@ def test_full_left_dense_intervals_restrict_lag_evaluation(monkeypatch):
 
     monkeypatch.setattr(range_prototype, "_dense_ranges", capture)
     got = mine(baskets, params)
-    assert evaluations == [[(4, 6)]]
-    assert pattern(got, [1], [3])["dense_start_ranges"] == [[0, 0], [4, 6]]
-    assert pattern(got, [2], [3])["dense_start_ranges"] == [[0, 0], [4, 6]]
-    assert pattern(got, [1, 2], [3])["dense_start_ranges"] == [[4, 6]]
+    assert evaluations == [[(3, 6)]]
+    assert pattern(got, [1], [3])["dense_start_ranges"] == [[0, 0], [3, 6]]
+    assert pattern(got, [2], [3])["dense_start_ranges"] == [[0, 0], [2, 6]]
+    assert pattern(got, [1, 2], [3])["dense_start_ranges"] == [[3, 6]]
     assert got == reference(baskets, params)
 
 

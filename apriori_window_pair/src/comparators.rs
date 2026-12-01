@@ -366,13 +366,14 @@ mod tests {
             vec![i64::MIN],
             vec![i64::MAX],
             vec![],
+            vec![],
             vec![i64::MIN],
             vec![i64::MAX],
         ];
         let p = RangeParameters::new(2, 1, 1, 1);
         let expected = vec![record(
             (vec![i64::MIN], vec![i64::MAX]),
-            vec![(0, 0), (2, 3)],
+            vec![(0, 0), (2, 4)],
             &p,
         )];
         for method in [

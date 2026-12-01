@@ -39,12 +39,12 @@ fn brute_force(baskets: &[Vec<i64>], params: &RangeParameters) -> Vec<DenseRange
                     .enumerate()
                     .filter(|&(time, basket)| {
                         start <= time as i64
+                            && time as i64 <= start + params.window_span
                             && left.iter().all(|item| basket.contains(item))
                             && baskets.iter().enumerate().any(|(end, later)| {
                                 let lag = end as i64 - time as i64;
                                 params.min_lag <= lag
                                     && lag <= params.max_lag
-                                    && end as i64 <= start + params.window_span
                                     && right.iter().all(|item| later.contains(item))
                             })
                     })
@@ -82,6 +82,45 @@ fn pair<'a>(rows: &'a [DenseRangePair], left: &[i64], right: &[i64]) -> &'a Dens
 }
 
 #[test]
+fn lags_longer_than_window_count_shared_future_consequent_once_per_antecedent() {
+    let baskets = [vec![1, 1], vec![1], vec![], vec![], vec![2], vec![2]];
+    for (width, threshold, expected) in [(0, 1, vec![(0, 1)]), (1, 2, vec![(0, 0)])] {
+        let params = RangeParameters::new(width, threshold, 3, 5);
+        let got = find_dense_pairs_in_range(&baskets, &params).unwrap();
+        assert_eq!(got, brute_force(&baskets, &params));
+        assert_eq!(pair(&got, &[1], &[2]).dense_start_ranges, expected);
+    }
+}
+
+#[test]
+fn comparison_apis_match_direct_counts_when_consequents_are_outside_windows() {
+    use apriori_window_pair::comparators::{localize_candidates, mine, Method};
+    let baskets = [vec![1, 3], vec![1, 3], vec![], vec![2], vec![2, 4]];
+    for width in [0, 1, 2, 5] {
+        for (lo, hi) in [(0, 0), (1, 1), (3, 3), (2, 4), (0, 4)] {
+            for threshold in [1, 2, 3] {
+                let params = RangeParameters::new(width, threshold, lo, hi);
+                let expected = brute_force(&baskets, &params);
+                for method in [
+                    Method::WindowApriori,
+                    Method::GlobalLocalize,
+                    Method::FixedTag,
+                ] {
+                    if !matches!(method, Method::FixedTag) || lo == hi {
+                        assert_eq!(mine(&baskets, &params, method).unwrap(), expected);
+                    }
+                }
+                let candidates = expected.iter().map(|r| (r.left.clone(), r.right.clone()));
+                assert_eq!(
+                    localize_candidates(&baskets, &params, candidates).unwrap(),
+                    expected
+                );
+            }
+        }
+    }
+}
+
+#[test]
 fn combines_distinct_lags_without_multiplying_one_start() {
     let baskets = vec![vec![1], vec![], vec![2], vec![1], vec![], vec![], vec![2]];
     let got = find_dense_pairs_in_range(&baskets, &RangeParameters::new(6, 2, 1, 3)).unwrap();
@@ -116,14 +155,14 @@ fn one_rare_consequent_can_support_multiple_distinct_starts() {
 }
 
 #[test]
-fn earliest_completion_gives_exact_left_and_right_window_boundaries() {
+fn antecedent_gives_window_boundaries_even_when_consequent_is_outside() {
     let mut baskets = vec![vec![]; 9];
     baskets[4] = vec![1];
     baskets[6] = vec![2];
     baskets[8] = vec![2];
     let got = find_dense_pairs_in_range(&baskets, &RangeParameters::new(5, 1, 1, 5)).unwrap();
-    assert_eq!(pair(&got, &[1], &[2]).dense_start_ranges, [(1, 4)]);
-    assert_eq!(pair(&got, &[1], &[2]).intervals, [(1, 9)]);
+    assert_eq!(pair(&got, &[1], &[2]).dense_start_ranges, [(0, 4)]);
+    assert_eq!(pair(&got, &[1], &[2]).intervals, [(0, 9)]);
 }
 
 #[test]
@@ -183,13 +222,13 @@ fn self_transitions_duplicates_and_overlapping_occurrences_are_supported() {
 #[test]
 fn retains_dense_start_gaps_when_coverage_intervals_overlap() {
     let got = find_dense_pairs_in_range(
-        &[vec![1], vec![2], vec![], vec![1], vec![2]],
+        &[vec![1], vec![2], vec![], vec![], vec![1], vec![2]],
         &RangeParameters::new(2, 1, 1, 2),
     )
     .unwrap();
     let row = pair(&got, &[1], &[2]);
-    assert_eq!(row.dense_start_ranges, [(0, 0), (2, 3)]);
-    assert_eq!(row.intervals, [(0, 2), (2, 5)]);
+    assert_eq!(row.dense_start_ranges, [(0, 0), (2, 4)]);
+    assert_eq!(row.intervals, [(0, 2), (2, 6)]);
 }
 
 #[test]
@@ -234,7 +273,7 @@ fn rejects_invalid_parameters_and_coordinate_overflow() {
 fn empty_input_and_impossible_windows_have_no_patterns() {
     for baskets in [vec![], vec![vec![1, 2]], vec![vec![1], vec![2]]] {
         for params in [
-            RangeParameters::new(0, 1, 1, 3),
+            RangeParameters::new(0, 2, 1, 3),
             RangeParameters::new(5, 1, 3, 6),
             RangeParameters::new(1, 2, 1, 3),
         ] {
@@ -348,9 +387,9 @@ fn full_left_dense_intervals_prune_windows_where_only_the_directed_parents_are_d
     ];
     let params = RangeParameters::new(4, 2, 1, 4);
     let got = find_dense_pairs_in_range(&baskets, &params).unwrap();
-    assert_eq!(pair(&got, &[1], &[3]).dense_start_ranges, [(0, 0), (4, 6)]);
-    assert_eq!(pair(&got, &[2], &[3]).dense_start_ranges, [(0, 0), (4, 6)]);
-    assert_eq!(pair(&got, &[1, 2], &[3]).dense_start_ranges, [(4, 6)]);
+    assert_eq!(pair(&got, &[1], &[3]).dense_start_ranges, [(0, 0), (3, 6)]);
+    assert_eq!(pair(&got, &[2], &[3]).dense_start_ranges, [(0, 0), (2, 6)]);
+    assert_eq!(pair(&got, &[1, 2], &[3]).dense_start_ranges, [(3, 6)]);
     assert_eq!(got, brute_force(&baskets, &params));
 }
 
