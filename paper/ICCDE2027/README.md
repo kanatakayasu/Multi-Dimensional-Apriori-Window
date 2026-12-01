@@ -14,8 +14,10 @@
 日本語の累積修正をすべて英語版へ反映する。それまでは英語原稿・英語Word稿を自動更新しない。
 同期基準は`8a423bc`。[編集方針](AGENTS.md)と[日本語の用語点検・反映状況](doc/terminology_review_jpn.md)を参照。
 日本語版にはタイトル・アブスト・本文の用語整理に加え、**前件のみの窓内計数とラグ出現位置列への
-Scan Stride Skipping**を反映済み。これらは英語への累積反映待ちである。
+Scan Stride Skipping**を反映済み。関連研究も6小節へ拡充し、論文全体で30件の文献を引用する。
+これらは英語への累積反映待ちである。
 [定義・実装・原稿の改訂記録](doc/antecedent_window_revision.md)を参照。
+[関連研究の構成・出典確認](doc/related_work_expansion_jpn.md)も記録した。
 
 ## 原稿とビルド
 
@@ -33,7 +35,7 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは8ページ（旧実験結果を外し、再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
+- 日本語TeXは11ページ（関連研究を拡充、実験は再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
   [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
@@ -54,6 +56,7 @@ latexmk main.tex
 日本語版も同じ設定を使い、見出しと定理名を日本語化した。
 日本語フォントはmacOSのHiragino Mincho ProN／Hiragino Sans。別OSではフォント指定の変更が必要。
 クラス・BibTeXスタイルは`.latexmkrc`が`style/`の固定版を読み込み、参考文献は`research/refs.bib`を共用する。
+日本語先行の追加文献5件は`jpn/refs_additions.bib`で管理し、英語への同期指示があるまで共用書誌に統合しない。
 クラスとスタイルの原本は変更していない。詳細は[移行記録](doc/migration.md)。
 
 `sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、

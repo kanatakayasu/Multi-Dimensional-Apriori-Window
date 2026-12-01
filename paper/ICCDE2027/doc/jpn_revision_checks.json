@@ -1,18 +1,19 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese abstract pruning explanation and named contributions clarified; antecedent-window-v2 algorithm unchanged.",
+  "scope": "Japanese Related Work expanded into six subsections with 29 cited works (30 in the paper), five Japanese-only bibliography entries, and current antecedent-window-v2 positioning. No algorithm or experiment changes.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
   "english_sync_pending": true,
   "pending_changes_records": [
     "paper/ICCDE2027/doc/terminology_review_jpn.md",
-    "paper/ICCDE2027/doc/antecedent_window_revision.md"
+    "paper/ICCDE2027/doc/antecedent_window_revision.md",
+    "paper/ICCDE2027/doc/related_work_expansion_jpn.md"
   ],
   "japanese_pdf": {
-    "pages": 8,
-    "bytes": 332569,
-    "sha256": "2247fee6bf1312d08f4736bd4d92549684597c3fb12da591ebdcefb51c717fef"
+    "pages": 11,
+    "bytes": 367257,
+    "sha256": "2ea3963b3817a601386eff1706cf80dd5dd7f4ec8d6ac928d7dbfebae9f53d4e"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -28,7 +29,10 @@
     5,
     6,
     7,
-    8
+    8,
+    9,
+    10,
+    11
   ],
   "requested_abstract_sentence_verified": true,
   "old_experiment_chapter_archived": "paper/ICCDE2027/archive/both-endpoints-20261201/05_experiments.tex",
@@ -60,27 +64,63 @@
     "paper/ICCDE2027/jpn/main.tex": "ab8b891d33688bbb7ee87207543918e3c88b6ba86123629b11bd138f1a62f955",
     "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
-    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "43d849c5f01c469ba4b69f2d4bc876e8fe1a724d92c2dd0021e47fa7e7113e5b",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "46c55b263dcdf3a1b264e373eb66ecf843ef61b26dfd758b18a2b701d0be2d65",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5c22176d720812714fe1b2116b3b12d5e6c01851913bcc9fa894a21d4dde9619",
     "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "13dafb6be96c08d6df6e501bce0d98d6bf59fb7a3a78318d6ce72cae26ec4b05",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
-    "paper/ICCDE2027/jpn/sec/08_references.tex": "cf7958b3b3c5b1efd9a64ac15bb79dc4faeacf9d39deb0b447650d2d90f1a047",
-    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "177d6ad73e6cccc6053b0c98ac2671df249bfa743f6a3c367dff567a59e6652d"
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "79350023becce9e0bf2f55d3c28a32b6c4b63ed5c87f7aa24d3a5c56bcced99f",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "177d6ad73e6cccc6053b0c98ac2671df249bfa743f6a3c367dff567a59e6652d",
+    "paper/ICCDE2027/jpn/refs_additions.bib": "c0090a3b14a1ed0de1c26a68b52204694133d7d573d18b9ed53d545c0df9668c",
+    "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48"
   },
   "figure_sha256": {
     "paper/ICCDE2027/jpn/fig/antecedent_example.json": "5d46739529f347d067a325de14976995b9d98d6920722d089d0220836f027eb7",
     "paper/ICCDE2027/jpn/fig/antecedent_stride.pdf": "5e78943dddde5299f5fcb3f99408da0250f3d06a5ca619bbbe1cfd55aad5d7c6",
     "paper/ICCDE2027/jpn/fig/antecedent_stride.png": "b6cb00c6a2e46a94bf9fad095b11340969d9ff13ab6a658be45620d2aac156a1"
   },
-  "validation_limit": "Japanese manuscript compiled and visually reviewed. No algorithm changes or test reruns; correctness test counts are retained from 0ce2b72. No experiments or English/Word synchronization.",
+  "validation_limit": "Japanese manuscript compiled and visually reviewed; citation and bibliography integrity, frozen English/Word artifacts and protected paths checked. No algorithm changes or test reruns; correctness test counts are retained from 0ce2b72. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "0ce2b72",
-    "abstract_pruning_rationale_expanded": true,
-    "shared_consequent_example_removed_from_introduction": true,
-    "contribution_method_names_and_extensions_explicit": true,
+    "base_commit": "42cf8f3",
+    "related_work_expanded": true,
+    "japanese_only_bibliography_added": true,
     "algorithm_tests_rerun": false,
     "previous_correctness_tests_basis": "0ce2b72; algorithm unchanged"
+  },
+  "visual_review_scope": "All pages reviewed in contact sheets; Related Work pages 3-5 and bibliography page 10 also reviewed at full image size.",
+  "nonfatal_build_notices": {
+    "underfull_boxes": 6,
+    "bibtex": [
+      "Warning--empty address in agrawal1994apriori",
+      "Warning--empty address in chen2021poermh",
+      "Warning--empty address in fournier2021poerm",
+      "Warning--empty address in fournier2022maxfem",
+      "Warning--empty address in giannotti2006tas",
+      "Warning--empty address in han2000fpgrowth",
+      "Warning--empty address in kiran2015recurring",
+      "Warning--empty address in mahanta2005local",
+      "Warning--empty address in nguyen2024nmitp",
+      "Warning--empty address in nguyen2026toprankclosed",
+      "Warning--empty address in nguyen2026toprank",
+      "Warning--empty address in pei2001prefixspan",
+      "Warning--empty address in target2024lpp",
+      "Warning--empty address in srikant1996gsp",
+      "Warning--no number and no volume in aprioriwindow",
+      "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
+    ]
+  },
+  "related_work_checks": {
+    "subsections": 6,
+    "previous_related_citations": 16,
+    "related_citations": 29,
+    "previous_paper_references": 17,
+    "paper_references": 30,
+    "new_bib_entries": 5,
+    "all_printed_references_cited": true,
+    "duplicate_keys": false,
+    "unresolved_keys": false,
+    "shared_bibliography_sha256": "19e2bf6e1e675ad2bea667ea805415a0e77363e58ccb137a51b0780e9477a158",
+    "verification_record": "paper/ICCDE2027/doc/related_work_expansion_jpn.md"
   }
 }

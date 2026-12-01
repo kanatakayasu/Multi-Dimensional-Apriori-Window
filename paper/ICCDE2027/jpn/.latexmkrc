@@ -6,4 +6,4 @@ $xelatex = 'xelatex -interaction=nonstopmode -halt-on-error -file-line-error %O 
 use Cwd qw(abs_path);
 $ENV{'TEXINPUTS'} = abs_path('../style') . ':' . ($ENV{'TEXINPUTS'} // '');
 $ENV{'BSTINPUTS'} = abs_path('../style') . ':' . ($ENV{'BSTINPUTS'} // '');
-$ENV{'BIBINPUTS'} = abs_path('../research') . ':' . ($ENV{'BIBINPUTS'} // '');
+$ENV{'BIBINPUTS'} = abs_path('.') . ':' . abs_path('../research') . ':' . ($ENV{'BIBINPUTS'} // '');
