@@ -62,6 +62,8 @@ latexmk main.tex
 
 `sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
 `08_references.tex`、`09_appendix.tex`を各`main.tex`から読み込む。
+日本語の`09_appendix.tex`は現在コメントのみで、改訂履歴の付録は表示しない。
+定義変更・旧実験の保存先は[改訂記録](doc/antecedent_window_revision.md)で管理する。
 ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、参考文献を付録の前へ配置した。
 著者・所属・メール、会議情報、CCSは`frontmatter/`で日英共用。匿名化の指定は未確定なので、確認済みの著者情報を表示する。
 DOI・ISBN・権利情報は未割当として空欄／`none`にしている。ACM Reference Formatは草稿のメタデータによる自動表示で、採択・出版済みを意味しない。

@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese Related Work reorganized into four subsections by combining temporal pattern families and consolidating comparisons in the positioning subsection. All 19 paper references retained. No algorithm or experiment changes.",
+  "scope": "Japanese revision-history appendix removed from the submission manuscript; internal records retained in doc/. Novelty assessment clarified. No algorithm or experiment changes.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -12,8 +12,8 @@
   ],
   "japanese_pdf": {
     "pages": 9,
-    "bytes": 342935,
-    "sha256": "85e472cb81f44d16e47a27e1983d3616cea4ee909d1e136565a0806832c3f774"
+    "bytes": 331692,
+    "sha256": "7e9ddfd1709f8e93201b2c021e0cb347eddc952e982a0e29c939132b8338e01f"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -22,13 +22,6 @@
     "latex_errors": false
   },
   "visual_reviewed_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
     8,
     9
   ],
@@ -69,7 +62,7 @@
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
     "paper/ICCDE2027/jpn/sec/08_references.tex": "79350023becce9e0bf2f55d3c28a32b6c4b63ed5c87f7aa24d3a5c56bcced99f",
-    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "177d6ad73e6cccc6053b0c98ac2671df249bfa743f6a3c367dff567a59e6652d",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
     "paper/ICCDE2027/jpn/refs_additions.bib": "c0090a3b14a1ed0de1c26a68b52204694133d7d573d18b9ed53d545c0df9668c",
     "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48"
   },
@@ -78,15 +71,15 @@
     "paper/ICCDE2027/jpn/fig/antecedent_stride.pdf": "5e78943dddde5299f5fcb3f99408da0250f3d06a5ca619bbbe1cfd55aad5d7c6",
     "paper/ICCDE2027/jpn/fig/antecedent_stride.png": "b6cb00c6a2e46a94bf9fad095b11340969d9ff13ab6a658be45620d2aac156a1"
   },
-  "validation_limit": "Japanese manuscript compiled and visually reviewed; citation and bibliography integrity, frozen English/Word artifacts and protected paths checked. No algorithm changes or test reruns; correctness test counts are retained from 0ce2b72. No experiments or English/Word synchronization.",
+  "validation_limit": "Japanese manuscript compiled; final log has no unresolved references, missing glyphs, overfull boxes or LaTeX errors. Last two pages visually reviewed and removal verified from PDF text. Frozen English/Word artifacts and protected paths checked. Default Rust tests in all three crates and 407 Python tests rerun and passed. The correctness_tests block retains the broader historical checks from 0ce2b72; all-features tests and Clippy were not rerun. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "5bf1b30",
-    "related_work_subsections_merged": true,
-    "comparisons_consolidated": true,
-    "algorithm_tests_rerun": false,
+    "base_commit": "67bd1c5",
+    "revision_history_appendix_removed": true,
+    "internal_revision_records_retained": true,
+    "algorithm_tests_rerun": true,
     "previous_correctness_tests_basis": "0ce2b72; algorithm unchanged"
   },
-  "visual_review_scope": "All nine pages reviewed in contact sheets; Related Work page 3 also reviewed at full image size.",
+  "visual_review_scope": "Last two pages of the updated PDF reviewed; appendix removal confirmed. Earlier full-paper visual review belongs to the preceding manuscript revision.",
   "nonfatal_build_notices": {
     "underfull_boxes": 1,
     "bibtex": [
@@ -127,5 +120,23 @@
       "本手法の位置づけ"
     ],
     "citation_keys_unchanged": true
+  },
+  "appendix_removal_checks": {
+    "revision_heading_absent_from_pdf": true,
+    "internal_archive_path_absent_from_pdf": true,
+    "numbered_section_file_retained_as_comments": true
+  },
+  "current_validation_tests": {
+    "pair_rust_default": 53,
+    "one_d_rust": 20,
+    "md_rust": 28,
+    "python_combined": 407,
+    "python_scopes": [
+      "apriori_window_md/python/tests/",
+      "experiments/thesis/tests/",
+      "apriori_window_pair/python/tests/"
+    ],
+    "all_passed": true,
+    "all_features_and_clippy_rerun": false
   }
 }

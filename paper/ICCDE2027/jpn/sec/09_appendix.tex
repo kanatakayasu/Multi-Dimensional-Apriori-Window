@@ -1,13 +1,3 @@
-\appendix
-\section{再現性と定義の改訂}
-コードと原稿は
-\url{https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window}で管理する。
-現行実装は\path{apriori_window_pair/}にあり、Pythonの直接列挙を独立参照とする。
-変更履歴と正当性テストの記録は同ディレクトリの\path{doc/impl_log.md}に保存する。
-
-2026年12月1日に窓内の包含条件を前件のみへ変更し、ラグ段階を出現位置列上の
-Scan Stride Skippingへ変更した。以前のEX-1〜EX-5およびPOERMH比較は、
-前件・後件の両方を同じ窓に要求した定義に対する測定である。
-その測定記録、入力・ソースのハッシュ、凍結バイナリは保存し、現行定義の結果として扱わない。
-旧実験章は\path{paper/ICCDE2027/archive/both-endpoints-20261201/}に保存した。
-新定義の実験は未実施であり、再評価後に対応するrun IDと再現手順を記載する。
+% 現時点では独立した付録を設けない。
+% 定義の改訂・旧実験の扱いは ../doc/antecedent_window_revision.md で管理する。
+% 実験の再現に必要な情報は、評価の実施後に実験章等へ記載する。
