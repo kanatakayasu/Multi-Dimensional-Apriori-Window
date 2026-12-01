@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese Related Work positioning revised to present ordinary Apriori-Window contributions before the Lagged extension, with prior-work overlaps retained. No algorithm or experiment changes.",
+  "scope": "Japanese Problem Definition now includes an example distinguishing dense-start intervals from window coverage. The pruning-coordinate explanation was moved to Proposed Method; output conventions are unchanged. Review suggestions 2 and 3 only. No algorithm or experiment changes.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -12,8 +12,8 @@
   ],
   "japanese_pdf": {
     "pages": 9,
-    "bytes": 331959,
-    "sha256": "b82083891b9dfeaa483db11b22d96db9c198305dac02b5df48d3b56fcae63eec"
+    "bytes": 332314,
+    "sha256": "48c1551aca96299af8f344924bd3d86ba65064846d9ffe3e4380cb850da1b288"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -22,15 +22,8 @@
     "latex_errors": false
   },
   "visual_reviewed_pages": [
-    1,
-    2,
-    3,
     4,
-    5,
-    6,
-    7,
-    8,
-    9
+    5
   ],
   "requested_abstract_sentence_verified": true,
   "old_experiment_chapter_archived": "paper/ICCDE2027/archive/both-endpoints-20261201/05_experiments.tex",
@@ -63,8 +56,8 @@
     "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
     "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
-    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5c22176d720812714fe1b2116b3b12d5e6c01851913bcc9fa894a21d4dde9619",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "13dafb6be96c08d6df6e501bce0d98d6bf59fb7a3a78318d6ce72cae26ec4b05",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "fe1043c128143260458f7459ab70c6309ae2c8dbc105e0fbec1767e814a6c803",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
@@ -78,17 +71,19 @@
     "paper/ICCDE2027/jpn/fig/antecedent_stride.pdf": "5e78943dddde5299f5fcb3f99408da0250f3d06a5ca619bbbe1cfd55aad5d7c6",
     "paper/ICCDE2027/jpn/fig/antecedent_stride.png": "b6cb00c6a2e46a94bf9fad095b11340969d9ff13ab6a658be45620d2aac156a1"
   },
-  "validation_limit": "Japanese manuscript compiled and visually reviewed; citation keys and all 19 references verified. Frozen English/Word artifact hashes and protected paths checked. No algorithm test reruns for this prose change; default Rust and Python results remain valid from 8d6d22c, with earlier all-features and Clippy records retained separately. No experiments or English/Word synchronization.",
+  "validation_limit": "Japanese manuscript compiled; no unresolved references, missing glyphs, overfull boxes or LaTeX errors. Pages 4 and 5 visually reviewed. All 19 references retained; frozen English/Word artifact hashes and protected paths checked. No algorithm test reruns for this prose-only change. Historical test results remain separately recorded. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "8d6d22c",
-    "ordinary_contribution_before_lagged_extension": true,
-    "prior_work_overlaps_retained": true,
+    "base_commit": "68927ee",
+    "interval_coverage_example_added": true,
+    "pruning_coordinates_moved_to_method": true,
+    "output_conventions_unchanged": true,
+    "time_unit_suggestion_applied": false,
     "algorithm_tests_rerun": false,
     "previous_correctness_tests_basis": "8d6d22c default Rust and Python tests; 0ce2b72 all-features and Clippy; algorithm unchanged"
   },
-  "visual_review_scope": "All nine pages reviewed in a contact sheet; page 3 containing the revised positioning subsection reviewed at full image size.",
+  "visual_review_scope": "Updated Problem Definition, Proposed Method opening, and continuation reviewed at full image size on pages 4 and 5.",
   "nonfatal_build_notices": {
-    "underfull_boxes": 2,
+    "underfull_boxes": 3,
     "bibtex": [
       "Warning--empty address in agrawal1994apriori",
       "Warning--empty address in chen2021poermh",
