@@ -1,4 +1,4 @@
-"""Lag-range Apriori with simultaneous itemset postings and endpoint sweeps.
+"""Lag-range Apriori with antecedent postings and Scan Stride Skipping.
 
 Ordinary dense left itemsets bound the search before two-sided parent pruning.
 A rare consequent can support many starts, so right frequency cannot prune it.
@@ -49,65 +49,70 @@ def _candidate_ranges(left, right, ordinary, level, anchors, parent_pruning=True
     return allowed
 
 
-def _dense_ranges(left_times, right_times, params, allowed):
-    events = defaultdict(int)
-    allowed_ends = [hi for _, hi in allowed]
+def _matching_starts(left_times, right_times, params):
+    """Keep each antecedent once if an observed consequent satisfies the lag.
+
+    Matching is independent of W: only the antecedent must be in the window.
+    Intersect consequent itemsets before calling this function.
+    """
+    result = []
     end_index = 0
-    max_lag = min(params.max_lag, params.window_span)
     for start in left_times:
         while end_index < len(right_times) and right_times[end_index] - start < params.min_lag:
             end_index += 1
         if end_index == len(right_times):
             break
-        end = right_times[end_index]
-        if end - start > max_lag:
-            continue
-        # Each distinct start contributes once on [end-W, start]. Intersect
-        # with the parent candidate ranges before counting event endpoints.
-        lo = max(0, end - params.window_span)
-        i = bisect_left(allowed_ends, lo)
-        while i < len(allowed) and allowed[i][0] <= start:
-            a, b = max(lo, allowed[i][0]), min(start, allowed[i][1])
-            events[a] += 1
-            events[b + 1] -= 1
-            i += 1
-    result = []
-    count = 0
-    previous = None
-    for point, delta in sorted(events.items()):
-        if previous is not None and count >= params.threshold:
-            if result and result[-1][1] + 1 == previous:
-                result[-1] = (result[-1][0], point - 1)
-            else:
-                result.append((previous, point - 1))
-        count += delta
-        previous = point
+        if right_times[end_index] - start <= params.max_lag:
+            result.append(start)
     return result
 
 
+def _append_range(result, lo, hi):
+    if result and result[-1][1] + 1 == lo:
+        result[-1] = (result[-1][0], hi)
+    else:
+        result.append((lo, hi))
+
+
+def _stride_ranges(times, params, allowed):
+    """Ordinary surplus/deficit skipping on sorted unique antecedent times.
+
+    Each allowed component is scanned separately; skips never bridge its gaps.
+    The same formulas also cover W=0 and a threshold of one.
+    """
+    result = []
+    for lo, hi in allowed:
+        start = lo
+        while start <= hi:
+            i = bisect_left(times, start)
+            j = bisect_right(times, start + params.window_span)
+            count = j - i
+            if count >= params.threshold:
+                end = min(times[j - params.threshold], hi)
+                _append_range(result, start, end)
+                start = end + 1
+            else:
+                q = j + params.threshold - count - 1
+                if q >= len(times):
+                    break
+                start = max(start + 1, times[q] - params.window_span)
+    return result
+
+
+def _dense_ranges(left_times, right_times, params, allowed):
+    return _stride_ranges(_matching_starts(left_times, right_times, params), params, allowed)
+
+
 def _start_scan(left_times, right_times, params, allowed):
-    """Evaluate every allowed start with two binary searches, without a sweep."""
-    lows, highs = [], []
-    index = 0
-    for start in left_times:
-        while index < len(right_times) and right_times[index] - start < params.min_lag:
-            index += 1
-        if index == len(right_times):
-            break
-        end = right_times[index]
-        if end - start <= min(params.max_lag, params.window_span):
-            lows.append(max(0, end - params.window_span))
-            highs.append(start)
-    # Both arrays are sorted because antecedents and earliest completions are.
+    """Evaluate every allowed start, with the same antecedent-only support."""
+    times = _matching_starts(left_times, right_times, params)
     result = []
     for lo, hi in allowed:
         for start in range(lo, hi + 1):
-            count = bisect_right(lows, start) - bisect_left(highs, start)
+            count = (bisect_right(times, start + params.window_span)
+                     - bisect_left(times, start))
             if count >= params.threshold:
-                if result and result[-1][1] + 1 == start:
-                    result[-1] = (result[-1][0], start)
-                else:
-                    result.append((start, start))
+                _append_range(result, start, start)
     return result
 
 
@@ -119,9 +124,9 @@ def mine(baskets, params: RangeParameters, *, variant="full"):
     parent_pruning = variant in {"full", "parent-only", "start-scan"}
     baskets = normalize_input(baskets, params)
     anchors = len(baskets) - params.min_lag
-    if anchors <= 0 or params.window_span < params.min_lag:
+    if anchors <= 0:
         return []
-    if params.threshold > min(anchors, params.window_span - params.min_lag + 1):
+    if params.threshold > min(anchors, params.window_span + 1):
         return []
 
     # Every counted start is an ordinary occurrence of the full left itemset

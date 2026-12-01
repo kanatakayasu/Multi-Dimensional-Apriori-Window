@@ -9,7 +9,7 @@ USIZE_MAX = (1 << 64) - 1
 
 @dataclass(frozen=True)
 class Parameters:
-    """Closed window [s, s+window_span]; count both endpoints of each pair."""
+    """Count antecedents in [s, s+window_span]; consequents may lie beyond it."""
 
     window_span: int
     threshold: int

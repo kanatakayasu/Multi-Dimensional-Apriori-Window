@@ -26,22 +26,23 @@ def _matches(left, right, params):
             j += 1
         if j == len(right):
             break
-        if right[j] - t <= min(params.max_lag, params.window_span):
+        if right[j] - t <= params.max_lag:
             result.append((t, right[j]))
     return result
 
 
-def _search(times, items, params):
+def _search(times, items, params, right_times=None):
     """Apriori growth based solely on support in the supplied posting domain."""
     left_items = [item for item in items if len(times((item,))) >= params.threshold]
-    right_items = [item for item in items if times((item,))]
+    right_times = times if right_times is None else right_times
+    right_items = [item for item in items if right_times((item,))]
     candidates = {((a,), (b,)) for a in left_items for b in right_items}
     size = 2
     limit = params.max_length or 2 * len(items)
     while candidates and size <= limit:
         level = set()
         for left, right in sorted(candidates):
-            matches = _matches(times(left), times(right), params)
+            matches = _matches(times(left), right_times(right), params)
             if len(matches) >= params.threshold:
                 level.add((left, right))
                 yield (left, right), matches
@@ -55,8 +56,8 @@ def _search(times, items, params):
 
 def _localize(matches, params):
     events = defaultdict(int)
-    for t, e in matches:
-        events[max(0, e - params.window_span)] += 1
+    for t, _ in matches:
+        events[max(0, t - params.window_span)] += 1
         events[t + 1] -= 1
     ranges, previous, count = [], None, 0
     for point, delta in sorted(events.items()):
@@ -96,8 +97,7 @@ def mine(baskets, params, *, method):
     if method == "fixed-tag" and params.min_lag != params.max_lag:
         raise ValueError("fixed-tag requires a single lag")
     anchors = len(baskets) - params.min_lag
-    if (anchors <= 0 or params.min_lag > params.window_span
-            or params.threshold > min(anchors, params.window_span - params.min_lag + 1)):
+    if anchors <= 0 or params.threshold > min(anchors, params.window_span + 1):
         return []
     items = sorted(set().union(*baskets))
     if method == "fixed-tag":
@@ -106,7 +106,7 @@ def mine(baskets, params, *, method):
         tagged = [{ids[i] for i in baskets[t]}
                   | {n + ids[i] for i in baskets[t + params.min_lag]}
                   for t in range(anchors)]
-        found = dense_itemsets(tagged, params.window_span - params.min_lag,
+        found = dense_itemsets(tagged, params.window_span,
                               params.threshold, params.max_length)
         records = []
         for tags, ranges in found.items():
@@ -138,7 +138,8 @@ def mine(baskets, params, *, method):
             def local_times(key):
                 ts = times(key)
                 return ts[bisect_left(ts, s):bisect_right(ts, s + params.window_span)]
-            for key, _ in _search(local_times, items, params):
+            # Only antecedents are restricted to the observation window.
+            for key, _ in _search(local_times, items, params, right_times=times):
                 ranges = found[key]
                 if ranges and ranges[-1][1] + 1 == s:
                     ranges[-1][1] = s
