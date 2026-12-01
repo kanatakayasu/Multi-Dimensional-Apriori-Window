@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese Related Work shortened by about half while retaining six subsections and the closest comparisons; bibliography reduced to 19 works across the paper. No algorithm or experiment changes.",
+  "scope": "Japanese Related Work reorganized into four subsections by combining temporal pattern families and consolidating comparisons in the positioning subsection. All 19 paper references retained. No algorithm or experiment changes.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -12,8 +12,8 @@
   ],
   "japanese_pdf": {
     "pages": 9,
-    "bytes": 346629,
-    "sha256": "cf149956a72e444f3b611fa4cdfec7b139fa814cebd8d44634aa31698f275ee0"
+    "bytes": 342935,
+    "sha256": "85e472cb81f44d16e47a27e1983d3616cea4ee909d1e136565a0806832c3f774"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -62,7 +62,7 @@
     "paper/ICCDE2027/jpn/main.tex": "ab8b891d33688bbb7ee87207543918e3c88b6ba86123629b11bd138f1a62f955",
     "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
-    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "4b56357d820844048f80a4b98341c509b67a5d22f8e62241c030796cf51c1436",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e3fca7951793de0b41fef1dab32009cccfbe5ce08721bfec9d00d83a63476260",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5c22176d720812714fe1b2116b3b12d5e6c01851913bcc9fa894a21d4dde9619",
     "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "13dafb6be96c08d6df6e501bce0d98d6bf59fb7a3a78318d6ce72cae26ec4b05",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
@@ -80,15 +80,15 @@
   },
   "validation_limit": "Japanese manuscript compiled and visually reviewed; citation and bibliography integrity, frozen English/Word artifacts and protected paths checked. No algorithm changes or test reruns; correctness test counts are retained from 0ce2b72. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "58dda63",
-    "related_work_shortened": true,
-    "references_reduced": true,
+    "base_commit": "5bf1b30",
+    "related_work_subsections_merged": true,
+    "comparisons_consolidated": true,
     "algorithm_tests_rerun": false,
     "previous_correctness_tests_basis": "0ce2b72; algorithm unchanged"
   },
   "visual_review_scope": "All nine pages reviewed in contact sheets; Related Work page 3 also reviewed at full image size.",
   "nonfatal_build_notices": {
-    "underfull_boxes": 2,
+    "underfull_boxes": 1,
     "bibtex": [
       "Warning--empty address in agrawal1994apriori",
       "Warning--empty address in chen2021poermh",
@@ -103,10 +103,10 @@
     ]
   },
   "related_work_checks": {
-    "subsections": 6,
-    "previous_related_citations": 29,
+    "subsections": 4,
+    "previous_related_citations": 18,
     "related_citations": 18,
-    "previous_paper_references": 30,
+    "previous_paper_references": 19,
     "paper_references": 19,
     "new_bib_entries": 0,
     "all_printed_references_cited": true,
@@ -117,8 +117,15 @@
     "japanese_supplement_cited_entries": 2,
     "reference_limit": 20,
     "reference_limit_satisfied": true,
-    "source_characters_before": 5178,
-    "source_characters_after": 2380,
-    "source_reduction_percent": 54.0
+    "source_characters_before": 2380,
+    "source_characters_after": 2115,
+    "source_reduction_percent": 11.1,
+    "subsection_titles": [
+      "頻出アイテム集合マイニングと出現位置列",
+      "局所頻出・周期的パターンと区間の抽出",
+      "時間的関係を扱うパターンマイニング",
+      "本手法の位置づけ"
+    ],
+    "citation_keys_unchanged": true
   }
 }
