@@ -8,15 +8,15 @@ LPPM~\cite{fournier2021lppm}は累積超過量を用いて局所周期性を評�
 RP-growth~\cite{kiran2015recurring}は反復する周期的パターンを特定する。
 本稿の密集性は固定幅の各窓で出現を数え、密集する窓開始点の極大連続区間をすべて返す。
 
-トランザクション間相関~\cite{lu2000inter}は相対位置を用い、
+複数トランザクションにまたがる関連（intertransaction association）~\cite{lu2000inter}は相対位置を用い、
 FITI~\cite{tung2003fiti}はトランザクション内の頻出アイテム集合を先に求めてから
 トランザクション間パターンを探索する。
 GSP~\cite{srikant1996gsp}はデータベース中の系列数を数え、ギャップ制約にも対応する。
-精密位置エピソード規則~\cite{ao2018precise}は固定遅延を指定する。
-CP-growth~\cite{lorpunmanee2019cpgrowth}は相対オフセットの出現列と反復周期区間を組み合わせる。
-そのギャップ・反復条件は、本稿の共通窓における前件数とは異なる。
+イベント間の時間差を固定したエピソード規則（precise-positioning episode rules）~\cite{ao2018precise}も提案されている。
+CP-growth~\cite{lorpunmanee2019cpgrowth}は相対位置を表す出現列と、周期的な出現が繰り返される区間を組み合わせる。
+そのギャップ・反復条件は、本稿の同じ窓内で条件を満たす前件の出現数とは異なる。
 
-エピソードマイニングには窓頻度、head頻度、非重複頻度などがある~\cite{ouarem2024survey}。
+エピソードマイニングには窓頻度、異なる開始時刻を数えるhead頻度、非重複頻度などがある~\cite{ouarem2024survey}。
 EMMA~\cite{huang2008emma}は同時イベントを扱う。
 POERM~\cite{fournier2021poerm}は両辺それぞれに幅を許容し、非重複出現と確信度を評価する。
 POERMH~\cite{chen2021poermh}は異なる開始点に基づくhead支持度を用いる。
@@ -24,5 +24,6 @@ POERMH~\cite{chen2021poermh}は異なる開始点に基づくhead支持度を用
 
 予備研究~\cite{aprioriwindow}で導入した通常Apriori-Windowは、外部の比較手法ではなく、
 本稿の提案枠組みの構成要素である。
-本拡張はその局所区間情報を再利用し、前件と有向親パターンの上界を組み合わせ、
-厳密な寄与区間を計算する。確信度、予測、周期性の評価とは目的を区別する。
+本拡張はその密集区間を再利用し、前件と1アイテムを除いた部分パターンから得られる上界を組み合わせ、
+各出現が支持度に数えられる窓開始点の区間を厳密に計算する。
+確信度、予測、周期性の評価とは目的を区別する。

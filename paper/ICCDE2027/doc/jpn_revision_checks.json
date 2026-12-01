@@ -1,0 +1,59 @@
+{
+  "checked_date_jst": "2026-12-01",
+  "scope": "Japanese abstract wording and manuscript terminology revision; English synchronization deferred by user.",
+  "english_sync_baseline": "8a423bc",
+  "english_sync_pending": true,
+  "pending_changes_record": "paper/ICCDE2027/doc/terminology_review_jpn.md",
+  "japanese_pdf": {
+    "pages": 11,
+    "bytes": 409983,
+    "sha256": "53b9d085ddb060771862a0ddfd136041e52b54c1c7eded70f0a5044bec303a7c"
+  },
+  "latex_checks": {
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "latex_errors": false
+  },
+  "visual_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "requested_abstract_sentence_verified": true,
+  "displayed_equations_unchanged": 4,
+  "citation_reference_and_input_keys_unchanged": true,
+  "existing_abstract_and_experiment_numerical_literals_retained": true,
+  "reviewed_old_terms_absent_from_current_japanese_manuscript": true,
+  "frozen_english_and_shared_paths_unchanged": [
+    "eng",
+    "submission",
+    "frontmatter",
+    "tables",
+    "style",
+    "research/refs.bib"
+  ],
+  "english_pdf_matches_last_bilingual_build_record": true,
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/main.tex": "7c478b951c15f2f90efca1a45de76a620aadf5951e6e3018f7f8c85b7627b7ac",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "6d76ea79d9ecc0abff806e9085ac948271d5fa1582a3d06f084f0583a5a1e6ee",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "f365b6f58d8e7dde9e75187f2968117e6631c7d699cd76f7560d96e1834f1e30",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "86432236ecc5b1ae61f77eb7800342b44c5b9dbef2c559e00e1c693a43056726",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5fec3565a1ac9f38bc2b802986c5e71b0b8104e70c581537e2d35107380c8343",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "94e067e0d1f293274df2bd0f27d2415ad5da1468dea9efa1a82e524bb0c7a791",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "6a91f7024b88a599366731bc4113e315b7d9dfc247284099471c60438c0dadee",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "7ee6dea7d2daf88bc638a3a8f8c67add52ba54fca86922d09113119adb6deaa5",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "cf7958b3b3c5b1efd9a64ac15bb79dc4faeacf9d39deb0b447650d2d90f1a047",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "e79cfc011aaa730303f166fc199ee0dab6a1f77c6eddce3c0cd1b66ff24bb17f"
+  },
+  "validation_limit": "No algorithm changes or experiment reruns. Shared numeric tables are unchanged. Existing bilingual/Word build record remains a record of the last synchronized revision."
+}

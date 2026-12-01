@@ -12,7 +12,8 @@
 
 **2026-12-01以降の編集は日本語版を先行する。** 英語への反映を指示された時点で、
 日本語の累積修正をすべて英語版へ反映する。それまでは英語原稿・英語Word稿を自動更新しない。
-同期基準は`8a423bc`。[編集方針](AGENTS.md)と[日本語の用語点検・置換候補](doc/terminology_review_jpn.md)を参照。
+同期基準は`8a423bc`。[編集方針](AGENTS.md)と[日本語の用語点検・反映状況](doc/terminology_review_jpn.md)を参照。
+日本語版にはタイトル・アブスト・本文の用語整理を反映済みで、これらは英語への反映待ちである。
 
 ## 原稿とビルド
 
@@ -30,11 +31,12 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日英TeXはどちらも10ページ。公式Wordのページ数とは別に管理する。
+- 日本語TeXは11ページ、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
+  [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
   Microsoft Wordによる改ページの確認は未実施。[変換・確認記録](doc/word_build.md)を参照。
-- [最終内容点検](doc/final_content_review.md)：定義・枝刈り・実験説明・再現性の修正を日英に反映。
+- [最終内容点検](doc/final_content_review.md)：同期基準時までの定義・枝刈り・実験説明・再現性の修正を日英に反映。
   [投稿条件の再確認](doc/submission_conditions_review.md)：匿名化・提出拡張子・締切時刻の3点は未確定。
   公式出典と未送信の問い合わせ案を記録した。
 - 詳細な日英稿は[保存先](archive/expanded-20261130/README.md)を参照。
