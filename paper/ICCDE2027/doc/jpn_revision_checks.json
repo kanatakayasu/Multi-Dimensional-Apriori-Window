@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese Problem Definition now includes an example distinguishing dense-start intervals from window coverage. The pruning-coordinate explanation was moved to Proposed Method; output conventions are unchanged. Review suggestions 2 and 3 only. No algorithm or experiment changes.",
+  "scope": "Japanese Proposed Method reorganized into ordinary and lagged algorithms, each with overview, pruning and stride subsubsections. Ordinary pseudocode added; proofs and complexity retained. AROB-style ordinary/lagged stride figures replace the previous Fig. 1. No mining implementation, experiments, English or Word changes.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -11,19 +11,29 @@
     "paper/ICCDE2027/doc/related_work_expansion_jpn.md"
   ],
   "japanese_pdf": {
-    "pages": 9,
-    "bytes": 332314,
-    "sha256": "48c1551aca96299af8f344924bd3d86ba65064846d9ffe3e4380cb850da1b288"
+    "pages": 11,
+    "bytes": 430220,
+    "sha256": "8f96fc61e6305961a4d3fe4c90c6ea83053fe2649d7730d6407773d16c322597"
   },
   "latex_checks": {
     "undefined_references": false,
     "missing_glyphs": false,
     "overfull_boxes": false,
-    "latex_errors": false
+    "latex_errors": false,
+    "font_substitutions": false
   },
   "visual_reviewed_pages": [
+    1,
+    2,
+    3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
   ],
   "requested_abstract_sentence_verified": true,
   "old_experiment_chapter_archived": "paper/ICCDE2027/archive/both-endpoints-20261201/05_experiments.tex",
@@ -52,12 +62,12 @@
   },
   "source_sha256": {
     "paper/ICCDE2027/jpn/expanded.tex": "60548a1b072b011b89db2b16596ea09261e7001044ac9646a3f80a0609e263c0",
-    "paper/ICCDE2027/jpn/main.tex": "ab8b891d33688bbb7ee87207543918e3c88b6ba86123629b11bd138f1a62f955",
+    "paper/ICCDE2027/jpn/main.tex": "668ebb84b67a96d2eaedf7f2e8a0f6dcc21e91bc325555dc27ff4a75f1bdba1f",
     "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
     "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "fe1043c128143260458f7459ab70c6309ae2c8dbc105e0fbec1767e814a6c803",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "bd250295ad0dfa3f5a65f709ffe7916a64dcc6ea4f7478ac55581e4c24c17971",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
@@ -67,23 +77,25 @@
     "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48"
   },
   "figure_sha256": {
-    "paper/ICCDE2027/jpn/fig/antecedent_example.json": "5d46739529f347d067a325de14976995b9d98d6920722d089d0220836f027eb7",
-    "paper/ICCDE2027/jpn/fig/antecedent_stride.pdf": "5e78943dddde5299f5fcb3f99408da0250f3d06a5ca619bbbe1cfd55aad5d7c6",
-    "paper/ICCDE2027/jpn/fig/antecedent_stride.png": "b6cb00c6a2e46a94bf9fad095b11340969d9ff13ab6a658be45620d2aac156a1"
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf": "e7c1cf04685ed7cb003f331377bbbf81b7a385d8b8c5be6100de7ae108b204c8",
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "7a7b1214a44c65cddc34b7215b70b53cd6e14867ac455f6b34921165954e9f6a",
+    "paper/ICCDE2027/jpn/fig/lagged_stride.pdf": "199d87179190c1c4d59c473a2f5bbd70ee4274f20e5fe593ef61912719d3307d",
+    "paper/ICCDE2027/jpn/fig/lagged_stride.png": "67bd75609322e34821e920f65cd459c12e633abc461740a149ab204425cc0bb1",
+    "paper/ICCDE2027/jpn/fig/stride_examples.json": "713d169f248eed396605e8ebc6172115bf0c0c2c142b91c61c3f3ba67503ba85"
   },
-  "validation_limit": "Japanese manuscript compiled; no unresolved references, missing glyphs, overfull boxes or LaTeX errors. Pages 4 and 5 visually reviewed. All 19 references retained; frozen English/Word artifact hashes and protected paths checked. No algorithm test reruns for this prose-only change. Historical test results remain separately recorded. No experiments or English/Word synchronization.",
+  "validation_limit": "Japanese manuscript compiled with no unresolved references, missing glyphs, overfull boxes, LaTeX errors or font substitutions. Both generated figures were checked visually in standalone PDF and manuscript form. Constructed counts and displayed skips, including ordinary prepass ranges, are asserted independently of mining code. Generator syntax, preserved proofs/complexity, protected paths and frozen English/Word hashes checked. No algorithm test reruns, experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "68927ee",
-    "interval_coverage_example_added": true,
-    "pruning_coordinates_moved_to_method": true,
-    "output_conventions_unchanged": true,
-    "time_unit_suggestion_applied": false,
+    "base_commit": "af9cd10",
+    "method_hierarchy_reorganized": true,
+    "ordinary_pseudocode_added": true,
+    "old_figure_replaced_by_two_stride_figures": true,
+    "proofs_and_complexity_preserved_verbatim": true,
     "algorithm_tests_rerun": false,
-    "previous_correctness_tests_basis": "8d6d22c default Rust and Python tests; 0ce2b72 all-features and Clippy; algorithm unchanged"
+    "previous_correctness_tests_basis": "8d6d22c default Rust and Python tests; 0ce2b72 all-features and Clippy; mining algorithms unchanged"
   },
-  "visual_review_scope": "Updated Problem Definition, Proposed Method opening, and continuation reviewed at full image size on pages 4 and 5.",
+  "visual_review_scope": "All eleven pages reviewed in contact sheets; overview/pseudocode pages 5 and 7, ordinary figure page 6, and updated lagged figure page 8 reviewed at full image size. Both standalone figure PDFs also checked for Japanese glyph rendering.",
   "nonfatal_build_notices": {
-    "underfull_boxes": 3,
+    "underfull_boxes": 4,
     "bibtex": [
       "Warning--empty address in agrawal1994apriori",
       "Warning--empty address in chen2021poermh",
@@ -143,5 +155,32 @@
     "run_for_revision_base_commit": "67bd1c5",
     "results_committed_in": "8d6d22c",
     "rerun_for_latest_manuscript_revision": false
+  },
+  "figure_generator_sha256": "088fae9684b4c5bf68551a5426d39037b169f50b94a3eb0525e68a7ace381c99",
+  "method_figure_checks": {
+    "method_subsections": 3,
+    "ordinary_subsubsections": 3,
+    "lagged_subsubsections": 3,
+    "algorithms": 2,
+    "figures": 2,
+    "old_figure_reference_removed": true,
+    "constructed_example_direct_counts_passed": true,
+    "skip_examples_valid_inside_prepass_range": [
+      0,
+      5
+    ],
+    "dense_skip": [
+      0,
+      3
+    ],
+    "sparse_skip": [
+      3,
+      5
+    ],
+    "sparse_destination_support": 1,
+    "figure_generation_command": "python3 tools/scripts/gen_figs.py --iccde-stride",
+    "generator_syntax_check_passed": true,
+    "japanese_figure_font": "YuGothic with PDF glyph outlines",
+    "arob_reference_modified": false
   }
 }

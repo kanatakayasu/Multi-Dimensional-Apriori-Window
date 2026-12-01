@@ -26,6 +26,9 @@ Wとラグは独立で、W=0やラグ>Wも有効。観測範囲外の後件は�
 還元の補題と反単調性から完全性を説明し、窓外後件とストライドスキップの構成例を図示した。
 図の元値は直接計数で確認し、`jpn/fig/antecedent_example.json`に保存した。実験値ではない。
 新規図の生成：`python3 tools/scripts/gen_figs.py --iccde-antecedent`。
+以上は定義変更時の図の記録である。後続のユーザー指示で旧Fig. 1を削除し、通常版・Lagged版の
+スキップ図へ置き換えた。現行図は`--iccde-stride`で生成し、元値は`jpn/fig/stride_examples.json`に保存する。
+旧図と元値はGit履歴に残る。
 
 旧EX-1〜5・POERMH結果は新定義の実証ではない。旧日本語実験章は
 `archive/both-endpoints-20261201/05_experiments.tex`へ保存し、現行稿からは結果の主張を外した。

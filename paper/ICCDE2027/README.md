@@ -35,7 +35,7 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは9ページ（関連研究を簡潔化、実験は再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
+- 日本語TeXは11ページ（提案手法の階層化・図の改訂済み、実験は再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
   [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
@@ -68,11 +68,15 @@ ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、�
 著者・所属・メール、会議情報、CCSは`frontmatter/`で日英共用。匿名化の指定は未確定なので、確認済みの著者情報を表示する。
 DOI・ISBN・権利情報は未割当として空欄／`none`にしている。ACM Reference Formatは草稿のメタデータによる自動表示で、採択・出版済みを意味しない。
 
-新定義の説明図は日本語専用の`jpn/fig/antecedent_stride.pdf`。旧英語図は更新していない。
-構成例の再生成（実験ではない）はリポジトリルートで実行する。
+提案手法は、通常Apriori-WindowとLagged Apriori-Windowのそれぞれを、アルゴリズムの概要、
+Apriori Interval Pruning、Scan Stride Skippingの3小節で説明し、正確性と計算量を後続の節にまとめる。
+説明図は日本語専用の`jpn/fig/ordinary_stride.pdf`と`jpn/fig/lagged_stride.pdf`。
+AROBの窓移動図を参考に、密集・非密集時の移動を同じ位置列で比較する。
+旧Fig. 1（`antecedent_stride`）は削除した。英語図は更新していない。
+構成例の再生成（実験ではない）はリポジトリルートで実行する。日本語ラベルにはYuGothicを使用する。
 
 ```sh
-python3 tools/scripts/gen_figs.py --iccde-antecedent
+python3 tools/scripts/gen_figs.py --iccde-stride
 ```
 
 実験表とEX-4の図は，測定報告から再生成する。表の数値は日英で共用する。

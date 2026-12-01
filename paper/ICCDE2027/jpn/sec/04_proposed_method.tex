@@ -2,33 +2,134 @@
 \label{sec:method}
 枝刈りには窓の開始点を座標とする区間を用いる。
 各区間集合は、互いに重ならない極大連続区間の列として昇順に保持する。
-まず通常Apriori-Windowで$F:X\mapsto\mathcal D_X$を構築し、時間差を伴うパターンの列挙で再利用する。
+通常Apriori-Windowと、その探索対象を拡張するLagged Apriori-Windowを、
+それぞれアルゴリズムの概要、Apriori Interval Pruning、Scan Stride Skippingの順に説明する。
 
 \subsection{通常Apriori-Window}
 \label{sec:ordinary-method}
-単一アイテムの出現位置列を構築し、複数アイテムが同じ時刻に現れる位置列を
+\subsubsection{アルゴリズムの概要}
+\label{sec:ordinary-algorithm}
+通常Apriori-Windowは、単一アイテムから集合のサイズを一つずつ増やし、
+局所頻出アイテム集合とその密集開始点の区間を求める（アルゴリズム~\ref{alg:ordinary}）。
+まず単一アイテムの出現位置列を構築する。複数アイテムが同じ時刻に現れる位置列は
 $L_X=\bigcap_{i\in X}L_{\{i\}}$によって求める。
-Apriori結合により、サイズごとにアイテム集合を拡張する。
-\emph{Apriori Interval Pruning}は、候補から1アイテムを除いた部分集合のいずれかが
-前段階の密集アイテム集合に含まれなければ、その候補を棄却し、
-それ以外を$R_X=\bigcap_{Z\subset X,\,|Z|=|X|-1}\mathcal D_Z$内でのみ評価する。
-$f_X(s)\leq f_Z(s)$より安全であり、単一アイテムでは$[0,T-1]$を用いる。
-候補自身の出現列による厳密な評価は必要である。
+各候補では、Apriori Interval Pruningで評価対象の開始点を絞り、
+残った範囲をScan Stride Skippingで走査する。
+密集区間が得られた集合だけを次の候補生成に用い、候補がなくなるまで繰り返す。
+得られた対応$F:X\mapsto\mathcal D_X$は、Lagged版で前件の探索を制限するためにも利用する。
+$\operatorname{AprioriJoin}$は、同じサイズの集合を結合し、すべての直下部分集合が
+前段階で密集している候補を重複なく生成する操作を表す。
 
-\emph{Scan Stride Skipping}は、密集・非密集が確定している開始点の評価を省く。
+\begin{algorithm}[H]
+ \caption{通常Apriori-Window}
+ \label{alg:ordinary}
+ \begin{algorithmic}[1]
+ \Require $\mathcal D,W,\theta$。$T=0$なら空を返す
+ \Ensure $F:X\mapsto\mathcal D_X$
+ \State 単一アイテムの出現位置列を構築
+ \State $F\gets\emptyset$; $C\gets$ 観測されたすべての単一アイテム集合
+ \While{$C\ne\emptyset$}
+   \State $L\gets\emptyset$
+   \For{第\ref{sec:ordinary-pruning}節の$R_X$が空でない各$X\in C$}
+     \State $L_X\gets\bigcap_{i\in X}L_{\{i\}}$
+     \State $\mathcal D_X\gets\Call{ScanStrideSkipping}{L_X,W,\theta,R_X}$
+     \If{$\mathcal D_X\ne\emptyset$}
+       \State $F[X]\gets\mathcal D_X$; $L\gets L\cup\{X\}$
+     \EndIf
+   \EndFor
+   \State $C\gets\Call{AprioriJoin}{L}$
+ \EndWhile
+ \State \Return $F$
+ \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Apriori Interval Pruning}
+\label{sec:ordinary-pruning}
+候補から1アイテムを除いた部分集合のいずれかが前段階の密集アイテム集合に含まれなければ、
+その候補を棄却する。それ以外の候補は、すべての直下部分集合が密集する次の範囲でのみ評価する。
+\begin{equation}
+ R_X=\bigcap_{Z\subset X,\,|Z|=|X|-1}\mathcal D_Z.
+ \label{eq:ordinary-pruning}
+\end{equation}
+$Z\subseteq X$なら$f_X(s)\leq f_Z(s)$であり、$\mathcal D_X\subseteq\mathcal D_Z$となるため、
+この制限で密集開始点を失わない。単一アイテムでは$R_X=[0,T-1]$とする。
+$R_X$は密集し得る範囲の上界であり、候補自身の出現位置列による評価は必要である。
+
+\subsubsection{Scan Stride Skipping}
+\label{sec:ordinary-stride}
+Scan Stride Skippingは、密集・非密集が確定している開始点の窓評価を省く。
 $L_X=(\ell_0,\ldots,\ell_{m-1})$とし、開始点$s$で二分探索により
 $i=\min\{q:\ell_q\geq s\}$、$j=\min\{q:\ell_q>s+W\}$を求める。
-該当しない場合は$m$とし、$c=j-i$と置く。
-$c\geq\theta$なら、開始点$v=\ell_{i+c-\theta}$まで現在の出現が少なくとも$\theta$個残る。
-$v$までを記録し、$v+1$から再開する。
-$c<\theta$なら$q=j+\theta-c-1$とする。現在の出現が一つも窓を出ないとしても
-$\ell_q-W$より前は密集しないので、$\max(s+1,\ell_q-W)$から再開する。
-$q\geq m$なら終了する。
-各移動は候補の各探索区間内に制限し、隣接する密集開始点を統合する。
-$W=0$では$\theta=1$の場合のみ成功し、出現時刻を直接まとめる。
+該当しない場合は$m$とし、現在の窓内出現数を$c=j-i$と置く。
 
-\subsection{時間差を伴うパターンの枝刈りと密集区間の抽出}
+\paragraph{密集時（$c\geq\theta$）}
+余剰の$c-\theta$個が窓を出ても、残る出現数は閾値以上である。
+したがって、開始点$v=\ell_{i+c-\theta}$までは密集すると保証できる。
+$s$から$v$までを密集開始点として記録し、$v+1$から再評価する。
+
+\paragraph{非密集時（$c<\theta$）}
+不足する$\theta-c$個の出現が新たに窓に入るまで、密集する可能性はない。
+$q=j+\theta-c-1$とすると、現在の出現が一つも窓を出ないとしても
+$\ell_q-W$より前は非密集であるため、$\max(s+1,\ell_q-W)$から再評価する。
+$q\geq m$なら、残りの出現でも閾値に達しないため終了する。
+移動先では既存の出現が窓を出ている場合もあり、密集を保証するものではない。
+
+各移動は候補の探索区間内に制限し、記録した隣接する密集開始点を統合する。
+$W=0$では$\theta=1$の場合のみ成功し、出現時刻を直接まとめる。
+図~\ref{fig:ordinary-stride}に、$L_X=(1,2,3,8)$、$W=3$、$\theta=2$での移動を示す。
+$s=0$では3出現があるため$[0,2]$を密集として記録し、$s=3$へ進む。
+$s=3$では1出現に減るため、次の出現8が窓に入る$s=8-W=5$へ進んで再評価する。
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\linewidth]{fig/ordinary_stride.pdf}
+ \caption{通常Apriori-WindowのScan Stride Skipping。
+ 点は$X$の出現位置、枠は評価する窓を示す。
+ (a) 密集時には開始点1、2の評価を省き、3から再開する。
+ (b) 非密集時には開始点4の評価を省き、5で再判定する。移動先5でも支持度は1である。}
+ \label{fig:ordinary-stride}
+ \Description{同じ出現位置列に対して移動前後の窓を上下に示す。
+ 密集時は窓[0,3]から[3,6]へ、非密集時は窓[3,6]から[5,8]へ進む。}
+\end{figure}
+
+\subsection{Lagged Apriori-Window}
+\label{sec:lagged-method}
+\subsubsection{アルゴリズムの概要}
+\label{sec:lagged-algorithm}
+Lagged Apriori-Windowは、通常版で得た前件の密集区間を使い、
+指定ラグ範囲内に後件を伴うパターンを、前件と後件のアイテム数の合計が小さい順に探索する
+（アルゴリズム~\ref{alg:directed}）。
+まず通常Apriori-Windowによって$F$を求め、両側が単一アイテムの候補から探索を始める。
+前件と部分パターンの密集区間に共通部分がない候補は、ラグ条件の照合前に除外する。
+残った候補では、対応する後件を持つ前件だけの出現位置列を構築し、
+Scan Stride Skippingで探索範囲内の密集開始点を求める。
+後件には通常の密集性を要求せず、その出現位置列を必要に応じて構築する。
+密集する候補だけを保存し、アイテムに固定した全順序に従い、
+前件または後件の末尾より大きいアイテムを一つ追加して次の候補を生成する。
+
+\begin{algorithm}[H]
+ \caption{Lagged Apriori-Window}
+ \label{alg:directed}
+ \begin{algorithmic}[1]
+ \Require $\mathcal D,W,\theta,G$。$T=0$または$g_{\min}\geq T$なら空を返す
+ \State $F\gets\Call{OrdinaryAprioriWindow}{\mathcal D,W,\theta}$; $H\gets\emptyset$
+ \State $C\gets$ 前件が$F$にあり、後件が観測される、両側が単一アイテムのパターン
+ \While{$C\ne\emptyset$}
+   \State $L\gets\emptyset$
+   \For{式~\eqref{eq:directed-pruning}の$R_P$が空でない各$P=(X,Y)\in C$}
+     \State $L_X,L_Y$から式~\eqref{eq:lag-postings}の前件の出現位置列$L_P$を構築
+     \State $L_P,W,\theta,R_P$に通常のScan Stride Skippingを適用
+     \State 密集開始点があれば$H$に保存し、$P$を$L$に残す
+   \EndFor
+   \State $C\gets$ $L$に定めた順序で1アイテムを追加した、前件全体が$F$にある重複のない候補
+ \EndWhile
+ \State \Return 各密集開始点の極大連続区間$[a,b]$に被覆区間$[a,b+W]$を付した$H$
+ \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Lagged Apriori Interval Pruning}
 \label{sec:directed-pruning}
+通常版の部分集合による枝刈りを、前件全体と、前件・後件の役割を保った部分パターンへ拡張する。
 \begin{lemma}[安全な上界]
 \label{lem:antecedent}
 $P=(X,Y)$について$f_P(s)\leq f_X(s)$である。
@@ -53,7 +154,7 @@ $AB\rightarrow C$では、前件全体$AB$と、部分パターン$A\rightarrow 
 後件だけで通常の密集条件を満たすことは要求しない。
 各集合は同じ窓開始点の座標で探索範囲の上界を与えるため、ラグによる区間の移動は不要である。
 
-\subsection{ラグ条件による出現位置列の構築とストライドスキップ}
+\subsubsection{Lagged Scan Stride Skipping}
 \label{sec:lag-postings}
 各前件の出現時刻$t\in L_X$について、ラグ条件を満たす後件が存在するかを調べ、
 成立する前件時刻だけを昇順の列に残す。
@@ -77,55 +178,34 @@ $L_X$を昇順に走査し、$L_Y$上のポインタを$t+g_{\min}$以上の最�
 窓位置に依存せず判定する。残された前件のうち、窓内にある時刻を一度ずつ数えれば支持度と一致する。
 \end{proof}
 したがって、通常の出現位置列$L_X$を$L_P$に置き換え、窓幅$W$と閾値$\theta$を保ったまま、
-前節のScan Stride Skippingを$R_P$の各区間に適用できる。
-各出現$t\in L_P$が数えられる窓開始点は$[\max(0,t-W),t]$であるが、
-実装ではその端点イベントを構築せず、整列済みの$L_P$から密集・非密集の安全な移動先を求める。
+第\ref{sec:ordinary-stride}節のScan Stride Skippingを$R_P$の各区間に適用できる。
 窓幅をラグの分だけ縮める必要もない。
 
-例えば、$L_P=(10,12,14,16,18)$、$W=8$、$\theta=3$の場合、
-開始点10では支持度5であり、開始点14までは少なくとも3出現が残る。
-よって開始点10から14までを密集として記録し、15から再評価できる（図~\ref{fig:antecedent-stride}）。
-候補区間の終端が14より前にあれば、そこで記録を止める。
-非密集時には、不足する数の出現が窓に入り得る位置まで移動してから再評価する。
-移動先でも既存の出現が窓を出ている場合があるので、密集を保証するものではない。
-枝刈り後の各区間を個別に処理し、区間間の隙間を密集として結合しない。
+図~\ref{fig:lagged-stride}では、$A$の出現時刻を$(1,2,3,4,5,8)$、
+$B$の出現時刻を$(4,9)$とし、$G=[1,3]$、$W=3$、$\theta=2$を用いる。
+時刻1、2、3の$A$には時刻4の$B$が、時刻8の$A$には時刻9の$B$が対応する。
+時刻4、5の$A$には範囲内の後件がないため、$L_P=(1,2,3,8)$となる。
+窓$[0,3]$の外にある$B$も対応付けに使えるので、この窓の支持度は3である。
+通常版で得られる前件の密集開始点は$[0,5]$であり、この範囲内で両方のスキップを適用できる。
+得られた位置列は図~\ref{fig:ordinary-stride}と同じであり、
+密集時は開始点1、2を、非密集時は開始点4を同じ規則で省略できる。
+候補の探索区間の終端が移動先より前にあれば、そこで走査を止める。
+各探索区間は個別に処理し、区間間の隙間を密集として結合しない。
 
 \begin{figure}[t]
  \centering
- \includegraphics[width=.9\linewidth]{fig/antecedent_stride.pdf}
- \caption{$G=[2,10]$、$W=8$、$\theta=3$の例。
- 時刻10、12、14、16、18の$A$には条件を満たす$B$が後に存在するため、$L_P$に残る。
- 時刻23の$A$には対応する$B$がなく、列から除かれる。
- 上段の窓$[10,18]$には$B$がないが、支持度は5である。
- 下段の横軸は窓開始点であり、密集開始点の全区間は$[6,14]$となる。
- 開始点10での判定から14までの密集を保証でき、その間の個別評価を省く。}
- \label{fig:antecedent-stride}
- \Description{観測系列から後にBを伴うAの位置だけを残す。
- Bの時刻を窓内に制限せず、Aの位置列に通常のストライドスキップを適用する。}
+ \includegraphics[width=\linewidth]{fig/lagged_stride.pdf}
+ \caption{Lagged Apriori-WindowのScan Stride Skipping。
+ (a) ラグ条件を満たす後件を持つ前件だけを残し、$L_P=(1,2,3,8)$を作る。
+ 時刻4、5の$A$は除外され、時刻4の一つの$B$が三つの前件を成立させる。
+ (b)(c) 残した前件の位置列に、図~\ref{fig:ordinary-stride}と同じ密集・非密集時のスキップを適用する。}
+ \label{fig:lagged-stride}
+ \Description{上段はAとBの出現位置と有効なラグの対応を示し、
+ ラグ範囲内に後件がない時刻4、5のAを除く。下段は残した前件の位置列上での窓の移動を示す。}
 \end{figure}
 
-\subsection{列挙・正確性・計算コスト}
+\subsection{正確性と計算量}
 \label{sec:enumeration}
-アイテムに全順序を固定し、各辺の末尾より大きいアイテムだけを追加する。
-\begin{algorithm}[t]
- \caption{Lagged Apriori-Window}
- \label{alg:directed}
- \begin{algorithmic}[1]
- \Require $\mathcal D,W,\theta,G$。$T=0$または$g_{\min}\geq T$なら空を返す
- \State $F\gets\Call{OrdinaryAprioriWindow}{\mathcal D,W,\theta}$; $H\gets\emptyset$
- \State $C\gets$ 前件が$F$にあり、後件が観測される、両側が単一アイテムのパターン
- \While{$C\ne\emptyset$}
-   \State $L\gets\emptyset$
-   \For{式~\eqref{eq:directed-pruning}の$R_P$が空でない各$P=(X,Y)\in C$}
-     \State $L_X,L_Y$から式~\eqref{eq:lag-postings}の前件の出現位置列$L_P$を構築
-     \State $L_P,W,\theta,R_P$に通常のScan Stride Skippingを適用
-     \State 密集開始点があれば$H$に保存し、$P$を$L$に残す
-   \EndFor
-   \State $C\gets$ $L$に定めた順序で1アイテムを追加した、前件全体が$F$にある重複のない候補
- \EndWhile
- \State \Return 各密集開始点の極大連続区間$[a,b]$に被覆区間$[a,b+W]$を付した$H$
- \end{algorithmic}
-\end{algorithm}
 \begin{theorem}[厳密な列挙]
 \label{thm:exact}
 アルゴリズム~\ref{alg:directed}は、定義したパターンと密集開始点の極大連続区間を過不足なく返す。
@@ -143,6 +223,7 @@ Scan Stride Skippingは密集開始点を取りこぼさず、非密集開始点
 前件と後件のアイテム数の合計は高々$2|\mathcal I|$なので停止し、隣接する開始点の統合によって極大連続区間を得る。
 \end{proof}
 
+\paragraph{計算量}
 \label{sec:complexity}
 一つの候補について$m=|L_X|$、$n=|L_Y|$、$k=|L_P|$とする。
 出現位置列が与えられれば、ラグ条件による絞り込みは$O(m+n)$時間、追加空間は$O(k)$である。

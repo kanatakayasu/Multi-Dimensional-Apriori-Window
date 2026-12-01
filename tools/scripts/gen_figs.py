@@ -9,6 +9,7 @@ computed directly from baskets, independently of the mining implementation.
 
 Use --arob-labels to correct terminology in the existing AROB PDFs without
 regenerating experimental values. This option additionally requires PyMuPDF.
+Use --iccde-stride for the current ordinary and lagged stride illustrations.
 """
 
 from __future__ import annotations
@@ -223,14 +224,18 @@ def main():
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--iccde-stride", action="store_true",
+                        help="Generate ordinary and lagged stride illustrations in Japanese assets only")
     parser.add_argument("--iccde-antecedent", action="store_true",
-                        help="Generate the current antecedent-window example in Japanese assets only")
+                        help="Regenerate the legacy antecedent-window illustration (no longer in the manuscript)")
     parser.add_argument("--arob-labels", action="store_true",
                         help="Correct labels only in the archived AROB figures")
     parser.add_argument("--arob-report", type=Path,
                         help="Regenerate AROB measurement figures from a fresh report.json")
     args = parser.parse_args()
-    if args.iccde_antecedent and (args.arob_report or args.arob_labels):
+    if args.iccde_stride and args.iccde_antecedent:
+        parser.error("choose one ICCDE figure mode")
+    if (args.iccde_stride or args.iccde_antecedent) and (args.arob_report or args.arob_labels):
         parser.error("ICCDE and AROB figure modes are separate")
     if args.arob_report:
         if args.arob_labels:
@@ -241,7 +246,8 @@ def main():
         correct_arob_labels(root / "paper/AROB2027/jpn/fig")
         return
     output = args.output_dir or root / (
-        "paper/ICCDE2027/jpn/fig" if args.iccde_antecedent else "paper/ICCDE2027/eng/fig")
+        "paper/ICCDE2027/jpn/fig" if args.iccde_stride or args.iccde_antecedent
+        else "paper/ICCDE2027/eng/fig")
     output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({
         "font.family": "serif", "font.serif": ["DejaVu Serif"],
@@ -249,6 +255,16 @@ def main():
         "pdf.fonttype": 42, "ps.fonttype": 42, "text.color": INK,
         "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
     })
+    if args.iccde_stride:
+        # Use glyph outlines for the Japanese labels; the Hiragino collection's
+        # Type 42 PDF mapping does not render correctly in common PDF viewers.
+        with plt.rc_context({"font.family": "sans-serif", "pdf.fonttype": 3,
+                             "font.sans-serif": ["YuGothic", "DejaVu Sans"]}):
+            record = iccde_stride_figures(output)
+        (output / "stride_examples.json").write_text(
+            json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+        print(f"Generated and directly checked ordinary/lagged stride illustrations in {output}")
+        return
     if args.iccde_antecedent:
         record = antecedent_stride_figure(output)
         (output / "antecedent_example.json").write_text(json.dumps(record, indent=2) + "\n")
@@ -257,6 +273,125 @@ def main():
     records = {"pair_support": support_figure(output), "pruning_sweep": pruning_figure(output)}
     (output / "example_data.json").write_text(json.dumps(records, indent=2) + "\n")
     print(f"Generated two figures (PDF and PNG) and checked example data in {output}")
+
+
+def _stride_window_row(ax, times, start, width, y, color, title):
+    """Draw one evaluated window with inclusive endpoints and a repeated timeline."""
+    ax.add_patch(Rectangle((start - .13, y - .18), width + .26, .36,
+                           facecolor=PALE, edgecolor=color, linewidth=1.5, zorder=1))
+    ax.annotate("", xy=(9.45, y), xytext=(-.25, y),
+                arrowprops={"arrowstyle": "->", "color": GRAY, "lw": .8}, zorder=0)
+    for t in range(10):
+        ax.plot([t, t], [y - .04, y + .04], color=GRAY, lw=.7, zorder=2)
+        ax.text(t, y - .27, str(t), ha="center", va="center", fontsize=8)
+    ax.scatter(times, [y] * len(times), s=25, color=INK, zorder=3)
+    count = sum(start <= t <= start + width for t in times)
+    label = title + rf": $s={start},\;[{start},{start + width}],\;c={count}$"
+    ax.text(-.2, y + .36, label, color=color, ha="left", va="center", fontsize=9)
+
+
+def _stride_case(ax, times, dense, panel):
+    """Two AROB-style windows, separated vertically to keep their counts readable."""
+    start, next_start = (0, 3) if dense else (3, 5)
+    case = r"密集時: $c=3\geq\theta$" if dense else r"非密集時: $c=1<\theta$"
+    ax.set_title(f"({panel}) {case}", loc="left", fontsize=10.5, pad=9)
+    _stride_window_row(ax, times, start, 3, 1.3, BLUE, "評価")
+    _stride_window_row(ax, times, next_start, 3, 0, TEAL, "再評価")
+    ax.annotate("", xy=(next_start, .77), xytext=(start, .77),
+                arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.4})
+    skip = r"$s=1,2$ を省略" if dense else r"$s=4$ を省略"
+    ax.text(next_start + .3, .77, skip, ha="left", va="center", fontsize=9)
+    message = (r"密集開始点 $[0,2]$ を記録" if dense
+               else r"$8-W=5$ で再判定（ここでは $c=1$）")
+    ax.text(4.5, -.73, message, ha="center", va="center", fontsize=9)
+    ax.set(xlim=(-.4, 9.6), ylim=(-.98, 1.95))
+    ax.axis("off")
+
+
+def iccde_stride_figures(output):
+    """Two constructed, directly checked examples; no mining or timing runs."""
+    times = [1, 2, 3, 8]
+    left, right = [1, 2, 3, 4, 5, 8], [4, 9]
+    width, threshold, lag, length = 3, 2, (1, 3), 10
+    support = [sum(s <= t <= s + width for t in times) for s in range(length)]
+    matches = {t: [u for u in right if lag[0] <= u - t <= lag[1]] for t in left}
+    qualifying = [t for t in left if matches[t]]
+    # Count directly over the original A/B events, including consequents outside the window.
+    lag_support = [sum(s <= t <= s + width and any(
+        lag[0] <= u - t <= lag[1] for u in right) for t in left) for s in range(length)]
+    dense_starts = components([s for s, count in enumerate(support) if count >= threshold])
+    antecedent_support = [sum(s <= t <= s + width for t in left) for s in range(length)]
+    candidate_ranges = components([s for s, count in enumerate(antecedent_support)
+                                    if count >= threshold])
+    assert qualifying == times and support == lag_support
+    assert dense_starts == [[0, 2]] and support[0] == 3
+    assert all(support[s] >= threshold for s in [0, 1, 2])
+    assert support[3] == 1 and support[4] < threshold and support[5] == 1
+    assert matches == {1: [4], 2: [4], 3: [4], 4: [], 5: [], 8: [9]}
+    # Both displayed jumps occur within one range even after the ordinary prepass.
+    assert candidate_ranges == [[0, 5]]
+    assert all(u > width for t in [1, 2, 3] for u in matches[t])
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9))
+    fig.subplots_adjust(left=.025, right=.985, top=.77, bottom=.07, wspace=.16)
+    fig.suptitle(r"$L_X=(1,2,3,8),\quad W=3,\quad\theta=2$", y=.98, fontsize=12)
+    _stride_case(axes[0], times, True, "a")
+    _stride_case(axes[1], times, False, "b")
+    save(fig, output, "ordinary_stride")
+
+    fig = plt.figure(figsize=(7.6, 5.25))
+    grid = fig.add_gridspec(2, 2, height_ratios=[1.03, 1], hspace=.5, wspace=.16,
+                           left=.035, right=.985, top=.85, bottom=.04)
+    fig.suptitle(r"$P=A\rightarrow B,\quad G=[1,3],\quad W=3,\quad\theta=2$",
+                 y=.98, fontsize=12)
+    top = fig.add_subplot(grid[0, :])
+    top.set_title("(a) ラグ条件を満たす後件を持つ前件だけを残す", loc="left", fontsize=10.5)
+    top.add_patch(Rectangle((-.13, 1.02), width + .26, .36,
+                            facecolor=PALE, edgecolor=BLUE, linewidth=1.4, zorder=0))
+    for y, label in [(1.2, r"$A$"), (0, r"$B$")]:
+        top.annotate("", xy=(9.6, y), xytext=(-.25, y),
+                     arrowprops={"arrowstyle": "->", "color": GRAY, "lw": .8})
+        top.text(-.55, y, label, ha="right", va="center", fontsize=11)
+        for t in range(10):
+            top.plot([t, t], [y - .04, y + .04], color=GRAY, lw=.7)
+    for t in qualifying:
+        top.annotate("", xy=(matches[t][0], .12), xytext=(t, 1.08),
+                     arrowprops={"arrowstyle": "->", "color": INK, "lw": .8})
+    top.scatter(qualifying, [1.2] * len(qualifying), color=BLUE, s=30, zorder=3)
+    top.scatter([4, 5], [1.2, 1.2], color=GRAY, marker="x", s=45, linewidths=1.5, zorder=3)
+    top.scatter(right, [0] * len(right), color=TEAL, marker="s", s=34, zorder=3)
+    top.text(1.5, 1.63, r"観測窓 $[0,3]$（前件だけ）", color=BLUE,
+             ha="center", va="center", fontsize=9.5)
+    top.text(4.7, 1.63, "ラグ範囲内の後件なし", color=INK, ha="center", va="center", fontsize=9)
+    for t in range(10):
+        top.text(t, -.22, str(t), ha="center", va="center", fontsize=8.5)
+    top.text(9.75, -.22, r"$t$", ha="left", va="center", fontsize=10)
+    top.text(4.5, -.69, r"残した前件の出現位置列: $L_P=(1,2,3,8)$",
+             ha="center", va="center", fontsize=10)
+    top.set(xlim=(-.75, 10), ylim=(-.93, 1.92))
+    top.axis("off")
+    _stride_case(fig.add_subplot(grid[1, 0]), times, True, "b")
+    _stride_case(fig.add_subplot(grid[1, 1]), times, False, "c")
+    save(fig, output, "lagged_stride")
+    return {
+        "semantics": "antecedent-window-v2",
+        "example_kind": "constructed illustrations; not experiments",
+        "visual_reference": "paper/AROB2027/jpn/fig/scan_stride.tex",
+        "W": width, "theta": threshold, "ordinary_postings": times,
+        "left": left, "right": right, "G": list(lag),
+        "matches": matches, "qualifying_antecedents": qualifying,
+        "ordinary_support": support, "lagged_support": lag_support,
+        "antecedent_support": antecedent_support,
+        "lagged_candidate_ranges": candidate_ranges,
+        "dense_start_ranges": dense_starts,
+        "coverage": [[a, b + width] for a, b in dense_starts],
+        "shown_transitions": [
+            {"start": 0, "support": 3, "dense_through": 2, "next_start": 3,
+             "skipped_starts": [1, 2]},
+            {"start": 3, "support": 1, "next_required_occurrence": 8,
+             "next_start": 5, "next_support": 1, "skipped_starts": [4]},
+        ],
+    }
 
 
 def antecedent_stride_figure(output):
