@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-01",
-  "scope": "Japanese Related Work expanded into six subsections with 29 cited works (30 in the paper), five Japanese-only bibliography entries, and current antecedent-window-v2 positioning. No algorithm or experiment changes.",
+  "scope": "Japanese Related Work shortened by about half while retaining six subsections and the closest comparisons; bibliography reduced to 19 works across the paper. No algorithm or experiment changes.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -11,9 +11,9 @@
     "paper/ICCDE2027/doc/related_work_expansion_jpn.md"
   ],
   "japanese_pdf": {
-    "pages": 11,
-    "bytes": 367257,
-    "sha256": "2ea3963b3817a601386eff1706cf80dd5dd7f4ec8d6ac928d7dbfebae9f53d4e"
+    "pages": 9,
+    "bytes": 346629,
+    "sha256": "cf149956a72e444f3b611fa4cdfec7b139fa814cebd8d44634aa31698f275ee0"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -30,9 +30,7 @@
     6,
     7,
     8,
-    9,
-    10,
-    11
+    9
   ],
   "requested_abstract_sentence_verified": true,
   "old_experiment_chapter_archived": "paper/ICCDE2027/archive/both-endpoints-20261201/05_experiments.tex",
@@ -64,7 +62,7 @@
     "paper/ICCDE2027/jpn/main.tex": "ab8b891d33688bbb7ee87207543918e3c88b6ba86123629b11bd138f1a62f955",
     "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
-    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "46c55b263dcdf3a1b264e373eb66ecf843ef61b26dfd758b18a2b701d0be2d65",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "4b56357d820844048f80a4b98341c509b67a5d22f8e62241c030796cf51c1436",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "5c22176d720812714fe1b2116b3b12d5e6c01851913bcc9fa894a21d4dde9619",
     "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "13dafb6be96c08d6df6e501bce0d98d6bf59fb7a3a78318d6ce72cae26ec4b05",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
@@ -82,29 +80,23 @@
   },
   "validation_limit": "Japanese manuscript compiled and visually reviewed; citation and bibliography integrity, frozen English/Word artifacts and protected paths checked. No algorithm changes or test reruns; correctness test counts are retained from 0ce2b72. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "42cf8f3",
-    "related_work_expanded": true,
-    "japanese_only_bibliography_added": true,
+    "base_commit": "58dda63",
+    "related_work_shortened": true,
+    "references_reduced": true,
     "algorithm_tests_rerun": false,
     "previous_correctness_tests_basis": "0ce2b72; algorithm unchanged"
   },
-  "visual_review_scope": "All pages reviewed in contact sheets; Related Work pages 3-5 and bibliography page 10 also reviewed at full image size.",
+  "visual_review_scope": "All nine pages reviewed in contact sheets; Related Work page 3 also reviewed at full image size.",
   "nonfatal_build_notices": {
-    "underfull_boxes": 6,
+    "underfull_boxes": 2,
     "bibtex": [
       "Warning--empty address in agrawal1994apriori",
       "Warning--empty address in chen2021poermh",
       "Warning--empty address in fournier2021poerm",
-      "Warning--empty address in fournier2022maxfem",
-      "Warning--empty address in giannotti2006tas",
       "Warning--empty address in han2000fpgrowth",
       "Warning--empty address in kiran2015recurring",
       "Warning--empty address in mahanta2005local",
-      "Warning--empty address in nguyen2024nmitp",
-      "Warning--empty address in nguyen2026toprankclosed",
-      "Warning--empty address in nguyen2026toprank",
       "Warning--empty address in pei2001prefixspan",
-      "Warning--empty address in target2024lpp",
       "Warning--empty address in srikant1996gsp",
       "Warning--no number and no volume in aprioriwindow",
       "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
@@ -112,15 +104,21 @@
   },
   "related_work_checks": {
     "subsections": 6,
-    "previous_related_citations": 16,
-    "related_citations": 29,
-    "previous_paper_references": 17,
-    "paper_references": 30,
-    "new_bib_entries": 5,
+    "previous_related_citations": 29,
+    "related_citations": 18,
+    "previous_paper_references": 30,
+    "paper_references": 19,
+    "new_bib_entries": 0,
     "all_printed_references_cited": true,
     "duplicate_keys": false,
     "unresolved_keys": false,
     "shared_bibliography_sha256": "19e2bf6e1e675ad2bea667ea805415a0e77363e58ccb137a51b0780e9477a158",
-    "verification_record": "paper/ICCDE2027/doc/related_work_expansion_jpn.md"
+    "verification_record": "paper/ICCDE2027/doc/related_work_expansion_jpn.md",
+    "japanese_supplement_cited_entries": 2,
+    "reference_limit": 20,
+    "reference_limit_satisfied": true,
+    "source_characters_before": 5178,
+    "source_characters_after": 2380,
+    "source_reduction_percent": 54.0
   }
 }
