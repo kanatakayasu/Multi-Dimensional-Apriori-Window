@@ -340,47 +340,48 @@ def iccde_stride_figures(output):
               for t in left]
     assert [row["lag_search_range"] for row in checks] == [[2, 3], [3, 4], [5, 6]]
 
-    fig, axes = plt.subplots(3, 1, figsize=(7.6, 5.05))
-    fig.subplots_adjust(left=.025, right=.985, top=.91, bottom=.12, hspace=.35)
+    # One number line is sufficient: demonstrate the search from t=1 explicitly,
+    # and mark the retained/excluded A occurrences on the same line.
+    fig, ax = plt.subplots(figsize=(7.6, 2.6))
+    fig.subplots_adjust(left=.025, right=.985, top=.92, bottom=.20)
     fig.suptitle("ラグ条件：Aの1〜2時刻後にBがあるか調べる", y=.995, fontsize=12)
-    for ax, row in zip(axes, checks):
-        t = row["antecedent"]
-        lo, hi = row["lag_search_range"]
-        ax.set(xlim=(.35, 8), ylim=(-1.3, 1.82))
-        ax.axis("off")
-        ax.text(.45, 1.6, f"時刻{t}のA", ha="left", va="center", fontsize=11)
-        ax.annotate("", xy=(6.4, 0), xytext=(.75, 0),
-                    arrowprops={"arrowstyle": "->", "color": INK, "lw": .9})
-        ax.text(6.48, 0, "時刻", ha="left", va="center", fontsize=9)
-        for tick in range(1, 7):
-            ax.plot([tick, tick], [-.07, .07], color=INK, lw=.8)
-            ax.text(tick, -.23, str(tick), ha="center", va="center", fontsize=10)
-        ax.add_patch(Rectangle((lo - .18, -.98), hi - lo + .36, .48,
-                                facecolor="#fff0cf", edgecolor="#b97815", lw=1,
-                                zorder=0))
-        for a in left:
-            active = a == t
-            ax.plot([a, a], [.09, .49], color=BLUE if active else GRAY, lw=1)
-            ax.text(a, .68, "A", color="white" if active else GRAY,
-                    ha="center", va="center", fontsize=12,
-                    bbox={"boxstyle": "circle,pad=.18", "facecolor": BLUE,
-                          "edgecolor": BLUE} if active else None)
-        for b in right:
-            ax.plot([b, b], [-.34, -.51], color=TEAL, lw=1)
-            ax.text(b, -.73, "B", color=TEAL, ha="center", va="center", fontsize=12)
-        # One bent arrow links the active A to the centre of its search band.
-        mid = (lo + hi) / 2
-        ax.plot([t, t, mid], [.92, 1.16, 1.16], color=BLUE, lw=1)
-        ax.annotate("", xy=(mid, -.47), xytext=(mid, 1.16),
-                    arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1})
-        ax.text(mid, -1.22, f"Bを探す範囲：{lo}〜{hi}", color="#87570f",
-                ha="center", va="center", fontsize=10)
-        ax.text(7.18, .47, "Bあり" if row["keep"] else "Bなし",
-                color=TEAL if row["keep"] else INK, ha="center", va="center", fontsize=11)
-        ax.text(7.18, -.24, f"{t}を残す" if row["keep"] else f"{t}を除く",
-                color=BLUE if row["keep"] else INK, ha="center", va="center", fontsize=12)
+    ax.set(xlim=(.35, 6.8), ylim=(-1.37, 1.55))
+    ax.axis("off")
+    ax.annotate("", xy=(6.35, 0), xytext=(.75, 0),
+                arrowprops={"arrowstyle": "->", "color": INK, "lw": .9})
+    ax.text(6.42, 0, "時刻", ha="left", va="center", fontsize=9)
+    for tick in range(1, 7):
+        ax.plot([tick, tick], [-.07, .07], color=INK, lw=.8)
+        ax.text(tick, -.23, str(tick), ha="center", va="center", fontsize=10)
+    for a in left:
+        keep = bool(matches[a])
+        color = BLUE if keep else GRAY
+        ax.plot([a, a], [.09, .49], color=color, lw=1)
+        ax.text(a, .7, "A", color="white" if keep else INK,
+                ha="center", va="center", fontsize=12,
+                bbox={"boxstyle": "circle,pad=.18", "facecolor": color,
+                      "edgecolor": color})
+        ax.text(a, .27, "残す" if keep else "除く", color=BLUE if keep else INK,
+                ha="center", va="center", fontsize=9,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": .5})
+    for b in right:
+        ax.plot([b, b], [-.34, -.51], color=TEAL, lw=1)
+        ax.text(b, -.73, "B", color=TEAL, ha="center", va="center", fontsize=12)
+    focus = checks[0]
+    lo, hi = focus["lag_search_range"]
+    mid = (lo + hi) / 2
+    ax.add_patch(Rectangle((lo - .18, -.98), hi - lo + .36, .48,
+                            facecolor="#fff0cf", edgecolor="#b97815", lw=1, zorder=0))
+    ax.plot([focus["antecedent"], focus["antecedent"], mid], [.96, 1.32, 1.32],
+            color=BLUE, lw=1)
+    ax.annotate("", xy=(mid, -.47), xytext=(mid, 1.32),
+                arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1})
+    ax.text(mid, -1.24, f"時刻1のAからBを探す範囲：{lo}〜{hi}", color="#87570f",
+            ha="center", va="center", fontsize=10)
+    ax.text(4.85, -.73, "Bがあるので、時刻1を残す", color=BLUE,
+            ha="center", va="center", fontsize=11)
     result = ",".join(map(str, qualifying))
-    fig.text(.5, .035, rf"残したAの出現位置列：$L_P=({result})$",
+    fig.text(.5, .05, rf"残したAの出現位置列：$L_P=({result})$",
              ha="center", va="center", fontsize=12,
              bbox={"facecolor": PALE, "edgecolor": "none", "pad": 6})
     save(fig, output, "lagged_postings")
@@ -403,11 +404,12 @@ def iccde_stride_figures(output):
             "shown_times": list(range(1, 7)), "sequence": sequence,
             "left": left, "right": right, "G": list(lag),
             "matches": matches, "qualifying_antecedents": qualifying,
-            "checks": checks,
+            "checks": checks, "displayed_search_antecedent": 1,
+            "displayed_search_range": [2, 3], "number_lines": 1,
         },
         "figure_roles": {
             "ordinary_stride": "Dense and non-dense window moves",
-            "lagged_postings": "Three aligned number lines: A above, B below; consequent lag-search bands and retained A times",
+            "lagged_postings": "One number line: A above, B below; show the search from time 1 over [2,3] and mark all A outcomes",
         },
     }
 

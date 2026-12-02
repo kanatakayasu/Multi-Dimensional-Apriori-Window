@@ -132,10 +132,16 @@
         "matching_consequents": [],
         "keep": false
       }
-    ]
+    ],
+    "displayed_search_antecedent": 1,
+    "displayed_search_range": [
+      2,
+      3
+    ],
+    "number_lines": 1
   },
   "figure_roles": {
     "ordinary_stride": "Dense and non-dense window moves",
-    "lagged_postings": "Three aligned number lines: A above, B below; consequent lag-search bands and retained A times"
+    "lagged_postings": "One number line: A above, B below; show the search from time 1 over [2,3] and mark all A outcomes"
   }
 }
