@@ -1,40 +1,24 @@
 \begin{abstract}
-In retail, epidemiology, and logistics, analysts need to identify which event
-combinations recur and when their occurrences concentrate. These patterns and
-periods can help focus investigations of changes in purchasing behavior,
-symptom occurrence, and logistics operations. Beyond simultaneous
-co-occurrence, the analysis also concerns lagged event patterns, in which one
-simultaneous combination is followed by another within a specified time range.
-We propose Lagged Apriori-Window to exactly enumerate locally frequent
-patterns together with all their dense intervals under a sliding-window
-frequency threshold.
+In retail, epidemiology, and logistics, analysts need to identify which combinations of events recur and when their occurrences are concentrated.
+Identifying these patterns and periods helps narrow the scope of investigations into changes in purchasing behavior, symptom occurrence, and logistics operations.
+Besides simultaneous combinations, event patterns with time lags are also of interest: one combination is followed by another within a specified range of delays.
+We propose Lagged Apriori-Window to exactly enumerate these locally frequent patterns and all their dense intervals using an occurrence-count threshold within sliding windows.
 
-The method builds on Apriori-Window, extending it to exactly enumerate lagged
-event patterns and their dense intervals for a specified lag range. We adapt
-its two acceleration principles to this task. Apriori Interval Pruning reduces
-candidates and restricts search using subset dense intervals; Scan Stride
-Skipping adjusts the scan step to bypass windows whose density status is
-already determined. In the extension, dense intervals of antecedent itemsets
-and lagged subpatterns constrain the search before temporal matching.
-Each antecedent occurrence counts once when a qualifying consequent occurs
-within the same observation window. We represent each occurrence's support
-contribution as an interval and sweep its endpoints to avoid redundant window
-evaluations under variable delays.
+Our method builds on Apriori-Window, which extracts combinations of events occurring at the same time and the intervals in which their occurrences are concentrated.
+We extend its mining target to event patterns satisfying a specified range of time lags and their dense intervals.
+Both acceleration techniques of Apriori-Window are applied to this search.
+Apriori Interval Pruning reduces the candidates and restricts the search ranges using the dense intervals of subpatterns.
+Scan Stride Skipping adjusts the scan stride to avoid re-evaluating windows whose dense or non-dense status is already determined.
+For the extended pruning procedure, ordinary Apriori-Window first identifies the dense intervals of potential antecedent itemsets.
+The procedure also uses dense intervals of subpatterns obtained by removing items from the antecedent or consequent, evaluating a candidate only in windows where its antecedent and all required subpatterns are dense.
+Because a candidate's occurrence count cannot exceed those of its antecedent or subpatterns, candidates with no common search range can be discarded before matching antecedents and consequents under the lag constraint.
+An antecedent occurrence is counted once if at least one consequent occurs within the specified lag range; only the antecedent time must lie inside the window.
+Constructing the occurrence list of qualifying antecedents allows ordinary Scan Stride Skipping to omit window evaluations over ranges whose dense or non-dense status is established.
+Thus, the event delay and the duration over which antecedent occurrences are concentrated can be specified independently.
 
-Complete outputs agree with direct enumeration on 49,318 test cases.
-On five synthetic settings, the complete method is 3.69--6.56 times faster
-than global matching followed by localization. Across four synthetic
-regimes, it is 1.26--1.52 times faster than its ablation without interval
-restrictions, including preprocessing. A validated adaptation of native
-POERMH produces identical outputs and provides an additional end-to-end
-comparison. Sensitivity experiments cover sequence length, vocabulary,
-window width, threshold, and lag range; one million time points are
-processed in 14.86 seconds on average. In two CASAS smart-home logs,
-dense intervals of lagged event patterns reveal concentrations that simultaneous
-co-occurrence misses, including relationships supported by rare
-consequents. The method identifies recurring event combinations and lagged
-event patterns together with the periods in which their occurrences concentrate.
+We show that pruning and skipped window evaluations preserve every target pattern and dense interval.
+The method identifies periods in which antecedents followed by particular events are concentrated, providing information for narrowing investigations of logs from purchasing behavior, symptom occurrence, and logistics operations.
+% Experiments under the current definition remain pending; no previous performance results are reused.
 \end{abstract}
 
-\keywords{Data mining, Frequent pattern mining,
-Temporal pattern mining, Apriori}
+\keywords{Data mining, Frequent pattern mining, Temporal pattern mining, Apriori}

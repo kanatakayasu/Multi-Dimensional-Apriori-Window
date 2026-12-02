@@ -1,15 +1,16 @@
 \section{Problem Definition}
 \label{sec:problem}
 \label{sec:ordinary-definition}
-Let $\mathcal D=(D_0,\ldots,D_{T-1})$ be a finite event sequence with
+Let $\mathcal D=(D_0,\ldots,D_{T-1})$ be a finite event sequence, where
 $D_t\subseteq\mathcal I$ and $\mathcal I=\bigcup_t D_t$.
-All times, window starts, spans, lag bounds, and thresholds are integers.
-Presence is binary per item and time; duplicate records are removed and empty
-positions retained. For a nonempty simultaneous itemset $X$, let
-$L_X=\{t:X\subseteq D_t\}$.
-A closed window $[s,s+W]$ contains $W+1$ integer positions, where $W\geq0$.
-Starts satisfy $s\geq0$; unobserved positions after $T-1$ are empty.
-With threshold $\theta\geq1$, ordinary support and dense starts are
+Times, window starts, window widths, lag bounds, and thresholds are integers.
+Item presence is binary at each time: duplicate records are removed and empty times are retained.
+An item denotes an event type.
+For a nonempty itemset $X$ whose items occur simultaneously, its occurrence list is $L_X=\{t:X\subseteq D_t\}$.
+A closed window $[s,s+W]$ contains $W+1$ integer times, with $W\geq0$.
+Window starts satisfy $s\geq0$, and unobserved times beyond $T-1$ are treated as empty.
+For a threshold $\theta\geq1$, ordinary support is the occurrence count within a window.
+A window start whose support reaches the threshold is called a dense start; the support and set of dense starts are
 \begin{equation}
  f_X(s)=|L_X\cap[s,s+W]|,\qquad
  \mathcal D_X=\{s\geq0:f_X(s)\geq\theta\}.
@@ -17,31 +18,42 @@ With threshold $\theta\geq1$, ordinary support and dense starts are
 \end{equation}
 
 \label{sec:pair-definition}
-A directed pattern $P=(X,Y)$, written $X\rightarrow Y$, has two nonempty
-simultaneous sides and size $|X|+|Y|$. Shared items and self-transitions are
-allowed. A common inclusive lag range $G=[g_{\min},g_{\max}]$ with
-$0\leq g_{\min}\leq g_{\max}$ is fixed for mining.
-\begin{definition}[Directed local support]
+We denote an event pattern with a time lag $P=(X,Y)$ by $X\rightarrow Y$.
+The antecedent $X$ and consequent $Y$ are nonempty itemsets, with all items within each set occurring simultaneously.
+The pattern size is $|X|+|Y|$.
+The two sides may share items or be identical.
+We fix an inclusive lag range $G=[g_{\min},g_{\max}]$, where $0\leq g_{\min}\leq g_{\max}$, for the entire search.
+\begin{definition}[Window support of a pattern with a time lag]
 \label{def:directed-support}
 \begin{equation}
  f_P(s)=\bigl|\{t\in L_X\cap[s,s+W]:
- L_Y\cap[t+g_{\min},t+g_{\max}]\cap[s,s+W]\ne\emptyset\}\bigr|.
+ L_Y\cap[t+g_{\min},t+g_{\max}]\ne\emptyset\}\bigr|.
  \label{eq:directed-support}
 \end{equation}
-Each qualifying antecedent time counts once, regardless of the number of
-matching consequents. Different antecedents may share a consequent.
+Each qualifying antecedent time is counted once, regardless of the number of matching consequents.
+Different antecedents may share the same consequent.
+Only the antecedent time $t$ must lie inside the window; the consequent need only satisfy the lag constraint within the observed sequence.
 \end{definition}
-For $A,A,B,B$, $W=3$, and $G=[1,3]$, support at start zero is two, not four.
-For $A,A,A,B$, it is three despite only one consequent.
-The lag range defines an occurrence; $W$ and $\theta$ define its concentration.
+For $A,A,B,B$, $W=3$, and $G=[1,3]$, support at start 0 is 2 rather than 4.
+For $A,A,A,B$, support is 3 even though there is only one consequent.
+As another example, suppose $A$ occurs at times 0 and 1, $B$ occurs at time 4, $G=[3,4]$, and $W=2$.
+The $B$ outside the window $[0,2]$ matches both antecedents, giving support 2.
+The lag range determines whether an occurrence qualifies, while $W$ and $\theta$ determine concentration of the antecedents.
+Occurrences may qualify even when $g_{\min}>W$.
+An unobserved consequent beyond the end of the sequence is not assumed to exist.
 
 \label{sec:dense-task}
 Let $\mathcal D_P=\{s\geq0:f_P(s)\geq\theta\}$.
-The output contains every pattern with nonempty $\mathcal D_P$, all maximal
-contiguous dense-start components $[a,b]$, and their coverage $[a,b+W]$.
-Pruning uses starts, not coverage: separate components remain separate even
-when coverage overlaps. Coverage is not clipped at $T-1$.
-There is no pattern-size cap; output is finite because starts $s\geq T$ cannot
-reach a positive threshold.
-For $G=[0,0]$, $f_{(X,Y)}(s)=f_{X\cup Y}(s)$; collapsing pairs by their union
-recovers ordinary output, including singletons through self-pairs.
+The output contains every pattern with nonempty $\mathcal D_P$, all maximal consecutive intervals $[a,b]$ of dense starts,
+and the period $[a,b+W]$ covered by the windows starting at those times.
+A maximal consecutive interval consists of consecutive dense starts and cannot be extended further.
+We call the period covered by these windows the coverage interval.
+It describes a period in which qualifying antecedents are concentrated and need not contain all their matching consequents.
+For example, if $W=4$ and the maximal interval of dense starts is $[2,3]$, the corresponding windows are $[2,6]$ and $[3,7]$, giving the coverage interval $[2,7]$.
+Distinct intervals of dense starts are not merged even when their coverage intervals overlap.
+Coverage intervals are not truncated at $T-1$.
+No upper bound on pattern size is imposed.
+The output is finite because starts $s\geq T$ cannot reach a positive threshold.
+For $G=[0,0]$, $f_{(X,Y)}(s)=f_{X\cup Y}(s)$.
+Grouping patterns with the same union of antecedent and consequent therefore recovers the ordinary output.
+Singleton itemsets are also recovered from patterns whose antecedent and consequent are the same singleton.

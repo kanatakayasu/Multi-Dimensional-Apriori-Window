@@ -226,6 +226,8 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--iccde-stride", action="store_true",
                         help="Generate ordinary stride and lagged postings illustrations in Japanese assets only")
+    parser.add_argument("--iccde-ordinary-en", action="store_true",
+                        help="Generate the English ordinary stride illustration")
     parser.add_argument("--iccde-antecedent", action="store_true",
                         help="Regenerate the legacy antecedent-window illustration (no longer in the manuscript)")
     parser.add_argument("--arob-labels", action="store_true",
@@ -233,9 +235,9 @@ def main():
     parser.add_argument("--arob-report", type=Path,
                         help="Regenerate AROB measurement figures from a fresh report.json")
     args = parser.parse_args()
-    if args.iccde_stride and args.iccde_antecedent:
+    if sum((args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en)) > 1:
         parser.error("choose one ICCDE figure mode")
-    if (args.iccde_stride or args.iccde_antecedent) and (args.arob_report or args.arob_labels):
+    if (args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_en) and (args.arob_report or args.arob_labels):
         parser.error("ICCDE and AROB figure modes are separate")
     if args.arob_report:
         if args.arob_labels:
@@ -255,6 +257,12 @@ def main():
         "pdf.fonttype": 42, "ps.fonttype": 42, "text.color": INK,
         "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
     })
+    if args.iccde_ordinary_en:
+        with plt.rc_context({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"]}):
+            record = iccde_stride_figures(output, language="eng")
+        (output / "ordinary_stride_example.json").write_text(json.dumps(record, indent=2) + "\n")
+        print(f"Generated and checked English ordinary stride illustration in {output}")
+        return
     if args.iccde_stride:
         # Use glyph outlines for the Japanese labels; the Hiragino collection's
         # Type 42 PDF mapping does not render correctly in common PDF viewers.
@@ -290,25 +298,32 @@ def _stride_window_row(ax, times, start, width, y, color, title):
     ax.text(-.2, y + .36, label, color=color, ha="left", va="center", fontsize=9)
 
 
-def _stride_case(ax, times, dense, panel):
+def _stride_case(ax, times, dense, panel, language="jpn"):
     """Two AROB-style windows, separated vertically to keep their counts readable."""
     start, next_start = (0, 3) if dense else (3, 5)
     case = r"密集時: $c=3\geq\theta$" if dense else r"非密集時: $c=1<\theta$"
+    if language == "eng":
+        case = r"Dense: $c=3\geq\theta$" if dense else r"Non-dense: $c=1<\theta$"
     ax.set_title(f"({panel}) {case}", loc="left", fontsize=10.5, pad=9)
-    _stride_window_row(ax, times, start, 3, 1.3, BLUE, "評価")
-    _stride_window_row(ax, times, next_start, 3, 0, TEAL, "再評価")
+    _stride_window_row(ax, times, start, 3, 1.3, BLUE, "Evaluate" if language == "eng" else "評価")
+    _stride_window_row(ax, times, next_start, 3, 0, TEAL, "Re-evaluate" if language == "eng" else "再評価")
     ax.annotate("", xy=(next_start, .77), xytext=(start, .77),
                 arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.4})
     skip = r"$s=1,2$ を省略" if dense else r"$s=4$ を省略"
+    if language == "eng":
+        skip = r"Skip $s=1,2$" if dense else r"Skip $s=4$"
     ax.text(next_start + .3, .77, skip, ha="left", va="center", fontsize=9)
     message = (r"密集開始点 $[0,2]$ を記録" if dense
                else r"$8-W=5$ で再判定（ここでは $c=1$）")
+    if language == "eng":
+        message = (r"Record dense starts $[0,2]$" if dense
+                   else r"Re-evaluate at $8-W=5$ (still $c=1$)")
     ax.text(4.5, -.73, message, ha="center", va="center", fontsize=9)
     ax.set(xlim=(-.4, 9.6), ylim=(-.98, 1.95))
     ax.axis("off")
 
 
-def iccde_stride_figures(output):
+def iccde_stride_figures(output, language="jpn"):
     """Two constructed, directly checked examples; no mining or timing runs."""
     times = [1, 2, 3, 8]
     width, threshold, length = 3, 2, 10
@@ -321,9 +336,15 @@ def iccde_stride_figures(output):
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9))
     fig.subplots_adjust(left=.025, right=.985, top=.77, bottom=.07, wspace=.16)
     fig.suptitle(r"$L_X=(1,2,3,8),\quad W=3,\quad\theta=2$", y=.98, fontsize=12)
-    _stride_case(axes[0], times, True, "a")
-    _stride_case(axes[1], times, False, "b")
+    _stride_case(axes[0], times, True, "a", language)
+    _stride_case(axes[1], times, False, "b", language)
     save(fig, output, "ordinary_stride")
+    if language == "eng":
+        return {"example_kind": "constructed illustration; not an experiment",
+                "W": width, "theta": threshold, "postings": times,
+                "support": support, "dense_start_ranges": dense_starts,
+                "dense_skip": [0, 3], "non_dense_skip": [3, 5],
+                "non_dense_destination_support": support[5]}
 
     # User-specified AABA-- example, with A above and B below one time axis.
     # The coloured band is the consequent lag-search range, not an observation window.
