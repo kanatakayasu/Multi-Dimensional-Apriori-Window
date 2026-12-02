@@ -311,27 +311,12 @@ def _stride_case(ax, times, dense, panel):
 def iccde_stride_figures(output):
     """Two constructed, directly checked examples; no mining or timing runs."""
     times = [1, 2, 3, 8]
-    left, right = [1, 2, 3, 4, 5, 8], [4, 9]
-    width, threshold, lag, length = 3, 2, (1, 3), 10
+    width, threshold, length = 3, 2, 10
     support = [sum(s <= t <= s + width for t in times) for s in range(length)]
-    matches = {t: [u for u in right if lag[0] <= u - t <= lag[1]] for t in left}
-    qualifying = [t for t in left if matches[t]]
-    # Count directly over the original A/B events, including consequents outside the window.
-    lag_support = [sum(s <= t <= s + width and any(
-        lag[0] <= u - t <= lag[1] for u in right) for t in left) for s in range(length)]
     dense_starts = components([s for s, count in enumerate(support) if count >= threshold])
-    antecedent_support = [sum(s <= t <= s + width for t in left) for s in range(length)]
-    candidate_ranges = components([s for s, count in enumerate(antecedent_support)
-                                    if count >= threshold])
-    assert qualifying == times and support == lag_support
     assert dense_starts == [[0, 2]] and support[0] == 3
     assert all(support[s] >= threshold for s in [0, 1, 2])
     assert support[3] == 1 and support[4] < threshold and support[5] == 1
-    assert matches == {1: [4], 2: [4], 3: [4], 4: [], 5: [], 8: [9]}
-    # The ordinary figure's two jumps also apply to the lag-filtered postings,
-    # within one range even after the ordinary prepass.
-    assert candidate_ranges == [[0, 5]]
-    assert all(u > width for t in [1, 2, 3] for u in matches[t])
 
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9))
     fig.subplots_adjust(left=.025, right=.985, top=.77, bottom=.07, wspace=.16)
@@ -340,77 +325,90 @@ def iccde_stride_figures(output):
     _stride_case(axes[1], times, False, "b")
     save(fig, output, "ordinary_stride")
 
-    # Show the decision for every antecedent explicitly: inputs -> checks -> output.
-    # In particular, the reader need not trace several converging temporal arrows.
-    fig, top = plt.subplots(figsize=(7.6, 4.2))
-    fig.subplots_adjust(left=.015, right=.985, top=.98, bottom=.015)
-    top.set(xlim=(0, 10), ylim=(0, 10))
-    top.axis("off")
-    for y, title in [
-        (9.55, "1. 入力：AとBの出現時刻"),
-        (7.6, "2. 各Aの1〜3時刻後に、Bがあるか調べる"),
-        (1.55, "3. 出力：残すと判定したAの時刻を並べる"),
-    ]:
-        top.text(.15, y, title, fontsize=12.5, ha="left", va="center")
-    top.add_patch(Rectangle((.15, 8.25), 9.7, .85,
-                            facecolor="#f5f6f7", edgecolor="none"))
-    left_text = ",".join(map(str, left))
-    right_text = ",".join(map(str, right))
-    top.text(.65, 8.68, rf"$A:\;({left_text})$", color=BLUE, fontsize=13,
-             ha="left", va="center")
-    top.text(6.3, 8.68, rf"$B:\;({right_text})$", color=TEAL, fontsize=13,
-             ha="left", va="center")
+    # User-specified AABA-- example, with A above and B below one time axis.
+    # The coloured band is the consequent lag-search range, not an observation window.
+    sequence = ["A", "A", "B", "A", "-", "-"]
+    left = [t for t, item in enumerate(sequence, 1) if item == "A"]
+    right = [t for t, item in enumerate(sequence, 1) if item == "B"]
+    lag = (1, 2)
+    matches = {t: [u for u in right if lag[0] <= u - t <= lag[1]] for t in left}
+    qualifying = [t for t in left if matches[t]]
+    assert left == [1, 2, 4] and right == [3]
+    assert matches == {1: [3], 2: [3], 4: []} and qualifying == [1, 2]
+    checks = [{"antecedent": t, "lag_search_range": [t + lag[0], t + lag[1]],
+               "matching_consequents": matches[t], "keep": bool(matches[t])}
+              for t in left]
+    assert [row["lag_search_range"] for row in checks] == [[2, 3], [3, 4], [5, 6]]
 
-    columns = [1.2, 3.65, 6.25, 8.7]
-    headers = [r"Aの時刻 $t$", "Bを探す時刻", "範囲内のBの時刻", "判定"]
-    for x, label in zip(columns, headers):
-        top.text(x, 6.77, label, ha="center", va="center", fontsize=11)
-    top.plot([.15, 9.85], [6.4, 6.4], color=GRAY, lw=.9)
-    for row, t in enumerate(left):
-        y = 6.03 - .68 * row
-        keep = bool(matches[t])
-        top.add_patch(Rectangle((.15, y - .29), 9.7, .58,
-                                facecolor=PALE if keep else "#f5f5f5",
-                                edgecolor="none"))
-        values = [str(t), f"{t + lag[0]}〜{t + lag[1]}",
-                  ", ".join(map(str, matches[t])) if keep else "なし",
-                  "残す" if keep else "除く"]
-        for col, (x, value) in enumerate(zip(columns, values)):
-            color = (TEAL if col == 2 else BLUE) if keep else INK
-            top.text(x, y, value, color=color, ha="center", va="center", fontsize=12)
-    top.plot([.15, 9.85], [2.25, 2.25], color=GRAY, lw=.9)
-    result_text = ",".join(map(str, qualifying))
-    top.text(5, .63, rf"$L_P=({result_text})$", color=BLUE, fontsize=16,
-             ha="center", va="center",
-             bbox={"facecolor": PALE, "edgecolor": "none", "pad": 7})
+    fig, axes = plt.subplots(3, 1, figsize=(7.6, 5.05))
+    fig.subplots_adjust(left=.025, right=.985, top=.91, bottom=.12, hspace=.35)
+    fig.suptitle("ラグ条件：Aの1〜2時刻後にBがあるか調べる", y=.995, fontsize=12)
+    for ax, row in zip(axes, checks):
+        t = row["antecedent"]
+        lo, hi = row["lag_search_range"]
+        ax.set(xlim=(.35, 8), ylim=(-1.3, 1.82))
+        ax.axis("off")
+        ax.text(.45, 1.6, f"時刻{t}のA", ha="left", va="center", fontsize=11)
+        ax.annotate("", xy=(6.4, 0), xytext=(.75, 0),
+                    arrowprops={"arrowstyle": "->", "color": INK, "lw": .9})
+        ax.text(6.48, 0, "時刻", ha="left", va="center", fontsize=9)
+        for tick in range(1, 7):
+            ax.plot([tick, tick], [-.07, .07], color=INK, lw=.8)
+            ax.text(tick, -.23, str(tick), ha="center", va="center", fontsize=10)
+        ax.add_patch(Rectangle((lo - .18, -.98), hi - lo + .36, .48,
+                                facecolor="#fff0cf", edgecolor="#b97815", lw=1,
+                                zorder=0))
+        for a in left:
+            active = a == t
+            ax.plot([a, a], [.09, .49], color=BLUE if active else GRAY, lw=1)
+            ax.text(a, .68, "A", color="white" if active else GRAY,
+                    ha="center", va="center", fontsize=12,
+                    bbox={"boxstyle": "circle,pad=.18", "facecolor": BLUE,
+                          "edgecolor": BLUE} if active else None)
+        for b in right:
+            ax.plot([b, b], [-.34, -.51], color=TEAL, lw=1)
+            ax.text(b, -.73, "B", color=TEAL, ha="center", va="center", fontsize=12)
+        # One bent arrow links the active A to the centre of its search band.
+        mid = (lo + hi) / 2
+        ax.plot([t, t, mid], [.92, 1.16, 1.16], color=BLUE, lw=1)
+        ax.annotate("", xy=(mid, -.47), xytext=(mid, 1.16),
+                    arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1})
+        ax.text(mid, -1.22, f"Bを探す範囲：{lo}〜{hi}", color="#87570f",
+                ha="center", va="center", fontsize=10)
+        ax.text(7.18, .47, "Bあり" if row["keep"] else "Bなし",
+                color=TEAL if row["keep"] else INK, ha="center", va="center", fontsize=11)
+        ax.text(7.18, -.24, f"{t}を残す" if row["keep"] else f"{t}を除く",
+                color=BLUE if row["keep"] else INK, ha="center", va="center", fontsize=12)
+    result = ",".join(map(str, qualifying))
+    fig.text(.5, .035, rf"残したAの出現位置列：$L_P=({result})$",
+             ha="center", va="center", fontsize=12,
+             bbox={"facecolor": PALE, "edgecolor": "none", "pad": 6})
     save(fig, output, "lagged_postings")
     return {
         "semantics": "antecedent-window-v2",
         "example_kind": "constructed illustrations; not experiments",
-        "visual_reference": "paper/AROB2027/jpn/fig/scan_stride.tex",
-        "W": width, "theta": threshold, "ordinary_postings": times,
-        "left": left, "right": right, "G": list(lag),
-        "matches": matches, "qualifying_antecedents": qualifying,
-        "ordinary_support": support, "lagged_support": lag_support,
-        "antecedent_support": antecedent_support,
-        "lagged_candidate_ranges": candidate_ranges,
-        "dense_start_ranges": dense_starts,
-        "coverage": [[a, b + width] for a, b in dense_starts],
+        "visual_reference": "paper/AROB2027/jpn/fig/scan_stride.tex (ordinary figure)",
+        "ordinary_example": {
+            "W": width, "theta": threshold, "postings": times,
+            "support": support, "dense_start_ranges": dense_starts,
+            "coverage": [[a, b + width] for a, b in dense_starts],
+            "shown_transitions": [
+                {"start": 0, "support": 3, "dense_through": 2, "next_start": 3,
+                 "skipped_starts": [1, 2]},
+                {"start": 3, "support": 1, "next_required_occurrence": 8,
+                 "next_start": 5, "next_support": 1, "skipped_starts": [4]},
+            ],
+        },
+        "lagged_example": {
+            "shown_times": list(range(1, 7)), "sequence": sequence,
+            "left": left, "right": right, "G": list(lag),
+            "matches": matches, "qualifying_antecedents": qualifying,
+            "checks": checks,
+        },
         "figure_roles": {
             "ordinary_stride": "Dense and non-dense window moves",
-            "lagged_postings": "Inputs -> per-antecedent lag checks -> retained times; no observation window, W or theta",
+            "lagged_postings": "Three aligned number lines: A above, B below; consequent lag-search bands and retained A times",
         },
-        "lagged_check_rows": [
-            {"antecedent": t, "lag_search_range": [t + lag[0], t + lag[1]],
-             "matching_consequents": matches[t], "keep": bool(matches[t])}
-            for t in left
-        ],
-        "shown_transitions": [
-            {"start": 0, "support": 3, "dense_through": 2, "next_start": 3,
-             "skipped_starts": [1, 2]},
-            {"start": 3, "support": 1, "next_required_occurrence": 8,
-             "next_start": 5, "next_support": 1, "skipped_starts": [4]},
-        ],
     }
 
 

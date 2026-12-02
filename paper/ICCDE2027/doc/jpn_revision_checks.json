@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-02",
-  "scope": "Japanese methods draft: experiments and conclusion temporarily omitted, introductory roadmap aligned, and Fig. 2 rebuilt as input occurrence times -> per-antecedent lag-check table -> output postings.",
+  "scope": "Japanese Fig. 2 replaced by the user-specified AABA-- example on three aligned number lines. A is above the axis, B below; lag-search ranges and retained A times are shown graphically. Related method prose and caption updated.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -12,8 +12,8 @@
   ],
   "japanese_pdf": {
     "pages": 9,
-    "bytes": 383194,
-    "sha256": "f31824e342adc091af02b63f7dcf5276e781360eba70cab0c72e24d39bf0205d"
+    "bytes": 382442,
+    "sha256": "9a7ecfc312e447b034396f54e2036aee1d3f4fac17adc3184d080797a7c8af87"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -65,7 +65,7 @@
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "f67a668f33cd2a5c98a04ac6041756d90583d71355be8c54d11f8a177b515a44",
     "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "e2be40e8f18f7408389c4633d0b5bc6d34c80e1248e3ad6cd4b1f61d445081c7",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "147a1425a2f2c8d48b5769128ae5ac248d12a319284444c2f273cccbc7de55cc",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
@@ -75,30 +75,31 @@
     "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48"
   },
   "figure_sha256": {
-    "paper/ICCDE2027/jpn/fig/lagged_postings.pdf": "c5a9316efabb196094891a111730210ac81149dde525a415c10da9d3d09d3ec4",
-    "paper/ICCDE2027/jpn/fig/lagged_postings.png": "8640ee4ded1b818da598b087fbef204cb1ae7ed64a35bd44480dc9bf055056c1",
+    "paper/ICCDE2027/jpn/fig/lagged_postings.pdf": "a5f73f5d004b795407e89911b38bfea6c62adadedbf250705798b1e5bd94dd90",
+    "paper/ICCDE2027/jpn/fig/lagged_postings.png": "09e66e20acc214c81549898d333febc7aee3e69b127acb6f93dccc8af7667a52",
     "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf": "e7c1cf04685ed7cb003f331377bbbf81b7a385d8b8c5be6100de7ae108b204c8",
     "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "7a7b1214a44c65cddc34b7215b70b53cd6e14867ac455f6b34921165954e9f6a",
-    "paper/ICCDE2027/jpn/fig/stride_examples.json": "bf4bc35e4da94b175f30d0e0998c593a6d5559be8c19d7d9df43879c0ddac427"
+    "paper/ICCDE2027/jpn/fig/stride_examples.json": "6999a7b6dadd6130e6e47d2f164d7cfc213e37624d7af064c598fae7be82e5bd"
   },
-  "validation_limit": "Japanese manuscript compiled and visually reviewed. Experiments and conclusion absent from active inputs and PDF section labels; draft sources preserved. Fig. 2 inputs, six lag-check rows and output verified by direct-count generator assertions; standalone PDF rendering checked. Fig. 1 asset hashes and 23.5 pt caption-to-body gap preserved. No unresolved references, missing glyphs, overfull boxes, LaTeX errors or font substitutions. Bibliography has 18 cited entries after omitting the experiment-only CASAS citation. Mining tests were not rerun for this manuscript/figure revision. No experiments or English/Word synchronization.",
+  "validation_limit": "Japanese manuscript compiled and visually reviewed. New AABA-- example directly checked: A at 1/2/4, B at 3, lag [1,2], search ranges [2,3]/[3,4]/[5,6], output (1,2). Generator assertions and syntax check passed. Fig. 1 asset hashes and 23.5 pt caption-to-body gap preserved. No unresolved references, missing glyphs, overfull boxes, LaTeX errors or font substitutions; 18 references retained. Experiments/conclusion remain omitted with drafts preserved. Mining tests were not rerun for this figure/prose change. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "779d5d4",
-    "experiments_and_conclusion_temporarily_omitted": true,
+    "base_commit": "3d881eb",
+    "experiments_and_conclusion_remain_omitted": true,
     "chapter_drafts_preserved_unchanged": true,
-    "introduction_roadmap_aligned": true,
     "lagged_figure_structure": [
-      "input occurrence times",
-      "per-antecedent lag-check table",
-      "output postings"
+      "time 1 A searches 2-3",
+      "time 2 A searches 3-4",
+      "time 4 A searches 5-6",
+      "output postings (1,2)"
     ],
     "lagged_figure_shows_postings_construction_only": true,
     "ordinary_figure_unchanged": true,
+    "proof_and_complexity_unchanged": true,
     "fig1_spacing_fix_preserved": true,
     "algorithm_tests_rerun": false,
     "previous_correctness_tests_basis": "8d6d22c default Rust and Python tests; 0ce2b72 all-features and Clippy; algorithms unchanged"
   },
-  "visual_review_scope": "All nine pages reviewed in a contact sheet; pages 6, 8 and 9 reviewed at full image size to check both figures and the transition from the method to the bibliography. Standalone Fig. 2 PDF rendered and checked for correct Japanese glyphs and readable table rows.",
+  "visual_review_scope": "All nine pages reviewed in a contact sheet; Fig. 2 page 8 reviewed at full image size. Standalone Fig. 2 PDF rasterization checked for Japanese glyphs, A-above/B-below placement, range bands and overlap-free labels. Fig. 1 gap measured from PDF text bounds.",
   "nonfatal_build_notices": {
     "underfull_boxes": 3,
     "bibtex": [
@@ -165,7 +166,7 @@
     "results_committed_in": "8d6d22c",
     "rerun_for_latest_manuscript_revision": false
   },
-  "figure_generator_sha256": "9944bdef56b53eb9278874b9c334663a4384b3b0b1cc558857504bece40ab3b1",
+  "figure_generator_sha256": "0c87a9393cee3c046c1d591427b19d390a5e346e29302baa09704e85da238cd5",
   "method_figure_checks": {
     "method_subsections": 3,
     "ordinary_subsubsections": 3,
@@ -174,10 +175,6 @@
     "figures": 2,
     "old_figure_reference_removed": true,
     "constructed_example_direct_counts_passed": true,
-    "skip_examples_valid_inside_prepass_range": [
-      0,
-      5
-    ],
     "dense_skip": [
       0,
       3
@@ -192,18 +189,15 @@
     "japanese_figure_font": "YuGothic with PDF glyph outlines",
     "arob_reference_modified": false,
     "lagged_figure_file": "paper/ICCDE2027/jpn/fig/lagged_postings.pdf",
-    "lagged_figure_panels": 1,
+    "lagged_figure_panels": 3,
     "lagged_figure_contains_observation_window": false,
     "lagged_figure_contains_W_or_theta": false,
     "lagged_figure_retained_antecedents": [
       1,
-      2,
-      3,
-      8
+      2
     ],
     "lagged_figure_excluded_antecedents": [
-      4,
-      5
+      4
     ],
     "skip_transitions_shown_in": "ordinary Fig. 1; applied to lagged postings by prose reference",
     "ordinary_png_regeneration_matches_tracked": true,
@@ -213,10 +207,10 @@
         "antecedent": 1,
         "lag_search_range": [
           2,
-          4
+          3
         ],
         "matching_consequents": [
-          4
+          3
         ],
         "keep": true
       },
@@ -224,21 +218,10 @@
         "antecedent": 2,
         "lag_search_range": [
           3,
-          5
-        ],
-        "matching_consequents": [
           4
         ],
-        "keep": true
-      },
-      {
-        "antecedent": 3,
-        "lag_search_range": [
-          4,
-          6
-        ],
         "matching_consequents": [
-          4
+          3
         ],
         "keep": true
       },
@@ -246,33 +229,29 @@
         "antecedent": 4,
         "lag_search_range": [
           5,
-          7
+          6
         ],
         "matching_consequents": [],
         "keep": false
-      },
-      {
-        "antecedent": 5,
-        "lag_search_range": [
-          6,
-          8
-        ],
-        "matching_consequents": [],
-        "keep": false
-      },
-      {
-        "antecedent": 8,
-        "lag_search_range": [
-          9,
-          11
-        ],
-        "matching_consequents": [
-          9
-        ],
-        "keep": true
       }
     ],
-    "generator_direct_counts_rerun": true
+    "generator_direct_counts_rerun": true,
+    "lagged_figure_sequence": "AABA--",
+    "lagged_figure_shown_times": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "lagged_figure_lag_range": [
+      1,
+      2
+    ],
+    "lagged_figure_A_above_B_below": true,
+    "lagged_figure_band_represents": "Consequent lag-search range; not an observation window",
+    "ordinary_and_lagged_example_postings_differ": true
   },
   "layout_checks": {
     "fig1_caption_gap_before": {
@@ -286,7 +265,7 @@
       "gap_mm": 8.3
     },
     "lagged_algorithm_placement": "htbp",
-    "pages_before": 10,
+    "pages_before": 9,
     "pages_after": 9,
     "fig1_spacing_fix_preserved": true,
     "previous_spacing_fix": {
