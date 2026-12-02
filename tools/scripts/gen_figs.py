@@ -340,38 +340,49 @@ def iccde_stride_figures(output):
     _stride_case(axes[1], times, False, "b")
     save(fig, output, "ordinary_stride")
 
-    fig, top = plt.subplots(figsize=(7.6, 2.8))
-    fig.subplots_adjust(left=.015, right=.985, top=.92, bottom=.04)
-    fig.suptitle(r"$A\rightarrow B$ の出現位置列を作る（ラグ条件: $1\leq u-t\leq3$）",
-                 y=.98, fontsize=11.5)
-    for y, label in [(1.2, r"前件 $A$"), (0, r"後件 $B$")]:
-        top.annotate("", xy=(9.6, y), xytext=(-.25, y),
-                     arrowprops={"arrowstyle": "->", "color": GRAY, "lw": .8})
-        top.text(-.55, y, label, ha="right", va="center", fontsize=11)
-        for t in range(10):
-            top.plot([t, t], [y - .04, y + .04], color=GRAY, lw=.7)
-    for t in qualifying:
-        u = matches[t][0]
-        top.annotate("", xy=(u, .12), xytext=(t, 1.08),
-                     arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1})
-        fraction = {1: .28, 2: .4, 3: .57, 8: .5}[t]
-        top.text(t + fraction * (u - t), 1.08 - fraction * .96 + .04, str(u - t),
-                 color=BLUE, ha="center", va="center", fontsize=9.5,
-                 bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
-    top.scatter(qualifying, [1.2] * len(qualifying), color=BLUE, s=30, zorder=3)
-    top.scatter([4, 5], [1.2, 1.2], color=GRAY, marker="x", s=45, linewidths=1.5, zorder=3)
-    top.scatter(right, [0] * len(right), color=TEAL, marker="s", s=34, zorder=3)
-    top.text(4.7, 1.63, "除外: ラグ範囲内の後件なし", color=INK,
-             ha="center", va="center", fontsize=9)
-    for t in range(10):
-        top.text(t, -.22, str(t), ha="center", va="center", fontsize=8.5)
-    top.text(9.75, -.22, r"$t$", ha="left", va="center", fontsize=10)
-    top.annotate("", xy=(4.5, -.77), xytext=(4.5, -.37),
-                 arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.2})
-    top.text(4.5, -1.05, r"残した前件時刻: $L_P=(1,2,3,8)$",
-             ha="center", va="center", fontsize=11)
-    top.set(xlim=(-1.5, 10), ylim=(-1.32, 1.92))
+    # Show the decision for every antecedent explicitly: inputs -> checks -> output.
+    # In particular, the reader need not trace several converging temporal arrows.
+    fig, top = plt.subplots(figsize=(7.6, 4.2))
+    fig.subplots_adjust(left=.015, right=.985, top=.98, bottom=.015)
+    top.set(xlim=(0, 10), ylim=(0, 10))
     top.axis("off")
+    for y, title in [
+        (9.55, "1. 入力：AとBの出現時刻"),
+        (7.6, "2. 各Aの1〜3時刻後に、Bがあるか調べる"),
+        (1.55, "3. 出力：残すと判定したAの時刻を並べる"),
+    ]:
+        top.text(.15, y, title, fontsize=12.5, ha="left", va="center")
+    top.add_patch(Rectangle((.15, 8.25), 9.7, .85,
+                            facecolor="#f5f6f7", edgecolor="none"))
+    left_text = ",".join(map(str, left))
+    right_text = ",".join(map(str, right))
+    top.text(.65, 8.68, rf"$A:\;({left_text})$", color=BLUE, fontsize=13,
+             ha="left", va="center")
+    top.text(6.3, 8.68, rf"$B:\;({right_text})$", color=TEAL, fontsize=13,
+             ha="left", va="center")
+
+    columns = [1.2, 3.65, 6.25, 8.7]
+    headers = [r"Aの時刻 $t$", "Bを探す時刻", "範囲内のBの時刻", "判定"]
+    for x, label in zip(columns, headers):
+        top.text(x, 6.77, label, ha="center", va="center", fontsize=11)
+    top.plot([.15, 9.85], [6.4, 6.4], color=GRAY, lw=.9)
+    for row, t in enumerate(left):
+        y = 6.03 - .68 * row
+        keep = bool(matches[t])
+        top.add_patch(Rectangle((.15, y - .29), 9.7, .58,
+                                facecolor=PALE if keep else "#f5f5f5",
+                                edgecolor="none"))
+        values = [str(t), f"{t + lag[0]}〜{t + lag[1]}",
+                  ", ".join(map(str, matches[t])) if keep else "なし",
+                  "残す" if keep else "除く"]
+        for col, (x, value) in enumerate(zip(columns, values)):
+            color = (TEAL if col == 2 else BLUE) if keep else INK
+            top.text(x, y, value, color=color, ha="center", va="center", fontsize=12)
+    top.plot([.15, 9.85], [2.25, 2.25], color=GRAY, lw=.9)
+    result_text = ",".join(map(str, qualifying))
+    top.text(5, .63, rf"$L_P=({result_text})$", color=BLUE, fontsize=16,
+             ha="center", va="center",
+             bbox={"facecolor": PALE, "edgecolor": "none", "pad": 7})
     save(fig, output, "lagged_postings")
     return {
         "semantics": "antecedent-window-v2",
@@ -387,8 +398,13 @@ def iccde_stride_figures(output):
         "coverage": [[a, b + width] for a, b in dense_starts],
         "figure_roles": {
             "ordinary_stride": "Dense and non-dense window moves",
-            "lagged_postings": "Lag-only antecedent filtering; no observation window, W or theta",
+            "lagged_postings": "Inputs -> per-antecedent lag checks -> retained times; no observation window, W or theta",
         },
+        "lagged_check_rows": [
+            {"antecedent": t, "lag_search_range": [t + lag[0], t + lag[1]],
+             "matching_consequents": matches[t], "keep": bool(matches[t])}
+            for t in left
+        ],
         "shown_transitions": [
             {"start": 0, "support": 3, "dense_through": 2, "next_start": 3,
              "skipped_starts": [1, 2]},

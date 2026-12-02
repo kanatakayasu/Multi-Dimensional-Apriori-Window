@@ -104,8 +104,72 @@
   ],
   "figure_roles": {
     "ordinary_stride": "Dense and non-dense window moves",
-    "lagged_postings": "Lag-only antecedent filtering; no observation window, W or theta"
+    "lagged_postings": "Inputs -> per-antecedent lag checks -> retained times; no observation window, W or theta"
   },
+  "lagged_check_rows": [
+    {
+      "antecedent": 1,
+      "lag_search_range": [
+        2,
+        4
+      ],
+      "matching_consequents": [
+        4
+      ],
+      "keep": true
+    },
+    {
+      "antecedent": 2,
+      "lag_search_range": [
+        3,
+        5
+      ],
+      "matching_consequents": [
+        4
+      ],
+      "keep": true
+    },
+    {
+      "antecedent": 3,
+      "lag_search_range": [
+        4,
+        6
+      ],
+      "matching_consequents": [
+        4
+      ],
+      "keep": true
+    },
+    {
+      "antecedent": 4,
+      "lag_search_range": [
+        5,
+        7
+      ],
+      "matching_consequents": [],
+      "keep": false
+    },
+    {
+      "antecedent": 5,
+      "lag_search_range": [
+        6,
+        8
+      ],
+      "matching_consequents": [],
+      "keep": false
+    },
+    {
+      "antecedent": 8,
+      "lag_search_range": [
+        9,
+        11
+      ],
+      "matching_consequents": [
+        9
+      ],
+      "keep": true
+    }
+  ],
   "shown_transitions": [
     {
       "start": 0,

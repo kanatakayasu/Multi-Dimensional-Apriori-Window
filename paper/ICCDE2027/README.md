@@ -35,7 +35,7 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは10ページ（提案手法の階層化・図の改訂と配置調整済み、実験は再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
+- 日本語TeXは9ページ（提案手法までの推敲用に実験・結論を一時除外、Fig. 2を入力・判定・出力の3段階へ再構成）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
   [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
@@ -60,8 +60,10 @@ latexmk main.tex
 英語への同期指示があるまで共用書誌に統合しない。
 クラスとスタイルの原本は変更していない。詳細は[移行記録](doc/migration.md)。
 
-`sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
-`08_references.tex`、`09_appendix.tex`を各`main.tex`から読み込む。
+各節は`sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
+`08_references.tex`、`09_appendix.tex`に分け、`main.tex`から読み込む。
+現在の日本語版では`05_experiments.tex`と`06_conclusion.tex`の読み込みをコメントアウトし、
+提案手法の後に参考文献を置く。両ファイルは再開用の草稿として保持する。
 日本語の`09_appendix.tex`は現在コメントのみで、改訂履歴の付録は表示しない。
 定義変更・旧実験の保存先は[改訂記録](doc/antecedent_window_revision.md)で管理する。
 ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、参考文献を付録の前へ配置した。
@@ -71,7 +73,8 @@ DOI・ISBN・権利情報は未割当として空欄／`none`にしている。A
 提案手法は、通常Apriori-WindowとLagged Apriori-Windowのそれぞれを、アルゴリズムの概要、
 Apriori Interval Pruning、Scan Stride Skippingの3小節で説明し、正確性と計算量を後続の節にまとめる。
 説明図は日本語専用の`jpn/fig/ordinary_stride.pdf`と`jpn/fig/lagged_postings.pdf`。
-図1はAROBを参考にした密集・非密集時の窓移動、図2はラグ条件による前件の出現位置列の構築を示す。
+図1はAROBを参考にした密集・非密集時の窓移動、図2は入力・Aごとのラグ条件の判定・出現位置列の出力を示す。
+図2の判定表には、Aの時刻、Bを探す時刻範囲、範囲内のBの時刻、残す・除くの判定を記載する。
 図2には観測窓を入れず、得られた位置列に図1と同じスキップを適用することを本文で説明する。
 旧Fig. 1（`antecedent_stride`）は削除した。英語図は更新していない。
 構成例の再生成（実験ではない）はリポジトリルートで実行する。日本語ラベルにはYuGothicを使用する。
