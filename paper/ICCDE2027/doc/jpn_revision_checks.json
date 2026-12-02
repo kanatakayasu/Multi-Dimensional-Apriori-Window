@@ -1,6 +1,6 @@
 {
   "checked_date_jst": "2026-12-02",
-  "scope": "Japanese Fig. 1 spacing corrected by allowing the following Lagged pseudocode to float with [htbp] instead of fixed [H] placement. Manuscript content and figure assets unchanged.",
+  "scope": "Japanese Fig. 2 simplified to lag matching and antecedent postings construction; redundant stride panels and observation window removed. Prose connects the resulting postings to Fig. 1 skipping.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "english_sync_baseline": "8a423bc",
@@ -12,8 +12,8 @@
   ],
   "japanese_pdf": {
     "pages": 10,
-    "bytes": 429381,
-    "sha256": "02d3232fb959c01b85bb08b5586090f7d418de0d990ae1a1e7304c65c77ceec0"
+    "bytes": 402265,
+    "sha256": "f3463a7c0e3cd644ec6d72724474ba6465be6d2eee206848c488cf4173152a4b"
   },
   "latex_checks": {
     "undefined_references": false,
@@ -66,7 +66,7 @@
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "1dbb467866bab1a70f3881379601fa16329a7c68d1ef249512c86d38166d3693",
     "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "caac7a53e479adb372ee1863d83c51c72915bcc618d1dab4b1de09b9a02a489b",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "4a918f7ab28412c7d9bb7f1fb3b49cc897d0d7755fd1ab56680db4a5fae32eef",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
@@ -76,24 +76,26 @@
     "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48"
   },
   "figure_sha256": {
+    "paper/ICCDE2027/jpn/fig/lagged_postings.pdf": "ac958e800d1acf0b358e5b6f290bf16b71d584a28f9308a9b390c47dacdc4322",
+    "paper/ICCDE2027/jpn/fig/lagged_postings.png": "519d960b41d2bd5c79aa2de1f971914756246e58b5f96d73ad390e2da624c0fc",
     "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf": "e7c1cf04685ed7cb003f331377bbbf81b7a385d8b8c5be6100de7ae108b204c8",
     "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "7a7b1214a44c65cddc34b7215b70b53cd6e14867ac455f6b34921165954e9f6a",
-    "paper/ICCDE2027/jpn/fig/lagged_stride.pdf": "199d87179190c1c4d59c473a2f5bbd70ee4274f20e5fe593ef61912719d3307d",
-    "paper/ICCDE2027/jpn/fig/lagged_stride.png": "67bd75609322e34821e920f65cd459c12e633abc461740a149ab204425cc0bb1",
-    "paper/ICCDE2027/jpn/fig/stride_examples.json": "713d169f248eed396605e8ebc6172115bf0c0c2c142b91c61c3f3ba67503ba85"
+    "paper/ICCDE2027/jpn/fig/stride_examples.json": "4ddc1219afcd7e491eb8c9ad58f7d543b4f445418bc8590316fcd0efa3765bff"
   },
-  "validation_limit": "Japanese layout compiled and reviewed; Fig. 1 caption-to-body gap reduced from 101.6 pt to 23.5 pt, with page count reduced from 11 to 10. No unresolved references, missing glyphs, overfull boxes, LaTeX errors or font substitutions. All 19 references, original figure hashes, and frozen English/Word hashes verified. Figure-generation and algorithm tests were not rerun for this placement-only change. No experiments or English/Word synchronization.",
+  "validation_limit": "Japanese manuscript compiled and visually reviewed; the new Fig. 2 PDF glyph rendering and lag arrows checked. Generator direct-count assertions and syntax check passed. Fig. 1 asset hashes and 23.5 pt caption-to-body gap unchanged. No unresolved references, missing glyphs, overfull boxes, LaTeX errors or font substitutions; 19 references retained. Mining tests were not rerun for this figure/prose-only revision. No experiments or English/Word synchronization.",
   "latest_manuscript_revision": {
-    "base_commit": "c7cfe00",
-    "fig1_excess_gap_removed": true,
-    "lagged_pseudocode_fixed_placement_relaxed": true,
-    "content_unchanged": true,
+    "base_commit": "8a8f97a",
+    "lagged_figure_shows_postings_construction_only": true,
+    "redundant_lagged_stride_panels_removed": true,
+    "lagged_figure_observation_window_removed": true,
+    "ordinary_figure_unchanged": true,
+    "fig1_spacing_fix_preserved": true,
     "algorithm_tests_rerun": false,
     "previous_correctness_tests_basis": "8d6d22c default Rust and Python tests; 0ce2b72 all-features and Clippy; algorithms unchanged"
   },
-  "visual_review_scope": "All ten pages reviewed in a contact sheet; Fig. 1 page 6 and the following algorithm page 7 reviewed at full image size. Gap measured from PDF caption and following body text bounding boxes.",
+  "visual_review_scope": "All ten pages reviewed in a contact sheet; pages 6, 7 and 8 reviewed at full image size, including both figures and the Lagged pseudocode. The new standalone Fig. 2 PDF was rasterized and checked for correct Japanese glyphs, arrow labels and layout.",
   "nonfatal_build_notices": {
-    "underfull_boxes": 3,
+    "underfull_boxes": 4,
     "bibtex": [
       "Warning--empty address in agrawal1994apriori",
       "Warning--empty address in chen2021poermh",
@@ -154,7 +156,7 @@
     "results_committed_in": "8d6d22c",
     "rerun_for_latest_manuscript_revision": false
   },
-  "figure_generator_sha256": "088fae9684b4c5bf68551a5426d39037b169f50b94a3eb0525e68a7ace381c99",
+  "figure_generator_sha256": "39db6fd83813f8ff382c964f0218626b4a3a65db81cc2aa7a99529dd8c13e5eb",
   "method_figure_checks": {
     "method_subsections": 3,
     "ordinary_subsubsections": 3,
@@ -179,13 +181,35 @@
     "figure_generation_command": "python3 tools/scripts/gen_figs.py --iccde-stride",
     "generator_syntax_check_passed": true,
     "japanese_figure_font": "YuGothic with PDF glyph outlines",
-    "arob_reference_modified": false
+    "arob_reference_modified": false,
+    "lagged_figure_file": "paper/ICCDE2027/jpn/fig/lagged_postings.pdf",
+    "lagged_figure_panels": 1,
+    "lagged_figure_contains_observation_window": false,
+    "lagged_figure_contains_W_or_theta": false,
+    "lagged_figure_retained_antecedents": [
+      1,
+      2,
+      3,
+      8
+    ],
+    "lagged_figure_excluded_antecedents": [
+      4,
+      5
+    ],
+    "lagged_figure_arrow_lags": [
+      3,
+      2,
+      1,
+      1
+    ],
+    "skip_transitions_shown_in": "ordinary Fig. 1; applied to lagged postings by prose reference",
+    "ordinary_png_regeneration_matches_tracked": true
   },
   "layout_checks": {
     "fig1_caption_gap_before": {
       "page": 6,
-      "caption_to_body_gap_pt": 101.6,
-      "gap_mm": 35.8
+      "caption_to_body_gap_pt": 23.5,
+      "gap_mm": 8.3
     },
     "fig1_caption_gap_after": {
       "page": 6,
@@ -193,8 +217,15 @@
       "gap_mm": 8.3
     },
     "lagged_algorithm_placement": "htbp",
-    "pages_before": 11,
+    "pages_before": 10,
     "pages_after": 10,
-    "text_and_figure_content_unchanged": true
+    "fig1_spacing_fix_preserved": true,
+    "previous_spacing_fix": {
+      "commit": "8a8f97a",
+      "gap_before_pt": 101.6,
+      "gap_after_pt": 23.5,
+      "pages_before": 11,
+      "pages_after": 10
+    }
   }
 }

@@ -9,7 +9,7 @@ computed directly from baskets, independently of the mining implementation.
 
 Use --arob-labels to correct terminology in the existing AROB PDFs without
 regenerating experimental values. This option additionally requires PyMuPDF.
-Use --iccde-stride for the current ordinary and lagged stride illustrations.
+Use --iccde-stride for the ordinary stride and lagged postings illustrations.
 """
 
 from __future__ import annotations
@@ -225,7 +225,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--iccde-stride", action="store_true",
-                        help="Generate ordinary and lagged stride illustrations in Japanese assets only")
+                        help="Generate ordinary stride and lagged postings illustrations in Japanese assets only")
     parser.add_argument("--iccde-antecedent", action="store_true",
                         help="Regenerate the legacy antecedent-window illustration (no longer in the manuscript)")
     parser.add_argument("--arob-labels", action="store_true",
@@ -263,7 +263,7 @@ def main():
             record = iccde_stride_figures(output)
         (output / "stride_examples.json").write_text(
             json.dumps(record, ensure_ascii=False, indent=2) + "\n")
-        print(f"Generated and directly checked ordinary/lagged stride illustrations in {output}")
+        print(f"Generated and directly checked ordinary stride/lagged postings illustrations in {output}")
         return
     if args.iccde_antecedent:
         record = antecedent_stride_figure(output)
@@ -328,7 +328,8 @@ def iccde_stride_figures(output):
     assert all(support[s] >= threshold for s in [0, 1, 2])
     assert support[3] == 1 and support[4] < threshold and support[5] == 1
     assert matches == {1: [4], 2: [4], 3: [4], 4: [], 5: [], 8: [9]}
-    # Both displayed jumps occur within one range even after the ordinary prepass.
+    # The ordinary figure's two jumps also apply to the lag-filtered postings,
+    # within one range even after the ordinary prepass.
     assert candidate_ranges == [[0, 5]]
     assert all(u > width for t in [1, 2, 3] for u in matches[t])
 
@@ -339,40 +340,39 @@ def iccde_stride_figures(output):
     _stride_case(axes[1], times, False, "b")
     save(fig, output, "ordinary_stride")
 
-    fig = plt.figure(figsize=(7.6, 5.25))
-    grid = fig.add_gridspec(2, 2, height_ratios=[1.03, 1], hspace=.5, wspace=.16,
-                           left=.035, right=.985, top=.85, bottom=.04)
-    fig.suptitle(r"$P=A\rightarrow B,\quad G=[1,3],\quad W=3,\quad\theta=2$",
-                 y=.98, fontsize=12)
-    top = fig.add_subplot(grid[0, :])
-    top.set_title("(a) ラグ条件を満たす後件を持つ前件だけを残す", loc="left", fontsize=10.5)
-    top.add_patch(Rectangle((-.13, 1.02), width + .26, .36,
-                            facecolor=PALE, edgecolor=BLUE, linewidth=1.4, zorder=0))
-    for y, label in [(1.2, r"$A$"), (0, r"$B$")]:
+    fig, top = plt.subplots(figsize=(7.6, 2.8))
+    fig.subplots_adjust(left=.015, right=.985, top=.92, bottom=.04)
+    fig.suptitle(r"$A\rightarrow B$ の出現位置列を作る（ラグ条件: $1\leq u-t\leq3$）",
+                 y=.98, fontsize=11.5)
+    for y, label in [(1.2, r"前件 $A$"), (0, r"後件 $B$")]:
         top.annotate("", xy=(9.6, y), xytext=(-.25, y),
                      arrowprops={"arrowstyle": "->", "color": GRAY, "lw": .8})
         top.text(-.55, y, label, ha="right", va="center", fontsize=11)
         for t in range(10):
             top.plot([t, t], [y - .04, y + .04], color=GRAY, lw=.7)
     for t in qualifying:
-        top.annotate("", xy=(matches[t][0], .12), xytext=(t, 1.08),
-                     arrowprops={"arrowstyle": "->", "color": INK, "lw": .8})
+        u = matches[t][0]
+        top.annotate("", xy=(u, .12), xytext=(t, 1.08),
+                     arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1})
+        fraction = {1: .28, 2: .4, 3: .57, 8: .5}[t]
+        top.text(t + fraction * (u - t), 1.08 - fraction * .96 + .04, str(u - t),
+                 color=BLUE, ha="center", va="center", fontsize=9.5,
+                 bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
     top.scatter(qualifying, [1.2] * len(qualifying), color=BLUE, s=30, zorder=3)
     top.scatter([4, 5], [1.2, 1.2], color=GRAY, marker="x", s=45, linewidths=1.5, zorder=3)
     top.scatter(right, [0] * len(right), color=TEAL, marker="s", s=34, zorder=3)
-    top.text(1.5, 1.63, r"観測窓 $[0,3]$（前件だけ）", color=BLUE,
-             ha="center", va="center", fontsize=9.5)
-    top.text(4.7, 1.63, "ラグ範囲内の後件なし", color=INK, ha="center", va="center", fontsize=9)
+    top.text(4.7, 1.63, "除外: ラグ範囲内の後件なし", color=INK,
+             ha="center", va="center", fontsize=9)
     for t in range(10):
         top.text(t, -.22, str(t), ha="center", va="center", fontsize=8.5)
     top.text(9.75, -.22, r"$t$", ha="left", va="center", fontsize=10)
-    top.text(4.5, -.69, r"残した前件の出現位置列: $L_P=(1,2,3,8)$",
-             ha="center", va="center", fontsize=10)
-    top.set(xlim=(-.75, 10), ylim=(-.93, 1.92))
+    top.annotate("", xy=(4.5, -.77), xytext=(4.5, -.37),
+                 arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.2})
+    top.text(4.5, -1.05, r"残した前件時刻: $L_P=(1,2,3,8)$",
+             ha="center", va="center", fontsize=11)
+    top.set(xlim=(-1.5, 10), ylim=(-1.32, 1.92))
     top.axis("off")
-    _stride_case(fig.add_subplot(grid[1, 0]), times, True, "b")
-    _stride_case(fig.add_subplot(grid[1, 1]), times, False, "c")
-    save(fig, output, "lagged_stride")
+    save(fig, output, "lagged_postings")
     return {
         "semantics": "antecedent-window-v2",
         "example_kind": "constructed illustrations; not experiments",
@@ -385,6 +385,10 @@ def iccde_stride_figures(output):
         "lagged_candidate_ranges": candidate_ranges,
         "dense_start_ranges": dense_starts,
         "coverage": [[a, b + width] for a, b in dense_starts],
+        "figure_roles": {
+            "ordinary_stride": "Dense and non-dense window moves",
+            "lagged_postings": "Lag-only antecedent filtering; no observation window, W or theta",
+        },
         "shown_transitions": [
             {"start": 0, "support": 3, "dense_through": 2, "next_start": 3,
              "skipped_starts": [1, 2]},

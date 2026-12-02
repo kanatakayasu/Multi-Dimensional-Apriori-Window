@@ -181,27 +181,26 @@ $L_X$を昇順に走査し、$L_Y$上のポインタを$t+g_{\min}$以上の最�
 第\ref{sec:ordinary-stride}節のScan Stride Skippingを$R_P$の各区間に適用できる。
 窓幅をラグの分だけ縮める必要もない。
 
-図~\ref{fig:lagged-stride}では、$A$の出現時刻を$(1,2,3,4,5,8)$、
-$B$の出現時刻を$(4,9)$とし、$G=[1,3]$、$W=3$、$\theta=2$を用いる。
+図~\ref{fig:lagged-postings}では、$A$の出現時刻を$(1,2,3,4,5,8)$、
+$B$の出現時刻を$(4,9)$とし、$G=[1,3]$を用いる。
 時刻1、2、3の$A$には時刻4の$B$が、時刻8の$A$には時刻9の$B$が対応する。
 時刻4、5の$A$には範囲内の後件がないため、$L_P=(1,2,3,8)$となる。
-窓$[0,3]$の外にある$B$も対応付けに使えるので、この窓の支持度は3である。
-通常版で得られる前件の密集開始点は$[0,5]$であり、この範囲内で両方のスキップを適用できる。
-得られた位置列は図~\ref{fig:ordinary-stride}と同じであり、
-密集時は開始点1、2を、非密集時は開始点4を同じ規則で省略できる。
+この位置列の構築は観測窓に依存しない。
+その後の密集区間の探索で$W=3$、$\theta=2$を指定すると、
+得られた位置列に図~\ref{fig:ordinary-stride}と同じスキップを適用できる。
 候補の探索区間の終端が移動先より前にあれば、そこで走査を止める。
 各探索区間は個別に処理し、区間間の隙間を密集として結合しない。
 
 \begin{figure}[t]
  \centering
- \includegraphics[width=\linewidth]{fig/lagged_stride.pdf}
- \caption{Lagged Apriori-WindowのScan Stride Skipping。
- (a) ラグ条件を満たす後件を持つ前件だけを残し、$L_P=(1,2,3,8)$を作る。
- 時刻4、5の$A$は除外され、時刻4の一つの$B$が三つの前件を成立させる。
- (b)(c) 残した前件の位置列に、図~\ref{fig:ordinary-stride}と同じ密集・非密集時のスキップを適用する。}
- \label{fig:lagged-stride}
- \Description{上段はAとBの出現位置と有効なラグの対応を示し、
- ラグ範囲内に後件がない時刻4、5のAを除く。下段は残した前件の位置列上での窓の移動を示す。}
+ \includegraphics[width=\linewidth]{fig/lagged_postings.pdf}
+ \caption{ラグ条件による前件の出現位置列の構築。矢印の数字は前件から後件までの時間差を示す。
+ 1〜3時刻後に$B$が存在する$A$の時刻を残し、$L_P=(1,2,3,8)$を得る。
+ $\times$で示した時刻4、5の$A$には範囲内の後件がない。
+ 得られた位置列に図~\ref{fig:ordinary-stride}のScan Stride Skippingを適用する。}
+ \label{fig:lagged-postings}
+ \Description{前件Aと後件Bの時刻を並べ、有効な対応の矢印に時間差1、2、3を付す。
+ 時刻4、5のAを除き、残した前件時刻1、2、3、8を出現位置列として示す。観測窓は用いない。}
 \end{figure}
 
 \subsection{正確性と計算量}

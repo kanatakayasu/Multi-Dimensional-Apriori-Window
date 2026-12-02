@@ -102,6 +102,10 @@
       5
     ]
   ],
+  "figure_roles": {
+    "ordinary_stride": "Dense and non-dense window moves",
+    "lagged_postings": "Lag-only antecedent filtering; no observation window, W or theta"
+  },
   "shown_transitions": [
     {
       "start": 0,

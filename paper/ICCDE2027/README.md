@@ -70,8 +70,9 @@ DOI・ISBN・権利情報は未割当として空欄／`none`にしている。A
 
 提案手法は、通常Apriori-WindowとLagged Apriori-Windowのそれぞれを、アルゴリズムの概要、
 Apriori Interval Pruning、Scan Stride Skippingの3小節で説明し、正確性と計算量を後続の節にまとめる。
-説明図は日本語専用の`jpn/fig/ordinary_stride.pdf`と`jpn/fig/lagged_stride.pdf`。
-AROBの窓移動図を参考に、密集・非密集時の移動を同じ位置列で比較する。
+説明図は日本語専用の`jpn/fig/ordinary_stride.pdf`と`jpn/fig/lagged_postings.pdf`。
+図1はAROBを参考にした密集・非密集時の窓移動、図2はラグ条件による前件の出現位置列の構築を示す。
+図2には観測窓を入れず、得られた位置列に図1と同じスキップを適用することを本文で説明する。
 旧Fig. 1（`antecedent_stride`）は削除した。英語図は更新していない。
 構成例の再生成（実験ではない）はリポジトリルートで実行する。日本語ラベルにはYuGothicを使用する。
 
