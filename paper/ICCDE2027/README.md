@@ -35,7 +35,7 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは11ページ（提案手法の階層化・図の改訂済み、実験は再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
+- 日本語TeXは10ページ（提案手法の階層化・図の改訂と配置調整済み、実験は再評価待ちの草稿）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
   [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
