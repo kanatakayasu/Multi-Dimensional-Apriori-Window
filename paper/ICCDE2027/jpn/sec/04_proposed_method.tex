@@ -58,32 +58,45 @@ $R_X$は密集し得る範囲の上界であり、候補自身の出現位置列
 \subsubsection{Scan Stride Skipping}
 \label{sec:ordinary-stride}
 Scan Stride Skippingは、密集・非密集が確定している開始点の窓評価を省く。
-$L_X=(\ell_0,\ldots,\ell_{m-1})$とし、開始点$s$で二分探索により
+$L_X=(\ell_0,\ldots,\ell_{m-1})$とし、現在の探索区間$[a,b]\subseteq R_X$内の開始点$s$で二分探索により
 $i=\min\{q:\ell_q\geq s\}$、$j=\min\{q:\ell_q>s+W\}$を求める。
 該当しない場合は$m$とし、現在の窓内出現数を$c=j-i$と置く。
 
 \paragraph{密集時（$c\geq\theta$）}
 余剰の$c-\theta$個が窓を出ても、残る出現数は閾値以上である。
-したがって、開始点$v=\ell_{i+c-\theta}$までは密集すると保証できる。
-$s$から$v$までを密集開始点として記録し、$v+1$から再評価する。
+したがって、開始点$\ell_{i+c-\theta}=\ell_{j-\theta}$までは密集すると保証できる。
+探索区間の終端を考慮し、次の評価位置を
+\begin{equation}
+ s_{\mathrm{next}}=\min\{b+1,\,\ell_{i+c-\theta}+1\}
+ \label{eq:stride-dense}
+\end{equation}
+と定め、$[s,s_{\mathrm{next}}-1]$を密集開始点として記録する。
 
 \paragraph{非密集時（$c<\theta$）}
 不足する$\theta-c$個の出現が新たに窓に入るまで、密集する可能性はない。
 $q=j+\theta-c-1$とすると、現在の出現が一つも窓を出ないとしても
-$\ell_q-W$より前は非密集であるため、$\max(s+1,\ell_q-W)$から再評価する。
-$q\geq m$なら、残りの出現でも閾値に達しないため終了する。
+$\ell_q-W$より前は非密集である。次の評価位置を
+\begin{equation}
+ s_{\mathrm{next}}=
+ \begin{cases}
+  \min\{b+1,\,\max\{s+1,\,\ell_q-W\}\}, & q<m,\\
+  b+1, & q\geq m
+ \end{cases}
+ \label{eq:stride-sparse}
+\end{equation}
+と定める。$q\geq m$では残りの出現でも閾値に達せず、探索区間を終了する。
 移動先では既存の出現が窓を出ている場合もあり、密集を保証するものではない。
 
-各移動は候補の探索区間内に制限し、記録した隣接する密集開始点を統合する。
-$W=0$では$\theta=1$の場合のみ成功し、出現時刻を直接まとめる。
-図~\ref{fig:ordinary-stride}に、$L_X=(1,2,3,8)$、$W=3$、$\theta=2$での移動を示す。
-$s=0$では3出現があるため$[0,2]$を密集として記録し、$s=3$へ進む。
-$s=3$では1出現に減るため、次の出現8が窓に入る$s=8-W=5$へ進んで再評価する。
+走査幅は$s_{\mathrm{next}}-s$であり、その間の$s_{\mathrm{next}}-s-1$個の窓評価を省く。
+$s_{\mathrm{next}}\leq b$ならそこで再評価し、$s_{\mathrm{next}}=b+1$なら次の探索区間へ進む。
+記録した隣接する密集開始点を統合する。
+$W=0$では$\theta>1$なら密集開始点はなく、$\theta=1$なら出現時刻を直接まとめる。
+図~\ref{fig:ordinary-stride}に両分岐の移動例を示す。
 
 \begin{figure}[t]
  \centering
  \includegraphics[width=\linewidth]{fig/ordinary_stride.pdf}
- \caption{通常Apriori-WindowのScan Stride Skipping。
+ \caption{通常Apriori-WindowのScan Stride Skipping（$W=3$、$\theta=2$）。
  点は$X$の出現位置、枠は評価する窓を示す。
  (a) 密集時には開始点1、2の評価を省き、3から再開する。
  (b) 非密集時には開始点4の評価を省き、5で再判定する。移動先5でも支持度は1である。}
@@ -175,10 +188,9 @@ $AB\rightarrow C$では、前件全体$AB$と、部分パターン$A\rightarrow 
 窓位置に依存せず判定する。残された前件のうち、窓内にある時刻を一度ずつ数えれば支持度と一致する。
 \end{proof}
 したがって、通常の出現位置列$L_X$を$L_P$に置き換え、窓幅$W$と閾値$\theta$を保ったまま、
-第\ref{sec:ordinary-stride}節のScan Stride Skippingを$R_P$の各区間に適用できる。
+式~\eqref{eq:stride-dense}、\eqref{eq:stride-sparse}のScan Stride Skippingを$R_P$の各区間に適用できる。
 窓幅をラグの分だけ縮める必要もない。
-候補の探索区間の終端が移動先より前にあれば、そこで走査を止める。
-各探索区間は個別に処理し、区間間の隙間を密集として結合しない。
+通常版と同様に探索区間ごとに処理し、区間間の隙間を密集として結合しない。
 
 出現位置列$L_P$は、$L_X$と$L_Y$を昇順に走査して構築する。
 ここで、$L_Y$には後件の全アイテムが同じ時刻に現れる位置列を用いる。

@@ -228,6 +228,8 @@ def main():
                         help="Generate ordinary stride and lagged postings illustrations in Japanese assets only")
     parser.add_argument("--iccde-ordinary-en", action="store_true",
                         help="Generate the English ordinary stride illustration")
+    parser.add_argument("--iccde-ordinary-jpn", action="store_true",
+                        help="Generate only the current Japanese ordinary stride illustration")
     parser.add_argument("--iccde-antecedent", action="store_true",
                         help="Regenerate the legacy antecedent-window illustration (no longer in the manuscript)")
     parser.add_argument("--arob-labels", action="store_true",
@@ -235,9 +237,9 @@ def main():
     parser.add_argument("--arob-report", type=Path,
                         help="Regenerate AROB measurement figures from a fresh report.json")
     args = parser.parse_args()
-    if sum((args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en)) > 1:
+    if sum((args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en, args.iccde_ordinary_jpn)) > 1:
         parser.error("choose one ICCDE figure mode")
-    if (args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_en) and (args.arob_report or args.arob_labels):
+    if (args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_en or args.iccde_ordinary_jpn) and (args.arob_report or args.arob_labels):
         parser.error("ICCDE and AROB figure modes are separate")
     if args.arob_report:
         if args.arob_labels:
@@ -248,7 +250,7 @@ def main():
         correct_arob_labels(root / "paper/AROB2027/jpn/fig")
         return
     output = args.output_dir or root / (
-        "paper/ICCDE2027/jpn/fig" if args.iccde_stride or args.iccde_antecedent
+        "paper/ICCDE2027/jpn/fig" if args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_jpn
         else "paper/ICCDE2027/eng/fig")
     output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({
@@ -263,15 +265,16 @@ def main():
         (output / "ordinary_stride_example.json").write_text(json.dumps(record, indent=2) + "\n")
         print(f"Generated and checked English ordinary stride illustration in {output}")
         return
-    if args.iccde_stride:
+    if args.iccde_stride or args.iccde_ordinary_jpn:
         # Use glyph outlines for the Japanese labels; the Hiragino collection's
         # Type 42 PDF mapping does not render correctly in common PDF viewers.
         with plt.rc_context({"font.family": "sans-serif", "pdf.fonttype": 3,
                              "font.sans-serif": ["YuGothic", "DejaVu Sans"]}):
-            record = iccde_stride_figures(output)
-        (output / "stride_examples.json").write_text(
+            record = iccde_stride_figures(output, ordinary_only=args.iccde_ordinary_jpn)
+        record_name = "ordinary_stride_example.json" if args.iccde_ordinary_jpn else "stride_examples.json"
+        (output / record_name).write_text(
             json.dumps(record, ensure_ascii=False, indent=2) + "\n")
-        print(f"Generated and directly checked ordinary stride/lagged postings illustrations in {output}")
+        print(f"Generated and directly checked Japanese illustrations in {output}")
         return
     if args.iccde_antecedent:
         record = antecedent_stride_figure(output)
@@ -306,7 +309,8 @@ def _stride_case(ax, times, dense, panel, language="jpn"):
         case = r"Dense: $c=3\geq\theta$" if dense else r"Non-dense: $c=1<\theta$"
     ax.set_title(f"({panel}) {case}", loc="left", fontsize=10.5, pad=9)
     _stride_window_row(ax, times, start, 3, 1.3, BLUE, "Evaluate" if language == "eng" else "評価")
-    _stride_window_row(ax, times, next_start, 3, 0, TEAL, "Re-evaluate" if language == "eng" else "再評価")
+    _stride_window_row(ax, times, next_start, 3, 0, TEAL if language == "eng" else BLUE,
+                       "Re-evaluate" if language == "eng" else "再評価")
     ax.annotate("", xy=(next_start, .77), xytext=(start, .77),
                 arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.4})
     skip = r"$s=1,2$ を省略" if dense else r"$s=4$ を省略"
@@ -323,7 +327,7 @@ def _stride_case(ax, times, dense, panel, language="jpn"):
     ax.axis("off")
 
 
-def iccde_stride_figures(output, language="jpn"):
+def iccde_stride_figures(output, language="jpn", ordinary_only=False):
     """Two constructed, directly checked examples; no mining or timing runs."""
     times = [1, 2, 3, 8]
     width, threshold, length = 3, 2, 10
@@ -333,13 +337,15 @@ def iccde_stride_figures(output, language="jpn"):
     assert all(support[s] >= threshold for s in [0, 1, 2])
     assert support[3] == 1 and support[4] < threshold and support[5] == 1
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9))
-    fig.subplots_adjust(left=.025, right=.985, top=.77, bottom=.07, wspace=.16)
-    fig.suptitle(r"$L_X=(1,2,3,8),\quad W=3,\quad\theta=2$", y=.98, fontsize=12)
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9 if language == "eng" else 2.55))
+    fig.subplots_adjust(left=.025, right=.985, top=.77 if language == "eng" else .85,
+                        bottom=.07, wspace=.16)
+    if language == "eng":
+        fig.suptitle(r"$L_X=(1,2,3,8),\quad W=3,\quad\theta=2$", y=.98, fontsize=12)
     _stride_case(axes[0], times, True, "a", language)
     _stride_case(axes[1], times, False, "b", language)
     save(fig, output, "ordinary_stride")
-    if language == "eng":
+    if language == "eng" or ordinary_only:
         return {"example_kind": "constructed illustration; not an experiment",
                 "W": width, "theta": threshold, "postings": times,
                 "support": support, "dense_start_ranges": dense_starts,

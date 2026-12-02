@@ -1,0 +1,38 @@
+{
+  "example_kind": "constructed illustration; not an experiment",
+  "W": 3,
+  "theta": 2,
+  "postings": [
+    1,
+    2,
+    3,
+    8
+  ],
+  "support": [
+    3,
+    3,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "dense_start_ranges": [
+    [
+      0,
+      2
+    ]
+  ],
+  "dense_skip": [
+    0,
+    3
+  ],
+  "non_dense_skip": [
+    3,
+    5
+  ],
+  "non_dense_destination_support": 1
+}
