@@ -1,17 +1,17 @@
 {
   "checked_date_jst": "2026-12-02",
-  "scope": "Remove Fig. 2 and greatly shorten complexity; retain correctness. Cumulative Japanese changes synchronized to English TeX once. Word deferred by user.",
+  "scope": "Japanese-only revision of six review findings: precise lag/window wording, interval terminology, motivation and input scope, abstract/related-work compression, and lagged-stride exposition order.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
   "previous_english_sync_baseline": "8a423bc",
   "english_sync_baseline": "cae36ac98d23dd41bf6e576387a14e62f77407de",
-  "english_sync_pending": false,
+  "english_sync_pending": true,
   "word_sync_pending": true,
   "future_editing_policy": "Japanese only until explicit English synchronization request; Word deferred until a separate final-stage request.",
   "japanese_pdf": {
-    "pages": 9,
-    "bytes": 334997,
-    "sha256": "a7bdaca1708400d0ee282c8b57500fdda90a3ecad0577f64e3fd9cfa956a7bc9",
+    "pages": 8,
+    "bytes": 334298,
+    "sha256": "0e5a56cdd2970f8c9d37354a639212fbc9971137b4c5891122dd5c068efa48c7",
     "text_outside_page_bounds": false
   },
   "latex_checks": {
@@ -22,20 +22,24 @@
     "font_substitutions": false
   },
   "visual_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
     6,
     7,
-    8,
-    9
+    8
   ],
-  "visual_review_scope": "Full-size method pages 6–9 plus all-page contact sheet. English full-size pages 1–9 checked as part of the cumulative sync.",
+  "visual_review_scope": "All eight Japanese PDF pages reviewed at full image size, including both algorithms, Fig. 1, displayed equations and references. English and Word not regenerated.",
   "source_sha256": {
     "paper/ICCDE2027/jpn/main.tex": "0a334782039d54fd9d631add2c75c62d99b36192abc2dde2b869e5921c4b3d71",
     "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48",
-    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
-    "paper/ICCDE2027/jpn/sec/01_intro.tex": "f67a668f33cd2a5c98a04ac6041756d90583d71355be8c54d11f8a177b515a44",
-    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
-    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "68e92f5327b3c06ba25af39d8fdaad14f8ffc5b6f5a712009d717bb5c876a4c3",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "37967d99de4317185c6eab683814945ab3390d9857b75b2e58d69ad6270c537d",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "c4960771b421c8a256624235230280574a3548e755578c3d150f58ccec02640c",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "8a0877a436a06377876079353b45be02b95bc49ccc0bf3d7ab06e2f35c5ab1ca",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "93d600e6dfb74fe7a098e9ebea488c3d8833c9847792d1d2dc34b9d783be485c",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "485f7885d8d604dc3c1af99dc87e87b6b571ec2bb142a22da2a004c9e5286697",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
@@ -49,21 +53,31 @@
   },
   "figure_generator_sha256": "97043459bf0ca635d4926b6646e7df580d16cdcfeede7085b9e156085d2da10c",
   "latest_manuscript_revision": {
-    "base_commit": "380b3dc9213382eddd1c042eb35057c2f608bd5a",
-    "content_commit": "cae36ac98d23dd41bf6e576387a14e62f77407de",
+    "base_commit": "6ce367dc62b1cd815d57b4586d308ac269a1f125",
+    "review_points_addressed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "japanese_only": true,
     "experiments_and_conclusion_remain_omitted": true,
     "appendix_comments_only": true,
-    "fig2_removed_from_manuscript": true,
-    "short_lag_example_retained": "AABA--, G=[1,2], L_P=(1,2)",
-    "old_figure_assets_retained_unreferenced": true,
+    "fig2_remains_removed": true,
     "ordinary_figure_unchanged": true,
-    "correctness_block_unchanged": true,
-    "complexity_shortened": {
-      "before": 477,
-      "after": 138,
-      "reduction_percent": 71.1,
-      "counting": "LaTeX source after paragraph heading, including label, excluding whitespace"
-    }
+    "equations_and_algorithms_unchanged": true,
+    "all_lemmas_theorem_and_proofs_unchanged": true,
+    "correctness_and_complexity_subsection_unchanged": true,
+    "dense_interval": "maximal consecutive interval [a,b] of dense window starts",
+    "coverage_interval": "union [a,b+W] of the corresponding windows",
+    "lagged_stride_exposition": [
+      "qualifying antecedent postings",
+      "AABA-- example for A -> B",
+      "reduction and ordinary stride skipping",
+      "two-pointer construction"
+    ]
   },
   "method_figure_checks": {
     "method_subsections": 3,
@@ -107,10 +121,12 @@
     "md_rust": 28,
     "python_combined": 407,
     "all_passed": true,
-    "purpose": "Required pre-commit regression checks; no measurement experiments"
+    "purpose": "Required pre-commit regression checks; no measurement experiments",
+    "revision_base_commit": "6ce367dc62b1cd815d57b4586d308ac269a1f125",
+    "rerun_for_current_revision": true
   },
   "nonfatal_build_notices": {
-    "underfull_boxes": 3,
+    "underfull_boxes": 1,
     "bibtex": [
       "Warning--empty address in agrawal1994apriori",
       "Warning--empty address in chen2021poermh",
@@ -127,7 +143,42 @@
   "new_experiments_run": false,
   "old_experiment_results_claimed_for_current_semantics": false,
   "historical_experiment_audit_unchanged": true,
-  "word_artifacts_restored_to_previous_version": true,
   "word_converter_unchanged": true,
-  "bilingual_record": "paper/ICCDE2027/doc/bilingual_sync_checks.json"
+  "bilingual_record": "paper/ICCDE2027/doc/bilingual_sync_checks.json",
+  "pending_changes_records": [
+    "paper/ICCDE2027/doc/terminology_review_jpn.md"
+  ],
+  "source_length_checks": {
+    "convention": "LaTeX source excluding comments and whitespace",
+    "sections": {
+      "00_abstract.tex": {
+        "before": 1081,
+        "after": 900,
+        "reduction_percent": 16.7
+      },
+      "related_positioning_subsection": {
+        "before": 761,
+        "after": 510,
+        "reduction_percent": 33.0
+      }
+    }
+  },
+  "frozen_paths_unchanged": [
+    "eng",
+    "submission",
+    "frontmatter",
+    "research",
+    "tables",
+    "style",
+    "doc/bilingual_sync_checks.json",
+    "doc/experiment_build_checks.json"
+  ],
+  "frozen_artifact_sha256": {
+    "paper/ICCDE2027/eng/out/main.pdf": "9c555cab78c6b26308aad33212166e62978d5615516403425e577edb0caf49c1",
+    "paper/ICCDE2027/submission/iccde2027_full_paper.pdf": "a0b3a29d89e35ef2e80194b5f6645e41fe99a27faef8d7e9ef9733896ad4e0bf",
+    "paper/ICCDE2027/submission/iccde2027_full_paper.docx": "b55937f8dd0d95eb2319f39feead7dc1ad314036c461034f5ac0b8c75ef097e7",
+    "paper/ICCDE2027/doc/bilingual_sync_checks.json": "8cb07f54d0667d905b71eef5d9b68599e5a1489329159e63c12951e7fd5f67a7",
+    "paper/ICCDE2027/doc/experiment_build_checks.json": "055e5b5836d9b64b5c405695951bf1031812281cbeb9c34bd033099aee353088"
+  },
+  "word_artifacts_unchanged": true
 }

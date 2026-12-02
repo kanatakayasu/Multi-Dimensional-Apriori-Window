@@ -17,6 +17,9 @@
 [編集方針](AGENTS.md)と[用語点検・反映状況](doc/terminology_review_jpn.md)にも記録した。
 日英とも、タイトル・アブスト・本文の用語整理に加え、**前件のみの窓内計数とラグ出現位置列への
 Scan Stride Skipping**を反映済み。関連研究は4小節とし、本文で18件の文献を引用する。
+その後の日本語の文章整理は英語へ未反映。窓幅とラグ範囲の独立性、密集区間と被覆区間の
+呼び分けを明確にし、計算上の課題を補足した。アブスト・関連研究の重複を減らし、
+Lagged Scan Stride Skippingを原理・具体例・適用理由・構築手順の順に並べ直した。
 [定義・実装・原稿の改訂記録](doc/antecedent_window_revision.md)を参照。
 [関連研究の構成・出典確認](doc/related_work_expansion_jpn.md)も記録した。
 
@@ -36,9 +39,9 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日英TeXとも9ページ。提案手法までの推敲用に実験・結論を一時除外し、Fig. 2を削除した。
+- 日本語TeXは8ページ、前回同期時の英語TeXは9ページ。提案手法までの推敲用に実験・結論を一時除外し、Fig. 2を削除した。
   計算量の説明を約7割短縮し、正確性の定理・証明は維持した。現在は1図・2アルゴリズム・5式。
-  [日本語版の検証記録](doc/jpn_revision_checks.json)と[日英の同期確認](doc/bilingual_sync_checks.json)を参照。
+  [日本語最新版の検証記録](doc/jpn_revision_checks.json)と[前回の日英同期記録](doc/bilingual_sync_checks.json)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   旧版を保持しており、今回のTeX更新は未反映。Word由来の旧PDFはLibreOfficeで10ページ。
   次のWord反映はユーザーの指示後に行う。[変換・確認記録](doc/word_build.md)を参照。
