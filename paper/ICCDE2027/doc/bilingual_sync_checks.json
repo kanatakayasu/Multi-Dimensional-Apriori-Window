@@ -1,0 +1,334 @@
+{
+  "checked_date_jst": "2026-12-02",
+  "scope": "One-time cumulative Japanese-to-English TeX synchronization; Fig. 2 removal and shorter complexity; correctness retained; Word deferred.",
+  "support_semantics": "antecedent-window-v2",
+  "previous_english_sync_baseline": "8a423bc",
+  "japanese_revision_base": "380b3dc9213382eddd1c042eb35057c2f608bd5a",
+  "english_sync_baseline": "cae36ac98d23dd41bf6e576387a14e62f77407de",
+  "english_sync_pending": false,
+  "future_editing_policy": "Japanese only until explicit English synchronization request; Word deferred until a separate final-stage request.",
+  "active_inputs": [
+    "sec/00_abstract",
+    "sec/01_intro",
+    "sec/02_related_work",
+    "sec/03_problem_definition",
+    "sec/04_proposed_method",
+    "sec/07_credits",
+    "sec/08_references",
+    "sec/09_appendix"
+  ],
+  "pdfs": {
+    "eng": {
+      "pages": 9,
+      "bytes": 543814,
+      "sha256": "9c555cab78c6b26308aad33212166e62978d5615516403425e577edb0caf49c1",
+      "text_outside_page_bounds": false
+    },
+    "jpn": {
+      "pages": 9,
+      "bytes": 334997,
+      "sha256": "a7bdaca1708400d0ee282c8b57500fdda90a3ecad0577f64e3fd9cfa956a7bc9",
+      "text_outside_page_bounds": false
+    }
+  },
+  "latex_checks": {
+    "eng": {
+      "undefined_references": false,
+      "missing_glyphs": false,
+      "overfull_boxes": false,
+      "latex_errors": false,
+      "font_substitutions": false,
+      "underfull_boxes": 0,
+      "bibtex_notices": [
+        "Warning--empty address in agrawal1994apriori",
+        "Warning--empty address in chen2021poermh",
+        "Warning--empty address in fournier2021poerm",
+        "Warning--empty address in han2000fpgrowth",
+        "Warning--empty address in kiran2015recurring",
+        "Warning--empty address in mahanta2005local",
+        "Warning--empty address in pei2001prefixspan",
+        "Warning--empty address in srikant1996gsp",
+        "Warning--no number and no volume in aprioriwindow",
+        "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
+      ]
+    },
+    "jpn": {
+      "undefined_references": false,
+      "missing_glyphs": false,
+      "overfull_boxes": false,
+      "latex_errors": false,
+      "font_substitutions": false,
+      "underfull_boxes": 3,
+      "bibtex_notices": [
+        "Warning--empty address in agrawal1994apriori",
+        "Warning--empty address in chen2021poermh",
+        "Warning--empty address in fournier2021poerm",
+        "Warning--empty address in han2000fpgrowth",
+        "Warning--empty address in kiran2015recurring",
+        "Warning--empty address in mahanta2005local",
+        "Warning--empty address in pei2001prefixspan",
+        "Warning--empty address in srikant1996gsp",
+        "Warning--no number and no volume in aprioriwindow",
+        "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
+      ]
+    }
+  },
+  "bilingual_checks": {
+    "equations_equal": true,
+    "equation_count": 5,
+    "labels_equal": true,
+    "label_count": 33,
+    "citations_equal": true,
+    "reference_count": 18,
+    "headings": {
+      "jpn": [
+        [
+          "section",
+          "はじめに"
+        ],
+        [
+          "section",
+          "関連研究"
+        ],
+        [
+          "subsection",
+          "頻出アイテム集合マイニングと出現位置列"
+        ],
+        [
+          "subsection",
+          "局所頻出・周期的パターンと区間の抽出"
+        ],
+        [
+          "subsection",
+          "時間的関係を扱うパターンマイニング"
+        ],
+        [
+          "subsection",
+          "本手法の位置づけ"
+        ],
+        [
+          "section",
+          "問題定義"
+        ],
+        [
+          "section",
+          "提案手法"
+        ],
+        [
+          "subsection",
+          "通常Apriori-Window"
+        ],
+        [
+          "subsubsection",
+          "アルゴリズムの概要"
+        ],
+        [
+          "subsubsection",
+          "Apriori Interval Pruning"
+        ],
+        [
+          "subsubsection",
+          "Scan Stride Skipping"
+        ],
+        [
+          "subsection",
+          "Lagged Apriori-Window"
+        ],
+        [
+          "subsubsection",
+          "アルゴリズムの概要"
+        ],
+        [
+          "subsubsection",
+          "Lagged Apriori Interval Pruning"
+        ],
+        [
+          "subsubsection",
+          "Lagged Scan Stride Skipping"
+        ],
+        [
+          "subsection",
+          "正確性と計算量"
+        ]
+      ],
+      "eng": [
+        [
+          "section",
+          "Introduction"
+        ],
+        [
+          "section",
+          "Related Work"
+        ],
+        [
+          "subsection",
+          "Frequent Itemset Mining and Occurrence Lists"
+        ],
+        [
+          "subsection",
+          "Local Frequent and Periodic Patterns and Interval Extraction"
+        ],
+        [
+          "subsection",
+          "Pattern Mining with Temporal Relations"
+        ],
+        [
+          "subsection",
+          "Positioning of Our Method"
+        ],
+        [
+          "section",
+          "Problem Definition"
+        ],
+        [
+          "section",
+          "Proposed Method"
+        ],
+        [
+          "subsection",
+          "Ordinary Apriori-Window"
+        ],
+        [
+          "subsubsection",
+          "Algorithm Overview"
+        ],
+        [
+          "subsubsection",
+          "Apriori Interval Pruning"
+        ],
+        [
+          "subsubsection",
+          "Scan Stride Skipping"
+        ],
+        [
+          "subsection",
+          "Lagged Apriori-Window"
+        ],
+        [
+          "subsubsection",
+          "Algorithm Overview"
+        ],
+        [
+          "subsubsection",
+          "Lagged Apriori Interval Pruning"
+        ],
+        [
+          "subsubsection",
+          "Lagged Scan Stride Skipping"
+        ],
+        [
+          "subsection",
+          "Correctness and Complexity"
+        ]
+      ]
+    },
+    "figure_count": 1,
+    "algorithm_count": 2,
+    "experiments_and_conclusion_omitted": true,
+    "appendix_empty": true,
+    "dormant_draft_labels_and_citations_equal": true,
+    "manual_translation_review_passed": true
+  },
+  "correctness_block_unchanged": true,
+  "correctness_block_sha256": "546b21e60d9642e947dae33aafa59fbe6ec7e3031f429f132c32b2779d37c912",
+  "complexity_source_characters": {
+    "before": 477,
+    "after": 138,
+    "reduction_percent": 71.1,
+    "counting": "LaTeX source after paragraph heading, including label, excluding whitespace"
+  },
+  "fig2_removed": true,
+  "ordinary_japanese_figure_unchanged": true,
+  "old_english_chapters_archived_exactly": true,
+  "word_sync_pending": true,
+  "word_artifacts_restored_to_previous_version": true,
+  "word_converter_unchanged": true,
+  "historical_experiment_audit_unchanged": true,
+  "frozen_sha256": {
+    "paper/ICCDE2027/submission/iccde2027_full_paper.docx": "b55937f8dd0d95eb2319f39feead7dc1ad314036c461034f5ac0b8c75ef097e7",
+    "paper/ICCDE2027/submission/iccde2027_full_paper.pdf": "a0b3a29d89e35ef2e80194b5f6645e41fe99a27faef8d7e9ef9733896ad4e0bf",
+    "tools/scripts/build_iccde_word.py": "0a67fca056a92ce7f41c15abe18856f69027bf45f8993cdf69462726c75b4778",
+    "paper/ICCDE2027/doc/experiment_build_checks.json": "055e5b5836d9b64b5c405695951bf1031812281cbeb9c34bd033099aee353088"
+  },
+  "new_experiments_run": false,
+  "algorithm_implementation_changed": false,
+  "validation_tests": {
+    "pair_rust_default": 53,
+    "one_d_rust": 20,
+    "md_rust": 28,
+    "python_combined": 407,
+    "all_passed": true,
+    "purpose": "Required pre-commit regression checks; no measurement experiments"
+  },
+  "visual_review": {
+    "eng_full_size_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "jpn_full_size_pages": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "contact_sheets_all_pages": true,
+    "scope": "TeX PDFs. Word is excluded from the current synchronization."
+  },
+  "english_format_check": {
+    "status": "PASS",
+    "message": "Found 0 issues",
+    "issues": [],
+    "fallback": false
+  },
+  "source_sha256": {
+    "paper/ICCDE2027/eng/main.tex": "56a1c855aa6a94877ea6c83d28f38d5d236118ead979b3281d976584d9db6a4b",
+    "paper/ICCDE2027/eng/.latexmkrc": "af91ec541e24e5320f245fa36c9fd1b339560cd02dcb790b0ede8917710c9104",
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "1873a0f10b71d48e9f4a32c89e9ed783dfbbf021051b499c5dae4269e21e487a",
+    "paper/ICCDE2027/eng/sec/01_intro.tex": "a127a618f155179029701c9211e203c1435439c4604401b1ef4502190d18a108",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "d63089cbc76e8fbb3c445a983ac6594d2548ecf1772208be860d10aa16b98c32",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "c79ec0b8809da388b5c3ce0b62c8dc4bfb113ed9c5a8c295035920cdb96bede2",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "275a263871f51aca699b7242f502142fbf53b2a1b133b36c1441c6ea64606c0a",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "e42f9199865725c618879a603b134e423587f921bd5814e5760d1ff8b1e131af",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "30007790b9f0c95110bf83887c5e3651632e2b72b593a02b1902acdf56a8b095",
+    "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+    "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50",
+    "paper/ICCDE2027/jpn/main.tex": "0a334782039d54fd9d631add2c75c62d99b36192abc2dde2b869e5921c4b3d71",
+    "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "f67a668f33cd2a5c98a04ac6041756d90583d71355be8c54d11f8a177b515a44",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "68e92f5327b3c06ba25af39d8fdaad14f8ffc5b6f5a712009d717bb5c876a4c3",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/research/refs.bib": "eef6680acf468cc8168474dd1369fd8f2156b9f7fd90e66180ec71ed4414bec4",
+    "paper/ICCDE2027/jpn/refs_additions.bib": "7a77a22548711246b03a8bb9663a5784f271240a6fcd66864da9b6531c82d22b",
+    "tools/scripts/gen_figs.py": "97043459bf0ca635d4926b6646e7df580d16cdcfeede7085b9e156085d2da10c",
+    "paper/ICCDE2027/eng/fig/ordinary_stride.pdf": "f1812faec116b003000ed3158d28c10f5ef611e6e05cd0b84db5f2927fdc7405",
+    "paper/ICCDE2027/eng/fig/ordinary_stride.png": "004c9563cd2ea07b3256f51e358fea80d3e149e12324b9dffdab51616f11594e",
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf": "e7c1cf04685ed7cb003f331377bbbf81b7a385d8b8c5be6100de7ae108b204c8",
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "7a7b1214a44c65cddc34b7215b70b53cd6e14867ac455f6b34921165954e9f6a"
+  },
+  "verification_commands": {
+    "english_compile": "cd paper/ICCDE2027/eng && latexmk main.tex",
+    "japanese_compile": "cd paper/ICCDE2027/jpn && latexmk main.tex",
+    "english_figure": "python3 tools/scripts/gen_figs.py --iccde-ordinary-en",
+    "rust": [
+      "cargo test --manifest-path apriori_window_1d/Cargo.toml --locked",
+      "cargo test --manifest-path apriori_window_md/Cargo.toml --locked",
+      "cargo test --manifest-path apriori_window_pair/Cargo.toml --locked"
+    ],
+    "python": "python3 -m pytest apriori_window_md/python/tests/ experiments/thesis/tests/ apriori_window_pair/python/tests/ -q"
+  }
+}

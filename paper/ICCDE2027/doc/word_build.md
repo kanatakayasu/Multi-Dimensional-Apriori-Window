@@ -1,5 +1,18 @@
 # English Word Full Paper build
 
+**2026-12-02 editing policy:** Word conversion is deferred until the user explicitly
+requests it at the final stage. The cumulative Japanese revisions have been
+synchronized to English TeX only. The tracked DOCX and Word-derived PDF remain at
+their previous versions and do not represent the current manuscript. The trial
+DOCX generated before this clarification was restored; the converter was also
+restored. Do not regenerate Word when compiling or synchronizing TeX.
+
+The instructions and counts below describe the historical build of 2026-12-01.
+Before a future authorized Word build, adapt the converter to the active inputs,
+title and keywords in `eng/main.tex`, and review pagination afresh. The existing
+submission checker expects historical experiments; it is not an audit of the
+current methods-only draft.
+
 Updated 2026-12-01. The compact English TeX is the editing source. The full
 pre-compression bilingual manuscript is retained in `../archive/expanded-20261130/`.
 The submission artifacts are `../submission/iccde2027_full_paper.docx` and `.pdf`.

@@ -10,12 +10,13 @@
 **TeXを執筆・管理の正本とし、最終稿は会議公式Wordテンプレートへ移す**方針を確認済み。
 このTeXは編集用の近似書式であり、LaTeX版をそのまま提出する前提にはしない。
 
-**2026-12-01以降の編集は日本語版を先行する。** 英語への反映を指示された時点で、
-日本語の累積修正をすべて英語版へ反映する。それまでは英語原稿・英語Word稿を自動更新しない。
-同期基準は`8a423bc`。[編集方針](AGENTS.md)と[日本語の用語点検・反映状況](doc/terminology_review_jpn.md)を参照。
-日本語版にはタイトル・アブスト・本文の用語整理に加え、**前件のみの窓内計数とラグ出現位置列への
-Scan Stride Skipping**を反映済み。関連研究は時間的関係を扱う研究を統合した4小節とし、論文全体で19件の文献を引用する。
-これらは英語への累積反映待ちである。
+**2026-12-02に、日本語の累積修正を英語TeXへ一度だけ同期した。**
+今後も日本語版を先に修正し、英語への反映を明示された時点で累積変更を同期する。
+**Wordへの反映は最後にまとめて行い、別途指示があるまで保留する。**
+同期基準は[今回の検証記録](doc/bilingual_sync_checks.json)を参照。
+[編集方針](AGENTS.md)と[用語点検・反映状況](doc/terminology_review_jpn.md)にも記録した。
+日英とも、タイトル・アブスト・本文の用語整理に加え、**前件のみの窓内計数とラグ出現位置列への
+Scan Stride Skipping**を反映済み。関連研究は4小節とし、本文で18件の文献を引用する。
 [定義・実装・原稿の改訂記録](doc/antecedent_window_revision.md)を参照。
 [関連研究の構成・出典確認](doc/related_work_expansion_jpn.md)も記録した。
 
@@ -35,18 +36,19 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは9ページ（提案手法までの推敲用に実験・結論を一時除外、Fig. 2はAABA--の数直線による説明図）、同期基準時の英語TeXは10ページ。公式Wordのページ数とは別に管理する。
-  [日本語版の検証記録](doc/jpn_revision_checks.json)と、英語への[反映待ち一覧](doc/terminology_review_jpn.md)を参照。
+- 日英TeXとも9ページ。提案手法までの推敲用に実験・結論を一時除外し、Fig. 2を削除した。
+  計算量の説明を約7割短縮し、正確性の定理・証明は維持した。現在は1図・2アルゴリズム・5式。
+  [日本語版の検証記録](doc/jpn_revision_checks.json)と[日英の同期確認](doc/bilingual_sync_checks.json)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
-  公式テンプレートの1段組・本文スタイル・余白を維持。LibreOfficeで10ページ、4 MB以内。
-  Microsoft Wordによる改ページの確認は未実施。[変換・確認記録](doc/word_build.md)を参照。
+  旧版を保持しており、今回のTeX更新は未反映。Word由来の旧PDFはLibreOfficeで10ページ。
+  次のWord反映はユーザーの指示後に行う。[変換・確認記録](doc/word_build.md)を参照。
 - [最終内容点検](doc/final_content_review.md)：同期基準時までの定義・枝刈り・実験説明・再現性の修正を日英に反映。
   [投稿条件の再確認](doc/submission_conditions_review.md)：匿名化・提出拡張子・締切時刻の3点は未確定。
   公式出典と未送信の問い合わせ案を記録した。
 - 詳細な日英稿は[保存先](archive/expanded-20261130/README.md)を参照。
   `eng/expanded.tex`と`jpn/expanded.tex`で再コンパイルできる。
-- 旧定義のEX-1〜5・POERMH結果は英語版と凍結記録に残す。現行日本語版では旧性能値や
-  旧出力件数を新定義の結果として掲載しない。実験は未再実行。旧日本語実験章は
+- 旧定義のEX-1〜5・POERMH結果は保存稿と凍結記録に残す。現行の日英稿では旧性能値や
+  旧出力件数を新定義の結果として掲載しない。実験は未再実行。旧日英の実験章は
   [保存先](archive/both-endpoints-20261201/README.md)に保持した。[EX-1/2の結果](doc/ex12_results.md)，
   [EX-3/4の結果](doc/ex34_results.md)，[ビルド・数値照合](doc/experiment_build_checks.json)を参照。
 - 日英とも未定義参照・欠字・はみ出しはない。既存の配置由来のUnderfull通知と，
@@ -56,15 +58,15 @@ latexmk main.tex
 日本語版も同じ設定を使い、見出しと定理名を日本語化した。
 日本語フォントはmacOSのHiragino Mincho ProN／Hiragino Sans。別OSではフォント指定の変更が必要。
 クラス・BibTeXスタイルは`.latexmkrc`が`style/`の固定版を読み込み、参考文献は`research/refs.bib`を共用する。
-日本語先行の書誌は`jpn/refs_additions.bib`で管理し、現在は収録5件のうちECLATとPrefixSpanの2件を引用する。
-英語への同期指示があるまで共用書誌に統合しない。
+今回の同期で、引用するECLATとPrefixSpanの2件を共用書誌へ移した。
+`jpn/refs_additions.bib`には未引用の調査用文献3件を残す。共用書誌との重複キーはない。
 クラスとスタイルの原本は変更していない。詳細は[移行記録](doc/migration.md)。
 
 各節は`sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
 `08_references.tex`、`09_appendix.tex`に分け、`main.tex`から読み込む。
-現在の日本語版では`05_experiments.tex`と`06_conclusion.tex`の読み込みをコメントアウトし、
+現在は日英とも`05_experiments.tex`と`06_conclusion.tex`の読み込みをコメントアウトし、
 提案手法の後に参考文献を置く。両ファイルは再開用の草稿として保持する。
-日本語の`09_appendix.tex`は現在コメントのみで、改訂履歴の付録は表示しない。
+両言語の`09_appendix.tex`は現在コメントのみで、改訂履歴の付録は表示しない。
 定義変更・旧実験の保存先は[改訂記録](doc/antecedent_window_revision.md)で管理する。
 ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、参考文献を付録の前へ配置した。
 著者・所属・メール、会議情報、CCSは`frontmatter/`で日英共用。匿名化の指定は未確定なので、確認済みの著者情報を表示する。
@@ -72,20 +74,19 @@ DOI・ISBN・権利情報は未割当として空欄／`none`にしている。A
 
 提案手法は、通常Apriori-WindowとLagged Apriori-Windowのそれぞれを、アルゴリズムの概要、
 Apriori Interval Pruning、Scan Stride Skippingの3小節で説明し、正確性と計算量を後続の節にまとめる。
-説明図は日本語専用の`jpn/fig/ordinary_stride.pdf`と`jpn/fig/lagged_postings.pdf`。
-図1はAROBを参考にした密集・非密集時の窓移動、図2は系列AABA--のラグ条件の判定と出現位置列の出力を示す。
-図2では一本の数直線の上にA、下にBを置く。ラグ範囲[1,2]に対し、時刻1のAから
-Bを探す範囲2〜3を矢印と色帯で示す。同じ線上で時刻1、2のAに「残す」、時刻4のAに「除く」と付記し、
-Aの時刻列(1,2)を得る。
-図2には観測窓を入れず、得られた位置列に図1と同じスキップ規則を適用することを本文で説明する。
-旧Fig. 1（`antecedent_stride`）は削除した。英語図は更新していない。
-構成例の再生成（実験ではない）はリポジトリルートで実行する。日本語ラベルにはYuGothicを使用する。
+図1はAROBを参考にした、通常版の密集・非密集時の窓移動を示す。
+`jpn/fig/ordinary_stride.pdf`と`eng/fig/ordinary_stride.pdf`に同じ例の日英図を置く。
+Fig. 2は本文から削除し、系列AABA--から前件の位置列(1,2)を得る短い例を文章で残した。
+旧図の資源は履歴用に保持するが、現行原稿からは参照しない。
+構成例の再生成（実験ではない）はリポジトリルートで実行する。
+日本語モードは履歴用の旧Fig. 2も生成する。日本語ラベルにはYuGothicを使用する。
 
 ```sh
 python3 tools/scripts/gen_figs.py --iccde-stride
+python3 tools/scripts/gen_figs.py --iccde-ordinary-en
 ```
 
-実験表とEX-4の図は，測定報告から再生成する。表の数値は日英で共用する。
+旧定義の実験表とEX-4の図は測定報告から再生成できる。現行稿には読み込まない。
 
 ```sh
 python3 -m experiments.iccde.paper_assets
@@ -119,7 +120,7 @@ python3 -m experiments.iccde.paper_assets
 | Word原本の設定 | US Letter（8.5×11インチ）。本文`Para`スタイルはLinux Libertine O、9 pt。これは取得ファイルの設定であり、LaTeXへ手動で転記する独立規定ではない |
 | 査読 | “blind peer-reviewing”。single-blind / double-blind の区別は明記されていない |
 | 匿名化 | 会議としての要否は未確認。テンプレートの「double-blindなら著者情報を除く」は条件付きの汎用説明 |
-| アブストの語数 | 会議ページには指定なし。現在の英文317語（空白区切り）。LNCSの150〜250語をICCDEの規定とは扱わない |
+| アブストの語数 | 会議ページには指定なし。LNCSの150〜250語をICCDEの規定とは扱わない |
 | 章構成 | 会議独自の固定章構成は見当たらない。現在のIntroduction〜Conclusionの構成を出発点にできる |
 | ファイル形式 | 公開ページでは投稿可能な拡張子を明記していない。Wordテンプレートは配布されているが、PDF必須・LaTeXソース必須とは断定できない |
 | 独創性・重複投稿 | 未発表で、査読中に他会議・雑誌へ同時投稿しない。既発表の自著を再利用する場合は引用し、今回の追加貢献とその意義を明示する |
@@ -166,23 +167,19 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
 ## 研究内容・実験の継承
 
 - 移行元の [TAIMMA2027](../TAIMMA2027/README.md) は履歴として保管し、以降の執筆はこのフォルダで行う。
-- 通常Apriori-Windowを提案全体に含め、Apriori枝刈り・ストライド調整から有向集合ペアへ拡張する論調を維持する。
-- EX-3・EX-4は完了。[結果の解釈](doc/ex34_results.md)、[全測定](../../experiments/reports/taimma-20261129-ex34-v1/summary.md)、[監査](../../experiments/reports/taimma-20261129-ex34-v1/audit.json)を利用する。
+- 通常Apriori-Windowを提案全体に含め、二つの高速化手法を時間差を伴うイベントパターンへ適用する論調を維持する。
+- 以下の測定はすべて、前件・後件を同じ窓に要求した旧定義の記録である。現行定義の実験は未実施。
+- 旧定義のEX-3・EX-4は完了。[結果の解釈](doc/ex34_results.md)、[全測定](../../experiments/reports/taimma-20261129-ex34-v1/summary.md)、[監査](../../experiments/reports/taimma-20261129-ex34-v1/audit.json)を保持する。
 - EX-1は49,318条件で不一致0。EX-2は21条件・315試行がすべて成功し，40群で完全出力が一致した。
   [確定条件](doc/ex12_protocol.md)，[結果の解釈](doc/ex12_results.md)，
   [全測定](../../experiments/reports/iccde-20261130-ex2-v1/summary.md)を参照。
 - 投稿先変更後も凍結済みのrun ID、入力、バイナリ、計測条件を保持する。名前に`taimma`が残っていても、測定の対象は同じアルゴリズムである。
 
-日英の実験章・結論・付録への反映は完了した。
+旧稿への実験章・結論・付録の反映は完了していたが、現在は保存稿に分離した。
 EX-5は80試行・16群一致で完了し、12事例を独立に照合した。
 [EX-5結果](doc/ex5_results.md)と[プロトコル](doc/ex5_protocol.md)を参照。
 POERMHは49,318条件で候補欠落0、局所化98,636比較で不一致0。
 採用v2の150試行も25群で一致した。[比較結果](doc/poermh_results.md)と
 [原実装の仕様照合](research/poermh_audit.md)を参照。
-本文には定義・証明・通常アルゴリズム・主要4表・2図を残し、詳細な感度図や全設定は保存稿・再現資料へ移した。
-
-本文・編集可能な数式・Word表・図・参考文献を変換し、会議配布テンプレートのスタイルを適用した。
-スタイル定義とページ寸法・余白の一致を検査し、LibreOffice出力の全ページを確認した。
-Microsoft Wordでは原稿・公式テンプレートを開けたことを自動操作で確認できず、表示確認済みとは扱わない。
-最小DOCXの試験は開けたため、原稿の破損やWord全体の不調とは断定していない。
-修正の正本は引き続き日英TeXとし、変換スクリプトから英語Wordを再生成する。
+これらの数値、表、事例を現行定義の結果として転記しない。
+旧Word稿とその確認PDFも保持し、今後のWordへの反映は最終段階の明示指示後に行う。

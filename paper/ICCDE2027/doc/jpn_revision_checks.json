@@ -1,19 +1,18 @@
 {
   "checked_date_jst": "2026-12-02",
-  "scope": "Japanese Fig. 2 simplified to one number line. Show the search from A at time 1 over [2,3]; mark kept A times 1/2 and excluded A time 4 on the same line. Input, lag and output unchanged.",
+  "scope": "Remove Fig. 2 and greatly shorten complexity; retain correctness. Cumulative Japanese changes synchronized to English TeX once. Word deferred by user.",
   "support_semantics": "antecedent-window-v2",
   "previous_semantics_commit": "2f994f8",
-  "english_sync_baseline": "8a423bc",
-  "english_sync_pending": true,
-  "pending_changes_records": [
-    "paper/ICCDE2027/doc/terminology_review_jpn.md",
-    "paper/ICCDE2027/doc/antecedent_window_revision.md",
-    "paper/ICCDE2027/doc/related_work_expansion_jpn.md"
-  ],
+  "previous_english_sync_baseline": "8a423bc",
+  "english_sync_baseline": "cae36ac98d23dd41bf6e576387a14e62f77407de",
+  "english_sync_pending": false,
+  "word_sync_pending": true,
+  "future_editing_policy": "Japanese only until explicit English synchronization request; Word deferred until a separate final-stage request.",
   "japanese_pdf": {
     "pages": 9,
-    "bytes": 380267,
-    "sha256": "e6fd8bda5815916fe900c7893c986eb72f80bc4a249ba6a206b718a8380a795b"
+    "bytes": 334997,
+    "sha256": "a7bdaca1708400d0ee282c8b57500fdda90a3ecad0577f64e3fd9cfa956a7bc9",
+    "text_outside_page_bounds": false
   },
   "latex_checks": {
     "undefined_references": false,
@@ -23,76 +22,93 @@
     "font_substitutions": false
   },
   "visual_reviewed_pages": [
+    6,
+    7,
     8,
     9
   ],
-  "requested_abstract_sentence_verified": true,
-  "old_experiment_chapter_archived": "paper/ICCDE2027/archive/both-endpoints-20261201/05_experiments.tex",
-  "old_experiment_chapter_matches_previous_commit": true,
-  "old_experiment_results_claimed_for_current_semantics": false,
-  "new_experiments_run": false,
-  "frozen_english_and_shared_paths_unchanged": [
-    "eng",
-    "submission",
-    "frontmatter",
-    "tables",
-    "style",
-    "research"
-  ],
-  "english_pdf_matches_last_bilingual_build_record": true,
-  "english_word_artifacts_match_last_bilingual_build_record": true,
-  "frozen_experiment_records_unchanged": true,
-  "correctness_tests": {
-    "pair_rust_default": 53,
-    "pair_rust_all_features": 53,
-    "pair_python": 116,
-    "one_d_rust": 20,
-    "md_rust": 28,
-    "md_thesis_python": 291,
-    "strict_clippy": true
-  },
+  "visual_review_scope": "Full-size method pages 6–9 plus all-page contact sheet. English full-size pages 1–9 checked as part of the cumulative sync.",
   "source_sha256": {
-    "paper/ICCDE2027/jpn/expanded.tex": "60548a1b072b011b89db2b16596ea09261e7001044ac9646a3f80a0609e263c0",
     "paper/ICCDE2027/jpn/main.tex": "0a334782039d54fd9d631add2c75c62d99b36192abc2dde2b869e5921c4b3d71",
+    "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48",
     "paper/ICCDE2027/jpn/sec/00_abstract.tex": "859b38299518bf0501ec3c0860ff49448757e799e3f1bf353c4dae0d78f4e6f6",
     "paper/ICCDE2027/jpn/sec/01_intro.tex": "f67a668f33cd2a5c98a04ac6041756d90583d71355be8c54d11f8a177b515a44",
     "paper/ICCDE2027/jpn/sec/02_related_work.tex": "e49bd93e2f9b8429498fb9e5679a8e88fdb428bd36f853ca0451a34fe1770d52",
     "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "f6cced6051b30ee5068394e0744da7815ddf3981d35dc474690ec634fec55c4a",
-    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "ebb7ef258b95888f6cba82296aa222a8bdade6f59562179334bc38bd0ff35659",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "68e92f5327b3c06ba25af39d8fdaad14f8ffc5b6f5a712009d717bb5c876a4c3",
     "paper/ICCDE2027/jpn/sec/05_experiments.tex": "706fd2eb8ed42aaf44bfdc3727ec6376cf3f52b3e2ae703b1fc64b776926083b",
     "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
     "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
-    "paper/ICCDE2027/jpn/sec/08_references.tex": "79350023becce9e0bf2f55d3c28a32b6c4b63ed5c87f7aa24d3a5c56bcced99f",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
     "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
-    "paper/ICCDE2027/jpn/refs_additions.bib": "c0090a3b14a1ed0de1c26a68b52204694133d7d573d18b9ed53d545c0df9668c",
-    "paper/ICCDE2027/jpn/.latexmkrc": "018b794b0dfe5147a6804ac608a5d1b5fa4b5e5152a67a30c2e3263407f0bc48"
+    "paper/ICCDE2027/jpn/refs_additions.bib": "7a77a22548711246b03a8bb9663a5784f271240a6fcd66864da9b6531c82d22b"
   },
   "figure_sha256": {
-    "paper/ICCDE2027/jpn/fig/lagged_postings.pdf": "ce7af18ba60542c2c9bcb2d90f6e2b1873858e0e31e3a361298caf0ce2540cb8",
-    "paper/ICCDE2027/jpn/fig/lagged_postings.png": "42f4bab4d869fb10f6d8a17aefdfee9ed701032586120a9ca970a87942d5d6e2",
     "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf": "e7c1cf04685ed7cb003f331377bbbf81b7a385d8b8c5be6100de7ae108b204c8",
-    "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "7a7b1214a44c65cddc34b7215b70b53cd6e14867ac455f6b34921165954e9f6a",
-    "paper/ICCDE2027/jpn/fig/stride_examples.json": "7f9aadbde0f779acd1c2598c7c4a5c29e14d3372222c1bfef5179c429ba8c4f1"
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "7a7b1214a44c65cddc34b7215b70b53cd6e14867ac455f6b34921165954e9f6a"
   },
-  "validation_limit": "Japanese manuscript compiled; updated pages 8/9 and standalone Fig. 2 rendering reviewed. One number line displays AABA-- with lag [1,2]; the highlighted search is from A at 1 over [2,3], and all retained/excluded A outcomes agree with direct checks. Generator assertions and syntax check passed. Fig. 1 hashes/gap and frozen English/Word artifacts verified. No unresolved references, missing glyphs, overfull boxes, LaTeX errors or font substitutions; 18 references retained. Mining tests and experiments were not run for this figure-only revision; no English/Word synchronization.",
+  "figure_generator_sha256": "97043459bf0ca635d4926b6646e7df580d16cdcfeede7085b9e156085d2da10c",
   "latest_manuscript_revision": {
-    "base_commit": "a041460",
+    "base_commit": "380b3dc9213382eddd1c042eb35057c2f608bd5a",
+    "content_commit": "cae36ac98d23dd41bf6e576387a14e62f77407de",
     "experiments_and_conclusion_remain_omitted": true,
-    "chapter_drafts_preserved_unchanged": true,
-    "lagged_figure_structure": [
-      "one number line with A above and B below",
-      "time 1 A searches 2-3",
-      "all A outcomes marked",
-      "output postings (1,2)"
-    ],
-    "lagged_figure_shows_postings_construction_only": true,
+    "appendix_comments_only": true,
+    "fig2_removed_from_manuscript": true,
+    "short_lag_example_retained": "AABA--, G=[1,2], L_P=(1,2)",
+    "old_figure_assets_retained_unreferenced": true,
     "ordinary_figure_unchanged": true,
-    "proof_and_complexity_unchanged": true,
-    "fig1_spacing_fix_preserved": true,
-    "algorithm_tests_rerun": false,
-    "previous_correctness_tests_basis": "8d6d22c default Rust and Python tests; 0ce2b72 all-features and Clippy; algorithms unchanged"
+    "correctness_block_unchanged": true,
+    "complexity_shortened": {
+      "before": 477,
+      "after": 138,
+      "reduction_percent": 71.1,
+      "counting": "LaTeX source after paragraph heading, including label, excluding whitespace"
+    }
   },
-  "visual_review_scope": "Updated pages 8 and 9 and the standalone Fig. 2 PDF reviewed at full image size. One axis, readable outcome labels, range band and connector checked. Fig. 1 asset hashes and caption gap checked; unchanged preceding pages were not visually re-reviewed.",
+  "method_figure_checks": {
+    "method_subsections": 3,
+    "ordinary_subsubsections": 3,
+    "lagged_subsubsections": 3,
+    "algorithms": 2,
+    "figures": 1,
+    "equations": 5,
+    "dense_skip": [
+      0,
+      3
+    ],
+    "non_dense_skip": [
+      3,
+      5
+    ],
+    "non_dense_destination_support": 1,
+    "lagged_figure_references_removed": true,
+    "ordinary_figure_data_equal_in_both_languages": true,
+    "generator_syntax_check_passed": true
+  },
+  "related_work_checks": {
+    "subsections": 4,
+    "paper_references": 18,
+    "reference_limit": 20,
+    "all_printed_references_cited": true,
+    "bilingual_citation_keys_equal": true,
+    "duplicate_keys": false,
+    "unresolved_keys": false,
+    "promoted_to_shared_bibliography": [
+      "zaki2000eclat",
+      "pei2001prefixspan"
+    ],
+    "japanese_supplement_cited_entries": 0,
+    "japanese_supplement_uncited_entries": 3,
+    "shared_bibliography_sha256": "eef6680acf468cc8168474dd1369fd8f2156b9f7fd90e66180ec71ed4414bec4"
+  },
+  "current_validation_tests": {
+    "pair_rust_default": 53,
+    "one_d_rust": 20,
+    "md_rust": 28,
+    "python_combined": 407,
+    "all_passed": true,
+    "purpose": "Required pre-commit regression checks; no measurement experiments"
+  },
   "nonfatal_build_notices": {
     "underfull_boxes": 3,
     "bibtex": [
@@ -108,174 +124,10 @@
       "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
     ]
   },
-  "related_work_checks": {
-    "subsections": 4,
-    "previous_related_citations": 18,
-    "related_citations": 18,
-    "previous_paper_references": 19,
-    "paper_references": 18,
-    "new_bib_entries": 0,
-    "all_printed_references_cited": true,
-    "duplicate_keys": false,
-    "unresolved_keys": false,
-    "shared_bibliography_sha256": "19e2bf6e1e675ad2bea667ea805415a0e77363e58ccb137a51b0780e9477a158",
-    "verification_record": "paper/ICCDE2027/doc/related_work_expansion_jpn.md",
-    "japanese_supplement_cited_entries": 2,
-    "reference_limit": 20,
-    "reference_limit_satisfied": true,
-    "source_characters_before": 2054,
-    "source_characters_after": 2381,
-    "subsection_titles": [
-      "頻出アイテム集合マイニングと出現位置列",
-      "局所頻出・周期的パターンと区間の抽出",
-      "時間的関係を扱うパターンマイニング",
-      "本手法の位置づけ"
-    ],
-    "citation_keys_unchanged": true,
-    "source_character_counting_convention": "LaTeX source with whitespace removed",
-    "omitted_with_experiment_chapter": [
-      "cook2013casas"
-    ],
-    "citation_keys_unchanged_scope": "Related Work only; paper-wide CASAS citation is temporarily omitted with the experiment chapter."
-  },
-  "appendix_removal_checks": {
-    "revision_heading_absent_from_pdf": true,
-    "internal_archive_path_absent_from_pdf": true,
-    "numbered_section_file_retained_as_comments": true
-  },
-  "current_validation_tests": {
-    "pair_rust_default": 53,
-    "one_d_rust": 20,
-    "md_rust": 28,
-    "python_combined": 407,
-    "python_scopes": [
-      "apriori_window_md/python/tests/",
-      "experiments/thesis/tests/",
-      "apriori_window_pair/python/tests/"
-    ],
-    "all_passed": true,
-    "all_features_and_clippy_rerun": false,
-    "run_for_revision_base_commit": "67bd1c5",
-    "results_committed_in": "8d6d22c",
-    "rerun_for_latest_manuscript_revision": false
-  },
-  "figure_generator_sha256": "9cb0a715226d46a9d148fd407c80cb01efadc2ad5ab9d6dc29937ff11639e975",
-  "method_figure_checks": {
-    "method_subsections": 3,
-    "ordinary_subsubsections": 3,
-    "lagged_subsubsections": 3,
-    "algorithms": 2,
-    "figures": 2,
-    "old_figure_reference_removed": true,
-    "constructed_example_direct_counts_passed": true,
-    "dense_skip": [
-      0,
-      3
-    ],
-    "sparse_skip": [
-      3,
-      5
-    ],
-    "sparse_destination_support": 1,
-    "figure_generation_command": "python3 tools/scripts/gen_figs.py --iccde-stride",
-    "generator_syntax_check_passed": true,
-    "japanese_figure_font": "YuGothic with PDF glyph outlines",
-    "arob_reference_modified": false,
-    "lagged_figure_file": "paper/ICCDE2027/jpn/fig/lagged_postings.pdf",
-    "lagged_figure_panels": 1,
-    "lagged_figure_contains_observation_window": false,
-    "lagged_figure_contains_W_or_theta": false,
-    "lagged_figure_retained_antecedents": [
-      1,
-      2
-    ],
-    "lagged_figure_excluded_antecedents": [
-      4
-    ],
-    "skip_transitions_shown_in": "ordinary Fig. 1; applied to lagged postings by prose reference",
-    "ordinary_png_regeneration_matches_tracked": true,
-    "lagged_figure_steps": 1,
-    "lagged_figure_check_rows": [
-      {
-        "antecedent": 1,
-        "lag_search_range": [
-          2,
-          3
-        ],
-        "matching_consequents": [
-          3
-        ],
-        "keep": true
-      },
-      {
-        "antecedent": 2,
-        "lag_search_range": [
-          3,
-          4
-        ],
-        "matching_consequents": [
-          3
-        ],
-        "keep": true
-      },
-      {
-        "antecedent": 4,
-        "lag_search_range": [
-          5,
-          6
-        ],
-        "matching_consequents": [],
-        "keep": false
-      }
-    ],
-    "generator_direct_counts_rerun": true,
-    "lagged_figure_sequence": "AABA--",
-    "lagged_figure_shown_times": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
-    "lagged_figure_lag_range": [
-      1,
-      2
-    ],
-    "lagged_figure_A_above_B_below": true,
-    "lagged_figure_band_represents": "Consequent lag-search range; not an observation window",
-    "ordinary_and_lagged_example_postings_differ": true,
-    "lagged_figure_number_lines": 1,
-    "lagged_figure_displayed_search_antecedent": 1,
-    "lagged_figure_displayed_search_range": [
-      2,
-      3
-    ],
-    "lagged_figure_all_outcomes_labeled": true
-  },
-  "layout_checks": {
-    "fig1_caption_gap_before": {
-      "page": 6,
-      "caption_to_body_gap_pt": 23.5,
-      "gap_mm": 8.3
-    },
-    "fig1_caption_gap_after": {
-      "page": 6,
-      "caption_to_body_gap_pt": 23.5,
-      "gap_mm": 8.3
-    },
-    "lagged_algorithm_placement": "htbp",
-    "pages_before": 9,
-    "pages_after": 9,
-    "fig1_spacing_fix_preserved": true,
-    "previous_spacing_fix": {
-      "commit": "8a8f97a",
-      "gap_before_pt": 101.6,
-      "gap_after_pt": 23.5,
-      "pages_before": 11,
-      "pages_after": 10
-    },
-    "fig2_page": 8,
-    "references_follow_proposed_method": true
-  }
+  "new_experiments_run": false,
+  "old_experiment_results_claimed_for_current_semantics": false,
+  "historical_experiment_audit_unchanged": true,
+  "word_artifacts_restored_to_previous_version": true,
+  "word_converter_unchanged": true,
+  "bilingual_record": "paper/ICCDE2027/doc/bilingual_sync_checks.json"
 }
