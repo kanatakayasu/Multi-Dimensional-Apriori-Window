@@ -20,6 +20,9 @@ Scan Stride Skipping**を反映済み。関連研究は4小節とし、本文で
 その後の日本語の文章整理は英語へ未反映。窓幅とラグ範囲の独立性、密集区間と被覆区間の
 呼び分けを明確にし、計算上の課題を補足した。アブスト・関連研究の重複を減らし、
 Lagged Scan Stride Skippingを原理・具体例・適用理由・構築手順の順に並べ直した。
+ストライドの密集時・非密集時の更新式をAROBと同じ規則で明示し、Lagged版から参照した。
+Fig. 1の上部表記を削除し、窓幅と閾値を図説明へ移し、評価と再評価を青色に統一した。
+これらも英語・Wordへの反映待ち。[実験再設計](doc/experiment_design.md)も現行定義へ更新した。
 [定義・実装・原稿の改訂記録](doc/antecedent_window_revision.md)を参照。
 [関連研究の構成・出典確認](doc/related_work_expansion_jpn.md)も記録した。
 
@@ -40,7 +43,8 @@ latexmk main.tex
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
 - 日本語TeXは8ページ、前回同期時の英語TeXは9ページ。提案手法までの推敲用に実験・結論を一時除外し、Fig. 2を削除した。
-  計算量の説明を約7割短縮し、正確性の定理・証明は維持した。現在は1図・2アルゴリズム・5式。
+  計算量の説明を約7割短縮し、正確性の定理・証明は維持した。日本語は1図・2アルゴリズム・7式。
+  英語は前回同期時の5式を維持する。
   [日本語最新版の検証記録](doc/jpn_revision_checks.json)と[前回の日英同期記録](doc/bilingual_sync_checks.json)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   旧版を保持しており、今回のTeX更新は未反映。Word由来の旧PDFはLibreOfficeで10ページ。
@@ -81,13 +85,14 @@ Apriori Interval Pruning、Scan Stride Skippingの3小節で説明し、正確�
 `jpn/fig/ordinary_stride.pdf`と`eng/fig/ordinary_stride.pdf`に同じ例の日英図を置く。
 Fig. 2は本文から削除し、系列AABA--から前件の位置列(1,2)を得る短い例を文章で残した。
 旧図の資源は履歴用に保持するが、現行原稿からは参照しない。
-構成例の再生成（実験ではない）はリポジトリルートで実行する。
-日本語モードは履歴用の旧Fig. 2も生成する。日本語ラベルにはYuGothicを使用する。
+現行の日本語Fig. 1の再生成（実験ではない）はリポジトリルートで実行する。
+日本語ラベルにはYuGothicを使用する。英語図は次の明示的な同期指示まで再生成しない。
 
 ```sh
-python3 tools/scripts/gen_figs.py --iccde-stride
-python3 tools/scripts/gen_figs.py --iccde-ordinary-en
+python3 tools/scripts/gen_figs.py --iccde-ordinary-jpn
 ```
+
+履歴用の旧Fig. 2まで再生成する旧モードは`--iccde-stride`、英語図の生成モードは`--iccde-ordinary-en`。
 
 旧定義の実験表とEX-4の図は測定報告から再生成できる。現行稿には読み込まない。
 
@@ -169,6 +174,11 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
 
 ## 研究内容・実験の継承
 
+- [現行定義の実験設計](doc/experiment_design.md)を2026-12-02に再構成した。
+  正解との完全一致・既存手法の標準出力との差は予備実験にまとめ、
+  同一出力の計算性能、アブレーション、スケール・感度、CASAS実データを本評価とする。
+  新しいアブレーション構成や旧定義の評価スクリプト修正は実行前の作業として明記した。
+  実験は未実施。日本語実験章は計画草稿として更新し、本文からの一時除外を維持する。
 - 移行元の [TAIMMA2027](../TAIMMA2027/README.md) は履歴として保管し、以降の執筆はこのフォルダで行う。
 - 通常Apriori-Windowを提案全体に含め、二つの高速化手法を時間差を伴うイベントパターンへ適用する論調を維持する。
 - 以下の測定はすべて、前件・後件を同じ窓に要求した旧定義の記録である。現行定義の実験は未実施。
