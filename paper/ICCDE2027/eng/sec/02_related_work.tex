@@ -40,19 +40,13 @@ POERMH~\cite{chen2021poermh} uses head support, counting each distinct starting 
 
 \subsection{Positioning of Our Method}
 \label{sec:related-positioning}
-The contribution of ordinary Apriori-Window~\cite{aprioriwindow} is a framework for exactly enumerating locally frequent itemsets and all dense intervals under a fixed window width $W$ and occurrence-count threshold $\theta$, accelerated through interval-based pruning and skipped scans.
-Its support and interval definitions differ from those of the local frequent and periodic methods above: it returns all maximal consecutive intervals of window starts reaching the threshold.
-Apriori Interval Pruning restricts candidates and search ranges using dense intervals of subsets,
-while Scan Stride Skipping omits window evaluations where dense or non-dense status is already determined.
-This combination of exact interval output and two acceleration techniques forms the basis of our work.
+The contribution of ordinary Apriori-Window~\cite{aprioriwindow} is a framework that uses Apriori Interval Pruning and Scan Stride Skipping to accelerate exact enumeration of locally frequent itemsets and all their dense intervals under a fixed window width $W$ and occurrence-count threshold $\theta$.
+Its support and interval definitions differ from those of the local frequent and periodic methods discussed above: it returns all maximal consecutive intervals of window starts whose support reaches the threshold.
 
-We include this ordinary algorithm in the proposed framework and introduce Lagged Apriori-Window, extending the mining target from simultaneous co-occurrence to event patterns with time lags.
-The antecedent and consequent are each simultaneous itemsets.
-Within each observation window, we count once each antecedent time having a consequent in the specified lag range.
-Only the antecedent must lie inside the window.
-For this occurrence definition, we extend Apriori Interval Pruning to restrict search ranges using dense intervals of the complete antecedent and subpatterns that preserve antecedent and consequent roles.
-We also construct occurrence lists of antecedents satisfying the lag condition, allowing ordinary Scan Stride Skipping to be applied.
-This adapts the exact interval output and acceleration mechanisms of ordinary Apriori-Window to local mining of relations with time lags.
+We include this ordinary algorithm in the proposed framework and extend its mining target from simultaneous co-occurrence to event patterns with time lags, yielding Lagged Apriori-Window.
+Each side is an itemset whose items occur simultaneously, and each antecedent time with a consequent in the specified lag range is counted once in each observation window.
+Consequents need not lie inside the window; the output contains all dense intervals where this local support reaches the threshold.
 
-The strategy of mining ordinary frequent itemsets first is shared with FITI, and counting distinct starting times is shared with POERMH.
-Building on these elements, our work targets extraction of all intervals under the Apriori-Window density definition and temporal pattern mining using that interval information.
+The ordinary-first approach is shared with FITI, and counting distinct starting times is shared with POERMH.
+We reuse dense intervals of antecedents and subpatterns to restrict search ranges and apply ordinary skipping to the occurrence lists of antecedents satisfying the lag constraint.
+These mechanisms accelerate the search for all intervals under the stated density definition.

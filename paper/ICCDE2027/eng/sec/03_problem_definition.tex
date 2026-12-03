@@ -16,6 +16,8 @@ A window start whose support reaches the threshold is called a dense start; the 
  \mathcal D_X=\{s\geq0:f_X(s)\geq\theta\}.
  \label{eq:ordinary-support}
 \end{equation}
+A dense interval is a maximal consecutive interval of dense starts.
+Such an interval consists of consecutive dense starts and cannot be extended further.
 
 \label{sec:pair-definition}
 We denote an event pattern with a time lag $P=(X,Y)$ by $X\rightarrow Y$.
@@ -34,8 +36,9 @@ Each qualifying antecedent time is counted once, regardless of the number of mat
 Different antecedents may share the same consequent.
 Only the antecedent time $t$ must lie inside the window; the consequent need only satisfy the lag constraint within the observed sequence.
 \end{definition}
-For $A,A,B,B$, $W=3$, and $G=[1,3]$, support at start 0 is 2 rather than 4.
-For $A,A,A,B$, support is 3 even though there is only one consequent.
+Consider the pattern $A\rightarrow B$.
+For the sequence $A,A,B,B$ at times 0--3, $W=3$, and $G=[1,3]$, support at start 0 is 2 rather than 4.
+Under the same conditions, the sequence $A,A,A,B$ has support 3 even though there is only one consequent.
 As another example, suppose $A$ occurs at times 0 and 1, $B$ occurs at time 4, $G=[3,4]$, and $W=2$.
 The $B$ outside the window $[0,2]$ matches both antecedents, giving support 2.
 The lag range determines whether an occurrence qualifies, while $W$ and $\theta$ determine concentration of the antecedents.
@@ -44,11 +47,10 @@ An unobserved consequent beyond the end of the sequence is not assumed to exist.
 
 \label{sec:dense-task}
 Let $\mathcal D_P=\{s\geq0:f_P(s)\geq\theta\}$.
-The output contains every pattern with nonempty $\mathcal D_P$, all maximal consecutive intervals $[a,b]$ of dense starts,
-and the period $[a,b+W]$ covered by the windows starting at those times.
-A maximal consecutive interval consists of consecutive dense starts and cannot be extended further.
-We call the period covered by these windows the coverage interval.
-It describes a period in which qualifying antecedents are concentrated and need not contain all their matching consequents.
+The output contains every pattern with nonempty $\mathcal D_P$, all its dense intervals $[a,b]$,
+and the corresponding coverage intervals $[a,b+W]$.
+A dense interval specifies a range of window starts, whereas a coverage interval specifies the period covered by those windows.
+A coverage interval provides a range for examining the concentration of qualifying antecedents and need not contain all their matching consequents.
 For example, if $W=4$ and the maximal interval of dense starts is $[2,3]$, the corresponding windows are $[2,6]$ and $[3,7]$, giving the coverage interval $[2,7]$.
 Distinct intervals of dense starts are not merged even when their coverage intervals overlap.
 Coverage intervals are not truncated at $T-1$.

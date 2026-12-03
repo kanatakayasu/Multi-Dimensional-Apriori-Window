@@ -1,32 +1,91 @@
-% Draft retained for future evaluation; currently excluded from main.tex.
 \section{Experiments}
 \label{sec:experiments}
-\noindent\textbf{Evaluation status during revision.}
-Under the current definition, a window counts only antecedent times having a consequent in the specified lag range.
-Performance measurements and real-data evaluation under this definition have not yet been conducted.
-Results under the earlier definition, which required both antecedent and consequent to lie in the window, are not reused as evidence for the current method because both the output and evaluation procedure differ.
-Result tables and case studies will be added after re-evaluation.
+% Current-definition measurements: iccde-20261203-review-ex23-v1.
+% Only EX-2 and EX-3 are included; EX-1 is under reconsideration and EX-4 is pending.
+We evaluate the two acceleration techniques of Lagged Apriori-Window and its computational cost as input size increases.
+All experiments ran on an Apple M2 Max with 64\,GiB RAM and macOS, using a Rust~1.88.0 release build and one Rayon thread.
+For each condition, we generated inputs with five random seeds and timed each input in three independent processes.
+We first averaged the three runs for each input, then report the mean and sample standard deviation across the five input means.
+Trials were executed sequentially in randomized order.
+Runtime includes ordinary Apriori-Window preprocessing, candidate generation, occurrence-list construction, lag matching, dense-interval extraction, and result collection; it excludes input reading and output-file writing.
+Peak RSS is the maximum resident memory of the process, including its input and collected results.
+Candidate counts and window evaluations were measured in separate instrumented runs, excluding instrumentation from the primary timings.
+No upper bound on pattern size was imposed.
 
-\subsection{Correctness Checks (EX-1)}
-We will compare all patterns, dense-start intervals, and coverage intervals returned by the Python and Rust implementations with an independent implementation that directly enumerates antecedents, consequents, and windows from the original event sequence.
-Cases include consequents outside the window, lags exceeding the window width, zero-width windows, shared consequents, multiple consequents per antecedent, self-transitions, simultaneous itemsets, empty times, and gaps between candidate intervals.
-We will also check reduction to ordinary co-occurrence at zero lag and output equality across pruning configurations.
-Implementation regression tests are distinguished from experiments with fixed conditions reported in the paper.
+\paragraph{Synthetic data generation.}
+Let $T$ denote sequence length and $N=|\mathcal I|$ the number of items.
+For the background, each item occurs independently at each time with probability $1/N$, giving one expected background item per time point.
+We plant four pairs with antecedent and consequent sizes $(1,1)$, $(2,1)$, $(1,2)$, and $(2,2)$.
+The pairs use mutually disjoint items.
+Within each active period, an antecedent is placed at each time with probability 0.2, followed by its consequent at an integer lag chosen uniformly from 1--12.
+Consequents beyond the sequence end are omitted.
+We use four occurrence profiles.
+\textbf{Localized} uses an active period of 1,200 time points in each period of 6,000, with a randomly chosen phase for each pair.
+\textbf{Misaligned} replaces the first two pairs with $a\rightarrow c$, $b\rightarrow c$, and simultaneous occurrences of $\{a,b\}$, assigning them to separate 1,200-time-point phases within each period of 6,000.
+Background occurrences of these three items are removed; the remaining two pairs follow the Localized profile.
+\textbf{Fragmented} changes the active duration to 60 and the period to 300.
+\textbf{Dense} makes every time point active.
 
-\subsection{Comparisons on the Same Task (EX-2)}
+\subsection{EX-2: Ablation Study (Synthetic Data)}
 \label{sec:ex2}
-Window-Apriori searches for antecedents in each window and checks consequent existence within the lag range in the original sequence.
-Global-Match + Localize first identifies qualifying antecedent times over the entire sequence and then extracts dense intervals.
-The fixed-lag tagging reduction to ordinary Apriori-Window also keeps the window width equal to $W$.
-All methods will be compared using the complete output under the current definition.
-\label{sec:ex2-native}
-For the comparison using the native POERMH implementation, the consequent search range will not be truncated by $W$.
-Performance will be compared after rechecking that candidates under the current definition are not missed.
 
-\subsection{Acceleration, Sensitivity, and Real Data (EX-3--EX-5)}
-Full uses ordinary Apriori-Window preprocessing, pruning by dense intervals of antecedents and subpatterns, and Scan Stride Skipping on the occurrence lists satisfying the lag constraint.
-Start-scan evaluates the eligible windows individually on the same occurrence lists to isolate the reduction in window evaluations due to skipping.
-Left-only, Parent-only, and No-interval will assess restrictions based on antecedent and subpattern intervals.
-Sensitivity analysis will vary window width and lag range independently, including lags longer than the window width.
-For CASAS logs~\cite{cook2013casas}, the output will be interpreted as periods in which antecedents accompanied by consequents are concentrated.
-Existing selected cases, counts, and performance values require recomputation; no conclusions from them are reported here.
+\paragraph{Objective and design.}
+We assess the contributions of Apriori Interval Pruning and Scan Stride Skipping in Lagged Apriori-Window.
+For the four occurrence profiles, we fix $T=10{,}000$, $N=24$, $W=120$, $\theta=10$, and $G=[1,12]$, and compare four variants: Naive, Stride-only, Pruning-only, and Full.
+Naive uses neither acceleration, Stride-only uses only Scan Stride Skipping, Pruning-only uses only Apriori Interval Pruning, and Full uses both.
+All variants retain basic Apriori candidate generation and checks for the existence of dense subpatterns.
+Here, interval pruning means restricting search ranges using ordinary dense intervals of the antecedent and dense intervals of subpatterns.
+Naive and Stride-only also omit ordinary preprocessing and the resulting restriction on antecedent candidates.
+Pruning-only and Full use the same ordinary preprocessing with both accelerations enabled; only the omission of window evaluations in the lagged stage is toggled.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig/ex2_ablation.pdf}
+\caption{EX-2: Ablation runtimes (logarithmic axis, mean$\pm$standard deviation).}
+\label{fig:ex2-ablation}
+\Description{Bar chart comparing Naive, Stride-only, Pruning-only, and Full runtimes for the Localized, Misaligned, Fragmented, and Dense occurrence profiles.}
+\end{figure}
+
+\paragraph{Analysis.}
+For all 20 inputs, the four variants returned exactly the same patterns, dense intervals, and coverage intervals.
+Figure~\ref{fig:ex2-ablation} shows the runtimes.
+For Localized, Naive took $1{,}043.9\pm381.5$\,ms, Stride-only $110.7\pm65.2$\,ms, Pruning-only $133.1\pm66.3$\,ms, and Full $89.7\pm54.0$\,ms.
+Across the four profiles, Full achieved speedups of 7.3--16.0 times over Naive.
+For Localized, interval pruning reduced the mean number of generated candidates from 93,414 to 45,264 and the sum of candidate search-start counts from approximately 122.74 million to 4.49 million.
+Full actually evaluated approximately 112,000 starts in its lagged stage, skipping the remaining 4.38 million window evaluations.
+Restricting candidates and search ranges, and omitting evaluations within the remaining ranges, each reduced the processing work.
+
+For Fragmented, however, Full took $40.4\pm6.0$\,ms and Stride-only $40.7\pm7.4$\,ms, with only a small difference between their means.
+
+\subsection{EX-3: Scalability (Synthetic Data)}
+\label{sec:ex3}
+
+\paragraph{Objective and design.}
+To assess feasibility for long sequences, we increase sequence length $T$ and measure Full's runtime and peak RSS.
+We use the Localized and Fragmented profiles, fixing $N=24$, $W=120$, $\theta=10$, and $G=[1,12]$.
+We vary $T$ over $10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.4\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/ex3_runtime_T.pdf}
+\caption{EX-3: Runtime versus sequence length (mean$\pm$standard deviation, logarithmic axes).}
+\label{fig:ex3-time}
+\Description{Runtimes for the Localized and Fragmented profiles at sequence lengths from ten thousand to one million.}
+\end{minipage}\hspace{0.04\columnwidth}%
+\begin{minipage}[t]{0.4\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/ex3_memory_T.pdf}
+\caption{EX-3: Peak RSS versus sequence length (mean$\pm$standard deviation, logarithmic axes).}
+\label{fig:ex3-memory}
+\Description{Peak RSS for the Localized and Fragmented profiles at sequence lengths from ten thousand to one million.}
+\end{minipage}
+\end{figure}
+
+\paragraph{Analysis.}
+Figures~\ref{fig:ex3-time} and~\ref{fig:ex3-memory} show the results; all measured conditions completed.
+At $T=10^6$, Localized took $7.41\pm2.80$\,s and Fragmented $5.26\pm1.10$\,s, with mean peak RSS of 177.8\,MiB and 137.6\,MiB, respectively.
+They produced approximately 1.2325 million and 0.7648 million dense intervals on average.
+Under these generation conditions, sequences of one million time points were processed in less than eight seconds on average, including enumeration of the many dense intervals.
+\FloatBarrier

@@ -9,11 +9,15 @@ In this paper, we extend a framework that includes this ordinary algorithm to mi
 We introduce a support measure that counts occurrences satisfying a temporal constraint within each window, together with exact interval mining based on this measure.
 The acceleration mechanisms of ordinary Apriori-Window form the foundation of the framework.
 Examples include the purchase of one product combination followed by another in retail, or a combination of operations followed by a delay in logistics.
-After choosing an aggregation unit for the corresponding logs, analysts can examine periods in which the antecedents are concentrated.
+Analysts first choose the entities to analyze and the time aggregation unit.
+When examining relations within a customer or device, they construct a separate sequence for each entity.
 We call the reference combination of events the antecedent and the combination that follows within the specified lag range the consequent.
 The task is to count, within an observation window, the occurrence times of antecedents having a matching consequent in that lag range, and to identify all locally frequent combinations and periods.
 Consequents may lie outside the window as long as they occur in the observed sequence.
-The resulting dense intervals describe periods in which antecedents accompanied by consequents are concentrated.
+The periods covered by the windows corresponding to dense intervals indicate when antecedents accompanied by consequents are concentrated.
+
+A naive search must check the lag constraint for each antecedent--consequent combination and evaluate support in many windows.
+The challenge is to reduce candidate counts and window evaluations without losing any target pattern or dense interval.
 
 Inter-transaction mining~\cite{tung2003fiti}, episode rules using head support to count distinct starting times~\cite{chen2021poermh},
 and patterns recurring across multiple transactions~\cite{lorpunmanee2019cpgrowth} address related temporal models.
@@ -30,4 +34,3 @@ The main contributions are as follows.
  We construct an occurrence list containing only antecedents with a consequent in the specified lag range.
  The same dense and non-dense skipping rules can then be applied to event patterns with time lags, reducing window evaluations while preserving the output.
 \end{enumerate}
-We prove completeness of the enumeration and state its computational complexity.
