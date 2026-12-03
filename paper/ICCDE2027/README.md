@@ -10,19 +10,16 @@
 **TeXを執筆・管理の正本とし、最終稿は会議公式Wordテンプレートへ移す**方針を確認済み。
 このTeXは編集用の近似書式であり、LaTeX版をそのまま提出する前提にはしない。
 
-**2026-12-02に、日本語の累積修正を英語TeXへ一度だけ同期した。**
+**2026-12-03に、日本語の累積修正を英語TeXへ一度だけ同期した。**
 今後も日本語版を先に修正し、英語への反映を明示された時点で累積変更を同期する。
 **Wordへの反映は最後にまとめて行い、別途指示があるまで保留する。**
-同期基準は[今回の検証記録](doc/bilingual_sync_checks.json)を参照。
+最新の同期基準は[日英同期・整理の検証記録](doc/bilingual_sync_20261203_checks.json)を参照。
 [編集方針](AGENTS.md)と[用語点検・反映状況](doc/terminology_review_jpn.md)にも記録した。
-日英とも、タイトル・アブスト・本文の用語整理に加え、**前件のみの窓内計数とラグ出現位置列への
-Scan Stride Skipping**を反映済み。関連研究は4小節とし、本文で18件の文献を引用する。
-その後の日本語の文章整理は英語へ未反映。窓幅とラグ範囲の独立性、密集区間と被覆区間の
-呼び分けを明確にし、計算上の課題を補足した。アブスト・関連研究の重複を減らし、
-Lagged Scan Stride Skippingを原理・具体例・適用理由・構築手順の順に並べ直した。
-ストライドの密集時・非密集時の更新式をAROBと同じ規則で明示し、Lagged版から参照した。
-Fig. 1の上部表記を削除し、窓幅と閾値を図説明へ移し、評価と再評価を青色に統一した。
-これらも英語・Wordへの反映待ち。[実験再設計](doc/experiment_design.md)も現行定義へ更新した。
+日英とも、前件のみの窓内計数、窓幅とラグ範囲の独立性、密集区間と被覆区間の区別、
+ストライド更新式2本、説明順・用語の整理を反映した。関連研究は4小節、本文で18件を引用する。
+Fig. 1の上部表記を削除し、W・θは図説明に記載、評価・再評価は同じ青色とした。
+EX-2（4配置のアブレーション）とEX-3（系列長のスケール）を日英に掲載し、アブストに結果を要約した。
+実験章の構成はDSAA、4構成のアブレーションはAROBを参考にした。
 [定義・実装・原稿の改訂記録](doc/antecedent_window_revision.md)を参照。
 [関連研究の構成・出典確認](doc/related_work_expansion_jpn.md)も記録した。
 
@@ -42,10 +39,17 @@ latexmk main.tex
 
 - [英語PDF](eng/out/main.pdf)／[英語main.tex](eng/main.tex)：英語執筆用原稿。pdfLaTeXを使用。
 - [日本語PDF](jpn/out/main.pdf)／[日本語main.tex](jpn/main.tex)：内容確認用の対応原稿。XeLaTeX・xeCJKを使用。
-- 日本語TeXは8ページ、前回同期時の英語TeXは9ページ。提案手法までの推敲用に実験・結論を一時除外し、Fig. 2を削除した。
-  計算量の説明を約7割短縮し、正確性の定理・証明は維持した。日本語は1図・2アルゴリズム・7式。
-  英語は前回同期時の5式を維持する。
-  [日本語最新版の検証記録](doc/jpn_revision_checks.json)と[前回の日英同期記録](doc/bilingual_sync_checks.json)を参照。
+- 日本語TeXは10ページ、英語TeXは11ページ。日英ともEX-2・EX-3を掲載し、結論は一時除外を維持する。
+  ページ削減は別途行う。
+  計算量の説明を約7割短縮し、正確性の定理・証明は維持した。日英とも4図・2アルゴリズム・7式。
+  EX-2の比較構成表は削除して本文で説明する。Fig. 2は本文幅80%、Fig. 3・4は各40%で横並びに配置する。
+  棒は青から水色の4色で輪郭線・棒上の速度倍率は表示しない。
+  描画枠は四辺表示、背景グリッドと対数軸の補助目盛りは非表示とする。
+  EX-2の凡例は枠内左上の2列×2行。EX-3は時間をFig. 3、メモリをFig. 4とし、青・水色の折れ線で示す。
+  [日本語改訂時の掲載範囲・ビルド検証](doc/ex23_length_only_checks.json)、[前回の図修正](doc/ex23_figure_revision_checks.json)、
+  [当初の実験章・数値照合](doc/ex23_paper_checks.json)、
+  [前回の日本語改訂検証](doc/jpn_revision_checks.json)、
+  [前回の日英同期記録](doc/bilingual_sync_checks.json)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
   旧版を保持しており、今回のTeX更新は未反映。Word由来の旧PDFはLibreOfficeで10ページ。
   次のWord反映はユーザーの指示後に行う。[変換・確認記録](doc/word_build.md)を参照。
@@ -55,7 +59,7 @@ latexmk main.tex
 - 詳細な日英稿は[保存先](archive/expanded-20261130/README.md)を参照。
   `eng/expanded.tex`と`jpn/expanded.tex`で再コンパイルできる。
 - 旧定義のEX-1〜5・POERMH結果は保存稿と凍結記録に残す。現行の日英稿では旧性能値や
-  旧出力件数を新定義の結果として掲載しない。実験は未再実行。旧日英の実験章は
+  旧出力件数を新定義の結果として掲載しない。現行定義のEX-2・EX-3は下記の別runで再実行済み。旧日英の実験章は
   [保存先](archive/both-endpoints-20261201/README.md)に保持した。[EX-1/2の結果](doc/ex12_results.md)，
   [EX-3/4の結果](doc/ex34_results.md)，[ビルド・数値照合](doc/experiment_build_checks.json)を参照。
 - 日英とも未定義参照・欠字・はみ出しはない。既存の配置由来のUnderfull通知と，
@@ -65,14 +69,14 @@ latexmk main.tex
 日本語版も同じ設定を使い、見出しと定理名を日本語化した。
 日本語フォントはmacOSのHiragino Mincho ProN／Hiragino Sans。別OSではフォント指定の変更が必要。
 クラス・BibTeXスタイルは`.latexmkrc`が`style/`の固定版を読み込み、参考文献は`research/refs.bib`を共用する。
-今回の同期で、引用するECLATとPrefixSpanの2件を共用書誌へ移した。
+前回の同期で、引用するECLATとPrefixSpanの2件を共用書誌へ移した。
 `jpn/refs_additions.bib`には未引用の調査用文献3件を残す。共用書誌との重複キーはない。
 クラスとスタイルの原本は変更していない。詳細は[移行記録](doc/migration.md)。
 
 各節は`sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
 `08_references.tex`、`09_appendix.tex`に分け、`main.tex`から読み込む。
-現在は日英とも`05_experiments.tex`と`06_conclusion.tex`の読み込みをコメントアウトし、
-提案手法の後に参考文献を置く。両ファイルは再開用の草稿として保持する。
+日英とも`05_experiments.tex`を読み込み、EX-2・EX-3のみ掲載する。
+両言語の`06_conclusion.tex`は引き続き読み込みを保留する。
 両言語の`09_appendix.tex`は現在コメントのみで、改訂履歴の付録は表示しない。
 定義変更・旧実験の保存先は[改訂記録](doc/antecedent_window_revision.md)で管理する。
 ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、参考文献を付録の前へ配置した。
@@ -83,8 +87,9 @@ DOI・ISBN・権利情報は未割当として空欄／`none`にしている。A
 Apriori Interval Pruning、Scan Stride Skippingの3小節で説明し、正確性と計算量を後続の節にまとめる。
 図1はAROBを参考にした、通常版の密集・非密集時の窓移動を示す。
 `jpn/fig/ordinary_stride.pdf`と`eng/fig/ordinary_stride.pdf`に同じ例の日英図を置く。
-Fig. 2は本文から削除し、系列AABA--から前件の位置列(1,2)を得る短い例を文章で残した。
-旧図の資源は履歴用に保持するが、現行原稿からは参照しない。
+以前のLagged説明図（旧Fig. 2）は本文から削除し、系列AABA--から前件の位置列(1,2)を得る短い例を文章で残した。
+日英の現在の図2〜4は、EX-2・EX-3の測定結果図である。
+未使用のLagged説明図と中間スケール図は整理時に削除した。保存稿から参照される旧図は保持する。
 現行の日本語Fig. 1の再生成（実験ではない）はリポジトリルートで実行する。
 日本語ラベルにはYuGothicを使用する。英語図は次の明示的な同期指示まで再生成しない。
 
@@ -176,13 +181,22 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
 
 - [現行定義の実験設計](doc/experiment_design.md)を2026-12-03に4実験構成へ整理した。
   EX-1は正解との完全一致・既存手法の標準出力との構造の違い、EX-2はアブレーション、
-  EX-3はスケール・感度、EX-4はCASAS実データとする。他手法との計算性能比較は計画から外した。
-  新しいアブレーション構成や旧定義の評価スクリプト修正は実行前の作業として明記した。
-  実験は未実施。今回はMarkdownのみ更新し、日本語実験章は前回の5実験構成の草稿を保持する。
-  次に実験章を編集する際に4実験へ合わせる。本文からの一時除外は維持する。
+  EX-3は系列長のスケール（N=24固定）、EX-4はCASAS実データとする。
+  EX-1の計算時間比較は再検討中。EX-4は未実施で、今回の掲載範囲はEX-2・EX-3のみ。
+- 現行定義の測定元は[iccde-20261203-review-ex23-v1](../../experiments/reports/iccde-20261203-review-ex23-v1/summary.md)。
+  全980試行のうち、[掲載条件](../../experiments/configs/iccde2027_ex23_paper.json)に一致する26条件・520試行を用いた。
+  EX-2は時刻シャッフルを除く4配置×4構成、EX-3は系列長5規模×2配置。
+  掲載範囲のFullのNaive比は7.3〜16.0倍となる。
+  過去に測定した時刻シャッフル・N軸・W・閾値・ラグの感度は元の記録に保持し、現行稿には掲載しない。
+  以前の2軸設定 `iccde2027_ex23_tn.json` は履歴用に保持する。未使用の中間図は削除した。
+  現行のEX-3図は日英それぞれの `fig/ex3_runtime_T.pdf` と `fig/ex3_memory_T.pdf`。
+  同じ生成処理を日英で共用し、5入力seedの平均と標本標準偏差を表示する（各seedを3回計時してから集約）。
+  再生成：`python3 tools/scripts/gen_figs.py --iccde-ex23-report experiments/reports/iccde-20261203-review-ex23-v1/report.json`
+  （リポジトリルートから実行、日本語のみ）。英語への同期指示時は同じコマンドに`--language eng`を追加する。
+  数値・出典ハッシュは各言語の`fig/ex23_measurement_source.json`に保存する。
 - 移行元の [TAIMMA2027](../TAIMMA2027/README.md) は履歴として保管し、以降の執筆はこのフォルダで行う。
 - 通常Apriori-Windowを提案全体に含め、二つの高速化手法を時間差を伴うイベントパターンへ適用する論調を維持する。
-- 以下の測定はすべて、前件・後件を同じ窓に要求した旧定義の記録である。現行定義の実験は未実施。
+- 以下の測定はすべて、前件・後件を同じ窓に要求した旧定義の記録であり、上記の現行測定と区別する。
 - 旧定義のEX-3・EX-4は完了。[結果の解釈](doc/ex34_results.md)、[全測定](../../experiments/reports/taimma-20261129-ex34-v1/summary.md)、[監査](../../experiments/reports/taimma-20261129-ex34-v1/audit.json)を保持する。
 - EX-1は49,318条件で不一致0。EX-2は21条件・315試行がすべて成功し，40群で完全出力が一致した。
   [確定条件](doc/ex12_protocol.md)，[結果の解釈](doc/ex12_results.md)，

@@ -1,5 +1,40 @@
 # 実験APIの現行仕様と旧測定の再現
 
+## 2026-12-03：現行EX-1〜3
+
+現行の4実験構成は、EX-1＝厳密解と標準出力構造、EX-2＝アブレーション、
+EX-3＝スケール・感度、EX-4＝実データ。**EX-4は実行保留**。
+実行済み結果と不足は[実行記録](../../paper/ICCDE2027/doc/v2_execution.md)にまとめる。
+外部手法への局所化追加・計算速度比較は今回の範囲に含めない。
+
+```sh
+cargo build --release --locked --manifest-path apriori_window_pair/Cargo.toml \
+  --bin taimma_worker --bin iccde_worker --target-dir runs/iccde-v2-build/timing
+cargo build --release --locked --manifest-path apriori_window_pair/Cargo.toml \
+  --bin taimma_worker --features experiment-metrics --target-dir runs/iccde-v2-build/metrics
+python3 -m experiments.iccde.correctness \
+  --config experiments/configs/iccde2027_v2_ex1.json --run-id iccde-NEW-ex1
+python3 -m experiments.iccde.native_outputs --run-id iccde-NEW-structures
+caffeinate -i python3 -m experiments.iccde.v2 --run-id iccde-NEW-ex23-pilot --pilot
+caffeinate -i python3 -m experiments.iccde.v2 --run-id iccde-NEW-ex23
+python3 -m experiments.iccde.v2_report --run-id iccde-NEW-ex23
+```
+
+`native_outputs`にはJavaと保存済みSPMF原ソースが必要。
+CP-growthの項目は原実装実行ではなく、論文定義から指定パターンを計算する独立処理。
+本測定は5seed×計時3回＋計数1回。全出力の一致と処理回数の恒等式を検査し、
+不一致・実行エラーで停止する。タイムアウト・メモリ超過は失敗記録として残す。
+`--resume`は凍結ソース・設定・バイナリ・入力の一致を要求する。
+計時中にビルド・他実験・図生成を行わず、集計は主測定後に実施する。
+
+主2×2構成は`full`、`start-scan`（No-skip）、`no-interval`、`no-interval-no-skip`。
+最後の構成は通常前処理と区間制限を省き、全開始点を個別評価する。
+親パターンが存在するかのApriori検査は全構成で維持する。
+`left-only`・`parent-only`と、通常前処理4構成は補助比較。
+
+以下は2026-12-01以前の記録。旧run・計測値・番号・再現コマンドをそのまま保存する。
+**以下の旧ビルド先へ現行ソースを上書きビルドしないこと。**
+
 ## 2026-12-01の定義改訂
 
 現行APIは `antecedent-window-v2`：前件のみを窓内で数え、ラグ段階でScan Stride Skippingを使う。

@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-03",
+  "purpose": "Six provisional EX-1 baselines: outputs, metrics, code preparation",
+  "experiments_executed": false,
+  "source_compilation_performed": true,
+  "miper_commit": "b716a047149c9f9c9ff81437d137bab00399f063",
+  "sources": [
+    {
+      "id": "spmf_snapshot",
+      "url": "https://www.philippe-fournier-viger.com/spmf/spmf.zip",
+      "verified_scope": "Previously downloaded frozen archive; 22 Java sources in poerm/emma/general/tools checked byte-for-byte against ZIP. Compiled wrapper uses unchanged saved source. POERMH, POERM and EMMA six-timestamp compatibility checks passed.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-poermh-source-20261130/spmf.zip",
+          "sha256": "bbfcd5a5c4312614b1a08012af55b321b9ce93c0c2b457d0e21da501171ee2d4"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/spmf-src/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.java",
+          "sha256": "4e4aa27a5c7a7a9e5196d94ae9da2fd9ebf53e0bcb4659e1a11ccf55c9ce7838"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/spmf-src/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERM.java",
+          "sha256": "0d6162455f1445554ba6954a6393ef382e1dbbbb6da58b96f76d626d97c175ea"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/spmf-src/ca/pfv/spmf/algorithms/episodes/emma/AlgoEMMA.java",
+          "sha256": "185f4c64267814ee003290777dfebbd7fde788290493fbf5e51c15e30f5487d7"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/spmf-src/ca/pfv/spmf/algorithms/episodes/poerm/POERRule.java",
+          "sha256": "4d4cfe4957581787fca6b584f207998df1c84e16a9695c86f8f29bc0eafd13b2"
+        }
+      ]
+    },
+    {
+      "id": "poermh_paper",
+      "url": "https://philippe-fournier-viger.com/DEXA__Episode_Rules__head_support.pdf",
+      "verified_scope": "Definitions 1, 3, 4 and mining procedure.",
+      "artifacts": [
+        {
+          "path": "runs/taimma-pair-literature-20261128/poermh.pdf",
+          "sha256": "336762b694d99842e7e0995fffe24f11d2013ad10cdfb48d5953d24bea85919f"
+        }
+      ]
+    },
+    {
+      "id": "poerm_paper",
+      "url": "https://philippe-fournier-viger.com/2021_POERM_episode_rules.pdf",
+      "verified_scope": "Section 2: non-overlapping support, confidence, time constraints.",
+      "artifacts": [
+        {
+          "path": "runs/taimma-pair-literature-20261128/poerm.pdf",
+          "sha256": "edf440f4c93a3866da6855cf9ac0008a6bb20c1f454e1bf2ec1d9da44e857364"
+        }
+      ]
+    },
+    {
+      "id": "emma_paper",
+      "url": "https://doi.org/10.1016/j.is.2007.07.003",
+      "verified_scope": "Full author manuscript, Definitions 3.2, 3.4, 3.8 and EMMA procedure; component itemsets must be frequent.",
+      "artifacts": [
+        {
+          "path": "runs/taimma-pair-literature-20261128/emma.pdf",
+          "sha256": "c58ad641d8848222a94f5783d82e3afb4fb1ee2f130a353df727694805df3b74"
+        }
+      ]
+    },
+    {
+      "id": "emma_docs",
+      "url": "https://www.philippe-fournier-viger.com/spmf/EMMA.php",
+      "verified_scope": "Input timestamps, head support, output delimiters.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/EMMA.php.txt",
+          "sha256": "db9f127848db00a187f3db65a5ae4d5203dadc7d973aa11f1cdf95104f531ccf"
+        }
+      ]
+    },
+    {
+      "id": "poerm_docs",
+      "url": "https://www.philippe-fournier-viger.com/spmf/POERM_episode_rules.php",
+      "verified_scope": "Public implementation and file layout; support field semantics checked against source, not accepted from prose alone.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/POERM_episode_rules.php.txt",
+          "sha256": "36ccd2cdd6ad8452544a5b79a7bb2dcde335db047f428313c0db1d4aba5820c3"
+        }
+      ]
+    },
+    {
+      "id": "poermh_docs",
+      "url": "https://www.philippe-fournier-viger.com/spmf/Head_POERM_episode_rules.php",
+      "verified_scope": "Public implementation and CLI.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/poermh_doc.raw",
+          "sha256": "5bb5137f665373f87830a15ab75a0137f087f43c2c1e9966a2d852e25d0019bb"
+        }
+      ]
+    },
+    {
+      "id": "cp_paper",
+      "url": "https://www.fujipress.jp/jaciii/jc/jacii002300030402/",
+      "verified_scope": "Full paper Definitions 6-11, Sections 4.1-4.2, Table 3/5, Section 5.1 C# implementation. No original code located.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-v2-source-search/cpgrowth2019.pdf",
+          "sha256": "8319b51cbd3036a08c24a925748600b5305235524caf6a39407390471b63007f"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/cp_pub.raw",
+          "sha256": "efbe6db67cfff7096664d910474b229a77c4415b0c31d752e1c3bdca69f7e505"
+        }
+      ]
+    },
+    {
+      "id": "fiti_metadata",
+      "url": "https://doi.org/10.1109/TKDE.2003.1161581",
+      "verified_scope": "Initial abstract/metadata source; full-text verification is separately recorded in fiti_fulltext.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/fiti_openalex.raw",
+          "sha256": "bc96ac009eb5e3614f381d7bfa8f2da24d3e00e4f2adad3636c51b89386daa1b"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/fiti_crossref.raw",
+          "sha256": "7b249a0402d344aee09ea800d540cf934eb3a3013411ccfea928078033e7ef7f"
+        }
+      ]
+    },
+    {
+      "id": "fiti_institution",
+      "url": "https://research.utwente.nl/en/publications/efficient-mining-of-intertransaction-association-rules/",
+      "verified_scope": "Institution-hosted abstract, not full text.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/fiti_utwente.raw",
+          "sha256": "7e5a95ac94b0c4654e2620554bdf5c74307bcf246e1ada3147b344c60456d6e6"
+        }
+      ]
+    },
+    {
+      "id": "miper_repo",
+      "url": "https://github.com/aoxaustin/MIPER",
+      "verified_scope": "Author repository at fixed commit; all 20 initially cached files match source manifest. Java sources and original Commons Lang dependency compiled; six-timestamp compatibility smoke check passed. No research benchmark.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-src/README.md",
+          "sha256": "78d7b357bbce689d6c318f1ef222ede5718259fc50dbe09c2e083b2a8fd77d82"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-src/src/algorithm/MIPERPRU.java",
+          "sha256": "397d30a56a0fa0ac93f9623b580bf1a93604c5c178eecf4515acdc745444d231"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-src/src/algorithm/MIPERBFS.java",
+          "sha256": "0b1c9cf072a2c30b77c5864c768239dcb8bd5b52465d92a09d28d256a780d5b3"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-src/src/algorithm/MIPERDFS.java",
+          "sha256": "441c177e4b3d53daec72af85143335ed18fa0c3e4bad34a4b511cd2036015369"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-src/src/run/RunPRU.java",
+          "sha256": "21f75dabf127afe82b8831ed7f44d70d45392a0d7367442dcd2eb8b659a36753"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-source-manifest.json",
+          "sha256": "edc7de2c3d1cecc30b02c8c4e2131b1183416d16a56b069daaed64d47680dba9"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper-src/lib/commons-lang-2.4.jar",
+          "sha256": "2c73b940c91250bc98346926270f13a6a10bb6e29d2c9316a70d134e382c873e"
+        }
+      ]
+    },
+    {
+      "id": "miper_paper_metadata",
+      "url": "https://doi.org/10.1109/TKDE.2017.2773493",
+      "verified_scope": "Abstract/bibliography; full paper not acquired in this review. Source code used to establish implemented output scope.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/pper_openalex.raw",
+          "sha256": "10770f5876e265dae9a60fed99403cf54aeec4a4486704677279b6e54039ceda"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/miper_s2.raw",
+          "sha256": "c0d36c37854c865aaf558d12a28412205fd51cbe1455ac5d321eca33748a18fe"
+        }
+      ]
+    },
+    {
+      "id": "fiti_fulltext",
+      "url": "https://web.archive.org/web/20170813084806id_/http://gkmc.utah.edu/7910F/papers/01161581.pdf",
+      "verified_scope": "Original IEEE TKDE 15(1), 43-56 (2003) PDF, Definitions 2.2-2.6, Figure 1/Example 2.2, Sections 3-4; support denominator is original transaction count, tail windows included. Author algorithm code not found.",
+      "artifacts": [
+        {
+          "path": "runs/iccde-baseline-review-20261203/acquisition/fiti_wayback.pdf",
+          "sha256": "63e5cb03d518004c9bdb4520d883fa8223806c452293a69f88e1102296dbf976"
+        },
+        {
+          "path": "runs/iccde-baseline-review-20261203/acquisition/fiti_fulltext.txt",
+          "sha256": "43ab79370d93e395d8c78f82f286afc8d2bb61cc54fac1b8d2633096c9cd270d"
+        }
+      ]
+    }
+  ],
+  "repository_searches": [
+    {
+      "provider": "GitHub repository search",
+      "query": "FITI mining",
+      "total_count": 3,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/fiti_github.raw",
+        "sha256": "7f1ca6e1626db947fa315f18c013168bcc6cb160be6dac0ee25824e682d548ff"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "intertransaction",
+      "total_count": 1,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/inter_github.raw",
+        "sha256": "1cb2990d5b6bbe494204c18c207bd0f3c9af9ea5ee35f206e607b5321a3747a2"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "\"inter-transaction\" mining",
+      "total_count": 1,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/inter_hyphen_github.raw",
+        "sha256": "34781aaf8a125978532900ad2c08de766185f5d455ca0742af478352e44797ef"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "FITI intertransaction in:readme",
+      "total_count": 0,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/fiti_readme_search.raw",
+        "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "\"CP-growth\"",
+      "total_count": 8,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/cp_github.raw",
+        "sha256": "e4ed425ab3815dc9b3a87190c6383d4f5e15fee8e3b8fce28d707ca000e200a1"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "\"CP-growth\" in:readme",
+      "total_count": 23,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/cp_readme_search.raw",
+        "sha256": "04b41d5bbe6eeb084824e6ea2c8e623f665010c11385b2c43f1b2f87483cb95a"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "Lorpunmanee in:readme",
+      "total_count": 0,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/cp_author_search.raw",
+        "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+      }
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "precise episode",
+      "total_count": 12,
+      "artifact": {
+        "path": "runs/iccde-baseline-review-20261203/pper_github.raw",
+        "sha256": "fecee74d187320408d2e06479572fcd80bee7dca1b286c0b89effb3a463ce2dc"
+      }
+    }
+  ],
+  "limitations": [
+    "FITI original author implementation not obtained; independent definition reference is available and explicitly labelled.",
+    "CP-growth original implementation not found in searched sources; absence of public code is not established. Independent definition reference available.",
+    "MIPER manuscript full text not acquired in this review; source was compiled and smoke-checked, not comprehensively validated against paper.",
+    "POERM/POERMH source-versus-paper discrepancies require broader validation; minimal compatibility checks do not establish full conformance.",
+    "User selected the proposed-task scope, including simultaneous itemsets, lag ranges and self-transitions, with one shared ground-truth set per condition. Output mapping/scoring integration remains pending; benchmarks remain paused.",
+    "Search engine pages with challenges, inaccessible content or irrelevant results were not used as factual evidence."
+  ],
+  "status_scope": "Current preparation only: compilation, compatibility smoke checks and definition-reference unit tests. Research experiments remain paused; no F1 grid search performed.",
+  "software_preparation": {
+    "public_implementations": [
+      "POERMH",
+      "POERM",
+      "EMMA",
+      "MIPER"
+    ],
+    "build": {
+      "path": "runs/iccde-baseline-review-20261203/prepared/build.json",
+      "sha256": "dc91eb714b4be766f4ad38e4876efdb9e17545f4f146e21c64297e9b58b1dad5"
+    },
+    "compatibility_checks": {
+      "path": "runs/iccde-baseline-review-20261203/prepared/smoke-checks/report.json",
+      "sha256": "2e78831e5fbe2fec2ec62c3a4c03a7ad0f7b8a9d704a4d5c5ae7fc4718ad127a"
+    },
+    "local_files": [
+      {
+        "path": "experiments/iccde/java/SpmfNative.java",
+        "sha256": "23296cfcbb9c33a9cc566bf3f9d3aa38dc95b6d7972b92c44a184c30a32e7276"
+      },
+      {
+        "path": "experiments/iccde/cpgrowth_reference.py",
+        "sha256": "944663f6f017b56d195dd60bf41a6d27d98a5419fc40c52b29cc46ddfbde1df9"
+      },
+      {
+        "path": "experiments/iccde/fiti_reference.py",
+        "sha256": "6adc44def790ef61609b2a258c71064419739e424535d0100b13d4e0c22cb5d8"
+      },
+      {
+        "path": "experiments/iccde/tests/test_cpgrowth_reference.py",
+        "sha256": "8731618fc8301e42c24813c43327ba2e4b22bf6e2b4fcb96657f41a242e1fd0a"
+      },
+      {
+        "path": "experiments/iccde/tests/test_fiti_reference.py",
+        "sha256": "b5c8d436a03b65fb0107e0730542bc56ac944e9c8531b3b65012799627aa660c"
+      }
+    ],
+    "reference_scope": "CP-growth and FITI definition references enumerate published output conditions, not original optimized algorithms. FITI reference covers frequent intertransaction itemsets (Section 3 subproblem 1), not confidence-based rule generation.",
+    "unit_tests": {
+      "command": "python3 -m pytest experiments/iccde/tests/test_cpgrowth_reference.py experiments/iccde/tests/test_fiti_reference.py -q",
+      "passed": 17,
+      "failed": 0
+    },
+    "input_design": "paper/ICCDE2027/doc/ex1_protocol.md; four layouts designed, new synthetic datasets not generated",
+    "benchmark_resume_performed": false,
+    "f1_grid_search_performed": false
+  }
+}

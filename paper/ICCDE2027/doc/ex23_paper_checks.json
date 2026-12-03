@@ -1,0 +1,160 @@
+{
+  "checked_date_jst": "2026-12-03",
+  "scope": "Japanese-only measured EX-2 ablation and EX-3 T/N scalability; experiment chapter restored; abstract results added; conclusion deferred.",
+  "support_semantics": "antecedent-window-v2",
+  "english_sync_baseline": "cae36ac98d23dd41bf6e576387a14e62f77407de",
+  "english_sync_pending": true,
+  "word_sync_pending": true,
+  "measurement_run_id": "iccde-20261203-review-ex23-v1",
+  "selected_conditions": 36,
+  "selected_trials": 720,
+  "included_stages": {
+    "EX-2": 20,
+    "EX-3": 16
+  },
+  "ex3_axes": [
+    "T",
+    "N"
+  ],
+  "source_report": "experiments/reports/iccde-20261203-review-ex23-v1/report.json",
+  "source_report_sha256": "880423f78591349687706eef28049e238b9573b5e02018f097b69df331cbea95",
+  "paper_config": "/Users/kanata/Documents/GitHub/apriori-window-C/experiments/configs/iccde2027_ex23_tn.json",
+  "paper_config_sha256": "6ab8ca5adcbaca3a4bb4b4aa34882c1c5a3c028f83a9f66008188e7ac817dc6f",
+  "raw_record_reaggregation": {
+    "passed": true,
+    "conditions": 36,
+    "trials": 720,
+    "metrics": [
+      "mining_seconds",
+      "peak_rss_bytes",
+      "patterns",
+      "components"
+    ],
+    "aggregation": "Three timing processes per seed, then mean and sample SD across five seeds; separate metrics processes excluded from timing"
+  },
+  "ex2_full_output_equality": {
+    "inputs": 25,
+    "variants": 4,
+    "mismatches": 0,
+    "comparison": "Complete pattern, dense-start and coverage interval output hashes in audited records"
+  },
+  "numerical_claims": {
+    "ex2_localized_Naive_ms": {
+      "mean": 1043.9164474,
+      "sd": 381.5176827713558
+    },
+    "ex2_localized_Stride-only_ms": {
+      "mean": 110.74403046666667,
+      "sd": 65.20486028812267
+    },
+    "ex2_localized_Pruning-only_ms": {
+      "mean": 133.05495280000002,
+      "sd": 66.302821339512
+    },
+    "ex2_localized_Full_ms": {
+      "mean": 89.71731386666666,
+      "sd": 54.004683189510686
+    },
+    "ex2_full_speedup_localized": 11.635618615949825,
+    "ex2_full_speedup_misaligned": 12.44249220328117,
+    "ex2_full_speedup_fragmented": 15.98447224002369,
+    "ex2_full_speedup_dense": 7.253994236626895,
+    "ex2_full_speedup_shuffled": 18.9545952764975,
+    "ex3_localized_T1000000_N24": {
+      "seconds": {
+        "mean": 7.411715000133333,
+        "sd": 2.804960116138444
+      },
+      "mean_peak_rss_mib": 177.82604166666667
+    },
+    "ex3_localized_T100000_N96": {
+      "seconds": {
+        "mean": 0.8087350582666667,
+        "sd": 0.28266181990776046
+      },
+      "mean_peak_rss_mib": 39.325
+    },
+    "ex3_fragmented_T1000000_N24": {
+      "seconds": {
+        "mean": 5.2596300112,
+        "sd": 1.10065927246243
+      },
+      "mean_peak_rss_mib": 137.57395833333334
+    },
+    "ex3_fragmented_T100000_N96": {
+      "seconds": {
+        "mean": 0.3923496055333333,
+        "sd": 0.07792595395773552
+      },
+      "mean_peak_rss_mib": 21.854166666666668
+    }
+  },
+  "japanese_pdf": {
+    "path": "paper/ICCDE2027/jpn/out/main.pdf",
+    "pages": 11,
+    "bytes": 455345,
+    "sha256": "dbb8f03b453cc11bd05817f6e8a1bbc9ba2e4036813cf0a993665e6f0107a683",
+    "text_outside_page_bounds": false
+  },
+  "latex_checks": {
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "latex_errors": false,
+    "font_substitutions": false
+  },
+  "nonfatal_underfull_boxes": 3,
+  "visual_reviewed_pages": [
+    1,
+    8,
+    9,
+    10,
+    11
+  ],
+  "other_pages_contact_sheet_reviewed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "layout_review": "Readable charts, comparison table, captions and references; no clipping or overlapping labels. Floats follow their introducing text.",
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/main.tex": "38d1983d816bb2c5ade1d7f39aa148b195f14de536ffb1553e567d54f2da9106",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "8650a840073d734c29fa66a89fbd8d95a7e164a858191a4f1a2fda08ca8e0ba0",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "d8e6813c7b1647acaf6f1bd9a3b6cedc2e111cd6f84926237456a2f0ba5b8e31",
+    "tools/scripts/gen_figs.py": "482011db024540b0c78a0c33d6904e054d08b2f9aab65c91803d18b3dc946f87",
+    "tools/scripts/iccde_ex23_figs.py": "443c513d56bfefceb8027cfd30cffc18d2f6f027020eb6389d438b0071ca1147",
+    "paper/ICCDE2027/jpn/fig/ex23_measurement_source.json": "a8146c14d4539e1b1b0ffef6f9c92dc83a6e76027a7082d739112df94ed9f91e"
+  },
+  "assets_sha256": {
+    "ex2_ablation.pdf": "af6baf14ff6bd1ad02277a293c6dd4385a58e8163412fe2076fba18dc8aa0814",
+    "ex2_ablation.png": "ba1394cb49d907ef1c0da3c02fdde6855ed38a9593605aac97ac00d81cb2c56d",
+    "ex3_scalability_tn.pdf": "4a2b821838cccea75178602125e726bee171124aa55453e570b6abd8d174f06c",
+    "ex3_scalability_tn.png": "89de10ce020afa24e6017a4f9cad5b707360e65e0e3618d55bc01487ff7056da"
+  },
+  "protected_files_checked": 222,
+  "protected_files_changed": [],
+  "protected_scope": [
+    "ICCDE eng, submission, frontmatter, research, tables and style",
+    "AROB and DSAA papers",
+    "completed source report directory",
+    "historical bilingual, experiment and Japanese revision build records"
+  ],
+  "verification_commands": [
+    "python3 tools/scripts/gen_figs.py --iccde-ex23-report experiments/reports/iccde-20261203-review-ex23-v1/report.json",
+    "cd paper/ICCDE2027/jpn && latexmk main.tex",
+    "pdftotext -bbox paper/ICCDE2027/jpn/out/main.pdf /tmp/iccde-ex23-bounds.xhtml",
+    "git diff --check -- <files changed for this manuscript revision>"
+  ],
+  "new_measurement_experiments_run_this_revision": false,
+  "previous_build_checks_preserved": true,
+  "pending_change_log": "paper/ICCDE2027/doc/terminology_review_jpn.md",
+  "notes": [
+    "EX-1 and EX-4 are not included in this manuscript revision.",
+    "Historical five-axis EX-3 measurements are retained; only T and N appear in the paper.",
+    "Full is not always fastest: shuffled favors Stride-only on mean time; no statistical significance claim.",
+    "N sweep preserves expected background basket size, lowering per-item probability and changing output size."
+  ]
+}

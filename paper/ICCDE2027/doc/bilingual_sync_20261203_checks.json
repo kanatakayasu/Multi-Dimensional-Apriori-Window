@@ -1,0 +1,305 @@
+{
+  "checked_date_jst": "2026-12-03",
+  "scope": "User-authorized cumulative Japanese-to-English TeX synchronization before commit/push, plot refactoring and obsolete-asset cleanup.",
+  "support_semantics": "antecedent-window-v2",
+  "previous_english_sync_baseline": "cae36ac98d23dd41bf6e576387a14e62f77407de",
+  "english_sync_baseline": "fc67ac28519c42afb1815e2e159fa5df37ed30d1",
+  "english_sync_pending": false,
+  "future_editing_policy": "Japanese only until the next explicit English synchronization request; Word requires a separate request.",
+  "active_sections": [
+    "00_abstract",
+    "01_intro",
+    "02_related_work",
+    "03_problem_definition",
+    "04_proposed_method",
+    "05_experiments",
+    "07_credits",
+    "08_references",
+    "09_appendix"
+  ],
+  "conclusion_enabled": false,
+  "pdfs": {
+    "jpn": {
+      "pages": 10,
+      "bytes": 426417,
+      "sha256": "6479b8a12ea70b41e3565751b9248a05182c548efe17222c9a3b0c892a7e93fe",
+      "text_outside_page_bounds": false
+    },
+    "eng": {
+      "pages": 11,
+      "bytes": 589897,
+      "sha256": "6f119acfeb5356cd908be608a7b97f950db1384ccb95244f5a5354b8d95af02c",
+      "text_outside_page_bounds": false
+    }
+  },
+  "latex_checks": {
+    "jpn": {
+      "undefined_references": false,
+      "missing_glyphs": false,
+      "overfull_boxes": false,
+      "latex_errors": false,
+      "underfull_boxes": 2,
+      "bibtex_notices": [
+        "Warning--empty address in agrawal1994apriori",
+        "Warning--empty address in chen2021poermh",
+        "Warning--empty address in fournier2021poerm",
+        "Warning--empty address in han2000fpgrowth",
+        "Warning--empty address in kiran2015recurring",
+        "Warning--empty address in mahanta2005local",
+        "Warning--empty address in pei2001prefixspan",
+        "Warning--empty address in srikant1996gsp",
+        "Warning--no number and no volume in aprioriwindow",
+        "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
+      ]
+    },
+    "eng": {
+      "undefined_references": false,
+      "missing_glyphs": false,
+      "overfull_boxes": false,
+      "latex_errors": false,
+      "underfull_boxes": 3,
+      "bibtex_notices": [
+        "Warning--empty address in agrawal1994apriori",
+        "Warning--empty address in chen2021poermh",
+        "Warning--empty address in fournier2021poerm",
+        "Warning--empty address in han2000fpgrowth",
+        "Warning--empty address in kiran2015recurring",
+        "Warning--empty address in mahanta2005local",
+        "Warning--empty address in pei2001prefixspan",
+        "Warning--empty address in srikant1996gsp",
+        "Warning--no number and no volume in aprioriwindow",
+        "Warning--page numbers missing in both pages and numpages fields in aprioriwindow"
+      ]
+    }
+  },
+  "bilingual_checks": {
+    "equations_equal": true,
+    "equation_count": 7,
+    "labels_equal": true,
+    "label_count": 41,
+    "citation_keys_equal": true,
+    "citation_count": 18,
+    "figure_count": 4,
+    "algorithm_count": 2,
+    "measurement_rows_equal": true,
+    "visual_styles_equal": true,
+    "abstract_paragraphs": 3
+  },
+  "measurement_source": {
+    "run_id": "iccde-20261203-review-ex23-v1",
+    "report_sha256": "880423f78591349687706eef28049e238b9573b5e02018f097b69df331cbea95",
+    "selected_conditions": 26,
+    "selected_trials": 520
+  },
+  "new_experiments_run": false,
+  "word_sync_pending": true,
+  "word_artifacts_unchanged_since_previous_sync": true,
+  "word_sha256": {
+    "paper/ICCDE2027/submission/iccde2027_full_paper.docx": "b55937f8dd0d95eb2319f39feead7dc1ad314036c461034f5ac0b8c75ef097e7",
+    "paper/ICCDE2027/submission/iccde2027_full_paper.pdf": "a0b3a29d89e35ef2e80194b5f6645e41fe99a27faef8d7e9ef9733896ad4e0bf"
+  },
+  "preserved_measurement_hashes": {
+    "experiments/reports/iccde-20261203-v2-ex1-v1/report.json": "da1396724c10c1b355a9672a20931cda3d12fadcb8ce49a7347e12fe9227c2fa",
+    "experiments/reports/iccde-20261203-v2-ex1-v1/summary.md": "210b4e78350d8aab3709de7aa1aa63cd4796c335c9fe02d3215ce22d9d41d441",
+    "experiments/reports/iccde-20261203-v2-ex1-v1/manifest.json": "a7f383da69c013b202e07df34376c9eee65d09e1db822f658abaf10039d90954",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/audit.json": "7010fd66ae52a12e99a529def094fe6008e97095ad70757663d581e0a8a97db8",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/trials.csv": "f30d9a3a0d4f42144922ec407795d62790c12e4d2bff42eedd2cce575fbb81ae",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/report.json": "99f6ab9625d135e687bdfd47af2c3d552fb8b6db94e6a74b79e69d03cee8f36a",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/summary.md": "789e289b8d00fc82bd858eec33041e0d60dbe3825682a8a0b2c85b032fa07048",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/metrics.csv": "640629b1020135075f162ec658d335731291398ccadc6a32a8d0a9a6d390bc05",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/records.jsonl": "98a852e602a3068ef63e4e5664d6b5f8b86f4d84ad692ad4c3638d71a71a5c37",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/manifest.json": "121f965fa1dde613c9c75566e92729e85289e88ce270f09dd59650282601ea21",
+    "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/decision.json": "a761920737627420ce46246d3372e5744fdd512740d8acd77954ed692f127b8b",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_components.pdf": "76249a7e6b9cdb7ead4307d901a22b6ade1773f0caf6f68f9cc796125feda70b",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_components.png": "0796115393fbd54d6624a40c01a499886ce6b8725bd876681e54b5547d3e8a6e",
+    "experiments/reports/iccde-20261203-review-ex23-v1/audit.json": "2775093f3db7071bd334b50ce94467a948a6a26a3c1c249304b1954d3dc5d435",
+    "experiments/reports/iccde-20261203-review-ex23-v1/trials.csv": "d27a8ac6b42e33eb53c03369e69e26f741455eaa5d8d771990d9ba2054e04d9b",
+    "experiments/reports/iccde-20261203-review-ex23-v1/report.json": "880423f78591349687706eef28049e238b9573b5e02018f097b69df331cbea95",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_memory.png": "dd667373680e2df8d3b2ca18ec3bda020b13e4c057f55ff99bee0c55f36b5be1",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_memory.pdf": "8246f5d40fd5fe32465c0deac2e933c4d53782eef4062efee50bee22347dbba6",
+    "experiments/reports/iccde-20261203-review-ex23-v1/summary.md": "0cda14f58a74c940fb3d17ddcfc394c41b4e480a067b0eacf95ae1790272825e",
+    "experiments/reports/iccde-20261203-review-ex23-v1/metrics.csv": "6837251c1899a1e73ced789ef03e64536263952a8bd3b8f561e3801824720489",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_patterns.pdf": "36841442b8cfb1986c7273ad9dd71169243892d21b474ef865ba2ab8af524fdd",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_patterns.png": "1d2cd119b07abd5787239c7b8d046c323955b8797a775b0d0a5955e563efcfa1",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex2_ablation.png": "a5edbfaa4605be9c023ad6aff8692501831fc1f2ea5baafabbb19ed57411d60e",
+    "experiments/reports/iccde-20261203-review-ex23-v1/records.jsonl": "54d63e7a75ee9e2ca94294496e6e6cdd8f934a15e16507597f4c541c2043801d",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex2_ablation.pdf": "01f6176f13493b3f970342ba686e47c1a25814cd2fb90de830039770c4e8af2a",
+    "experiments/reports/iccde-20261203-review-ex23-v1/manifest.json": "7936acc0738e483065ffcb45f945bda43ac4f7877bc4575637771609167b3f6a",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_time.pdf": "3b71abe7c94b6082b94fbc462f840d5df40254e15c3bf93151c131dcc836c8b0",
+    "experiments/reports/iccde-20261203-review-ex23-v1/ex3_time.png": "c48fcd6f72ec7b525d5ac7615f85eb3e9f04d4182100bad3526db6224362c92c",
+    "experiments/reports/iccde-20261203-review/index.html": "0f33082ad737eceb5956a8e1c695e1d06c2134574708648841c0b80a74d8f86a",
+    "experiments/reports/iccde-20261203-review/provenance.json": "37edc73df32814ac201f13f52c10fab31750a7a5078b5e3b47a03f61a9590e32",
+    "experiments/reports/iccde-20261203-review/summary.md": "27f275506c92a53b847cdb49f409df632907ae3de0825c792e5cb1e12dde7652",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/audit.json": "0b5adf14d5f968c898eb24beb4c100663735c64439a5b6983a6f4bab9679ff58",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/trials.csv": "c46d5478338be03db523f1a94011561057b8ff381f037bc10a08d1c962c958ed",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/report.json": "3e317d5ddb5f707192cafd80bd347ed884304dae6b03fa946cf7e091888d9c4e",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/summary.md": "d0303e4d2544e953ec5a4a6964fc768ebf6f93f2914fb12e3030cd17efb31fb4",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/metrics.csv": "05ba30ddd09992104ccc3204e6b8297423624045b1c2977b103ab2cad86dc658",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/records.jsonl": "7034ee247756443e5573d51a4c54f16bf1e04eae66eb5c234ce32459c7c6f619",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/manifest.json": "0d64879dc5797af3a6a336c125e2603e6e13d87216274dbe5f4cc9cedcb7e7c7",
+    "experiments/reports/iccde-20261203-v2-ex23-v1/pause.json": "95253674b2af157bbc7908942cc25b1348416b8ee5acc0a4fea6f15659d0ebd4",
+    "experiments/reports/iccde-20261203-v2-ex1-structures-v1/report.json": "d9f343d55bec6f72de36528e8ae948292f73d4da69a5f52b29eaf5c611a631dc",
+    "experiments/reports/iccde-20261203-v2-ex1-structures-v1/source_audit.json": "261348f83203039b249a9a07d3153ccffffd1b048cef9c04957d92d8ba722763",
+    "experiments/reports/iccde-20261203-v2-ex1-structures-v1/manifest.json": "646feb05f70ce24c248425e0de0fc174597289db7dfeea28f381199c3850e363",
+    "experiments/reports/iccde-20261203-review-ex1-v1/f1_by_condition.csv": "33308ea4aa6fe8810ef5130f33759b448586d2ed72ea757d87031ae16b7a7e83",
+    "experiments/reports/iccde-20261203-review-ex1-v1/audit.json": "724db8f2a8856aab2f8038829113a54c663eb28ca39c20570fdd84fdc9179873",
+    "experiments/reports/iccde-20261203-review-ex1-v1/report.json": "a11636e3354f752d2039462ffae2bae5ddf3695d2c2f786d93f16a29235b395a",
+    "experiments/reports/iccde-20261203-review-ex1-v1/baseline_sources.json": "00597763ce194505458d3cbfac0420d6bd11ce4a5a5df6ae49e16ec2dea3490e",
+    "experiments/reports/iccde-20261203-review-ex1-v1/summary.md": "cc0099ed1d0ed3bf7282ffe41127275cb8458e6fc22aba9450b727b8286aab63",
+    "experiments/reports/iccde-20261203-review-ex1-v1/f1.png": "4698c28c12a7c19f0bfee96294286bbb649c7fa26bab9085ad720398d57abc1f",
+    "experiments/reports/iccde-20261203-review-ex1-v1/f1.pdf": "403b2f405f6444333fd5843bd1bb84385d4503efc0146a931be67996a932679a",
+    "experiments/reports/iccde-20261203-review-ex1-v1/aggregate.json": "b48ae2588f75f57c1b7a3a9ed3c81ea7ab252c141db6cda4a995000fcb0ccf53",
+    "experiments/reports/iccde-20261203-review-ex1-v1/records.jsonl": "0b08d382fcecdc739d2f99a7d520227bfd1519fe8024e5eb2c6b8a561b25bee8",
+    "experiments/reports/iccde-20261203-review-ex1-v1/best_parameters.csv": "a541a337900d4817b5b0e30889abc1db4dca7bf6f630fee6fa42e83f168cd2b1",
+    "experiments/reports/iccde-20261203-review-ex1-v1/manifest.json": "4374411201475f000b6419f43d144683f7c7ddb5dad5ddd4924754526c6be3a6"
+  },
+  "cleanup": {
+    "deleted_obsolete_assets": [
+      {
+        "path": "paper/ICCDE2027/jpn/fig/ex3_scalability_T.pdf",
+        "sha256": "23f953b9a0c49a13608b2195f7860660a4fa228ec0d7d7c8afdb6465802ef33e",
+        "bytes": 27644
+      },
+      {
+        "path": "paper/ICCDE2027/jpn/fig/ex3_scalability_T.png",
+        "sha256": "794e63bf11c6e82d2f57e0532b9f9213dddf3dbe09b6631844c476efa7574c14",
+        "bytes": 64635
+      },
+      {
+        "path": "paper/ICCDE2027/jpn/fig/ex3_scalability_tn.pdf",
+        "sha256": "5cebd4fefccbb1d31279c28f4c435c56770afd79163335ae01becdcbe4aa3b63",
+        "bytes": 39648
+      },
+      {
+        "path": "paper/ICCDE2027/jpn/fig/ex3_scalability_tn.png",
+        "sha256": "f9669bdb04e8df4548872acc8817992c76a30dd9ee13cf6096c42de704c79124",
+        "bytes": 111625
+      },
+      {
+        "path": "paper/ICCDE2027/jpn/fig/lagged_postings.pdf",
+        "sha256": "ce7af18ba60542c2c9bcb2d90f6e2b1873858e0e31e3a361298caf0ce2540cb8",
+        "bytes": 41285
+      },
+      {
+        "path": "paper/ICCDE2027/jpn/fig/lagged_postings.png",
+        "sha256": "42f4bab4d869fb10f6d8a17aefdfee9ed701032586120a9ca970a87942d5d6e2",
+        "bytes": 68827
+      },
+      {
+        "path": "paper/ICCDE2027/jpn/fig/stride_examples.json",
+        "sha256": "7f9aadbde0f779acd1c2598c7c4a5c29e14d3372222c1bfef5179c429ba8c4f1",
+        "bytes": 2310
+      }
+    ],
+    "removed_cache_directories": [
+      "experiments/iccde/__pycache__",
+      "experiments/iccde/tests/__pycache__",
+      "experiments/taimma/__pycache__",
+      "experiments/taimma/tests/__pycache__",
+      "tools/scripts/__pycache__",
+      ".pytest_cache"
+    ],
+    "archives_and_frozen_runs_preserved": true,
+    "measurement_csv_crlf_preserved": true,
+    "registry_existing_rows_preserved": 28,
+    "registry_new_rows": 5
+  },
+  "validation": {
+    "rust": {
+      "1d": {
+        "passed": 20,
+        "failed": 0,
+        "log_sha256": "3e813e32469273884720f598964fd86aa25a0ef231a17e60c1563262ecdece0f"
+      },
+      "md": {
+        "passed": 28,
+        "failed": 0,
+        "log_sha256": "459ae95b44c87e8722b566c44745ee15d9b56b99020cabf317bab8545fe624da"
+      },
+      "pair": {
+        "passed": 53,
+        "failed": 0,
+        "log_sha256": "6216339bb85580d0c9d1e0555f1da5200ca6cb1786b0d9927b6cd6c1e0a01889"
+      },
+      "metrics": {
+        "passed": 54,
+        "failed": 0,
+        "log_sha256": "f3d7928d5bf828cd432911100167b37b6881b82d685d818c185e10cd46035314"
+      }
+    },
+    "python": {
+      "passed": 454,
+      "warnings": 2,
+      "warning_source": "Existing esda DeprecationWarning",
+      "log_sha256": "70823a84d721ca24dcbbdc3130b00aee87d97940f765984b63051140270bef03"
+    },
+    "rustfmt_pass": true,
+    "java_wrappers_compile": true,
+    "english_format_check": "PASS, 0 issues",
+    "release_workers_built_in": "/tmp/iccde-cleanup-build; frozen run binaries untouched"
+  },
+  "visual_review": [
+    "English pages 1, 7, 9, 10 and Japanese pages 9, 10: figure placement, labels, legends, captions and abstract.",
+    "All pages checked for text outside PDF page bounds."
+  ],
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/main.tex": "cca3e0eac0e556d0b11bc2272c1c2dcc692c2ca5eb300635f93a5c42e4f563cd",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "e16eada770d5fdd6a2462feb05e2eb8ed989f1fc2a856191ac12bf2197640244",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "cdf444970ef9305abb705fc0abe9730b33f51bee8d8643a67f30be340e10c6bd",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "8a0877a436a06377876079353b45be02b95bc49ccc0bf3d7ab06e2f35c5ab1ca",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "93d600e6dfb74fe7a098e9ebea488c3d8833c9847792d1d2dc34b9d783be485c",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "f513422b07ef665303b8afbd10abbec81e1da346a5f9454523042b5b566b7a7e",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "c9c3d47e8b9b12efe359190ca3a5563b0af5eb0540e276e407fd8c3859c678bb",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "c34d9d900fae4ed700e1d2726e453a5a094acf25aaac829e969f4613aad26b4e",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf": "31365ab3840e5af878a568b284b84bd2a1094887be308be80dca30f9913f9cc6",
+    "paper/ICCDE2027/jpn/fig/ordinary_stride.png": "1472ad696844df1936fe46bf97cb8dbca830ed172c371edd3683bb1e4947d5ce",
+    "paper/ICCDE2027/jpn/fig/ordinary_stride_example.json": "bbc35519121e85276766a2c3222c4ac8056406b2e1d03f6a6508da24c4d1c3f2",
+    "paper/ICCDE2027/jpn/fig/ex23_measurement_source.json": "90e9840801d8f63ca38f4c41ebe0d39005f58c05c3e8b6f1a5161bbcb0db94f2",
+    "paper/ICCDE2027/jpn/fig/ex2_ablation.pdf": "59f3bd9af93965c5c1ab433cf1381fa8f53eca52a57742c1f78db2e32364ffda",
+    "paper/ICCDE2027/jpn/fig/ex2_ablation.png": "1b0d84de8482aa638cf2292e1c837cff2e918a5480d28c5f914dd6534c6bc687",
+    "paper/ICCDE2027/jpn/fig/ex3_memory_T.pdf": "a6f90cc5ec2fd04dc5d1da778a61271fbb6bb7ba23491fd3c7e4f368d7bbea4b",
+    "paper/ICCDE2027/jpn/fig/ex3_memory_T.png": "d01c7cf89099876880ef3df7fef1bcecac7d2653887d0133fe49a102049de345",
+    "paper/ICCDE2027/jpn/fig/ex3_runtime_T.pdf": "074031ded8f3815ed73e140f0ecd6b025662b7a20772095219dce37f6635e712",
+    "paper/ICCDE2027/jpn/fig/ex3_runtime_T.png": "eab1b1170303d84c9aef25ee2a9db28191672da720131be28c86eaba335cf7df",
+    "paper/ICCDE2027/eng/main.tex": "9836df8e2409f5fa0bf11491299f8e9016f8bf0591aff6b22d52b7e677ab5f4d",
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "f4a9f7f7d707806bb91f4e21ca4149681c663ee6aac5ae5312b06db9fba72fe0",
+    "paper/ICCDE2027/eng/sec/01_intro.tex": "fdb89f991c09b5442428556927809e5c7a5286e75f70f4fa3557cf913bb03e9a",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "1522cf79843c6102107ca87758d3bae88a7ec43d73740d9b18c3a9bedc889f82",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "413d64297ee08480d5d8e891d031f1387e2cd150a5d2796b06727291c3633e23",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "98109fd283629cc114a7f5faa68233adde7c21b5d2b761df44d146f22b10c6c1",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "1e7e09682bae90623ca9f3a92510e1d1de2ca264ee6673c00a1de3d2dbc8f832",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "30007790b9f0c95110bf83887c5e3651632e2b72b593a02b1902acdf56a8b095",
+    "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+    "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50",
+    "paper/ICCDE2027/eng/fig/ordinary_stride.pdf": "1742bec2171c62ac14e5ae925d1d1230de3cf4b3aecc23834bb396713217d01e",
+    "paper/ICCDE2027/eng/fig/ordinary_stride.png": "70af56f1b3856091d5a9663ad32dc60840aa2c6cb3623b669712b9f007c61d87",
+    "paper/ICCDE2027/eng/fig/ordinary_stride_example.json": "bbc35519121e85276766a2c3222c4ac8056406b2e1d03f6a6508da24c4d1c3f2",
+    "paper/ICCDE2027/eng/fig/ex23_measurement_source.json": "2f7aee65d49b0784e6a8441b5bb425a162ccf2723fe6ca4620660541a48672c6",
+    "paper/ICCDE2027/eng/fig/ex2_ablation.pdf": "3f381fd2b0ccd182d25765e41dd414541d2e3307a2fb8b1092cafb980678703d",
+    "paper/ICCDE2027/eng/fig/ex2_ablation.png": "5433e5b993a60dc2a7dbeafaba932062537f04cf52046a9aa3cc9650f7bafdd5",
+    "paper/ICCDE2027/eng/fig/ex3_memory_T.pdf": "2a32b72bb7f8c91cb63e0ba7e412269e6f97fe08e31fb4a073484d76c2d9b2ec",
+    "paper/ICCDE2027/eng/fig/ex3_memory_T.png": "37ed8563b7be01db8e0d61155cc693d1b927b848dc5aa129b446b9f00a1e72fc",
+    "paper/ICCDE2027/eng/fig/ex3_runtime_T.pdf": "bb9e0e560fa228ee5d11ee5b509eb90db124e2760d2295b2a6136b4431bc0a81",
+    "paper/ICCDE2027/eng/fig/ex3_runtime_T.png": "f16e1d28e805c837e210264dd26547c0aa27365244297302b6b236632ca40758",
+    "paper/ICCDE2027/frontmatter/authors.tex": "9e778e6c77201e31a199c1379460f91c6609235cc687d1568b71c831d2f575a1",
+    "paper/ICCDE2027/frontmatter/ccs.tex": "9dbbef847788c6d145ad03143b28408d8ae8412aafc462716de13953cd8c84b0",
+    "paper/ICCDE2027/frontmatter/venue.tex": "099e75ec2b3c0f1e0901cb7d9417d167f9cbbdb7c7ef1f9d2803e1497c2731f7",
+    "paper/ICCDE2027/research/refs.bib": "eef6680acf468cc8168474dd1369fd8f2156b9f7fd90e66180ec71ed4414bec4"
+  },
+  "verification_commands": [
+    "cargo test --manifest-path apriori_window_1d/Cargo.toml --locked",
+    "cargo test --manifest-path apriori_window_md/Cargo.toml --locked",
+    "cargo test --manifest-path apriori_window_pair/Cargo.toml --locked",
+    "cargo test --manifest-path apriori_window_pair/Cargo.toml --locked --features experiment-metrics",
+    "cargo fmt --manifest-path apriori_window_pair/Cargo.toml --check",
+    "cargo build --manifest-path apriori_window_pair/Cargo.toml --release --locked --bin taimma_worker --bin iccde_worker --target-dir /tmp/iccde-cleanup-build/timing",
+    "cargo build --manifest-path apriori_window_pair/Cargo.toml --release --locked --bin taimma_worker --bin iccde_worker --features experiment-metrics --target-dir /tmp/iccde-cleanup-build/metrics",
+    "APRIORI_EXPERIMENT_BUILD=/tmp/iccde-cleanup-build python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests apriori_window_pair/python/tests experiments/taimma/tests experiments/iccde/tests -q",
+    "latexmk main.tex (in paper/ICCDE2027/eng and paper/ICCDE2027/jpn)",
+    "python3 .agents/skills/latex-paper-en/scripts/check_format.py paper/ICCDE2027/eng/main.tex"
+  ]
+}

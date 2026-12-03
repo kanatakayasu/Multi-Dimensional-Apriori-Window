@@ -1,0 +1,74 @@
+{
+  "checked_date_jst": "2026-12-03",
+  "scope": "Japanese-only EX-2/EX-3 visual revision; comparison table removed and variants explained in prose.",
+  "previous_content_checks": "paper/ICCDE2027/doc/ex23_paper_checks.json",
+  "previous_content_checks_preserved": true,
+  "english_sync_pending": true,
+  "word_sync_pending": true,
+  "measurement_run": "iccde-20261203-review-ex23-v1",
+  "measured_values_and_conditions_unchanged": true,
+  "report_sha256": "880423f78591349687706eef28049e238b9573b5e02018f097b69df331cbea95",
+  "visual_style": {
+    "bar_colors": {
+      "no-interval-no-skip": "#3182bd",
+      "no-interval": "#6baed6",
+      "start-scan": "#9ecae1",
+      "full": "#c6dbef"
+    },
+    "bar_hatches": false,
+    "bar_outlines": false,
+    "bar_annotations": false,
+    "four_sided_frame": true,
+    "gridlines": false,
+    "base10_log_ticks": "Powers of ten only, with no minor ticks; all measured points retained",
+    "N_axis_ticks": [
+      12,
+      24,
+      48,
+      96
+    ]
+  },
+  "figure_width_fraction": 0.9,
+  "comparison_table_removed": true,
+  "bar_annotation_and_caption_explanation_removed": true,
+  "runtime_ratios_remain_in_analysis": true,
+  "japanese_pdf": {
+    "path": "paper/ICCDE2027/jpn/out/main.pdf",
+    "pages": 11,
+    "bytes": 433308,
+    "sha256": "f7144f1168493df5b8a8d9f2567e743225723d201199c8da11a87d443fda6cbc"
+  },
+  "latex_checks": {
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "latex_errors": false
+  },
+  "nonfatal_underfull_boxes": 3,
+  "visual_reviewed_figures": [
+    "ex2_ablation",
+    "ex3_scalability_tn"
+  ],
+  "visual_reviewed_pdf_pages": [
+    9,
+    10
+  ],
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "48f3a971908b076bc2577db0fc35b9fb073dea1be733c2883dfb528356815e33",
+    "tools/scripts/iccde_ex23_figs.py": "5385935283db1e85d218bfa2e9934eee9c8cdaee76a87a6d2d205e6208a7711c",
+    "paper/ICCDE2027/jpn/fig/ex23_measurement_source.json": "72142a98bbc649f8b7babbaa4a922eddc0c8f3d79b99a8a59aff45b7898e6013"
+  },
+  "figure_sha256": {
+    "ex2_ablation.pdf": "4f7e1e3587932ce504fd49c76dcd30bbee1bb6945766e1431d3b17127a583ee7",
+    "ex2_ablation.png": "42dbf979aae47c68c622478713bb56581b3f4188be4a14d259f3192dd9ab4dac",
+    "ex3_scalability_tn.pdf": "5cebd4fefccbb1d31279c28f4c435c56770afd79163335ae01becdcbe4aa3b63",
+    "ex3_scalability_tn.png": "f9669bdb04e8df4548872acc8817992c76a30dd9ee13cf6096c42de704c79124"
+  },
+  "protected_files_checked": 79,
+  "protected_files_changed": [],
+  "new_experiments_run": false,
+  "verification_commands": [
+    "python3 tools/scripts/gen_figs.py --iccde-ex23-report experiments/reports/iccde-20261203-review-ex23-v1/report.json",
+    "cd paper/ICCDE2027/jpn && latexmk main.tex"
+  ]
+}

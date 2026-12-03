@@ -1,5 +1,24 @@
 # 実装ログ
 
+## 2026-12-03 — 現行定義の4実験構成とアブレーションの補完
+
+- `no-interval-no-skip`をPythonからRustへ追加。通常前処理と区間制限を省き、
+  各開始点を個別に評価する。全構成共通の候補単位の親存在検査は維持する。
+- 独立参照との一致に加え、通常前処理・ストライド処理が呼ばれないことと、
+  `start_evaluations == candidate_starts`を検証した。
+- 新releaseビルドは`runs/iccde-v2-build/`。過去の`runs/taimma-build/`は維持。
+  release workerテストの参照先を分離し、環境変数`APRIORI_EXPERIMENT_BUILD`で指定可能にした。
+- EX-1の窓外後件・Wを超えるラグ・分断区間のケースを更新。
+  新runは49,322ケース・739,830構成照合・131,216共起照合で不一致0。
+- 合成入力の植込みラグ指定を追加。既定の5配置は変更前と同一。
+  EX-2・3は専用設定・runner・集計へ分離し、旧測定の数値を転用しない。
+- POERMHの標準出力を取得する薄いJava呼出しを追加。原アルゴリズムは無改変。
+  CP-growth原実装は取得できず、指定パターンの論文定義からの計算と明記。
+- Python 429テスト、Rust Pair 54（metrics有効）・1D 20・MD 28テスト、strict Clippy通過。
+  非推奨警告2件は従来のPython依存ライブラリ由来。
+- 実験範囲はEX-1〜3。EX-4・CASASはユーザー指示で保留。
+  [実行結果・状態](../../paper/ICCDE2027/doc/v2_execution.md)を正本とする。
+
 ## 2026-12-01 — 前件のみの窓内計数とラグ出現位置列へのScan Stride Skipping
 
 ユーザー採用の定義変更。窓内に要求するのは前件tだけで、後件uは観測系列内の
@@ -238,3 +257,17 @@ The check includes zero lag via time/side tags, shared sides, self-transitions,
 empty times, rare shared consequents, and extreme signed-64-bit item IDs.
 Python adds six focused tests, Rust adds one; Rust default tests and strict
 all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchanged.
+
+## 2026-12-03 — コミット前の整理・日英原稿同期・回帰検証
+
+- `tools/scripts/iccde_ex23_figs.py`に日英ラベルを集約し、同じ測定値・描画設定から図を生成する。
+  日本語が既定、英語は`--language eng`で明示する。英語TeXは日本語の累積修正とEX-2・EX-3を反映した。
+- `experiments/taimma/runner.py`のシャッフル比較を任意化し、現行の4配置設定でも入力準備が成立するよう修正。
+  シャッフルを含む設定では従来どおり周辺頻度の完全一致を検査する。省略・不一致の回帰テスト2件を追加。
+- 未使用のLagged説明図・中間スケール図を削除。測定元、凍結run、保存稿が使う資源、Wordは維持した。
+  今回は実験を再実行していない。
+- Rust: 1D 20件、MD 28件、Pair 53件、Pair experiment-metrics 54件が全合格。Pair rustfmtも合格。
+- Python: MD・修論・Pair・TAIMMA/ICCDE実験の全454件が合格。新しいrelease workerを`/tmp`へビルドして使用。
+  外部依存esdaのDeprecationWarning 2件のみ。既存の凍結バイナリは上書きしていない。
+- 日英PDFは日本語10ページ・英語11ページ。未定義参照・欠字・はみ出しなし。
+  記録は`paper/ICCDE2027/doc/bilingual_sync_20261203_checks.json`を参照。

@@ -1,0 +1,115 @@
+{
+  "checked_date_jst": "2026-12-03",
+  "scope": "Japanese-only removal of shuffled profile and N sweep; EX-3 reports sequence length only; split time/RSS into separately numbered side-by-side figures; shrink experimental figures; revise legend/colors; remove requested introductory sentence.",
+  "previous_checks_preserved": [
+    "ex23_paper_checks.json",
+    "ex23_figure_revision_checks.json"
+  ],
+  "english_sync_pending": true,
+  "word_sync_pending": true,
+  "run_id": "iccde-20261203-review-ex23-v1",
+  "source_report_sha256": "880423f78591349687706eef28049e238b9573b5e02018f097b69df331cbea95",
+  "paper_config": "/Users/kanata/Documents/GitHub/apriori-window-C/experiments/configs/iccde2027_ex23_paper.json",
+  "selected_conditions": 26,
+  "selected_trials": 520,
+  "conditions_by_stage": {
+    "EX-2": 16,
+    "EX-3": 10
+  },
+  "ex2_equality_inputs": 20,
+  "ex2_profiles": [
+    "localized",
+    "misaligned",
+    "fragmented",
+    "dense"
+  ],
+  "ex3_axes": [
+    "T"
+  ],
+  "fixed_N": 24,
+  "full_naive_mean_runtime_ratios": {
+    "localized": 11.635618615949825,
+    "misaligned": 12.44249220328117,
+    "fragmented": 15.98447224002369,
+    "dense": 7.253994236626895
+  },
+  "published_speedup_range": "7.3〜16.0",
+  "retained_measurements_identical_to_previous_assets": true,
+  "historical_omitted_results_preserved": true,
+  "new_experiments_run": false,
+  "visual_style": {
+    "bar_colors": {
+      "no-interval-no-skip": "#2f78b4",
+      "no-interval": "#559bca",
+      "start-scan": "#80b4d7",
+      "full": "#aed0e5"
+    },
+    "bar_hatches": false,
+    "bar_outlines": false,
+    "bar_annotations": false,
+    "four_sided_frame": true,
+    "gridlines": false,
+    "base10_log_ticks": "Powers of ten only, with no minor ticks; all measured points retained",
+    "ablation_legend": "Inside upper left, two columns by two rows",
+    "scale_layout": "Two separately numbered figures placed side by side in TeX: runtime left, peak RSS right",
+    "line_colors": {
+      "localized": "#245780",
+      "fragmented": "#4c9ec4"
+    }
+  },
+  "figure_width_fractions": {
+    "Fig. 2": 0.8,
+    "Fig. 3": 0.4,
+    "Fig. 4": 0.4
+  },
+  "figure_labels": {
+    "fig:ex2-ablation": 2,
+    "fig:ex3-time": 3,
+    "fig:ex3-memory": 4
+  },
+  "introductory_sentence_removed": "列挙の完全性を証明し、計算量を示す。",
+  "japanese_pdf": {
+    "path": "paper/ICCDE2027/jpn/out/main.pdf",
+    "pages": 10,
+    "bytes": 426416,
+    "sha256": "19a12b58e10dbccf6104b0d6be82ba6bbb6e14b0c10710b86f66f4dd6873baff"
+  },
+  "latex_checks": {
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "latex_errors": false
+  },
+  "nonfatal_underfull_boxes": 2,
+  "visual_reviewed_pages": [
+    8,
+    9,
+    10
+  ],
+  "visual_review": "No clipping or overlap; EX-2 legend inside upper left in two columns/two rows; EX-3 runtime and memory have separate captions and numbers side by side. A float barrier places both EX-3 figures before the reference heading.",
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "e16eada770d5fdd6a2462feb05e2eb8ed989f1fc2a856191ac12bf2197640244",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "cdf444970ef9305abb705fc0abe9730b33f51bee8d8643a67f30be340e10c6bd",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "c9c3d47e8b9b12efe359190ca3a5563b0af5eb0540e276e407fd8c3859c678bb",
+    "tools/scripts/gen_figs.py": "fd52ae1059bcd38f6a14f41df889e681e2c8e7db975f0f1461dde6330538da2b",
+    "tools/scripts/iccde_ex23_figs.py": "b05906f5809a84155d57918d5f020cd31c7e1abb65822db7a6490daf88dacc54",
+    "experiments/configs/iccde2027_ex23_paper.json": "7c722ff733c5184e1d747358109799c8548e872a7f7e12c8c7cd15936e5dbee4",
+    "paper/ICCDE2027/jpn/fig/ex23_measurement_source.json": "7e2865b4a72effb02ee601f5d84f1540f499c92d8613c1c0e1150ae39010194c",
+    "paper/ICCDE2027/jpn/main.tex": "cca3e0eac0e556d0b11bc2272c1c2dcc692c2ca5eb300635f93a5c42e4f563cd"
+  },
+  "figure_sha256": {
+    "ex2_ablation.pdf": "9425303cf7275d6b688ef7e398ed418624c4c5a854e04c1a78e3925cf43e6987",
+    "ex2_ablation.png": "1b0d84de8482aa638cf2292e1c837cff2e918a5480d28c5f914dd6534c6bc687",
+    "ex3_runtime_T.pdf": "e8c71e359fdf3087478eee50204b43249712c822d1c756578d9e1ffbac3117f1",
+    "ex3_runtime_T.png": "eab1b1170303d84c9aef25ee2a9db28191672da720131be28c86eaba335cf7df",
+    "ex3_memory_T.pdf": "959bd0140a59400eb799e9c02c626f10848b91b3357f82fc35a3375b8467cb5a",
+    "ex3_memory_T.png": "d01c7cf89099876880ef3df7fef1bcecac7d2653887d0133fe49a102049de345"
+  },
+  "protected_files_checked": 83,
+  "protected_files_changed": [],
+  "verification_commands": [
+    "python3 tools/scripts/gen_figs.py --iccde-ex23-report experiments/reports/iccde-20261203-review-ex23-v1/report.json",
+    "cd paper/ICCDE2027/jpn && latexmk main.tex"
+  ],
+  "all_figures_before_references": true
+}
