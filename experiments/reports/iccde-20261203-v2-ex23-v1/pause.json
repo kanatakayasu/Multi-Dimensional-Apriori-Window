@@ -1,0 +1,44 @@
+{
+  "run_id": "iccde-20261203-v2-ex23-v1",
+  "status": "paused_by_user",
+  "paused_at": "2026-12-03T04:40:35.845377+00:00",
+  "expected_records": 2880,
+  "completed_records": 1006,
+  "pending_records": 1874,
+  "trial_statuses": {
+    "ok": 1006
+  },
+  "stage_records": {
+    "EX-2": 285,
+    "EX-3": 721
+  },
+  "modes": {
+    "timing": 757,
+    "metrics": 249
+  },
+  "records_sha256": "7034ee247756443e5573d51a4c54f16bf1e04eae66eb5c234ce32459c7c6f619",
+  "unfinished_attempts": [
+    {
+      "job": {
+        "condition": "ex-3-0c79c784f9fac30ed5d8",
+        "seed": 202702,
+        "mode": "timing",
+        "repeat": 1
+      },
+      "path": "runs/iccde-20261203-v2-ex23-v1/trials/a4046d513a1070596236",
+      "files": [
+        "stdout.txt",
+        "config.json",
+        "stderr.txt",
+        "resource.txt"
+      ]
+    }
+  ],
+  "resume_command": "caffeinate -i python3 -m experiments.iccde.v2 --run-id iccde-20261203-v2-ex23-v1 --resume",
+  "notes": [
+    "Completed records are durable and preserved.",
+    "Unrecorded interrupted attempts are retained and excluded from statistics; resume archives them before retry.",
+    "Resume requires identical frozen mining/generation/runner sources, config, binaries and inputs.",
+    "EX-4 remains deferred. No further measurements started after pause."
+  ]
+}

@@ -1,0 +1,1026 @@
+{
+  "run_id": "iccde-20261203-review-ex1-v1",
+  "created_at": "2026-12-03T05:42:39.227242+00:00",
+  "config": {
+    "schema_version": 1,
+    "support_semantics": "antecedent-window-v2",
+    "T": 256,
+    "N": 6,
+    "W": 31,
+    "theta": 6,
+    "background_probability": 0.01,
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "profiles": [
+      "single_burst",
+      "two_bursts",
+      "mixed",
+      "shared_consequent"
+    ],
+    "lag_ranges": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "support_grid": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "confidence_grid": [
+      0.01,
+      0.05,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "per_grid": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "min_rec_grid": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "java_timeout_seconds": 180,
+    "worker_binary": "runs/iccde-v2-build/timing/release/iccde_worker",
+    "reference_implementations": [
+      "CP-growth-definition-reference",
+      "FITI-definition-reference"
+    ],
+    "scope": "Full proposed-task ground truth per input. No itemset size limit, self-transitions and shared items included. Pattern F1 only; oracle maximum per input/method."
+  },
+  "config_path": "experiments/configs/iccde2027_review_ex1.json",
+  "sources": {
+    "experiments/configs/taimma2027.json": "dfa860a64ff529e38403d5a0186e1ef91ccaac76fec257fba8c060832706d83e",
+    "experiments/run/taimma_experiments.py": "16cc0bc165ade2dab453260f5f4b1449da2f65ecdd19ea69850232091f2ea5f2",
+    "experiments/thesis/runtime.py": "1146683c1fc0b3fb30eaa0ca583fe3479937e32067b4d24b462a414ec943f7d9",
+    "experiments/run/thesis_ablation.py": "fa7bc0c0af7e7fd1adbf6c273417a3a583b78315b7efcb701f2cd74d7c64c666",
+    "apriori_window_pair/Cargo.toml": "85ec81f079cf671466453d89c4783420f9579990f658c14964d734d88367b1dd",
+    "apriori_window_pair/Cargo.lock": "c86a0c8b2f8b2127537919758c70faa9d3defc8102c663ce300f663506fe8685",
+    "apriori_window_pair/src/bin/iccde_worker.rs": "58acbdfac0832cb19a4a9d8341d4cfd25e2631cd57c5d5c99fc33c6372cd344a",
+    "apriori_window_pair/src/bin/poermh_worker.rs": "a1b4b94fe7432ad7ae104060ea201b8f439eba7350fe8505a0638c1558fd6837",
+    "apriori_window_pair/src/bin/taimma_worker.rs": "7c908a332f2e820dad9cd35c77a900f47539e16f6170a30f488245b38a143573",
+    "apriori_window_pair/src/comparators.rs": "9e1e15bb16fbba6fedd37f21b204238fa987e1a04d7c11b3164ddfe2ce3b33c3",
+    "apriori_window_pair/src/experiment.rs": "840973c2c2d81fd20b13a95c67c2c369e5dce55d39098f39b17eb03ffd340de3",
+    "apriori_window_pair/src/io.rs": "2ce9c61cb00257f3913567fd25939cb8251b12d18d15e329b70519205631fc02",
+    "apriori_window_pair/src/lib.rs": "a2c715dbeba710750d41e43bd3b7a1626a6be959e779f09782627f80d65cfe37",
+    "apriori_window_pair/src/main.rs": "ff7b787f63093fcadb9ffd6cc06a0ab94c62658471aa1e690b495e5189b33804",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367",
+    "apriori_window_pair/src/range.rs": "5f9b07bbfb3f44b98ebfc5711a7a420022e2cd40912792e2b0bb39caa21152db",
+    "apriori_window_pair/tests/exactness.rs": "64298a84707dbc18fbfae3267455e2d84fd2f484e6a7400529fdd2645d60841c",
+    "apriori_window_pair/tests/ordinary_exactness.rs": "a964854421879d081376aff4d74e660328c8f1ee567fa1d530a13d06edbfcfcf",
+    "apriori_window_pair/tests/range_exactness.rs": "5624bc1f4dca29b4ed9b4899b0ae2cf03ec51b48cb346807a759f072045e01a7",
+    "apriori_window_1d/Cargo.toml": "2fd3b2f5011d02ebc95bfc98fda81e7e3cc41ff41758d001d319136da50fb099",
+    "apriori_window_1d/Cargo.lock": "a76c24f1257898dee142f3bc9a0f573f1c362bfa3a978d736084e69f8f64d077",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/bin/ablation.rs": "08f8db90f25c63ce7a7da54ec2b2eeecb70fb3f9f30fdb28d79178564810b468",
+    "apriori_window_1d/src/bin/ablation_worker.rs": "40df5748b7ee34924e6293cf3135453326d378ddce89521c20b9377f44b33f18",
+    "apriori_window_1d/src/bin/arob_worker.rs": "278d0d69323d081e93c7739ef9baa7736a7eaaa10eaa0643876c7c1bd39b3b4e",
+    "apriori_window_1d/src/bin/aw_stream.rs": "1b19fd54f9311585b597dc1185c748ad6fae1b9bbbd8870498c78f6ddee45602",
+    "apriori_window_1d/src/bin/scalability.rs": "0a731742f067f4d9cf0ad372311d5f43e26f612426ed03f7c32884d8be7e1b98",
+    "apriori_window_1d/src/bin/streaming_benchmark.rs": "364d942d9fab8da3db89b52b26dc982a60a272de07a4445b741160c23daf827a",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "apriori_window_1d/src/io.rs": "8ec183923b849e97f7fe56d7d06e01ccd99b0e7d101c5979f5c820f8fe999ae8",
+    "apriori_window_1d/src/lib.rs": "f595c909415b86de55222716eace20aa91404976331177fece7231ac8a1391c3",
+    "apriori_window_1d/src/main.rs": "a3eacd75d441b19926d3488089dccc252c4adb25f15781291400a2527f029c0a",
+    "apriori_window_1d/src/metrics.rs": "c2a88d091a4ee1af68504790a1eed87b1912802240fe4f326565baeed92730dd",
+    "apriori_window_1d/src/streaming.rs": "29e0e9a8703bedeb50bac850f5190d0fccffddfe4a6b1f81bc703d310fda3cc3",
+    "apriori_window_1d/src/util.rs": "82670d85dc02ec6693f4a58c30c5f233a1754933ce1fe508312a96371052052e",
+    "apriori_window_1d/tests/ablation_equivalence.rs": "271170fb0cf0c2c7ce6431fa0017cdf4a0e9c63984e22921a036d5681e11077f",
+    "apriori_window_1d/tests/pruning_metrics.rs": "98a6552f685ef8f23ef2c8bd06ce6650a2133b3115aa0664ce939a170f5201f5",
+    "apriori_window_1d/tests/streaming.rs": "a1f47ff1174d4a3b6634f673d3ff9cd0b68df175b9d3f9141bf64924ada3c0f6",
+    "apriori_window_pair/python/__init__.py": "4abfbdc1963efbac881f0dc56a789cabcdc26a3d4c61ecf73dad90b89e697abc",
+    "apriori_window_pair/python/__main__.py": "9c4ee8ecd6482778c2151a268f3251f1960ad39528302152328cfb35c4af2f7a",
+    "apriori_window_pair/python/common.py": "c2c73bd67759087c966a6222821bacd6d28f5df9b1ad4a6c23a1af80feaeee00",
+    "apriori_window_pair/python/comparators.py": "4db5191276cb798c36c1130308225773974ab53335c5e1852d71882b973fd2a1",
+    "apriori_window_pair/python/ordinary_prototype.py": "99a7f9cae0e0c6461fd90b19c8797a5475d6e19bd5226f6ddfe5399e7add58ad",
+    "apriori_window_pair/python/prototype.py": "109ee8d7e492c4cec84272d6734977be0cdcb42bd855e4d8def8e09f5fb979c4",
+    "apriori_window_pair/python/range_prototype.py": "86bb5042f0468b81b1dd333bec2655f3a0990cb54e081937e0cd7181bf5a586f",
+    "apriori_window_pair/python/reference.py": "02993e94bc66dc7dcec07c24fdd8a1469deed4be118a660f9c73602e971fb75b",
+    "apriori_window_pair/python/tests/test_antecedent_window.py": "785deb501056541c9556a7af7a34f72c38ebafac9afa4732a4f8c53eb35e4a07",
+    "apriori_window_pair/python/tests/test_cli.py": "41005d54c560059fd0191e88f056e1d5bb1d719cc39b4afec0b6f9d53034fb2a",
+    "apriori_window_pair/python/tests/test_comparators.py": "a3fc219f307f0606562acdda840bc4324e38e863deed9bbd57e23ac01d153022",
+    "apriori_window_pair/python/tests/test_external_candidates.py": "4fa179e9ad8e3180ecd8fa72759f20b172b7e6ff969fd242e352ab751780aae6",
+    "apriori_window_pair/python/tests/test_ordinary.py": "a5bfaa9dc955f5f609a620c41e6994deec492f048b35f56631b2f0ba073bbe90",
+    "apriori_window_pair/python/tests/test_pair.py": "5a40f2ac63704a1aa1ce7bc98ee4eab258ede4231fb716e6b9676204abd41046",
+    "apriori_window_pair/python/tests/test_range.py": "f8549c38962edab5778bab35bde53173a21a2a731fc343b0776106e71ce6578a",
+    "apriori_window_pair/python/tests/test_variants.py": "593833f762fd55e20f8c4bc623cfb9e08bdc4630fea0379d58caf4d40b123670",
+    "experiments/taimma/generate.py": "49d8299a0526e801a904c01f94429af78d69fe843ae05a9d939a44b3ac6b3af1",
+    "experiments/taimma/runner.py": "953acbccebfc361412cfe8116f51ded5c80ab7dadeedb3a954c09788120e4c9d",
+    "experiments/configs/iccde2027_review_ex1.json": "af85bb65e392c128e163dd07a8f79eb174fd29292291f215cd35ca1c879451ad",
+    "experiments/iccde/benchmark.py": "99af855738ac2e044e6241b00a39bf843d47687a75deb0f1c01e2f6fb66d8485",
+    "experiments/iccde/correctness.py": "1d645c19fc600d387d5d17348aa214d1bb47c371ee68064afe9cc02e4c0103cb",
+    "experiments/iccde/casas.py": "d21b0989e92efb27ee6473c97fef024bb0945fec19e8fb5761150292cfbb3c1f",
+    "experiments/iccde/paper_assets.py": "9581677cffe2fadba520f01d80cfabf9d5ecc9420b0412c54a054a2e5c24da4a",
+    "experiments/iccde/poermh.py": "c6a27f4ee8a76d3813109a49e2594d9a032f8a67db876cd7fb51ba584dd1f149",
+    "experiments/iccde/__init__.py": "a6d7fd0f77a5f136b627b03d9ce21888fc157dfd6a08bf6d68a73f20e607e2cd",
+    "experiments/iccde/cpgrowth_reference.py": "944663f6f017b56d195dd60bf41a6d27d98a5419fc40c52b29cc46ddfbde1df9",
+    "experiments/iccde/casas_report.py": "dcaf2f28d32d88a932720a6a455f56e5fd8cd1f7fcf82486884c2f43e83b3e59",
+    "experiments/iccde/native_outputs.py": "9c4fe185686bf50fb38dcd64a645d54edca85aadb2e6cb5495c11718ca433392",
+    "experiments/iccde/common.py": "7692e8a551f67ce82d2cb63a5e2603f5366b3b451134fa7090e9b1a0b1fef6ad",
+    "experiments/iccde/v2_report.py": "3fb75995cd3d1f9552c8d54d1f48c915682562e898d47b7bf1934c5d24f8066b",
+    "experiments/iccde/fiti_reference.py": "6adc44def790ef61609b2a258c71064419739e424535d0100b13d4e0c22cb5d8",
+    "experiments/iccde/v2.py": "172c3eb46390511695297595ce63f2a2f7fb7af9699759afc1b647afd8704d69",
+    "experiments/iccde/f1_grid.py": "04206a05f4eb4e943b24b6dfd8daea6d754fe71ac2ae222e17fdde24e86f4c45"
+  },
+  "binary_sha256": "747bf4ac53d939e1b585fc2e386c77139147c7073b19626ec1af74cb22e1132c",
+  "git_head": "7e41c2ce3dca92e0879394bd90f76c7401634c49",
+  "git_status": "M apriori_window_pair/README.md\n M apriori_window_pair/doc/experiments.md\n M apriori_window_pair/doc/impl_log.md\n M apriori_window_pair/python/range_prototype.py\n M apriori_window_pair/python/tests/test_variants.py\n M apriori_window_pair/src/bin/iccde_worker.rs\n M apriori_window_pair/src/experiment.rs\n M apriori_window_pair/src/range.rs\n M apriori_window_pair/tests/range_exactness.rs\n M experiments/iccde/common.py\n M experiments/iccde/correctness.py\n M experiments/registry/experiments.csv\n M experiments/taimma/generate.py\n M experiments/taimma/runner.py\n M experiments/taimma/tests/test_experiments.py\n M paper/ICCDE2027/doc/experiment_design.md\n?? experiments/configs/iccde2027_review_ex1.json\n?? experiments/configs/iccde2027_review_ex23.json\n?? experiments/configs/iccde2027_v2_ex1.json\n?? experiments/configs/iccde2027_v2_ex23.json\n?? experiments/iccde/BASELINES.md\n?? experiments/iccde/cpgrowth_reference.py\n?? experiments/iccde/f1_grid.py\n?? experiments/iccde/fiti_reference.py\n?? experiments/iccde/java/NativeGrid.java\n?? experiments/iccde/java/PoermhNative.java\n?? experiments/iccde/java/SpmfNative.java\n?? experiments/iccde/native_outputs.py\n?? experiments/iccde/tests/test_cpgrowth_reference.py\n?? experiments/iccde/tests/test_f1_grid.py\n?? experiments/iccde/tests/test_fiti_reference.py\n?? experiments/iccde/tests/test_v2.py\n?? experiments/iccde/v2.py\n?? experiments/iccde/v2_report.py\n?? experiments/reports/iccde-20261203-v2-ex1-structures-v1/\n?? experiments/reports/iccde-20261203-v2-ex1-v1/\n?? experiments/reports/iccde-20261203-v2-ex23-pilot-v1/\n?? experiments/reports/iccde-20261203-v2-ex23-v1/\n?? paper/ICCDE2027/doc/ex1_protocol.md\n?? paper/ICCDE2027/doc/v2_execution.md\n?? paper/ICCDE2027/research/ex1_baseline_sources.json\n?? paper/ICCDE2027/research/ex1_baselines.md",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)\nbinary: rustc\ncommit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc\ncommit-date: 2025-06-23\nhost: aarch64-apple-darwin\nrelease: 1.88.0\nLLVM version: 20.1.5",
+    "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+    "cpu": "Apple M2 Max",
+    "memory": "68719476736",
+    "cpus": 12,
+    "threads": 1,
+    "cache_policy": "No cache flush or hidden warmup. Inputs generated before randomized serial trials."
+  },
+  "java_artifacts": {
+    "NativeGrid.java": "0fe5b96f0882175f81ea239e0d8cb20b66fdcb0b77b26e91bb80951effadc194",
+    "commons-lang-2.4.jar": "2c73b940c91250bc98346926270f13a6a10bb6e29d2c9316a70d134e382c873e",
+    "SpmfNative.java": "23296cfcbb9c33a9cc566bf3f9d3aa38dc95b6d7972b92c44a184c30a32e7276",
+    "grid-classes/NativeGrid.class": "17dc5085ea298eab0546452535c78edd994804529127a3974e8149e225f43bbe",
+    "spmf-classes/SpmfNative.class": "f0e5d0980a717d081f36eaeb57d8c7346fdbd4a467511627edefa38be834e732",
+    "spmf-classes/ca/pfv/spmf/tools/MemoryLogger.class": "97d96c8b69bcb090003b1e149dc64941ec178d3ca96c22ba0f0e9ed3d7c58675",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator2.class": "53be1d1ee8483841bcf24231d25f298c18a78eebceffa5421dcb3affbb7f30f5",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/EventSetAppear.class": "74ef1ca7301f3de8fa62fdc56cc08f6414176da9e6b47a079be21f20886a9b12",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator.class": "40f5ba1f73ccc3d63a58f1a87aeff202472d8c5dd804a66c0f058406e2186fd7",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.class": "8dc9ff332241dfb3380e55a9d7bd13d18660840573722221a93487a94f9f9259",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/RuleInterval.class": "cfcd06cc31a45e8bd472c28286684992d4d9e6fedb22f4844dbbab04a8a53e28",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator4.class": "936b846f98a31b737dd4c46b13007f036a4b21efea6ab88e201a40dbf082b2a0",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/POERRule.class": "6430c8934ac17c3b4b1f4c2e8f6fc2865f459a7f0775908500ca9c763bba431b",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/Interval.class": "0e3b3b204801c3695fe0227b757c7c2768b3267ed4a1979ffae3625dff6f6c43",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERM.class": "c51419089b4775eebfd47d3bc2f19276c4e923ab1b2bf1e627ce4795ffa0077e",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/POERParas.class": "f784cb8b88628dea1c528d355efcb56bebfc98e0f7ce522c232bce155d8dec7c",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERM$myComparator.class": "a992b6c95bd1b0c9f562a2b3124d92508157e0fbd6ee07e50d5769383a6429e5",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/poerm/POERRuleOccur.class": "01c96d9843e933eb91b5d79b023feaf26ca552fef5da39c1b484fead50936089",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/general/FrequentEpisodes.class": "95ee2b006ad3b20dfd22eeb87d292567cf4bbba5adb6c43835f8f4b0971597da",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/general/AbstractEpisode.class": "0efaf06e0f7d222b19ec6ed713ad7670a3a5dd19fd2d51039707948206add157",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/general/Level.class": "b9234ff2bf5cefe6c9c3f0b2224ce68fb5c83e5dcef2bb18b8d34b855e1522be",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/emma/Itemset.class": "f8ffa5abc53562df43b7c398ddddc30cfc46245dea88cbe63dbfd4f3cf88245d",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/emma/EpisodeEMMA.class": "ee4f55b8a8539dc53d74c1fa82bfffd5ed69e1590bb0dfc792c1621973be1556",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/emma/AlgoEMMA.class": "4b27f04f7c8288a72d76f1df3539cd5980c7887f2fe0f5988a4e2be94987e190",
+    "spmf-classes/ca/pfv/spmf/algorithms/episodes/emma/EncodingTable.class": "fcdb410e9fa18311113a9b44363c9191078f0c3cb89a8b732901dbdb5001af0a",
+    "miper-classes/structures/AERuleParas.class": "057f4c2799bc8579b01b4bcb59eac20a33f3af4d7ace56424bfe1a66c6c418aa",
+    "miper-classes/structures/GNode.class": "881df731afd461ef06a4b66d0b1bfdd80b3ba2d8bd12405d9f4e0b9724a6287f",
+    "miper-classes/structures/ARNode.class": "3355c7c12bfc34b506ca5262a71fade0401caa3c92a38a0e60aa306dc65911ff",
+    "miper-classes/structures/AEO.class": "37b13c154ce50f6fbbb459ff2167d9714b5be169d51d6b5ac1b066efd9789600",
+    "miper-classes/structures/AEpisode.class": "5a7ae3fdd41a0b3727440d068d2c13dd17269ee0b732d47dcd5c2db75c3a4a61",
+    "miper-classes/structures/AERule.class": "634a1f86f3d443306d4e68193ba9eb0a99c7c56151d96a73f079db9e0035c4a1",
+    "miper-classes/structures/ARRoot.class": "4743033aa983f934c1a1f7ad774755d383166841c7bb9cbb59af2c2579480928",
+    "miper-classes/structures/ARPara.class": "7c603e82ec9232ea06bdc797ef579e6f1737ef9120675436293238ad8d94e365",
+    "miper-classes/structures/ARNoRoot.class": "2d0e7721fb8b4a5c15f2fdea8ef0898732091e5ac68fb4343cf410ea583a2038",
+    "miper-classes/algorithm/MIPERBFS.class": "a897d2860e7fa9052c52ed33644c3d7bf525322ea347ddf18aa12de5a9892f72",
+    "miper-classes/algorithm/MIPERPRU$2.class": "d0d1a35e33e3cbdff032f0ed1420ad2c0539ba2acbd2632932e52b6110c5519b",
+    "miper-classes/algorithm/MINELFS$1.class": "461516c7ec6c227105cae148ba79636c035ada3a15c888e86586f824f023cca8",
+    "miper-classes/algorithm/MIPERPRU$3.class": "f73db212fed62923e54a863f08cad7956c7f063774bf08582f51183f2d965357",
+    "miper-classes/algorithm/MIPERPRU$1.class": "cbda995170555a3ab6e4b0f8f2cbdb8356fc835340e966b0bdc905031f0e49ad",
+    "miper-classes/algorithm/MINELFS.class": "5d791b7cbee33fec45e886c258dac2e9a7ae2431a004c7124c56ead3229e01f4",
+    "miper-classes/algorithm/MIPERDFS$1.class": "88eb355d022af5632bd4e49c4713ff7176dbc83b3aea6cac4bdae563927e8b85",
+    "miper-classes/algorithm/MIPERDFS.class": "4ccc4ba69ab176725cab3db74cd476c707136474ba0d95026923c2bcdc5f001c",
+    "miper-classes/algorithm/MIPERBFS$1.class": "b894cdc86670e9d13951d24ffccf019073aa93bc11f4ffa60edfb3266d0db11c",
+    "miper-classes/algorithm/MIPERPRU.class": "facad13f09415e9ac1474b53f10da14f51a8c3994226e302c3c97f333597d1c7",
+    "miper-classes/algorithm/MIPERBFS$2.class": "69c530e21c97cf36bfc3b2ae32b30292bd29d1fc058b090f75927080c932a827",
+    "miper-classes/run/RunBFS.class": "37f3d5710fdb99576149f447bca7cf6c0102e5c83666470fc6e4e01744ab2992",
+    "miper-classes/run/RunMLFS.class": "2951525e9ac5521a08808828551df5f89787869fe0f11feba2f8a2ab70f82c67",
+    "miper-classes/run/RunDFS.class": "b4975adeec0ae92ec42c21751d9208f035791bf136101e4f5902b174c4dc2e5b",
+    "miper-classes/run/RunPRU.class": "708fa43ded716cbcfc64d8acb00d528ee471c92e677716f19563d3cdbffaaa7c"
+  },
+  "grid_policy": "Maximum F1 per case/method, ties retain declared first grid order; no held-out inference.",
+  "reference_optimization": "CP: per-specific minPS=1/minRec=1 output, exact interval support/recurrence filtering. FITI: count>=1 output, exact support filtering. No local density filtering.",
+  "cases": [
+    {
+      "name": "single_burst-lag1-1-s101",
+      "profile": "single_burst",
+      "seed": 101,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "6c970f995e5324d6f8ff840626f4cdf220d62ef61c103c09acbee5c03d14c09f",
+      "gt_sha256": "1a87ecbac2e14bcbb7b9a544000ccdfdf992d4039b287bcaf0d0339ab8f42c9a",
+      "proposed_sha256": "8c0ec21a5666e96f597a474a13b0e91c1f2d97902bcd5265cdc3092b2f6907c2",
+      "grids": {
+        "POERMH": "3ff9b79f003578894366a3542bcdda3260b5a94c2902f94d8bdc9420462e2da2",
+        "POERM": "79076eaae9108aea2e718387790d74c89ece33e166fd49f3008fa4d757610403",
+        "EMMA": "0c98ad2dab3886d1560d8f8209f20f343b9c289dd2446c6ca476f9fcc1e2e1bb",
+        "MIPER": "c735975a2fb6c6899dbe9f0d014f22eb6598f3c8b988a3fe0babe95b82120e0f",
+        "CP-growth-definition-reference": "b385286fd534787ddeb1ee50b14a3fe7f6899588fccb2a3f7012580fbd2ca932",
+        "FITI-definition-reference": "1b9202f59b7bb07779ef8e1d04fe36d3f008d32b6803089aea3423ceb807e683"
+      }
+    },
+    {
+      "name": "single_burst-lag1-1-s102",
+      "profile": "single_burst",
+      "seed": 102,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "ef2ce6e148dfea22686bb1869f5b05f2b1f3c6b05d283aadddc0f9d67b4e6fef",
+      "gt_sha256": "1a87ecbac2e14bcbb7b9a544000ccdfdf992d4039b287bcaf0d0339ab8f42c9a",
+      "proposed_sha256": "8c0ec21a5666e96f597a474a13b0e91c1f2d97902bcd5265cdc3092b2f6907c2",
+      "grids": {
+        "POERMH": "e5a3037faefb247dd29964a524b6f50833c966286f3ccefd4e490473d33b558e",
+        "POERM": "6412e90457ebe5d1fa057e101514b525e4baac51155322f5182e5feee02e81d1",
+        "EMMA": "83543ca100263de305d9edad157e37b8e431bc0977f6d9594dfede7ee590ac9a",
+        "MIPER": "d78460ef8be592e45d6a68ee514162e452647307c08355fa7bc1efe221fbf71c",
+        "CP-growth-definition-reference": "e5d2e51ece2d2734615731a03b0699ef2f198e08d73c10a9b39de3adac77a28a",
+        "FITI-definition-reference": "8d215cd8a927e5d258d695e74ad900339abb75f7a810bd0a994a2d176e3ce723"
+      }
+    },
+    {
+      "name": "single_burst-lag1-1-s103",
+      "profile": "single_burst",
+      "seed": 103,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "0410a21f1bc646ea432225a5c4a3dc1f111c2dcd2992f01360c13582050f6218",
+      "gt_sha256": "1a87ecbac2e14bcbb7b9a544000ccdfdf992d4039b287bcaf0d0339ab8f42c9a",
+      "proposed_sha256": "8c0ec21a5666e96f597a474a13b0e91c1f2d97902bcd5265cdc3092b2f6907c2",
+      "grids": {
+        "POERMH": "fd0ac63bab0fc89d55153d909d36c137a37f8a040c69321799d1b91692ac7b56",
+        "POERM": "a57c15f7b7abd7b67aff863d618bc558b268eb70f76088b166f4bcf72ef25ecd",
+        "EMMA": "58762d03f79eea5298dbff071738807218b321c9276269f64ce68172568976f8",
+        "MIPER": "6c9c3f167235a6cf60a7fb34b0d9ee1d9824a15e052cb9239a80dceccec10bf5",
+        "CP-growth-definition-reference": "52155b282d44cc6357d6cf9160547b31538f44476c88e5a68f4baa4d60963571",
+        "FITI-definition-reference": "cca203ace6ea01942e59389e9c232dce43d3d472458f31b570b335181816a1f8"
+      }
+    },
+    {
+      "name": "single_burst-lag1-1-s104",
+      "profile": "single_burst",
+      "seed": 104,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "c9c3cafb19854acc07bf49c4981bd600d81ec01afad9b469fc6080d0a388c440",
+      "gt_sha256": "fb39865725bff549c0e205f5e168f9c6736cc1432f9b54d678cea5decc5b8e12",
+      "proposed_sha256": "92e1bb44a0d71ca5b4bd3865017a1866224a9bc823f00df0db706a33af8441c6",
+      "grids": {
+        "POERMH": "7501079244ab10ca52b5c6b084a4179cb4a5df5bf1e0405636eb14406efa4f6d",
+        "POERM": "ae8510012a632f18e51c5aed57dcb940e2b53b65ea4e91377632e43caebac271",
+        "EMMA": "d5baa8c58f287b1e509af85eee1a147c2daedc7a3895d088a4bc6bf1fd732899",
+        "MIPER": "e65db4c58317c40bcfb011b3a022970628e17414577c496e916f656a6c54ad29",
+        "CP-growth-definition-reference": "89c76089b72045294a2198df6c48c0567e5d5a43fe81529b77231272b6bed32f",
+        "FITI-definition-reference": "85a334ab2ea324ab57925dee9275d6976379218f591cc0fb1f034b3ecb14a261"
+      }
+    },
+    {
+      "name": "single_burst-lag1-1-s105",
+      "profile": "single_burst",
+      "seed": 105,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "17b9ddf4ca1a2fcc95db0337e5fdc60c4a274af45e480a973b12e5ad6a3f5020",
+      "gt_sha256": "fb39865725bff549c0e205f5e168f9c6736cc1432f9b54d678cea5decc5b8e12",
+      "proposed_sha256": "92e1bb44a0d71ca5b4bd3865017a1866224a9bc823f00df0db706a33af8441c6",
+      "grids": {
+        "POERMH": "0e77bfb2e240a76c99b4eb7412b4b1068496c44015e12572769e6a14be1d2851",
+        "POERM": "5a3164e3d5d9b1c89bb8b759bbc3112d91b8edecb7d021dbc21a4632f82f51a3",
+        "EMMA": "499ca58038c15abb02d462fc6516065533a016f2d5587864597262655e3fd742",
+        "MIPER": "6c35e2318d8bca1d805b7b78fddc194bcc7e44acbe9d24bbac3b93de540132a2",
+        "CP-growth-definition-reference": "75ad22917a7027b0eb07236816f501abc1232e814c78eb71530986467505014c",
+        "FITI-definition-reference": "94d269777f130aea7897c9ec48072d7e6b1b8e13e85e85660cbc1225a455112b"
+      }
+    },
+    {
+      "name": "single_burst-lag1-3-s101",
+      "profile": "single_burst",
+      "seed": 101,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "841e208c98a8c197c7aabbf28f6faf77a07ce935b41068a44f5c6c722806411f",
+      "gt_sha256": "930a4e9815fee0c7d987b839558bdc689ff92a341e3e0a377d3da2dacd056e16",
+      "proposed_sha256": "6b54a7664e91002f8c0aa672c40057f3a347e3a8a5b81b70adc6b450eeab8879",
+      "grids": {
+        "POERMH": "ba7939438ea96075ad0149f99dcfc56509746e72c06ad1a28d844ca9fdb8b1af",
+        "POERM": "17418f225ced8145484cde4ad1e05a95bfc982dd2a3553ddcfea0e87796e7e0b",
+        "EMMA": "4d6fcf04f184bf61fd4af3e5df21a516f4d297cd1602a587b921dde9d62c6e12",
+        "MIPER": "4dacb0f66dab38fd5919f76ac558a94e310f39d3a1ddaa546f277cd3253f0ba2",
+        "CP-growth-definition-reference": "606745f644eee70711870362c02babaaf3d62e799ee41c548fa845d1adf8daf0",
+        "FITI-definition-reference": "1cbdaf39df30225d49ebfd8505672a124baa6b5c2c867ca8bfb55d2df67af80d"
+      }
+    },
+    {
+      "name": "single_burst-lag1-3-s102",
+      "profile": "single_burst",
+      "seed": 102,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "3eef77774f07fc35223fb0b35f38ccb871528c1f0af10eb1ae047d39645a027e",
+      "gt_sha256": "dcaed3127473124e14095e76429619b72ff610de0331586a66d33af8b9cba9c4",
+      "proposed_sha256": "67f977a4a786fb70d2626b23f585df97fe2c9a5468c33252366ddd2714ab259a",
+      "grids": {
+        "POERMH": "95d73e9d24b0c5318c224f41533e7bec75a14ac8dee005413a0f83ada5c56bdc",
+        "POERM": "902da05d769c3bd74a3504569428a3017ef7784b839a8247894ff0945372fb8c",
+        "EMMA": "90da4302532ff768b6896bb2e36d70ebf9f21a850cdd95bc3cc984dd47dc33ad",
+        "MIPER": "efe68b8a6cd2a21661e6205fb02844f0255f56c6643c2ae67cea1b529b24cd29",
+        "CP-growth-definition-reference": "c29aed45f60023d92a81b70b5838833649a664f6922392bcfc9788ece49bbc84",
+        "FITI-definition-reference": "b8e55dd74f3e7f59791f434ddbaafc766e96e1a8f6840e5c66351a223b7e701d"
+      }
+    },
+    {
+      "name": "single_burst-lag1-3-s103",
+      "profile": "single_burst",
+      "seed": 103,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "fe2176845bfa5442b7e9e82715e23a71607eea3c7cf2ec87a6b45812afe4aaa6",
+      "gt_sha256": "930a4e9815fee0c7d987b839558bdc689ff92a341e3e0a377d3da2dacd056e16",
+      "proposed_sha256": "6b54a7664e91002f8c0aa672c40057f3a347e3a8a5b81b70adc6b450eeab8879",
+      "grids": {
+        "POERMH": "7cd9090dbeb85dee9c531182fd648232d8a27a091df9b4672d2b1a403dc335db",
+        "POERM": "44f0bde13fb2d33fc857157e35961c0cdf9af67c8c9a55746f3b64150fe66e7b",
+        "EMMA": "33647525d60d4eac4f049966a3af231ed8c2b6b7a3f2e83b307c94b11cf03518",
+        "MIPER": "c0aaf3fe0c3758d141b8e356b369058fb6c16b32688ec6718129739a397c8a0c",
+        "CP-growth-definition-reference": "62949175165a993b12be8fe386d805dfb916a0a0d036e432e79f4dc7e1775a91",
+        "FITI-definition-reference": "2fd78e5c885d6736c6548ed5e7c2c93edd332a06c8d15bc0a22dc2eabbdb5dce"
+      }
+    },
+    {
+      "name": "single_burst-lag1-3-s104",
+      "profile": "single_burst",
+      "seed": 104,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "197b8bae14c2130da63df7c45c455acffef914543a47bdf2ab838b0615694c8b",
+      "gt_sha256": "325a990689e10c0bf4c2b0ebd72095518c56e57a052a99eaa2b1468d734a4d34",
+      "proposed_sha256": "667608ec0a7eb69945c8ff81358359d899c668ba1a1283e3c6272792ccbc0c02",
+      "grids": {
+        "POERMH": "0acf9763dc19a256c7bbac052dfdae8b6e3d7007788bb5438bb62a2d21d6d82c",
+        "POERM": "6fa6265f092932386b9832239fa4d1957adf48d4b2a4f73e76937f9219820407",
+        "EMMA": "764e8df6fc7b954e020cb42e1ba4e5bc24e5f13d19df619a576b223c3986cbf5",
+        "MIPER": "2ccb310be9daad74fcc5da844e58596dffbf29fbf48963e9b932789cab1c9055",
+        "CP-growth-definition-reference": "5cbc49dadaf2d4465fd23a70e2633352947d615b331183a0b5ac7bb8d970da56",
+        "FITI-definition-reference": "9762076ab83c1c30952ce094a939328aadde6e90dafa15e166b059305bd002a4"
+      }
+    },
+    {
+      "name": "single_burst-lag1-3-s105",
+      "profile": "single_burst",
+      "seed": 105,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "5ea75621242c2269b773d55fda417f3fd0f1b5cc1e5a53ee44205f09893ca028",
+      "gt_sha256": "ad6bd3c3792ebc417cc975c91f255f54fadd64d200e45b20efcd92931b2249ea",
+      "proposed_sha256": "9db76b95dd1e4ae1f3813d5b3dbaa22a36de75bbbd6562a16c7a47aeb0925193",
+      "grids": {
+        "POERMH": "6bf7fc0174478e0a68720611f92762c73a563a2eaef06c13d7ef7a042084e124",
+        "POERM": "30f36b3034c6c1512560dfbaa08eba134924272a7172471fefd02de3587a88a2",
+        "EMMA": "e738f8f96cfd9575589dd4f3b7c2e20046818af9448e2444a4925633b93a7bae",
+        "MIPER": "03b15293d7c9785889a22997284d5cd37b8e59f33975ce4755a9a97d92050f41",
+        "CP-growth-definition-reference": "694f8d1d6a195e661faf74c8e70c86c6e5b9df82c1d4aa7e9f5f02641019ba4c",
+        "FITI-definition-reference": "4823325397b8fbee0b7bcd59f5f0ca88693f5bb91b933055ec7db02af1bb0542"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-1-s101",
+      "profile": "two_bursts",
+      "seed": 101,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "425bbed7d7ba43c00f3b1e0df813d44458a6fe8f61e454dacd8b07f5ad1d1e37",
+      "gt_sha256": "cd3e8381fcc49fa853c0c79539bbf734d78185e9fd132035392b27e78dba10f6",
+      "proposed_sha256": "b0171cbc7826a94d01a391c653e8b5e81f6c55fd5e28220f7d4d771cb5bc6003",
+      "grids": {
+        "POERMH": "3b3fce8410dabff65583595aa47eb5e9d12195bd4e10b9fb97175f1247d0b111",
+        "POERM": "2d18e60054baf92c463dc283fe6409cf1258827640d7d558ba5ee63d0c970044",
+        "EMMA": "22fca9d83fbe7d52834fef2452559a99266da8511deffef85bb8e901823c0874",
+        "MIPER": "f734bc2854bf7290a1c445c34592a902c71f1e4be0161b04d2f447517ee708f0",
+        "CP-growth-definition-reference": "583f60798846f2b19b0c45b7cc922f4276341ab276932482897b4fab6e4ce071",
+        "FITI-definition-reference": "bf9e50646353a24bc6797ea04176fe65f750843795c16bf8c826b25f961f5f09"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-1-s102",
+      "profile": "two_bursts",
+      "seed": 102,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "017c705bd20591fb4f04f9688b0db7d5be80f89f5cbc7839d3d5dc2c62607ce1",
+      "gt_sha256": "cd3e8381fcc49fa853c0c79539bbf734d78185e9fd132035392b27e78dba10f6",
+      "proposed_sha256": "b0171cbc7826a94d01a391c653e8b5e81f6c55fd5e28220f7d4d771cb5bc6003",
+      "grids": {
+        "POERMH": "c9160fde1395e712e65ccb336eed3c9592dcc9248dfd8c86da8daccb35bf4bc8",
+        "POERM": "30278c320d8e14781b5f923f20ec025fb5cfe751e2792588123e792f930de133",
+        "EMMA": "907f0abee588e5694b2ad1b2bc8e3e1b7ae326e64f319dada80b68d7001531e1",
+        "MIPER": "77ad912539dde28bac7bfc8e346699af6016ca766e6326a362228762afd548e5",
+        "CP-growth-definition-reference": "521573aa185858fd2b97f46b7ae3cdb773f89f77a1e0796189b8f4d57086fcb1",
+        "FITI-definition-reference": "660861cc5bc168f69656190416ab24932487fd4acd6e2fdd663462b3af36f26a"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-1-s103",
+      "profile": "two_bursts",
+      "seed": 103,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "42b29b12e345683af3d09484e9c60c3706455360c558e2788003552b2a7343cb",
+      "gt_sha256": "cd3e8381fcc49fa853c0c79539bbf734d78185e9fd132035392b27e78dba10f6",
+      "proposed_sha256": "b0171cbc7826a94d01a391c653e8b5e81f6c55fd5e28220f7d4d771cb5bc6003",
+      "grids": {
+        "POERMH": "b4583b826514dd41d0303f974ab7a5c9959d581477e10a85840535f52cfc19f2",
+        "POERM": "bfcb84ef9987f03e8c8a85b1e377ee678f7ea967aa6358d78ab76f9f29fc6d2b",
+        "EMMA": "1a1d91a20dbb454a43d192a0ca2ab9c00fcdb82f9a8235b86c535a52f7ed13c9",
+        "MIPER": "7eaf6989cd50f013699a5064f73fcbf4fb06cf45a57e974e5fb71e5c0cc4d155",
+        "CP-growth-definition-reference": "492bc0a7338b1262f9a807c279525b5e34ab2f8e24a48d811a712fd79052850f",
+        "FITI-definition-reference": "5b5e46995d67fa24e7e2e0ee8c15a483544dc50c9458659bed7a2d51a3f88baa"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-1-s104",
+      "profile": "two_bursts",
+      "seed": 104,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "86fc8294fb784b4bfc515ee31551f982cc8a60deb115bc573c065950b9cda691",
+      "gt_sha256": "6e78f59d78969f9cc52f3fa57d256a2b7cd8ad7a7065f77e25099b70bf0f5a34",
+      "proposed_sha256": "37d9aca5511db473da23903a60080cc21d140ea87b884c826c32d3fe3561e355",
+      "grids": {
+        "POERMH": "1706b71029bd9adc4bb4f11d0a269a4afc1a07da504e43f7ea3ce970e78f31c6",
+        "POERM": "9bba8b14bd79700c0563e52fad2f59779987b5d4d67239b04531e069db950971",
+        "EMMA": "8d6b53915435a2c453536d077541b3d59c0ae5ba8d70177c47d7f69f30ca0e6d",
+        "MIPER": "861b8c44e31a76cc0ae6260f691f8894de2a794f6a1b75f52975e2308cfa8732",
+        "CP-growth-definition-reference": "57fba64b1335bf48d9bd0f3a02ee2d2bc7959b0377234c395db0c6ef619f2b3f",
+        "FITI-definition-reference": "f1e5ed7df7898412969e02dee8499675ebae5f102c8fcaae5a800bcb77bd685c"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-1-s105",
+      "profile": "two_bursts",
+      "seed": 105,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "21636dd569b2381bc10f45f518e24d12a64790978d2394b8f48d5843e46615aa",
+      "gt_sha256": "6e78f59d78969f9cc52f3fa57d256a2b7cd8ad7a7065f77e25099b70bf0f5a34",
+      "proposed_sha256": "37d9aca5511db473da23903a60080cc21d140ea87b884c826c32d3fe3561e355",
+      "grids": {
+        "POERMH": "442965c225f035d496fdfe2cb3c6cc93a71cd060fef4e50aaa5f863b4d692245",
+        "POERM": "b45317e098908ad747e2f429632b3a0e3df598e0a4cf38e502762bf4563fe3db",
+        "EMMA": "d2f6644ad9765d6d81a32afaa5823d8a6e204aecb8c28daca91c23be041ea4b8",
+        "MIPER": "30f3b2b24b32fa56c70025708fc1668820aba0d44c664c9e3855e41b0ad6d1bd",
+        "CP-growth-definition-reference": "8277658072a7ce4935f836ae6f9bdeac8c912172073a3d9f7a1396302b3ffc3f",
+        "FITI-definition-reference": "b708ac518c1d6ff9ddd7bf7be8034e40665456dfdae78d844070373c03f34e2c"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-3-s101",
+      "profile": "two_bursts",
+      "seed": 101,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "bb6fb33525bd41eb42a6a20453793a6758535f101d9f60a5ef1e34f028914908",
+      "gt_sha256": "b2b107c1892b73c157b1bbca1ee206397433086ccd436668426c6f10c52093e4",
+      "proposed_sha256": "82c8569583960ed9e07cd64d1c4c9fab3d5ffd763b58901bca706fa9f0505902",
+      "grids": {
+        "POERMH": "b3bf9bbeaaa2474eb8387c0cd0c59fe9c8e5284b75fb6ce0f87b132bc2d62f97",
+        "POERM": "7e776231d6fde7a10ce96341560fae7e0c228158e73ffd289e560922a14e2cb1",
+        "EMMA": "17a5dc7e3fe8ee9fb6e577d08ef49099bbbe5692fec085a661ca4aea7025194f",
+        "MIPER": "1b9bf3dc180210a2cefdb8a5e23829a1c8140b9b6d4afa29a452b04eb83a5408",
+        "CP-growth-definition-reference": "6afa6e6f56271c3bb303925f8bb9222d9e7ee4fbdf235367fa9478be3d416715",
+        "FITI-definition-reference": "8b56ad45e714f9d792b05fc1d40492d4562b5ead84a82c880b116f1232efedde"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-3-s102",
+      "profile": "two_bursts",
+      "seed": 102,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "6216927b25774d5042de7125bd0ac1faa77005249e10c0e5e5442ad605231dbe",
+      "gt_sha256": "7e0a0408233332b25e0c2bef398906c4c9f866492ccbbcc954a0bd76d4261103",
+      "proposed_sha256": "a55c6c6dd5780397f5721319edb2432becbf07daa633462baef108304857d104",
+      "grids": {
+        "POERMH": "f6dcd5a3a16d3f3cfec23c5202b28c495e0438c71c8af7731018193f33878cdf",
+        "POERM": "612ce8843fd2f97e9b3f84f4f75c7c5ef57bf56c3bf0b7f766f11f84f317b559",
+        "EMMA": "e04e60d3646229b357745b87ddad6930c715c5478b0c16b9eb03beccdee235a1",
+        "MIPER": "97a47a237c5669914b6973a718239f6208f93eb604fafd26ed5a448d849ce68f",
+        "CP-growth-definition-reference": "ced335a43fa3fe6373c4f396288a89a2e403d508c5eda0554e313487ff11a046",
+        "FITI-definition-reference": "47b82db5f1302626214feddf0bfbf789b8aa766add19332dcd1e4d9ba7ceeb36"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-3-s103",
+      "profile": "two_bursts",
+      "seed": 103,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "23917aa76ebfceb1f4546ae55eeed5b1f85294ccc81f42aa91483fc88fadf279",
+      "gt_sha256": "f03f1ae22725113b3042265426fcc330180794498c7d670a268e3871c96fdfa6",
+      "proposed_sha256": "7bf81f1ecf3c5d220576d3066da0369c9223c5f1c224d35bef373c0a7a3292fd",
+      "grids": {
+        "POERMH": "b4f569e3bab79ee91197137787d94833e0be2aafb99b5890309c82e17ae6b9d0",
+        "POERM": "8829659cadd039a7b65cf8c10c7325be852c1be3ed9a9ccc13b3a6e90302a5a9",
+        "EMMA": "66a3fd3f79fc3d17c3b520217cdd49a612441dfe8aa62b867af10c8c6814c5ee",
+        "MIPER": "cc58d51397286f7cdec1cc23b141198c2349aa15ce87989f076dce51a32728fc",
+        "CP-growth-definition-reference": "4a2514140682c1f3c1cf152a158ee6fb3a5959751a1103ad621ad59e5951f1d4",
+        "FITI-definition-reference": "5396cdb18df5df7426b8a92afa99c90c9b8a1ce72867a5be17c43d4c8151e4c9"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-3-s104",
+      "profile": "two_bursts",
+      "seed": 104,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "2af3c4d9b1e5e75336d922a36946a9e7749d37ac3f1df22de4837738715474ea",
+      "gt_sha256": "d7fec70e885206849d1559563f9372787399998159b7038b432927e849046a02",
+      "proposed_sha256": "6f88e9005fe8aeae0d47b3b79d35aba77f32fd83c8d9c95d86bf563ded1c260b",
+      "grids": {
+        "POERMH": "734b27948ace1d6a456feb52cba040ce370767c2d79d57c055cb7f4e5d4c47ca",
+        "POERM": "b0212c5ad59adf4450cd78d471130fec43ffa76a78367b7d6186f0f14868b701",
+        "EMMA": "57594e0f9d45d7af4591fa183de9bc608e11ad09fef247b491d797b167e63f89",
+        "MIPER": "d74a373f2a17a4a17329f13906944019d32245104f6b93d374efee2ff39006a5",
+        "CP-growth-definition-reference": "ac2591c48c0510f890ccb0c134e02fb4fb6f5dfaf10b909ef2f58f723edd690a",
+        "FITI-definition-reference": "7305151030ace2a8a8099c123187fc7bab98d0699988b8a9e644b976325a8de1"
+      }
+    },
+    {
+      "name": "two_bursts-lag1-3-s105",
+      "profile": "two_bursts",
+      "seed": 105,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "fed774a2e348b36caabe00efa9837238622791b01c59a6681919ef2aabcd06fd",
+      "gt_sha256": "577bfe82025ee1a12a603bddbdd81491e1b3805eedf4b1bb2e5eee52a71db47f",
+      "proposed_sha256": "6948059a83cbbdd2a8f63037944eb30689e1a21c4e03ccfc4ac6e8de39ce35bc",
+      "grids": {
+        "POERMH": "fa54776fe2b519bec460341b6f02d134658ee1cd0d22594738f9ffa330635f6a",
+        "POERM": "05968a4dc42c24cc37e9bd901419acde0e7846da4d41dd1d3149b73cd14fa831",
+        "EMMA": "7d632d7e6efe3a69696222131ea80aff7f577e700849341cfa9b1f9dfd7d1990",
+        "MIPER": "44440bd40a028a8b4cd207b6c7a1f26d01adad5b60a6f6f28788aa06fe0687f7",
+        "CP-growth-definition-reference": "c86f6f0cd89f3e77a056b30d3152a4a2614bfda3b30e846d92ef28ed1ee3d603",
+        "FITI-definition-reference": "efd0fff468e46007cc5223e9e8f6df22eea940b928929f2e6d529f1f41f498f2"
+      }
+    },
+    {
+      "name": "mixed-lag1-1-s101",
+      "profile": "mixed",
+      "seed": 101,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "f72a94c222255aeb828c255aedb39c6b6fd907ec57ebe8f253d9c8a6566db85e",
+      "gt_sha256": "ba92f5e741cff034595185c1cbd1a8bfcb67854fc9a4e91ff93bb7cbcaac2010",
+      "proposed_sha256": "f67523662373fd012bd9d5e9f0aa748e1edad925ef74f803e1f774969e0c8f2c",
+      "grids": {
+        "POERMH": "d2e9be2c2dafafd62df7d8471d0d80341266ab6caee9a934f282c468bc21b456",
+        "POERM": "628196a9f64af4c3a57764236b7cedcd33e0b425fa34f6af742d15800ac67720",
+        "EMMA": "20dca83bf4d3f2c0474e72cf07d469b4ae19dbae892b1f8bf118b92fb1f61b54",
+        "MIPER": "081fd192c45d1b9e015ec0f12998a220f3f1c0413550242fa167f721f5819649",
+        "CP-growth-definition-reference": "ac890cd9196474f001a639fe531f383983d05d2cf02fb8a4fee0e0416f45fc50",
+        "FITI-definition-reference": "5fa7146fa080439bb5c4596ce4003be1bf7a11a820e059bcf0d6723640f58357"
+      }
+    },
+    {
+      "name": "mixed-lag1-1-s102",
+      "profile": "mixed",
+      "seed": 102,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "4dd3a459d210b6e5c0aff0b7c7d6267469168409b64cfaef493b92d124b4e48a",
+      "gt_sha256": "ba92f5e741cff034595185c1cbd1a8bfcb67854fc9a4e91ff93bb7cbcaac2010",
+      "proposed_sha256": "f67523662373fd012bd9d5e9f0aa748e1edad925ef74f803e1f774969e0c8f2c",
+      "grids": {
+        "POERMH": "9357d3b329b88613d87c9cc82f1f9c6353a52918fd1b8f71cd7e24fa45118c1e",
+        "POERM": "57e166204bbbd83b0d8f9a89392146483304b0080574d9f61665d2dc4101c585",
+        "EMMA": "1c8141e61f766e6b60c5c0ccf6b2c2d0d64165f2e2d0c395fa952fd81d8a6269",
+        "MIPER": "1c03012a30c6cc344438c877ee2d977dfecbfa0d177b15f3611e646ba92a0e8f",
+        "CP-growth-definition-reference": "9df26246af9452fdac43f2949a4268cead142a797dfe31f7846d49a4f19c715d",
+        "FITI-definition-reference": "dbc56c0f6cd0cad6372a206519508291de94772bf6b2acde685280c2867e122e"
+      }
+    },
+    {
+      "name": "mixed-lag1-1-s103",
+      "profile": "mixed",
+      "seed": 103,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "f7ebd90a2640a6f86232f64a114f792f0e3ff5d1931d919ba07d92b89693e40b",
+      "gt_sha256": "ba92f5e741cff034595185c1cbd1a8bfcb67854fc9a4e91ff93bb7cbcaac2010",
+      "proposed_sha256": "f67523662373fd012bd9d5e9f0aa748e1edad925ef74f803e1f774969e0c8f2c",
+      "grids": {
+        "POERMH": "859b194a5a1f53aecd790cceba749fd92fdb3d6855f0ca1ea7b7b4acb8e04390",
+        "POERM": "0b47b73f87997f73140d6cac3fb19bd0272b40f07560fc2b033e2a01206f8390",
+        "EMMA": "1cdce586a87c41737c39f1cbe53e013a677848d0eca16beba1077422d396eb6e",
+        "MIPER": "6f66482b253a31b49961af7d5aa52f8ed24288b3e29512def08070324685df5d",
+        "CP-growth-definition-reference": "3b0de55ea412258616e48ab5857aedb787f59677362644d67ecd6b56eb1df4b1",
+        "FITI-definition-reference": "c24e9f7b47463dc6f3e54cc540168acb7ab7bde7d0b7b54c8263ac2c1ca27ad9"
+      }
+    },
+    {
+      "name": "mixed-lag1-1-s104",
+      "profile": "mixed",
+      "seed": 104,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "56f1a6213fe02dd1b73b5491b0532299f582b4b6c675f54fd7f0b66293652c6c",
+      "gt_sha256": "4dfd49d5bbd2f5d0ca08cbd98d0aa3c0f95b914dac0528318aa1244ee0acc686",
+      "proposed_sha256": "4230b77e9c5aedc0c459fa089db87ad83e40f319a5381b6cf72a0e618835d3ed",
+      "grids": {
+        "POERMH": "0cb925a572a84b3ee6abcf720588a7d511f4eb14dfd72e9ec22c4002c9d7692d",
+        "POERM": "a45b00d7fcd805d9d2bbae06c80c0aaa5415e55c7379ef0ad0b97609f6b8f779",
+        "EMMA": "1a95c19b4978d55fc09f321e2f3eb5e993f5e706cc097ee4a0b7f719f3e61d52",
+        "MIPER": "36cdefcebe7b18987cc33124e4fa44062c599a1a31045c4e730595d4a0e1c40a",
+        "CP-growth-definition-reference": "9dc6a08d5ad3d775742c145ec0075c59693c340a6162a4be3ea93d8db232334a",
+        "FITI-definition-reference": "e503ad1719089e717b783df3db892f1daeb7421f1a2aaafe1c573bd8e141f44e"
+      }
+    },
+    {
+      "name": "mixed-lag1-1-s105",
+      "profile": "mixed",
+      "seed": 105,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "8b4f759f23bccac7d98f9de91fa67ed631a44d02322eea82e7780a1122ba9a34",
+      "gt_sha256": "4dfd49d5bbd2f5d0ca08cbd98d0aa3c0f95b914dac0528318aa1244ee0acc686",
+      "proposed_sha256": "4230b77e9c5aedc0c459fa089db87ad83e40f319a5381b6cf72a0e618835d3ed",
+      "grids": {
+        "POERMH": "5cda302516b62d7ded98ddba89fe1aed85e23fd71dc9b2ce045235ef48587542",
+        "POERM": "d459dcb350a90089ecb2cd01e6bac4e6d2411c7936a528328492cbf8e3e7b34f",
+        "EMMA": "382da18539df861aade064d85761ff6d59978a2479a16633d2dbd618e3d8939e",
+        "MIPER": "c07e3567983725728110f72a59f7d20cb4f0b10b652211f803720da311a139a8",
+        "CP-growth-definition-reference": "a12226c9315e79cf1ffe5c83883541ab508eb0b3f7bac2c4d3f6c23d552c0556",
+        "FITI-definition-reference": "571f42c720f0432f1711e31c77027c86fb2a83952e565ff102205eaf674d293f"
+      }
+    },
+    {
+      "name": "mixed-lag1-3-s101",
+      "profile": "mixed",
+      "seed": 101,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "cb81a5568d03c4d768db28110f5a0937d5486ff7b83db755c45a7bcbe33db665",
+      "gt_sha256": "48d5cae6b954f518b129bf0ee98102398ef417c754a658b01b6c5f02f64700db",
+      "proposed_sha256": "e04c437de301057f3287c25bf1d9e1850216abcfa28d3a35f3ebf9ef8b467741",
+      "grids": {
+        "POERMH": "5779d5f657019c53812f93c4771b69e10bbd6f75917eefd59d031d2a0202b9c3",
+        "POERM": "529951aeddf3acbc04758da7a40bd3b03de556eefc37d9d0708abc8f67fabbd0",
+        "EMMA": "1f9b51fbb28512b829a7424120c4072f8043506fc89da7a3a50a155212d1df81",
+        "MIPER": "c9a2df5af612af68664ca82291b22e9e20251eda34dad44583d2208d50400d34",
+        "CP-growth-definition-reference": "99321ad23d217d90ad5a4619e7e46dacacf30987f8735e78684a09253ff07789",
+        "FITI-definition-reference": "e0e073f2f705e735599cec7641f3b86b094e3bc981af821741199e4d7d24918b"
+      }
+    },
+    {
+      "name": "mixed-lag1-3-s102",
+      "profile": "mixed",
+      "seed": 102,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "8e314546d9ffb2226761152c66583e977eb145ce6d558d76eff034894f6b5f39",
+      "gt_sha256": "6d4989fd92ccc2b7941c5e756c816acb755dca657bbaaf7b6937060775c634f1",
+      "proposed_sha256": "66c290525abad7ec4bc41690640bfa23866882cbe37f0eea505c8ad228a03935",
+      "grids": {
+        "POERMH": "068c7ea4a383907443440c1c4fd74df902fe3bd3bc14808fbe96e72555d0667b",
+        "POERM": "4a630a38497b6da963afaf01146b63ff683879606d6a65068b78acac5c11e1db",
+        "EMMA": "79bbf5b7b5397fb67a2681c5f8a1836a6e2560224f7e7c3ca024624eda2aad9a",
+        "MIPER": "a5b541d6c8ee31289b0cb4fffc1264004a97e3233c731f3b52f2c0d04dfd7bb7",
+        "CP-growth-definition-reference": "cdb7c29cbc285bec80e11bc31c3733145c0c1c3bbedc1331c1066ee269bea6dd",
+        "FITI-definition-reference": "1e68fe9b15dbe5f0b0282e7044d2921d918ca318c4d17c51918ba409f4aac2a3"
+      }
+    },
+    {
+      "name": "mixed-lag1-3-s103",
+      "profile": "mixed",
+      "seed": 103,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "ce19d25a0ed70ee9e6c2089d19b048ba8c929991176771e7d5e0f9cc1ca884f7",
+      "gt_sha256": "48d5cae6b954f518b129bf0ee98102398ef417c754a658b01b6c5f02f64700db",
+      "proposed_sha256": "e04c437de301057f3287c25bf1d9e1850216abcfa28d3a35f3ebf9ef8b467741",
+      "grids": {
+        "POERMH": "bc6351e14cf10aea37c9329f22444af8caba80dc0da467079fd7675e967db03f",
+        "POERM": "b906df2e132b6101d0c66f2a671229f6e94bd4399fe628c0e348a772cc5c26cc",
+        "EMMA": "8376b123fe4cbf011a3a84fd095f2205ff76eed318cc49f106f0a9e7df1f5ae8",
+        "MIPER": "6de47634d7ff9e9b1d6157014ec126dbf509a50b1f729a5a0f096ffe4df8404f",
+        "CP-growth-definition-reference": "6ebfd29c26e30d70ac53a701d115ab9c911003cfbd58ca731f75f6f5e9f48698",
+        "FITI-definition-reference": "6d879cd3af37dfe7f52586f35506574bddf012d2aa22bd4343bc7b3cd379c57e"
+      }
+    },
+    {
+      "name": "mixed-lag1-3-s104",
+      "profile": "mixed",
+      "seed": 104,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "7eab83ee52075f11363844a292d414c61a49ed0fdc7aafd538ddec97ea83b85c",
+      "gt_sha256": "7ae95584553e566784413a803079201f992cffd71f3027539d6baec7ffed0724",
+      "proposed_sha256": "609bc50793c63070267a0049f70ff2bc683f0c9d655ba1f383498f5876ba27a8",
+      "grids": {
+        "POERMH": "cda6570ce3970668b90f272c266a41df3ab8abbeb256ac84ad2e1da1e6eb3e7f",
+        "POERM": "3625efa4c93d16f7b983e8ff22cfdefc3cb2ea64abb06ddff8f81b041b2d5a93",
+        "EMMA": "6429499041324b7ce846503ae5c0e71ac5df460524bc0f312eb6b3a45803cba3",
+        "MIPER": "9579f8694c07f19468185d1fe2dfd34206940f1158d418c1171e76cac72fa302",
+        "CP-growth-definition-reference": "c289e646eccdc7b155b7139ff4e169b3a7251c4192abdad8f4611707be284884",
+        "FITI-definition-reference": "9e6fb343e5b59ea6783385e25e5d158adea30ffec2f07ebde20741c96842f4cd"
+      }
+    },
+    {
+      "name": "mixed-lag1-3-s105",
+      "profile": "mixed",
+      "seed": 105,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "1cc9cddbfa4a15e72a5993f5036bb56a90ad1f71f8c1bc61932f577f2d9f504c",
+      "gt_sha256": "03e8b135dcad6321b300c2c01fa1ab0bb5e70f44df25113e1738a79f59a26db4",
+      "proposed_sha256": "b56b0dee9b32b5450b408fbe2863e48827e5aa2b800a6f7f3e6ff5c6b0a20587",
+      "grids": {
+        "POERMH": "0826efa1ba3439ee5fa9389ff080811d5338a49299f60b59c3273765647aea93",
+        "POERM": "d71154e3e325a4281736b4f59fcb430fab5c221e5e951dadc14e596691c6a40c",
+        "EMMA": "fb5c3b6e461478ab27bcc241db4cb4e544e8fc95a98dc2cced6ec78825e48f1f",
+        "MIPER": "8f39aec4aeacf5d782b15d0bf223d208c9426f437e0984228a2160380a27b347",
+        "CP-growth-definition-reference": "91e2118549e089cf2bd2058489d2beea1ed22cb3c1c85af9b524ca96d9edae99",
+        "FITI-definition-reference": "9e9e2ac1b1ee6d0ce98a11266a6f88461d30781b11c2b02419461e8f48d2f6d9"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-1-s101",
+      "profile": "shared_consequent",
+      "seed": 101,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "42b9a1037a6815e7e8bb21818ed4f3a2a0d9bb0802602b43bee7bbd35c59129c",
+      "gt_sha256": "fb39865725bff549c0e205f5e168f9c6736cc1432f9b54d678cea5decc5b8e12",
+      "proposed_sha256": "92e1bb44a0d71ca5b4bd3865017a1866224a9bc823f00df0db706a33af8441c6",
+      "grids": {
+        "POERMH": "7379318895ccce30c8086b962a1ac46bf090fe5d917f72393aee67bf1d8d5820",
+        "POERM": "a62048da7258f7b9f0d11336cbaf723091ecf5741aac32d57fcc5e7f1c255995",
+        "EMMA": "df4a362085b8e79399765f53e47d06b1ad0b057a5ef1f9a6abc400a9a525f07e",
+        "MIPER": "0af2adc1e763d39ad605f10f1de127272b5f5f7567a1ab78a6dc6b6127c54210",
+        "CP-growth-definition-reference": "5728587a170ba15a46b1ccd5fe292ed013d9e05b8434448c5582c8624b7fe807",
+        "FITI-definition-reference": "10087b4e985e0e409a004065925f875ae50357562a12358b6d100c4fbf12655d"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-1-s102",
+      "profile": "shared_consequent",
+      "seed": 102,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "cc19262b246229ddb657261e8ee35037e38939e2a0ccabd8b63ad152883f5fb4",
+      "gt_sha256": "fb39865725bff549c0e205f5e168f9c6736cc1432f9b54d678cea5decc5b8e12",
+      "proposed_sha256": "92e1bb44a0d71ca5b4bd3865017a1866224a9bc823f00df0db706a33af8441c6",
+      "grids": {
+        "POERMH": "c777689edf29d0f884a6a962954c8e7e8de9036458b30bdd939a49c271ee418a",
+        "POERM": "67c0fb7b4a1e0fea206f8e11b1f6abab1d84beb4e0d638fb497dfea777665cb7",
+        "EMMA": "e6ddab21e20cd484f9132c18fe0953a46734de21156963d9a43bc9437e832d15",
+        "MIPER": "0bd2590b9e6245131e4625d558c4085d420212508b75d654fac584e9fe4326cd",
+        "CP-growth-definition-reference": "8a813f99b94a80f9657357e6ec48ac1b0e1cbf4db4fe8ffe984ca9f170e78683",
+        "FITI-definition-reference": "4e4e710da06d390ec5d312817c7bc7dd672a513ccca5a05a51f161bbba983d68"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-1-s103",
+      "profile": "shared_consequent",
+      "seed": 103,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "81e39396811860c10ece98eef4691f881d5496d43dfbb9433178059f58160dd3",
+      "gt_sha256": "fb39865725bff549c0e205f5e168f9c6736cc1432f9b54d678cea5decc5b8e12",
+      "proposed_sha256": "92e1bb44a0d71ca5b4bd3865017a1866224a9bc823f00df0db706a33af8441c6",
+      "grids": {
+        "POERMH": "21341cad372d3f02ecdd653fc7f44a6df158409b9bb72eb0ac62734e6976c2ef",
+        "POERM": "ffe460be59f622287aabda4e2072c162ca57f4715a79023ae3cf1e3f2224630a",
+        "EMMA": "a08f60f0094522e62e8a4ca13070b234c197ebaaf785c246e16978f0f028cf77",
+        "MIPER": "412a8ea49114310ff8824cfd92a8ab15af40c217c1519d30afea4a0c2b854481",
+        "CP-growth-definition-reference": "7b7f9a3ae43bb999cc569388d18e0c6958e6ef052f5cef6e60a62cf3cbc1366b",
+        "FITI-definition-reference": "d725c136afc4e4defc5ef4412b871a65c723e1a490f53b1410e9a9368b6232e7"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-1-s104",
+      "profile": "shared_consequent",
+      "seed": 104,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "c241e8a5d64d64d8d0551ca3b87225add5503a7348c06d37818e8cebfb0802ed",
+      "gt_sha256": "692a7bbb30ce609a08c5d57590dc8ddf2ef9991ae27523dd08f249507972f893",
+      "proposed_sha256": "595d64a4035255e69e8f50d4f38f8abc3912fde8557f4d151025db1abe30532a",
+      "grids": {
+        "POERMH": "2567a2bdbc7589cdae5f7e78cfd8e35d2baa5ef40f1b522fe5534cebfcdb77db",
+        "POERM": "976f1a2532402e2e43f21be2cdbb5bc5a5b9ca3e72779e36a71a4808658bda55",
+        "EMMA": "a939207fc51a86415330702e5cc1ca0dabda7899e14f171db3933558065587d4",
+        "MIPER": "5ee642524f0a9f7c6b3bc353bdb83cdd43cf39db51422c06e80336862e126ea1",
+        "CP-growth-definition-reference": "e9bc59007fc4569517aea01b78224af79a6b2f9b1000e55b55dafe476c045bf2",
+        "FITI-definition-reference": "28808935bfbc9613d65ce501d1084c073aeb41200804781d2a45e55766379088"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-1-s105",
+      "profile": "shared_consequent",
+      "seed": 105,
+      "lag_range": [
+        1,
+        1
+      ],
+      "input_sha256": "818f27f9f7ca085cab7fc85d350861618a4007256c688a3aad4d9a91514e5ca7",
+      "gt_sha256": "692a7bbb30ce609a08c5d57590dc8ddf2ef9991ae27523dd08f249507972f893",
+      "proposed_sha256": "595d64a4035255e69e8f50d4f38f8abc3912fde8557f4d151025db1abe30532a",
+      "grids": {
+        "POERMH": "86548fd4b3c70faa0a99127add5c22f6a895614249cb87f7735a8e417e3c2525",
+        "POERM": "73302169af2ce4c399ef1b697a748d34fdc0cd96be8a4386b88b7b615b2acd5b",
+        "EMMA": "cf82551e6180020a73980d4739d948ca5dd4e8f9d93660d896618571f5ecd0fc",
+        "MIPER": "ee196da0ca4b68759a5061367d1931c7563098fdd485fbea4e4930467626ea28",
+        "CP-growth-definition-reference": "0a55497d606be7a94588e3932693f70aed62a5ac05fe3019bcb98073b81296a2",
+        "FITI-definition-reference": "cd0951442e5065ab441856a0c4ea2e6a621997c5f272b57240a1446bbb60179f"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-3-s101",
+      "profile": "shared_consequent",
+      "seed": 101,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "7b4434b568ea216bd233c7ab9660f9727d0bc01ebca0f3f4d10f391e1aacacd1",
+      "gt_sha256": "8e8fb127e6df01db3fce72a689f63c4a38d6fab034ee9762d278ba4a232f7bc1",
+      "proposed_sha256": "5139a93b1a5323534163115737ce0944747c852d01309a3081097bb4a7d3f4a7",
+      "grids": {
+        "POERMH": "ed6de2b18d05e984eaf04cc5f852d62170caf508786527663e979ab9697ebb89",
+        "POERM": "9b6e9f22f37b94e81ce0451cf236e697f5b55be40660bbd57ed440c9ddc12e43",
+        "EMMA": "731720e83be4aab1104fa6bf5510afdbb962fa2616392b3bb7f69767975934d8",
+        "MIPER": "2663d1bd5938f46e7969f95e242fd93269106c7738e440e2f395dcb3a60d304a",
+        "CP-growth-definition-reference": "56af6cd2dcb34e23d115584d9340ac2c3be4319d1d9b99c0d737febf5c026e34",
+        "FITI-definition-reference": "f338da9ff5d2ecc0f49d443e3b0ad46ec5940cc8331fc83f0100e12fe62f5067"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-3-s102",
+      "profile": "shared_consequent",
+      "seed": 102,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "87430b507959eba3f0aea5ac4d3c80c95f1533039e72975a20ba7ac1b84605a8",
+      "gt_sha256": "8e8fb127e6df01db3fce72a689f63c4a38d6fab034ee9762d278ba4a232f7bc1",
+      "proposed_sha256": "5139a93b1a5323534163115737ce0944747c852d01309a3081097bb4a7d3f4a7",
+      "grids": {
+        "POERMH": "348d8b4f2e78bad5c19501496129069af131348ecd976480446d96cf75b3fb20",
+        "POERM": "84850c080c70d1a00ae7e657d2575a8c23509cd2c79ac504a871bb6a24ea453d",
+        "EMMA": "8a64b450bf0dd6554be8c5dca308443353c64527dc3e4d9d0b9aa8c69619fb2a",
+        "MIPER": "44ce779106af0c8017326f2db73fa8e4167050af62dfb394c59a6d4924c277fb",
+        "CP-growth-definition-reference": "a16af3a37e278ba7ffccb3aea898dd16ee49ec99365e99797d186ba07a7b964d",
+        "FITI-definition-reference": "0d73ea0ec4798484a1055d52cb6909d3837d99dacd1f76307f1a9f38c0252cb6"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-3-s103",
+      "profile": "shared_consequent",
+      "seed": 103,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "61afc455876207d687aa664c8d0de6e92f5f5a196604a94c753a49e31aafbcfb",
+      "gt_sha256": "8e8fb127e6df01db3fce72a689f63c4a38d6fab034ee9762d278ba4a232f7bc1",
+      "proposed_sha256": "5139a93b1a5323534163115737ce0944747c852d01309a3081097bb4a7d3f4a7",
+      "grids": {
+        "POERMH": "a96c34f469fe26e485c5295391468bd3c6a7ebed65d91c562ba4de20d635e542",
+        "POERM": "01f55f94fd70bcb0301cbd6c5346003977ed10e0c5e66d432f90eda8a40b816c",
+        "EMMA": "1a8b2195fa8a6c1afc0e808cb195261c3a57794a078def5fac647314eada9288",
+        "MIPER": "23fe3722abb1a2ddedc99f8e50bf52c07deb40f1fec8acadc3d53d9c6ae32242",
+        "CP-growth-definition-reference": "81f38e8893164345577de2a6e046865273ef44831253d6fe8ecdcc44f73ed9cd",
+        "FITI-definition-reference": "80b5832341ba74d5737fdfd87e585d3678f5d5e399bcb72283d480370ea7ddc5"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-3-s104",
+      "profile": "shared_consequent",
+      "seed": 104,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "1bae475460a9b1dc24f41f050cc53495a1f582734be50b59e1e8ac686bed7084",
+      "gt_sha256": "88a0a963d0d49fe9b38f264b905787685cc8f8b32162cb963ebf981db75d2103",
+      "proposed_sha256": "1375ceb007cbb59cea9895e4866ee437dea4a3ab94aa14c6314bc9f8d7f5a9a8",
+      "grids": {
+        "POERMH": "b861c27f7f70afc26bb87f7410c7e8635b4cc1613d09d2c062cb2ba5661aa4f5",
+        "POERM": "e39834094e7ff12170a424cc9bddab00a4748a350da712c2ceb82d88913b2cbd",
+        "EMMA": "e48dc6c8f63713c8c3368556ba48e1463920d3149a2da9b58aa79b8aa90b97e9",
+        "MIPER": "58f119287c3b109c77405035c4114b0e13193a420eb256385cba796517ac7787",
+        "CP-growth-definition-reference": "e5ac4962a19f6d0330938362b6b9e5032fa79d2144c76a7c8086fd0ad3a08f60",
+        "FITI-definition-reference": "cdd76ec73b622b2e255fdfdfa52ec0274a70eadf5b182723149efd762a93a84f"
+      }
+    },
+    {
+      "name": "shared_consequent-lag1-3-s105",
+      "profile": "shared_consequent",
+      "seed": 105,
+      "lag_range": [
+        1,
+        3
+      ],
+      "input_sha256": "764f18f7f2b13c4a86ed3c1613c14691edaee1943e3d510a583830869406e0de",
+      "gt_sha256": "e9fa2a38527c936250f065928df92c862c05f743dc33c4aa401bddbe16b25403",
+      "proposed_sha256": "312d2d519c9fc8a54dac2cb0f716118c853230b1f46ef3ca4863ee0d0d047d01",
+      "grids": {
+        "POERMH": "a40dd8203abb53755f43ac7a049616818eef910625c245333d023abb7eba340e",
+        "POERM": "cbedc01dcf1f68038b416a96f3fe05cf33c96db0946158767c6b4b57d08fab89",
+        "EMMA": "2c77c9e67a9caf7365389d8e2e0875455bbbe932ff90c73feebdf1266c0c9c0b",
+        "MIPER": "f5b382d0a01287733d7b0452a664427488c6fef8c3f071ba0211f5ca5abe4fcb",
+        "CP-growth-definition-reference": "0cb67bf76cc70e520b22509de345f550535d752c9c6004ee0e577ec3ead50011",
+        "FITI-definition-reference": "331d495d148b82439d36c5e86a7e9d8fa189ebdc860c34a5fd1ecefa2d2d4469"
+      }
+    }
+  ],
+  "finished_at": "2026-12-03T05:43:18.176375+00:00",
+  "records_sha256": "0b08d382fcecdc739d2f99a7d520227bfd1519fe8024e5eb2c6b8a561b25bee8"
+}

@@ -1,0 +1,15 @@
+{
+  "expected_records": 192,
+  "completed_records": 192,
+  "complete": true,
+  "output_archives_checked": 37,
+  "exact_equality_groups": 20,
+  "exact_output_mismatches": 0,
+  "metric_invariant_failures": 0,
+  "paired_candidate_counter_groups": 40,
+  "input_files_checked": 13,
+  "frozen_sources_checked": 58,
+  "frozen_binaries_checked": 2,
+  "records_sha256": "98a852e602a3068ef63e4e5664d6b5f8b86f4d84ad692ad4c3638d71a71a5c37",
+  "auditor_sha256": "69d947f5c3acf7ec6e13efeb2847c96d1cdb38188156a4ba9977c447481698c1"
+}

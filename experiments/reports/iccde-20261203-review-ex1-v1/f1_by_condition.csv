@@ -1,0 +1,57 @@
+profile,lag_range,method,mean,sd,min,max,n,complete_seeds,expected_seeds
+single_burst,"[1, 1]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 1]",POERMH,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 1]",POERM,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 1]",EMMA,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 1]",MIPER,0.6666666666666666,0.0,0.6666666666666666,0.6666666666666666,5,5,5
+single_burst,"[1, 1]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 1]",FITI-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 3]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 3]",POERMH,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 3]",POERM,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 3]",EMMA,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 3]",MIPER,0.5707741776707294,0.0807937829673471,0.45454545454545453,0.6666666666666666,5,5,5
+single_burst,"[1, 3]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+single_burst,"[1, 3]",FITI-definition-reference,0.986046511627907,0.031200948523252885,0.9302325581395349,1.0,5,5,5
+two_bursts,"[1, 1]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 1]",POERMH,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 1]",POERM,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 1]",EMMA,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 1]",MIPER,0.6666666666666666,0.0,0.6666666666666666,0.6666666666666666,5,5,5
+two_bursts,"[1, 1]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 1]",FITI-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 3]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 3]",POERMH,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 3]",POERM,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 3]",EMMA,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 3]",MIPER,0.6476190476190475,0.04259177099999599,0.5714285714285714,0.6666666666666666,5,5,5
+two_bursts,"[1, 3]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+two_bursts,"[1, 3]",FITI-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+mixed,"[1, 1]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+mixed,"[1, 1]",POERMH,0.9473684210526315,0.0,0.9473684210526315,0.9473684210526315,5,5,5
+mixed,"[1, 1]",POERM,0.9473684210526315,0.0,0.9473684210526315,0.9473684210526315,5,5,5
+mixed,"[1, 1]",EMMA,0.9473684210526315,0.0,0.9473684210526315,0.9473684210526315,5,5,5
+mixed,"[1, 1]",MIPER,0.5714285714285714,0.0,0.5714285714285714,0.5714285714285714,5,5,5
+mixed,"[1, 1]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+mixed,"[1, 1]",FITI-definition-reference,0.9473684210526315,0.0,0.9473684210526315,0.9473684210526315,5,5,5
+mixed,"[1, 3]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+mixed,"[1, 3]",POERMH,0.972972972972973,0.0,0.972972972972973,0.972972972972973,5,5,5
+mixed,"[1, 3]",POERM,0.972972972972973,0.0,0.972972972972973,0.972972972972973,5,5,5
+mixed,"[1, 3]",EMMA,0.972972972972973,0.0,0.972972972972973,0.972972972972973,5,5,5
+mixed,"[1, 3]",MIPER,0.4707842992494155,0.10303242990053225,0.37209302325581395,0.5925925925925926,5,5,5
+mixed,"[1, 3]",CP-growth-definition-reference,0.9945945945945946,0.012086853932431271,0.972972972972973,1.0,5,5,5
+mixed,"[1, 3]",FITI-definition-reference,0.9583783783783785,0.032634505617564515,0.9,0.972972972972973,5,5,5
+shared_consequent,"[1, 1]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 1]",POERMH,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 1]",POERM,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 1]",EMMA,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 1]",MIPER,0.6666666666666666,0.0,0.6666666666666666,0.6666666666666666,5,5,5
+shared_consequent,"[1, 1]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 1]",FITI-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 3]",Lagged Apriori-Window,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 3]",POERMH,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 3]",POERM,0.8658569500674763,0.032448587541448054,0.8205128205128205,0.8888888888888888,5,5,5
+shared_consequent,"[1, 3]",EMMA,0.986046511627907,0.031200948523252885,0.9302325581395349,1.0,5,5,5
+shared_consequent,"[1, 3]",MIPER,0.6583333333333333,0.01863389981249823,0.625,0.6666666666666666,5,5,5
+shared_consequent,"[1, 3]",CP-growth-definition-reference,1.0,0.0,1.0,1.0,5,5,5
+shared_consequent,"[1, 3]",FITI-definition-reference,0.986046511627907,0.031200948523252885,0.9302325581395349,1.0,5,5,5

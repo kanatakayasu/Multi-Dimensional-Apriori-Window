@@ -1,0 +1,143 @@
+{
+  "run_id": "iccde-20261203-v2-ex1-v1",
+  "created_at": "2026-12-03T03:52:52.441180+00:00",
+  "config": {
+    "exhaustive_items": 2,
+    "exhaustive_lengths": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "window_spans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "thresholds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "lag_ranges": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "random_sequences": 200,
+    "random_seed": 20261203,
+    "max_length": null,
+    "support_semantics": "antecedent-window-v2",
+    "include_comparators": false,
+    "worker_binary": "runs/iccde-v2-build/timing/release/iccde_worker"
+  },
+  "config_path": "experiments/configs/iccde2027_v2_ex1.json",
+  "sources": {
+    "experiments/configs/taimma2027.json": "dfa860a64ff529e38403d5a0186e1ef91ccaac76fec257fba8c060832706d83e",
+    "experiments/run/taimma_experiments.py": "16cc0bc165ade2dab453260f5f4b1449da2f65ecdd19ea69850232091f2ea5f2",
+    "experiments/thesis/runtime.py": "1146683c1fc0b3fb30eaa0ca583fe3479937e32067b4d24b462a414ec943f7d9",
+    "experiments/run/thesis_ablation.py": "fa7bc0c0af7e7fd1adbf6c273417a3a583b78315b7efcb701f2cd74d7c64c666",
+    "apriori_window_pair/Cargo.toml": "85ec81f079cf671466453d89c4783420f9579990f658c14964d734d88367b1dd",
+    "apriori_window_pair/Cargo.lock": "c86a0c8b2f8b2127537919758c70faa9d3defc8102c663ce300f663506fe8685",
+    "apriori_window_pair/src/bin/iccde_worker.rs": "58acbdfac0832cb19a4a9d8341d4cfd25e2631cd57c5d5c99fc33c6372cd344a",
+    "apriori_window_pair/src/bin/poermh_worker.rs": "a1b4b94fe7432ad7ae104060ea201b8f439eba7350fe8505a0638c1558fd6837",
+    "apriori_window_pair/src/bin/taimma_worker.rs": "7c908a332f2e820dad9cd35c77a900f47539e16f6170a30f488245b38a143573",
+    "apriori_window_pair/src/comparators.rs": "9e1e15bb16fbba6fedd37f21b204238fa987e1a04d7c11b3164ddfe2ce3b33c3",
+    "apriori_window_pair/src/experiment.rs": "840973c2c2d81fd20b13a95c67c2c369e5dce55d39098f39b17eb03ffd340de3",
+    "apriori_window_pair/src/io.rs": "2ce9c61cb00257f3913567fd25939cb8251b12d18d15e329b70519205631fc02",
+    "apriori_window_pair/src/lib.rs": "a2c715dbeba710750d41e43bd3b7a1626a6be959e779f09782627f80d65cfe37",
+    "apriori_window_pair/src/main.rs": "ff7b787f63093fcadb9ffd6cc06a0ab94c62658471aa1e690b495e5189b33804",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367",
+    "apriori_window_pair/src/range.rs": "5f9b07bbfb3f44b98ebfc5711a7a420022e2cd40912792e2b0bb39caa21152db",
+    "apriori_window_pair/tests/exactness.rs": "64298a84707dbc18fbfae3267455e2d84fd2f484e6a7400529fdd2645d60841c",
+    "apriori_window_pair/tests/ordinary_exactness.rs": "a964854421879d081376aff4d74e660328c8f1ee567fa1d530a13d06edbfcfcf",
+    "apriori_window_pair/tests/range_exactness.rs": "5624bc1f4dca29b4ed9b4899b0ae2cf03ec51b48cb346807a759f072045e01a7",
+    "apriori_window_1d/Cargo.toml": "2fd3b2f5011d02ebc95bfc98fda81e7e3cc41ff41758d001d319136da50fb099",
+    "apriori_window_1d/Cargo.lock": "a76c24f1257898dee142f3bc9a0f573f1c362bfa3a978d736084e69f8f64d077",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/bin/ablation.rs": "08f8db90f25c63ce7a7da54ec2b2eeecb70fb3f9f30fdb28d79178564810b468",
+    "apriori_window_1d/src/bin/ablation_worker.rs": "40df5748b7ee34924e6293cf3135453326d378ddce89521c20b9377f44b33f18",
+    "apriori_window_1d/src/bin/arob_worker.rs": "278d0d69323d081e93c7739ef9baa7736a7eaaa10eaa0643876c7c1bd39b3b4e",
+    "apriori_window_1d/src/bin/aw_stream.rs": "1b19fd54f9311585b597dc1185c748ad6fae1b9bbbd8870498c78f6ddee45602",
+    "apriori_window_1d/src/bin/scalability.rs": "0a731742f067f4d9cf0ad372311d5f43e26f612426ed03f7c32884d8be7e1b98",
+    "apriori_window_1d/src/bin/streaming_benchmark.rs": "364d942d9fab8da3db89b52b26dc982a60a272de07a4445b741160c23daf827a",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "apriori_window_1d/src/io.rs": "8ec183923b849e97f7fe56d7d06e01ccd99b0e7d101c5979f5c820f8fe999ae8",
+    "apriori_window_1d/src/lib.rs": "f595c909415b86de55222716eace20aa91404976331177fece7231ac8a1391c3",
+    "apriori_window_1d/src/main.rs": "a3eacd75d441b19926d3488089dccc252c4adb25f15781291400a2527f029c0a",
+    "apriori_window_1d/src/metrics.rs": "c2a88d091a4ee1af68504790a1eed87b1912802240fe4f326565baeed92730dd",
+    "apriori_window_1d/src/streaming.rs": "29e0e9a8703bedeb50bac850f5190d0fccffddfe4a6b1f81bc703d310fda3cc3",
+    "apriori_window_1d/src/util.rs": "82670d85dc02ec6693f4a58c30c5f233a1754933ce1fe508312a96371052052e",
+    "apriori_window_1d/tests/ablation_equivalence.rs": "271170fb0cf0c2c7ce6431fa0017cdf4a0e9c63984e22921a036d5681e11077f",
+    "apriori_window_1d/tests/pruning_metrics.rs": "98a6552f685ef8f23ef2c8bd06ce6650a2133b3115aa0664ce939a170f5201f5",
+    "apriori_window_1d/tests/streaming.rs": "a1f47ff1174d4a3b6634f673d3ff9cd0b68df175b9d3f9141bf64924ada3c0f6",
+    "apriori_window_pair/python/__init__.py": "4abfbdc1963efbac881f0dc56a789cabcdc26a3d4c61ecf73dad90b89e697abc",
+    "apriori_window_pair/python/__main__.py": "9c4ee8ecd6482778c2151a268f3251f1960ad39528302152328cfb35c4af2f7a",
+    "apriori_window_pair/python/common.py": "c2c73bd67759087c966a6222821bacd6d28f5df9b1ad4a6c23a1af80feaeee00",
+    "apriori_window_pair/python/comparators.py": "4db5191276cb798c36c1130308225773974ab53335c5e1852d71882b973fd2a1",
+    "apriori_window_pair/python/ordinary_prototype.py": "99a7f9cae0e0c6461fd90b19c8797a5475d6e19bd5226f6ddfe5399e7add58ad",
+    "apriori_window_pair/python/prototype.py": "109ee8d7e492c4cec84272d6734977be0cdcb42bd855e4d8def8e09f5fb979c4",
+    "apriori_window_pair/python/range_prototype.py": "86bb5042f0468b81b1dd333bec2655f3a0990cb54e081937e0cd7181bf5a586f",
+    "apriori_window_pair/python/reference.py": "02993e94bc66dc7dcec07c24fdd8a1469deed4be118a660f9c73602e971fb75b",
+    "apriori_window_pair/python/tests/test_antecedent_window.py": "785deb501056541c9556a7af7a34f72c38ebafac9afa4732a4f8c53eb35e4a07",
+    "apriori_window_pair/python/tests/test_cli.py": "41005d54c560059fd0191e88f056e1d5bb1d719cc39b4afec0b6f9d53034fb2a",
+    "apriori_window_pair/python/tests/test_comparators.py": "a3fc219f307f0606562acdda840bc4324e38e863deed9bbd57e23ac01d153022",
+    "apriori_window_pair/python/tests/test_external_candidates.py": "4fa179e9ad8e3180ecd8fa72759f20b172b7e6ff969fd242e352ab751780aae6",
+    "apriori_window_pair/python/tests/test_ordinary.py": "a5bfaa9dc955f5f609a620c41e6994deec492f048b35f56631b2f0ba073bbe90",
+    "apriori_window_pair/python/tests/test_pair.py": "5a40f2ac63704a1aa1ce7bc98ee4eab258ede4231fb716e6b9676204abd41046",
+    "apriori_window_pair/python/tests/test_range.py": "f8549c38962edab5778bab35bde53173a21a2a731fc343b0776106e71ce6578a",
+    "apriori_window_pair/python/tests/test_variants.py": "593833f762fd55e20f8c4bc623cfb9e08bdc4630fea0379d58caf4d40b123670",
+    "experiments/taimma/generate.py": "3e98f40aacf3e98f21ebeecfdfb7665adabdc8edc380145ee79edf05be311caa",
+    "experiments/taimma/runner.py": "494026daf281eca04c47242bfaeaf9178e10249e638eb8625d7619d66e9e1854",
+    "experiments/configs/iccde2027_v2_ex1.json": "b568b058525209f534ce2015d2a0a2c3d19a07542fab78a5d061e99e55146b42",
+    "experiments/iccde/benchmark.py": "99af855738ac2e044e6241b00a39bf843d47687a75deb0f1c01e2f6fb66d8485",
+    "experiments/iccde/correctness.py": "1d645c19fc600d387d5d17348aa214d1bb47c371ee68064afe9cc02e4c0103cb",
+    "experiments/iccde/casas.py": "d21b0989e92efb27ee6473c97fef024bb0945fec19e8fb5761150292cfbb3c1f",
+    "experiments/iccde/paper_assets.py": "9581677cffe2fadba520f01d80cfabf9d5ecc9420b0412c54a054a2e5c24da4a",
+    "experiments/iccde/poermh.py": "c6a27f4ee8a76d3813109a49e2594d9a032f8a67db876cd7fb51ba584dd1f149",
+    "experiments/iccde/__init__.py": "a6d7fd0f77a5f136b627b03d9ce21888fc157dfd6a08bf6d68a73f20e607e2cd",
+    "experiments/iccde/casas_report.py": "dcaf2f28d32d88a932720a6a455f56e5fd8cd1f7fcf82486884c2f43e83b3e59",
+    "experiments/iccde/common.py": "7692e8a551f67ce82d2cb63a5e2603f5366b3b451134fa7090e9b1a0b1fef6ad"
+  },
+  "binary_sha256": "747bf4ac53d939e1b585fc2e386c77139147c7073b19626ec1af74cb22e1132c",
+  "git_head": "7e41c2ce3dca92e0879394bd90f76c7401634c49",
+  "git_status": "M apriori_window_pair/python/range_prototype.py\n M apriori_window_pair/python/tests/test_variants.py\n M apriori_window_pair/src/bin/iccde_worker.rs\n M apriori_window_pair/src/experiment.rs\n M apriori_window_pair/src/range.rs\n M apriori_window_pair/tests/range_exactness.rs\n M experiments/iccde/common.py\n M experiments/iccde/correctness.py\n?? experiments/configs/iccde2027_v2_ex1.json",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)\nbinary: rustc\ncommit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc\ncommit-date: 2025-06-23\nhost: aarch64-apple-darwin\nrelease: 1.88.0\nLLVM version: 20.1.5",
+    "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+    "cpu": "Apple M2 Max",
+    "memory": "68719476736",
+    "cpus": 12,
+    "threads": 1,
+    "cache_policy": "No cache flush or hidden warmup. Inputs generated before randomized serial trials."
+  }
+}

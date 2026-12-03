@@ -1,0 +1,1346 @@
+[
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.6666666666666666,
+      "sd": 0.0,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.5707741776707294,
+      "sd": 0.0807937829673471,
+      "min": 0.45454545454545453,
+      "max": 0.6666666666666666,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "single_burst",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 0.986046511627907,
+      "sd": 0.031200948523252885,
+      "min": 0.9302325581395349,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.6666666666666666,
+      "sd": 0.0,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.6476190476190475,
+      "sd": 0.04259177099999599,
+      "min": 0.5714285714285714,
+      "max": 0.6666666666666666,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "two_bursts",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 0.9473684210526315,
+      "sd": 0.0,
+      "min": 0.9473684210526315,
+      "max": 0.9473684210526315,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 0.9473684210526315,
+      "sd": 0.0,
+      "min": 0.9473684210526315,
+      "max": 0.9473684210526315,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 0.9473684210526315,
+      "sd": 0.0,
+      "min": 0.9473684210526315,
+      "max": 0.9473684210526315,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.5714285714285714,
+      "sd": 0.0,
+      "min": 0.5714285714285714,
+      "max": 0.5714285714285714,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 0.9473684210526315,
+      "sd": 0.0,
+      "min": 0.9473684210526315,
+      "max": 0.9473684210526315,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 0.972972972972973,
+      "sd": 0.0,
+      "min": 0.972972972972973,
+      "max": 0.972972972972973,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 0.972972972972973,
+      "sd": 0.0,
+      "min": 0.972972972972973,
+      "max": 0.972972972972973,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 0.972972972972973,
+      "sd": 0.0,
+      "min": 0.972972972972973,
+      "max": 0.972972972972973,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.4707842992494155,
+      "sd": 0.10303242990053225,
+      "min": 0.37209302325581395,
+      "max": 0.5925925925925926,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 0.9945945945945946,
+      "sd": 0.012086853932431271,
+      "min": 0.972972972972973,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "mixed",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 0.9583783783783785,
+      "sd": 0.032634505617564515,
+      "min": 0.9,
+      "max": 0.972972972972973,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.6666666666666666,
+      "sd": 0.0,
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      1
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "Lagged Apriori-Window",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERMH",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "POERM",
+    "f1": {
+      "mean": 0.8658569500674763,
+      "sd": 0.032448587541448054,
+      "min": 0.8205128205128205,
+      "max": 0.8888888888888888,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "EMMA",
+    "f1": {
+      "mean": 0.986046511627907,
+      "sd": 0.031200948523252885,
+      "min": 0.9302325581395349,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "MIPER",
+    "f1": {
+      "mean": 0.6583333333333333,
+      "sd": 0.01863389981249823,
+      "min": 0.625,
+      "max": 0.6666666666666666,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "CP-growth-definition-reference",
+    "f1": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  {
+    "profile": "shared_consequent",
+    "lag_range": [
+      1,
+      3
+    ],
+    "method": "FITI-definition-reference",
+    "f1": {
+      "mean": 0.986046511627907,
+      "sd": 0.031200948523252885,
+      "min": 0.9302325581395349,
+      "max": 1.0,
+      "n": 5
+    },
+    "complete_seeds": 5,
+    "expected_seeds": 5,
+    "gt_counts": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  }
+]
