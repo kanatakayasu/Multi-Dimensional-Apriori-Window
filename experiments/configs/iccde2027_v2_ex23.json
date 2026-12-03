@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "support_semantics": "antecedent-window-v2",
+  "seeds": [202701, 202702, 202703, 202704, 202705],
+  "pilot_seed": 202699,
+  "repetitions": 3,
+  "order_seed": 20261203,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "base": {"T": 100000, "N": 24, "W": 120, "theta": 10, "min_lag": 1, "max_lag": 12},
+  "ex2": {
+    "T": 10000,
+    "profiles": ["localized", "misaligned", "fragmented", "dense", "shuffled"],
+    "variants": ["full", "start-scan", "no-interval", "no-interval-no-skip", "left-only", "parent-only"],
+    "ordinary_variants": ["naive", "stride-only", "pruning-only"]
+  },
+  "ex3": {
+    "scale_profiles": ["localized", "fragmented"],
+    "variants": ["full", "start-scan", "no-interval"],
+    "axes": {
+      "T": [10000, 30000, 100000, 300000, 1000000],
+      "N": [12, 24, 48, 96],
+      "W": [30, 60, 120, 240, 480],
+      "theta": [4, 6, 10, 20, 40],
+      "lag_width": [[1, 1], [1, 3], [1, 12], [1, 30], [1, 120], [1, 240]],
+      "lag_offset": [[1, 12], [31, 42], [121, 132], [361, 372]]
+    },
+    "diagnostic_planted_lag": [361, 372]
+  },
+  "notes": [
+    "EX-4 deferred by user. No real data and no external-method timing comparisons.",
+    "No maximum pattern size; binary presence, empty timestamps retained, antecedent-only closed window [s,s+W].",
+    "All variants retain parent-existence Apriori checks. No-interval variants omit the ordinary prepass.",
+    "Five input seeds, three new timing processes and one separate metrics process per seed; all serial, one thread.",
+    "Time includes ordinary prepass and all lag-stage mining. Read/write are excluded from mining but included in wall time.",
+    "Identical full outputs across variants, timing/metrics and repetitions are required; counter identities are checked.",
+    "Shuffled is an exact marginal/basket-size control of localized, not an isolation of locality alone.",
+    "Planted long-lag diagnostic is separate from lag-offset sensitivity on the original 1..12 motif inputs.",
+    "Timeout and resource failures remain reported; no method-specific threshold or size-cap adjustment."
+  ]
+}

@@ -7,11 +7,14 @@ import numpy as np
 MOTIFS = [([0], [1]), ([2, 3], [4]), ([5], [6, 7]), ([8, 9], [10, 11])]
 
 
-def generate(length, items, seed, profile='localized'):
+def generate(length, items, seed, profile='localized', planted_lag=(1, 12)):
     if length < 1 or items < 12:
         raise ValueError('require T >= 1 and N >= 12')
     if profile not in {'localized', 'misaligned', 'fragmented', 'dense', 'shuffled'}:
         raise ValueError('unknown profile')
+    lag_low, lag_high = planted_lag
+    if not 0 <= lag_low <= lag_high:
+        raise ValueError('require 0 <= planted lag minimum <= maximum')
     # Separate streams preserve prefixes when T changes at fixed N.
     rng = lambda stream: np.random.default_rng(np.random.SeedSequence([seed, stream]))
     data = np.zeros((length, items), dtype=np.bool_)
@@ -34,7 +37,7 @@ def generate(length, items, seed, profile='localized'):
             data[np.ix_(starts, left)] = True
             if right:
                 # Draw one lag per timestamp, keeping prefix invariance.
-                ends = starts + rng(1200 + index).integers(1, 13, length)[starts]
+                ends = starts + rng(1200 + index).integers(lag_low, lag_high + 1, length)[starts]
                 data[np.ix_(ends[ends < length], right)] = True
         motifs = MOTIFS[2:]
     for index, (left, right) in enumerate(motifs):
@@ -42,7 +45,7 @@ def generate(length, items, seed, profile='localized'):
         phase = rng(2000 + index).integers(period)
         active = np.ones(length, dtype=bool) if profile == 'dense' else (times + phase) % period < active_length
         starts = times[active & (rng(2100 + index).random(length) < probability)]
-        ends = starts + rng(2200 + index).integers(1, 13, length)[starts]
+        ends = starts + rng(2200 + index).integers(lag_low, lag_high + 1, length)[starts]
         data[np.ix_(starts, left)] = True
         data[np.ix_(ends[ends < length], right)] = True
     if profile == 'shuffled':

@@ -107,21 +107,39 @@ def archive_exact(path, folder, group, references):
     return checksum, equal
 
 
-def run(cfg, run_id, pilot=False, resume=False):
-    if Path(run_id).name != run_id or not run_id.startswith('taimma-'):
-        raise ValueError('run-id must be a single name beginning taimma-')
+def frequency_controls(inputs, T, N, seeds):
+    """Audit the optional shuffled control without requiring it in every suite."""
+    controls = []
+    for seed in seeds:
+        shuffled = inputs.get(key(dict(T=T, N=N, profile='shuffled', seed=seed)))
+        if shuffled is None:
+            continue
+        original = inputs[key(dict(T=T, N=N, profile='localized', seed=seed))]
+        equal = all(original[k] == shuffled[k] for k in ('item_counts', 'basket_size_histogram'))
+        if not equal:
+            raise RuntimeError('frequency control did not preserve marginals')
+        controls.append(dict(seed=seed, exact_item_counts_and_basket_sizes=True))
+    return controls
+
+
+def run(cfg, run_id, pilot=False, resume=False, *, condition_rows=None,
+        build_root='runs/taimma-build', run_prefix='taimma-', extra_sources=(),
+        ablation_key='ex3', strict=False):
+    if Path(run_id).name != run_id or not run_id.startswith(run_prefix):
+        raise ValueError(f'run-id must be a single name beginning {run_prefix}')
     folder = ROOT / 'runs' / run_id
     if folder.exists() and not resume:
         raise FileExistsError(f'{folder}; use a new ID or --resume')
     folder.mkdir(parents=True, exist_ok=True)
     manifest_path = folder / 'manifest.json'
-    sources = {str(path.relative_to(ROOT)): digest(path) for path in source_paths()}
-    rows = conditions(cfg, pilot)
+    sources = {str(path.relative_to(ROOT)): digest(path) for path in source_paths() + list(extra_sources)}
+    rows = conditions(cfg, pilot) if condition_rows is None else condition_rows
     seeds = [cfg['pilot_seed']] if pilot else cfg['seeds']
     repetitions = 1 if pilot else cfg['repetitions']
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text())
-        if manifest['sources'] != sources or manifest['config'] != cfg or manifest['pilot'] != pilot:
+        if (manifest['sources'] != sources or manifest['config'] != cfg or manifest['pilot'] != pilot
+                or manifest['conditions'] != rows):
             raise RuntimeError('frozen source/config changed; resume requires identical sources')
         for mode, meta in manifest['binaries'].items():
             if digest(folder / 'bin' / mode) != meta['sha256']:
@@ -130,7 +148,7 @@ def run(cfg, run_id, pilot=False, resume=False):
         (folder / 'bin').mkdir()
         binaries = {}
         for mode in ('timing', 'metrics'):
-            original = ROOT / 'runs/taimma-build' / mode / 'release/taimma_worker'
+            original = ROOT / build_root / mode / 'release/taimma_worker'
             shutil.copy2(original, folder / 'bin' / mode)
             binaries[mode] = dict(sha256=digest(original), source=str(original.relative_to(ROOT)))
         for rel in sources:
@@ -162,7 +180,7 @@ def run(cfg, run_id, pilot=False, resume=False):
             target = input_dir / f'{ident}.txt'
             meta_path = target.with_suffix('.json')
             if not target.exists():
-                data = generate(spec['T'], spec['N'], seed, spec['profile'])
+                data = generate(spec['T'], spec['N'], seed, spec['profile'], spec.get('planted_lag', (1, 12)))
                 stats = write_input(target, data)
                 del data
                 write_json(meta_path, spec | stats | dict(sha256=digest(target)))
@@ -171,16 +189,9 @@ def run(cfg, run_id, pilot=False, resume=False):
             if digest(target) != meta['sha256']:
                 raise RuntimeError('input checksum mismatch')
             inputs[ident] = meta | dict(path=str(target))
-    # Exact marginal-frequency control, recorded before running any condition.
-    controls = []
-    for seed in seeds:
-        base = cfg['base'] | {'T': cfg['ex3'].get('T', cfg['base']['T'])}
-        metas = [inputs[key(dict(T=base['T'], N=base['N'], profile=p, seed=seed))]
-                 for p in ('localized', 'shuffled')]
-        equal = all(metas[0][k] == metas[1][k] for k in ('item_counts', 'basket_size_histogram'))
-        if not equal:
-            raise RuntimeError('frequency control did not preserve marginals')
-        controls.append(dict(seed=seed, exact_item_counts_and_basket_sizes=equal))
+    # Audit the optional control before executing any condition.
+    controls = frequency_controls(inputs, cfg[ablation_key].get('T', cfg['base']['T']),
+                                  cfg['base']['N'], seeds)
     manifest['inputs'] = inputs
     manifest['frequency_controls'] = controls
     jobs = []
@@ -223,6 +234,12 @@ def run(cfg, run_id, pilot=False, resume=False):
         output = trial_dir / 'patterns.jsonl'
         measurement = execute([folder / 'bin' / job['mode'], trial_dir / 'config.json', output],
                               trial_dir, cfg['timeout_seconds'], cfg['memory_limit_bytes'], threads=1)
+        if strict:
+            # Kernel high-water mark catches short peaks; sampled simultaneous
+            # process-tree sum includes the measurement wrapper. Keep both.
+            measurement['kernel_peak_rss_bytes'] = measurement.get('peak_rss_bytes')
+            measurement['peak_rss_bytes'] = max(measurement.get('peak_rss_bytes') or 0,
+                measurement.get('sampled_peak_tree_rss_bytes') or 0)
         equality_group = key(dict(input=source['sha256'], params=row['params']))
         record = dict(job=job, stage=row['stage'], equality_group=equality_group,
                       input_sha256=source['sha256'], worker_config_sha256=digest(trial_dir / 'config.json'),
@@ -246,6 +263,18 @@ def run(cfg, run_id, pilot=False, resume=False):
                     if ordinary.stat().st_size:
                         record['status'] = 'invalid_output'
                     ordinary.unlink()
+                if strict:
+                    counters = record['metrics']['counters']
+                    starts = counters.get('candidate_starts', 0)
+                    unit_scan = row['variant'] in ('start-scan', 'no-interval-no-skip')
+                    evaluated = (counters.get('start_evaluations', 0) if unit_scan else
+                                 counters.get('stride_evaluations', 0) + counters.get('stride_skipped_starts', 0))
+                    record['counter_invariants_ok'] = (evaluated == starts and
+                        (not unit_scan or counters.get('stride_evaluations', 0) == 0) and
+                        (row['variant'] not in ('no-interval', 'no-interval-no-skip', 'parent-only') or
+                         record['prepass_seconds'] == 0))
+                    if not record['counter_invariants_ok']:
+                        record['status'] = 'invalid_output'
         with records_path.open('a') as log:
             log.write(json.dumps(record, allow_nan=False) + '\n')
             log.flush()
@@ -253,6 +282,8 @@ def run(cfg, run_id, pilot=False, resume=False):
         records.append(record)
         print(f'{position+1}/{len(jobs)} {job["mode"]} {row["id"]} seed={job["seed"]} '
               f'{record["status"]} {record.get("mining_seconds", 0):.4f}s', flush=True)
+        if strict and record['status'] in ('invalid_output', 'error'):
+            raise RuntimeError(f'correctness/execution failure in {trial_dir}; preserved for inspection')
     manifest['finished_at'] = datetime.now(timezone.utc).isoformat()
     manifest['records_sha256'] = digest(records_path)
     manifest['completed_records'] = len(records)

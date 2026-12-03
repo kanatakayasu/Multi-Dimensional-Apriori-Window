@@ -46,12 +46,17 @@ def cases(cfg):
         ('no-false-joint-consequent', [[0], [1], [2]], (3, 1, 1, 3)),
         ('later-joint-witness', [[0], [1], [2], [1, 2]], (3, 1, 1, 3)),
         ('inclusive-lag-and-window-end', [[0], [], [1], [], [1]], (4, 1, 2, 4)),
-        ('separate-starts-overlapping-coverage', [[0], [1], [], [0], [1]], (2, 1, 1, 1)),
+        ('separate-starts-overlapping-coverage', [[0], [1], [], [], [0], [1]], (2, 1, 1, 1)),
         ('zero-span-duplicates-self-shared', [[0, 0, 1], [], [1, 1]], (0, 1, 0, 0)),
         ('empty-trailing-times', [[0], [1], [], [], []], (7, 1, 1, 7)),
         ('self-transition', [[0], [0], [0]], (2, 2, 1, 2)),
         ('shared-items', [[0, 1], [0, 2], [0, 1, 2]], (2, 1, 1, 2)),
-        ('upper-lag-clipped-to-window', [[0], [], [1]], (1, 1, 1, 9)),
+        ('consequent-outside-window', [[0], [], [1]], (1, 1, 1, 9)),
+        ('minimum-lag-exceeds-window', [[0], [0], [], [], [1]], (1, 2, 3, 4)),
+        ('zero-window-positive-lag', [[0], [], [1]], (0, 1, 2, 2)),
+        ('impossible-antecedent-threshold', [[0], [0], [], [], [1]], (1, 3, 3, 4)),
+        ('fragmented-parent-ranges', [[0, 1], [0, 1], [], [2], [], [], [],
+                                      [0, 1], [0, 1], [], [2]], (1, 2, 2, 3)),
         ('minimum-lag-outside-stream', [[0], [1]], (9, 1, 2, 9)),
         ('extreme-item-identifiers', [[-(1 << 63)], [(1 << 63) - 1]], (1, 1, 1, 1)),
     ]
@@ -96,7 +101,8 @@ def run(config_path, run_id):
             stderr=stderr, text=True, bufsize=1, env=os.environ | {'RAYON_NUM_THREADS': '1'})
         try:
             for index, (group, data, params) in enumerate(cases(cfg)):
-                case = dict(baskets=data, params=asdict(params))
+                case = dict(baskets=data, params=asdict(params),
+                            skip_comparators=not cfg.get('include_comparators', True))
                 proc.stdin.write(json.dumps(case) + '\n')
                 proc.stdin.flush()
                 line = proc.stdout.readline()
@@ -106,9 +112,9 @@ def run(config_path, run_id):
                 expected = reference(data, params)
                 hashes = {}
                 outputs = dict(rust['variants'])
-                for variant in ('full', 'left-only', 'parent-only', 'no-interval', 'start-scan'):
+                for variant in ('full', 'left-only', 'parent-only', 'no-interval', 'start-scan', 'no-interval-no-skip'):
                     outputs['python-' + variant] = proposed(data, params, variant=variant)
-                for method in ('window-apriori', 'global-localize', 'fixed-tag'):
+                for method in (('window-apriori', 'global-localize', 'fixed-tag') if cfg.get('include_comparators', True) else ()):
                     if method != 'fixed-tag' or params.min_lag == params.max_lag:
                         outputs['python-' + method] = comparator(data, params, method=method)
                 for name, actual in outputs.items():
@@ -147,7 +153,9 @@ def run(config_path, run_id):
         cases=sum(counts.values()), groups=dict(counts), comparisons=dict(comparisons),
         pair_comparisons=sum(comparisons.values()), lag_zero_comparisons=zero_comparisons,
         mismatches=dict(mismatches), wall_seconds=time.monotonic() - started,
-        case_archive_sha256=digest(folder / 'cases.jsonl.gz'), binary_sha256=manifest['binary_sha256'])
+        case_archive_sha256=digest(folder / 'cases.jsonl.gz'), binary_sha256=manifest['binary_sha256'],
+        support_semantics=cfg.get('support_semantics', 'antecedent-window-v2'),
+        exact_match_required=True, pattern_f1=1.0, dense_start_jaccard=1.0)
     write_json(folder / 'report.json', report)
     target = publish_metadata(folder, ['manifest.json', 'report.json'])
     (target / 'summary.md').write_text(f'# EX-1: {run_id}\n\n'

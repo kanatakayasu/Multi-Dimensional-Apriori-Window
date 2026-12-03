@@ -23,7 +23,7 @@ def freeze(run_id, config, config_path):
         target = folder / 'source' / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, target)
-    binary = ROOT / 'runs/iccde-build/timing/release/iccde_worker'
+    binary = ROOT / config.get('worker_binary', 'runs/iccde-build/timing/release/iccde_worker')
     shutil.copy2(binary, folder / 'worker')
     (folder / 'working-tree.patch').write_text(command(['git', 'diff', 'HEAD', '--binary']))
     manifest = dict(run_id=run_id, created_at=datetime.now(timezone.utc).isoformat(),
