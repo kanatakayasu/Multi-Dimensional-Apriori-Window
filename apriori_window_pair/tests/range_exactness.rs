@@ -434,6 +434,7 @@ fn every_experimental_variant_matches_raw_window_oracle() {
                             Variant::ParentOnly,
                             Variant::NoInterval,
                             Variant::StartScan,
+                            Variant::NoIntervalNoSkip,
                         ] {
                             let run = mine_with_options(
                                 &baskets,
@@ -448,7 +449,12 @@ fn every_experimental_variant_matches_raw_window_oracle() {
                                 run.patterns, expected,
                                 "{variant:?} {params:?} {baskets:?}"
                             );
-                            if matches!(variant, Variant::ParentOnly | Variant::NoInterval) {
+                            if matches!(
+                                variant,
+                                Variant::ParentOnly
+                                    | Variant::NoInterval
+                                    | Variant::NoIntervalNoSkip
+                            ) {
                                 assert_eq!(run.prepass_seconds, 0.0);
                                 if let Some(metrics) = run.metrics {
                                     assert!(metrics.ordinary_output.is_empty());
@@ -508,4 +514,44 @@ fn ordinary_prepass_ablations_preserve_complete_directed_output() {
             }
         }
     }
+}
+
+#[cfg(feature = "experiment-metrics")]
+#[test]
+fn no_interval_no_skip_evaluates_all_candidate_starts_without_prepass() {
+    use apriori_window_pair::experiment::{
+        mine_with_options, MiningOptions, OrdinaryVariant, Variant,
+    };
+    let data = vec![
+        vec![0],
+        vec![0],
+        vec![],
+        vec![],
+        vec![1],
+        vec![],
+        vec![0],
+        vec![],
+        vec![1],
+    ];
+    let params = RangeParameters::new(1, 2, 3, 4);
+    let run = mine_with_options(
+        &data,
+        &params,
+        MiningOptions {
+            variant: Variant::NoIntervalNoSkip,
+            ordinary_variant: OrdinaryVariant::Full,
+        },
+    )
+    .unwrap();
+    assert_eq!(run.patterns, brute_force(&data, &params));
+    assert_eq!(run.prepass_seconds, 0.0);
+    let metrics = run.metrics.unwrap();
+    assert!(metrics.ordinary_output.is_empty());
+    assert!(metrics.counters.candidate_starts > 0);
+    assert_eq!(
+        metrics.counters.start_evaluations,
+        metrics.counters.candidate_starts
+    );
+    assert_eq!(metrics.counters.stride_evaluations, 0);
+    assert_eq!(metrics.counters.stride_skipped_starts, 0);
 }

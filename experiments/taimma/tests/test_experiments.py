@@ -1,5 +1,6 @@
 """Protect input semantics, comparison independence, and worker exactness."""
 import json
+import os
 from pathlib import Path
 import random
 import subprocess
@@ -58,7 +59,7 @@ def test_exact_archive_retains_mismatches(tmp_path):
 
 @pytest.mark.parametrize('mode', ('timing', 'metrics'))
 def test_release_worker_all_variants_match_python_oracle(tmp_path, mode):
-    binary = ROOT / 'runs/taimma-build' / mode / 'release/taimma_worker'
+    binary = ROOT / os.environ.get('APRIORI_EXPERIMENT_BUILD', 'runs/iccde-v2-build') / mode / 'release/taimma_worker'
     if not binary.exists():
         pytest.skip('build both release workers first')
     rng = random.Random(20261129)
@@ -71,7 +72,7 @@ def test_release_worker_all_variants_match_python_oracle(tmp_path, mode):
         source = tmp_path / 'input.txt'
         source.write_text(''.join(' '.join(map(str, basket)) + '\n' for basket in baskets))
         expected = json.loads(json.dumps(reference(baskets, params)))
-        for variant in ('full', 'left-only', 'parent-only', 'no-interval', 'start-scan'):
+        for variant in ('full', 'left-only', 'parent-only', 'no-interval', 'start-scan', 'no-interval-no-skip'):
             config = tmp_path / 'config.json'
             config.write_text(json.dumps(dict(input=str(source), params=params.__dict__,
                 options=dict(variant=variant, ordinary_variant='full'))))
@@ -82,5 +83,5 @@ def test_release_worker_all_variants_match_python_oracle(tmp_path, mode):
             meta = json.loads(proc.stdout)
             assert meta['metrics_enabled'] == (mode == 'metrics')
             assert meta['input_length'] == len(baskets)
-            if variant in ('parent-only', 'no-interval'):
+            if variant in ('parent-only', 'no-interval', 'no-interval-no-skip'):
                 assert meta['prepass_seconds'] == 0
