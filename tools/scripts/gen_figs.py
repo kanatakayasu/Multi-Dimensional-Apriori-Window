@@ -4,12 +4,14 @@
 Run from any directory:
     python3 tools/scripts/gen_figs.py
 
-These are constructed examples, not experimental measurements. Counts are
-computed directly from baskets, independently of the mining implementation.
+The method illustrations are constructed examples, not measurements. Their
+counts are computed directly from baskets, independently of the miner.
+Measurement figure options instead read completed experimental reports.
 
 Use --arob-labels to correct terminology in the existing AROB PDFs without
 regenerating experimental values. This option additionally requires PyMuPDF.
 Use --iccde-stride for the ordinary stride and lagged postings illustrations.
+Use --iccde-ex23-report for EX-2/EX-3 measurement figures (Japanese by default).
 """
 
 from __future__ import annotations
@@ -236,7 +238,23 @@ def main():
                         help="Correct labels only in the archived AROB figures")
     parser.add_argument("--arob-report", type=Path,
                         help="Regenerate AROB measurement figures from a fresh report.json")
+    parser.add_argument("--iccde-ex23-report", type=Path,
+                        help="Generate EX-2 ablation and EX-3 sequence-length figures from a completed report")
+    parser.add_argument("--language", choices=("jpn", "eng"),
+                        help="Language for --iccde-ex23-report only (default: jpn)")
     args = parser.parse_args()
+    if args.language and not args.iccde_ex23_report:
+        parser.error("--language requires --iccde-ex23-report")
+    if args.iccde_ex23_report:
+        if any((args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en,
+                args.iccde_ordinary_jpn, args.arob_report, args.arob_labels)):
+            parser.error("choose only --iccde-ex23-report for measurement figures")
+        from iccde_ex23_figs import generate
+
+        language = args.language or "jpn"
+        generate(args.iccde_ex23_report, args.output_dir or root / "paper/ICCDE2027" / language / "fig",
+                 root / "experiments/configs/iccde2027_ex23_paper.json", language=language)
+        return
     if sum((args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en, args.iccde_ordinary_jpn)) > 1:
         parser.error("choose one ICCDE figure mode")
     if (args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_en or args.iccde_ordinary_jpn) and (args.arob_report or args.arob_labels):
@@ -309,7 +327,7 @@ def _stride_case(ax, times, dense, panel, language="jpn"):
         case = r"Dense: $c=3\geq\theta$" if dense else r"Non-dense: $c=1<\theta$"
     ax.set_title(f"({panel}) {case}", loc="left", fontsize=10.5, pad=9)
     _stride_window_row(ax, times, start, 3, 1.3, BLUE, "Evaluate" if language == "eng" else "評価")
-    _stride_window_row(ax, times, next_start, 3, 0, TEAL if language == "eng" else BLUE,
+    _stride_window_row(ax, times, next_start, 3, 0, BLUE,
                        "Re-evaluate" if language == "eng" else "再評価")
     ax.annotate("", xy=(next_start, .77), xytext=(start, .77),
                 arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.4})
@@ -337,11 +355,9 @@ def iccde_stride_figures(output, language="jpn", ordinary_only=False):
     assert all(support[s] >= threshold for s in [0, 1, 2])
     assert support[3] == 1 and support[4] < threshold and support[5] == 1
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9 if language == "eng" else 2.55))
-    fig.subplots_adjust(left=.025, right=.985, top=.77 if language == "eng" else .85,
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.55))
+    fig.subplots_adjust(left=.025, right=.985, top=.85,
                         bottom=.07, wspace=.16)
-    if language == "eng":
-        fig.suptitle(r"$L_X=(1,2,3,8),\quad W=3,\quad\theta=2$", y=.98, fontsize=12)
     _stride_case(axes[0], times, True, "a", language)
     _stride_case(axes[1], times, False, "b", language)
     save(fig, output, "ordinary_stride")
