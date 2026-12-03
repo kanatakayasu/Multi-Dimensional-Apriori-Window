@@ -118,7 +118,7 @@ def _start_scan(left_times, right_times, params, allowed):
 
 def mine(baskets, params: RangeParameters, *, variant="full"):
     """Exact mining; experimental variants remove only specified mechanisms."""
-    if variant not in {"full", "left-only", "parent-only", "no-interval", "start-scan"}:
+    if variant not in {"full", "left-only", "parent-only", "no-interval", "start-scan", "no-interval-no-skip"}:
         raise ValueError("unknown mining variant")
     left_pruning = variant in {"full", "left-only", "start-scan"}
     parent_pruning = variant in {"full", "parent-only", "start-scan"}
@@ -158,7 +158,7 @@ def mine(baskets, params: RangeParameters, *, variant="full"):
     records = []
 
     def evaluate(left, right, allowed):
-        solver = _start_scan if variant == "start-scan" else _dense_ranges
+        solver = _start_scan if variant in {"start-scan", "no-interval-no-skip"} else _dense_ranges
         ranges = solver(times(left), times(right), params, allowed)
         if ranges:
             records.append(make_record_from_ranges(left, right, params, ranges))
