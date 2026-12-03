@@ -24,6 +24,8 @@ pub enum Variant {
     NoInterval,
     /// Full restrictions, evaluating every allowed window start individually.
     StartScan,
+    /// No interval restrictions or ordinary prepass; evaluate every start.
+    NoIntervalNoSkip,
 }
 
 impl Variant {
@@ -33,6 +35,10 @@ impl Variant {
 
     pub(crate) fn parent_pruning(self) -> bool {
         matches!(self, Self::Full | Self::ParentOnly | Self::StartScan)
+    }
+
+    pub(crate) fn unit_scan(self) -> bool {
+        matches!(self, Self::StartScan | Self::NoIntervalNoSkip)
     }
 }
 

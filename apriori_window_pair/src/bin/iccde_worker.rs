@@ -26,6 +26,8 @@ struct Trial {
 struct Check {
     baskets: Vec<Vec<i64>>,
     params: RangeParameters,
+    #[serde(default)]
+    skip_comparators: bool,
 }
 
 fn check_loop() -> Result<(), Box<dyn Error>> {
@@ -39,6 +41,11 @@ fn check_loop() -> Result<(), Box<dyn Error>> {
             ("parent-only", Variant::ParentOnly, OrdinaryVariant::Full),
             ("no-interval", Variant::NoInterval, OrdinaryVariant::Full),
             ("start-scan", Variant::StartScan, OrdinaryVariant::Full),
+            (
+                "no-interval-no-skip",
+                Variant::NoIntervalNoSkip,
+                OrdinaryVariant::Full,
+            ),
             ("ordinary-naive", Variant::Full, OrdinaryVariant::Naive),
             (
                 "ordinary-stride-only",
@@ -64,17 +71,19 @@ fn check_loop() -> Result<(), Box<dyn Error>> {
                 .patterns,
             );
         }
-        for (name, method) in [
-            ("window-apriori", Method::WindowApriori),
-            ("global-localize", Method::GlobalLocalize),
-        ] {
-            variants.insert(name, mine(&config.baskets, &config.params, method)?);
-        }
-        if config.params.min_lag == config.params.max_lag {
-            variants.insert(
-                "fixed-tag",
-                mine(&config.baskets, &config.params, Method::FixedTag)?,
-            );
+        if !config.skip_comparators {
+            for (name, method) in [
+                ("window-apriori", Method::WindowApriori),
+                ("global-localize", Method::GlobalLocalize),
+            ] {
+                variants.insert(name, mine(&config.baskets, &config.params, method)?);
+            }
+            if config.params.min_lag == config.params.max_lag {
+                variants.insert(
+                    "fixed-tag",
+                    mine(&config.baskets, &config.params, Method::FixedTag)?,
+                );
+            }
         }
         let ordinary = if config.params.max_lag == 0 {
             Some(find_dense_cooccurrences(

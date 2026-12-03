@@ -371,7 +371,7 @@ fn evaluate(
     let right = postings.for_items(&pattern.1, metrics);
     count!(metrics, left_posting_lengths, left.len());
     count!(metrics, right_posting_lengths, right.len());
-    let ranges = if variant == Variant::StartScan {
+    let ranges = if variant.unit_scan() {
         start_scan(&left, &right, params, allowed, metrics)
     } else {
         dense_ranges(&left, &right, params, allowed, metrics)
