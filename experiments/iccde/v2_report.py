@@ -134,6 +134,8 @@ def registry(manifest, records, target):
     paused = (target / 'pause.json').exists() and not manifest.get('finished_at')
     for stage in ('EX-2', 'EX-3'):
         conditions = [r for r in manifest['conditions'] if r['stage'] == stage]
+        if not conditions:
+            continue
         selected = [r for r in records if r['stage'] == stage]
         counts = Counter(r['status'] for r in selected)
         failures = {r['job']['condition'] for r in selected if r['status'] != 'ok'}
@@ -186,41 +188,46 @@ def report(run_id, verify=True, make_plots=True):
     csv_file(target / 'metrics.csv', [dict(**r['job'], **r['metrics']['counters'],
         ordinary_window_evaluations=r['ordinary_window_evaluations'])
         for r in records if r['job']['mode'] == 'metrics' and r['status'] == 'ok'])
-    lines = [f'# ICCDE EX-2・3：{run_id}', '', f'定義：`antecedent-window-v2`。予備測定：{manifest["pilot"]}。', '',
-        f'{len(rows)}条件、{len(records)}/{len(manifest["execution_order"])}試行。状態：`{statuses}`。EX-4は未実施。', '',
+    has_ablation = any(r['stage'] == 'EX-2' for r in rows)
+    title = 'EX-2・3' if has_ablation else 'EX-3'
+    lines = [f'# ICCDE {title}：{run_id}', '', f'定義：`antecedent-window-v2`。予備測定：{manifest["pilot"]}。', '',
+        f'{len(rows)}条件、{len(records)}/{len(manifest["execution_order"])}試行。状態：`{statuses}`。', '',
         *(['**ユーザー指示で中断中。以下は途中集計であり、完了した実験結果ではない。**', '',
            '未記録の中断試行は保存し、時間・出力の集計には含めない。[中断記録](pause.json)に再開方法を記載。', ''] if paused else []),
         '本測定は5入力seed×3新規計時プロセス＋各seedの計数プロセス1回。seed内平均の後、seed間平均±標本標準偏差を算出。',
         '予備測定は独立seed・各構成1回ずつ。計数実行の時間は主計時へ混ぜない。',
         '総採掘時間は通常前処理を含み、入出力を除く。全プロセスの経過時間もCSVに保存する。',
         'メモリはOSの高水準RSSと0.1秒間隔で測った同時プロセス群RSSの大きい方。両値も個別に保存する。',
-        'アイテム集合のサイズ上限なし。全構成で候補単位の親存在検査を維持する。通常Apriori-Windowは提案全体の一部。', '',
-        '## EX-2：機構の効果', '', '| 配置 | 構成 | 通常前処理 | 総時間 s | 前処理 s | 最大RSS MiB | パターン数 | 完了seed |',
-        '|---|---|---|---:|---:|---:|---:|---:|']
-    for r in rows:
-        if r['stage'] == 'EX-2':
-            lines.append(f'| {r["source"]["profile"]} | {LABELS[r["variant"]]} | {r["ordinary_variant"]} | '
-                f'{fmt(r,"mining_seconds")} | {fmt(r,"prepass_seconds")} | {r["max_peak_rss_bytes"]/2**20:.1f} | '
-                f'{mean(r,"patterns")} | {r["complete_seeds"]}/{r["expected_seeds"]} |')
-    lines += ['', '### 主2×2の時間比と処理回数', '',
-        '時間比はseed間平均時間の比。1未満ならFullの方が遅い。前処理費用を含み、全配置で速くなるとは仮定しない。', '',
-        '| 配置 | 両方なし / Full | No-skip / Full | No-interval / Full | Full候補開始点 | Full実評価 | Full省略 |',
-        '|---|---:|---:|---:|---:|---:|---:|']
-    for profile in manifest['config']['ex2']['profiles']:
-        group = {r['variant']: r for r in rows if r['stage'] == 'EX-2'
-                 and r['source']['profile'] == profile and r['ordinary_variant'] == 'full'}
-        full = group['full']
-        base_time = mean(full, 'mining_seconds')
-        ratios = [(mean(group[v], 'mining_seconds') / base_time if base_time and mean(group[v], 'mining_seconds') else None)
-                  for v in ('no-interval-no-skip', 'start-scan', 'no-interval')]
-        formatted = [f'{v:.2f}' if v is not None else '未完了' for v in ratios]
-        counters = [mean(full, k, counter=True) for k in ('candidate_starts', 'stride_evaluations', 'stride_skipped_starts')]
-        lines.append(f'| {profile} | ' + ' | '.join(formatted + [str(v) for v in counters]) + ' |')
-    if make_plots and not manifest['pilot']:
-        lines += ['', '![アブレーション](ex2_ablation.png)']
+        'アイテム集合のサイズ上限なし。全構成で候補単位の親存在検査を維持する。通常Apriori-Windowは提案全体の一部。']
+    if has_ablation:
+        lines += ['', '## EX-2：機構の効果', '',
+            '| 配置 | 構成 | 通常前処理 | 総時間 s | 前処理 s | 最大RSS MiB | パターン数 | 完了seed |',
+            '|---|---|---|---:|---:|---:|---:|---:|']
+        for r in rows:
+            if r['stage'] == 'EX-2':
+                lines.append(f'| {r["source"]["profile"]} | {LABELS[r["variant"]]} | {r["ordinary_variant"]} | '
+                    f'{fmt(r,"mining_seconds")} | {fmt(r,"prepass_seconds")} | {r["max_peak_rss_bytes"]/2**20:.1f} | '
+                    f'{mean(r,"patterns")} | {r["complete_seeds"]}/{r["expected_seeds"]} |')
+        lines += ['', '### 主2×2の時間比と処理回数', '',
+            '時間比はseed間平均時間の比。1未満ならFullの方が遅い。前処理費用を含み、全配置で速くなるとは仮定しない。', '',
+            '| 配置 | 両方なし / Full | No-skip / Full | No-interval / Full | Full候補開始点 | Full実評価 | Full省略 |',
+            '|---|---:|---:|---:|---:|---:|---:|']
+        for profile in manifest['config']['ex2']['profiles']:
+            group = {r['variant']: r for r in rows if r['stage'] == 'EX-2'
+                     and r['source']['profile'] == profile and r['ordinary_variant'] == 'full'}
+            full = group['full']
+            base_time = mean(full, 'mining_seconds')
+            ratios = [(mean(group[v], 'mining_seconds') / base_time if base_time and mean(group[v], 'mining_seconds') else None)
+                      for v in ('no-interval-no-skip', 'start-scan', 'no-interval')]
+            formatted = [f'{v:.2f}' if v is not None else '未完了' for v in ratios]
+            counters = [mean(full, k, counter=True) for k in ('candidate_starts', 'stride_evaluations', 'stride_skipped_starts')]
+            lines.append(f'| {profile} | ' + ' | '.join(formatted + [str(v) for v in counters]) + ' |')
+        if make_plots and not manifest['pilot']:
+            lines += ['', '![アブレーション](ex2_ablation.png)']
+        if 'shuffled' in manifest['config']['ex2']['profiles']:
+            lines += ['', 'shuffledはアイテム頻度と集合サイズ分布を保つが、ラグ対応と出力数も変える。配置間の差を局所性だけの効果とは扱わない。']
+        lines += ['', '候補開始点数の削減は位置列読込量の削減と同じではない。生き残った候補は位置列全体を照合する。']
     lines += ['',
-        'shuffledはアイテム頻度と集合サイズ分布を保つが、ラグ対応と出力数も変える。配置間の差を局所性だけの効果とは扱わない。',
-        '候補開始点数の削減は位置列読込量の削減と同じではない。生き残った候補は位置列全体を照合する。', '',
         '## EX-3：規模と感度', '', '| 配置・軸 | 構成 | 総時間 s | 最大RSS MiB | パターン数 | 開始点成分数 | 完了seed |',
         '|---|---|---:|---:|---:|---:|---:|']
     for r in rows:
@@ -232,7 +239,8 @@ def report(run_id, verify=True, make_plots=True):
     if make_plots and not manifest['pilot']:
         for name in ('time', 'memory', 'patterns', 'components'):
             lines += ['', f'![EX-3 {name}](ex3_{name}.png)']
-    lines += ['', 'ラグの拡大は出力・候補も変えるので、ラグ幅だけの計算量評価とは扱わない。']
+    if any(axis.startswith('lag_') for axis in manifest['config']['ex3']['axes']):
+        lines += ['', 'ラグの拡大は出力・候補も変えるので、ラグ幅だけの計算量評価とは扱わない。']
     if manifest['config']['ex3'].get('diagnostic_planted_lag'):
         lines += ['planted_long_lagはG=[361,372]を植え込んだ独立の診断条件。通常入力上でのlag_offsetとは区別する。']
     lines += ['',
