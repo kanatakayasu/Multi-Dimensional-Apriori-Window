@@ -1,4 +1,4 @@
-"""CASAS EX-5 preparation, exact mining and reproducible case selection."""
+"""CASAS EX-4 preparation and exact mining under antecedent-window semantics."""
 import argparse
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -109,13 +109,27 @@ def settings(cfg):
 
 def run(config_path, run_id):
     cfg = json.loads(config_path.read_text())
+    if cfg.get('support_semantics') != 'antecedent-window-v2':
+        raise ValueError('Use a current-definition EX-4 config; legacy runs retain their frozen sources')
     folder, manifest = freeze(run_id, cfg, config_path)
     data_root = ROOT / cfg['prepared_data']
     sources = {h: json.loads((data_root / h / 'metadata.json').read_text()) for h in cfg['houses']}
+    for h, meta in sources.items():
+        assert digest(ROOT / meta['source']) == meta['source_sha256']
+        assert digest(data_root / h / 'all.npy') == meta['all_masks_sha256']
+        for name, source in meta['segments'].items():
+            original = Path(source['path'])
+            assert digest(original) == source['sha256']
+            target = folder / 'inputs' / h / original.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(original, target)
+            source['path'] = str(target.resolve())
+        shutil.copy2(data_root / h / 'all.npy', folder / 'inputs' / h / 'all.npy')
     jobs = [dict(house=h, params=p | dict(max_length=None), repeat=r)
             for h in cfg['houses'] for p in settings(cfg) for r in range(cfg['repetitions'])]
     random.Random(cfg['order_seed']).shuffle(jobs)
-    manifest.update(data=sources, execution_order=jobs)
+    manifest.update(data=sources, execution_order=jobs,
+                    support_semantics=cfg['support_semantics'], execution_status='running')
     write_json(folder / 'manifest.json', manifest)
     outputs = folder / 'outputs'; outputs.mkdir()
     references, records = {}, []
@@ -131,6 +145,12 @@ def run(config_path, run_id):
             output = trial / 'patterns.jsonl'
             measurement = execute([folder / 'worker', trial / 'config.json', output], trial,
                 cfg['timeout_seconds'], cfg['memory_limit_bytes'], threads=1)
+            if measurement['status'] == 'ok':
+                if measurement['metrics_enabled'] or measurement['input_length'] != source['T']:
+                    raise RuntimeError('Unexpected worker build or input length')
+                measurement['kernel_peak_rss_bytes'] = measurement.get('peak_rss_bytes')
+                measurement['peak_rss_bytes'] = max(measurement.get('peak_rss_bytes') or 0,
+                    measurement.get('sampled_peak_tree_rss_bytes') or 0)
             drift = (datetime.now(timezone.utc) - datetime.fromisoformat(measurement['started_at'])).total_seconds() - measurement['wall_seconds']
             record = dict(job=job, input_sha256=source['sha256'], equality_group=group,
                           measurement_valid=abs(drift) <= 5, clock_difference_seconds=drift, **measurement)
@@ -147,6 +167,9 @@ def run(config_path, run_id):
             if record['measurement_valid']: break
         else:
             raise RuntimeError('three clock discontinuities')
+    manifest.update(execution_status='completed', finished_at=datetime.now(timezone.utc).isoformat(),
+                    records_sha256=digest(folder / 'records.jsonl'))
+    write_json(folder / 'manifest.json', manifest)
     publish_metadata(folder, ['manifest.json', 'records.jsonl'])
     print('Completed', run_id, flush=True)
 

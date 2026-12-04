@@ -1,0 +1,58 @@
+{
+  "stage": "EX-4-pilot",
+  "support_semantics": "antecedent-window-v2",
+  "prepared_data": "runs/iccde-20261203-ex4-data-v2",
+  "worker_binary": "runs/iccde-ex4-build/timing/release/iccde_worker",
+  "houses": [
+    "hh113",
+    "mv001"
+  ],
+  "segment": "pilot",
+  "base": {
+    "window_span": 359,
+    "threshold": 12,
+    "min_lag": 1,
+    "max_lag": 30
+  },
+  "sensitivity": {
+    "window_span": [
+      119,
+      359,
+      719
+    ],
+    "threshold": [
+      6,
+      12,
+      24
+    ],
+    "lag": [
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        30
+      ],
+      [
+        0,
+        30
+      ],
+      [
+        360,
+        420
+      ]
+    ]
+  },
+  "repetitions": 1,
+  "order_seed": 20261203,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "case_selection": "Base positive-lag setting; disjoint sides only for display; top three by dense-start count in each of singleton/singleton and at-least-one-multiple-item groups, ties lexicographic IDs. All patterns, including self/shared items, remain in raw outputs. Plot first-ranked multi-item pair per home (fallback singleton), centered at earliest maximum-support start.",
+  "pilot_run_id": "iccde-20261203-ex4-pilot-v2",
+  "freeze_reason": "All nine settings and the case selection rule were specified before this run in experiment_design.md; no settings are chosen from evaluation outputs."
+}
