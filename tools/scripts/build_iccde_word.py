@@ -19,6 +19,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from lxml import etree
 import pymupdf
 
@@ -27,6 +28,25 @@ PAPER = ROOT / 'paper/ICCDE2027'
 ENG = PAPER / 'eng'
 BUILD = ROOT / 'runs/iccde-word-build'
 TARGET = PAPER / 'submission'
+
+
+def manuscript_metadata():
+    main = (ENG/'main.tex').read_text()
+    title = braced(main, re.search(r'\\title(?:\[[^\]]*\])?', main).end())[0]
+    authors = []
+    source = (PAPER/'frontmatter/authors.tex').read_text()
+    for block in re.split(r'(?=\\author\{)', source)[1:]:
+        def field(name):
+            match = re.search(r'\\' + name + r'\s*\{', block)
+            return braced(block, match.end()-1)[0] if match else ''
+        affiliation = ', '.join(field(k) for k in ['institution', 'city', 'country'])
+        affiliation += '; ' + field('email')
+        if field('authornote'):
+            affiliation += ' (' + field('authornote').rstrip('.').lower() + ')'
+        authors.append((field('author'), affiliation))
+    source = (ENG/'sec/00_abstract.tex').read_text()
+    keywords = braced(source, re.search(r'\\keywords\s*', source).end())[0]
+    return title, authors, keywords
 
 
 def braced(s, pos):
@@ -76,7 +96,7 @@ def prepare():
     abstract = expand(ENG/'sec/00_abstract.tex')
     abstract = abstract.replace(r'\begin{abstract}', '').replace(r'\end{abstract}', '')
     abstract = command(abstract, 'keywords', 1, lambda _: '')
-    body = '\n'.join(expand(p) for p in sorted((ENG/'sec').glob('0[1-6]_*.tex')))
+    body = '\n'.join(expand(p) for p in sorted((ENG/'sec').glob('0[1-7]_*.tex')))
     appendix = expand(ENG/'sec/09_appendix.tex').replace(r'\appendix', '')
     s = r'\section*{ICCDEABSTRACT}' + '\n' + abstract + '\n' + r'\section*{ICCDEBODY}' + '\n' + body
     s += '\n' + r'\section*{References}' + '\n' + r'\section*{ICCDEAPPENDIX}' + '\n' + appendix
@@ -95,15 +115,37 @@ def prepare():
         label = re.search(r'\\label\{([^}]+)\}', content)
         return braced(content, cap.end())[0], labels[label[1]]
 
-    def figure(content):
+    section = Document(PAPER/'template/acm_template.docx').sections[0]
+    body_width = (section.page_width-section.left_margin-section.right_margin) / Inches(1)
+
+    def figure_image(content, container_fraction=1.0):
         cap, num = caption(content)
-        m = re.search(r'\\includegraphics(?:\[[^\]]*\])?\s*', content)
+        m = re.search(r'\\includegraphics(?:\[([^\]]*)\])?\s*', content)
+        width = re.search(r'width=(\d*\.?\d*)\\(?:line|column|text)width', m[1] or '')
+        if width is None:
+            raise ValueError('Unsupported figure width: ' + str(m[1]))
+        fraction = container_fraction * float(width[1] or 1)
         name = braced(content, m.end())[0]
         source = (ENG/name).resolve(); target = BUILD/(source.stem+'.png')
-        with pymupdf.open(source) as pdf: pdf[0].get_pixmap(dpi=200, alpha=False).save(target)
+        with pymupdf.open(source) as pdf: pdf[0].get_pixmap(dpi=300, alpha=False).save(target)
         desc = re.search(r'\\Description\s*', content)
-        figures.append(dict(path=str(target), description=plain(braced(content,desc.end())[0]) if desc else plain(cap)))
-        return f'\n\\includegraphics[width=5.6in]{{{target}}}\n\nICCDEFIGCAP Figure {num}. {cap}\n\n'
+        figures.append(dict(number=num, source=str(source.relative_to(ROOT)),
+                            path=str(target), width_fraction=fraction,
+                            description=plain(braced(content,desc.end())[0]) if desc else plain(cap)))
+        return f'\n\\includegraphics[width={body_width*fraction:.4f}in]{{{target}}}\n\nICCDEFIGCAP Figure {num}. {cap}\n\n'
+
+    def figure(content):
+        panels = re.findall(r'\\begin\{minipage\}(?:\[[^\]]*\])?\{([\d.]+)\\columnwidth\}(.*?)\\end\{minipage\}', content, re.S)
+        if not panels:
+            return figure_image(content)
+        if len(panels) != 2:
+            raise ValueError('Only two-column figure groups are supported')
+        gap = re.search(r'\\hspace\{([\d.]+)\\columnwidth\}', content)
+        gap_fraction = float(gap[1]) if gap else 0
+        widths = [float(panel[0]) for panel in panels]
+        return ('\n\nICCDEFIGPAIRBEGIN ' + ' '.join(map(str, [*widths, gap_fraction])) + '\n\n' +
+                '\n'.join(figure_image(panel, float(width)) for width, panel in panels) +
+                '\n\nICCDEFIGPAIREND\n\n')
 
     def table(content):
         cap, num = caption(content)
@@ -142,8 +184,11 @@ def prepare():
             elif tag in ['Require','Ensure']:
                 display = r'\textbf{' + ('Input' if tag == 'Require' else 'Output') + ':} ' + text
             else: display = text
-            line += 1
-            out.append(f'ICCDEALG{depth} {line}. {display}\n')
+            prefix = ''
+            if tag not in ['Require', 'Ensure']:
+                line += 1
+                prefix = f'{line}. '
+            out.append(f'ICCDEALG{depth} {prefix}{display}\n')
             if tag in ['While','For','If']: depth += 1
         return '\n'.join(out) + '\n'
 
@@ -191,12 +236,8 @@ def convert():
     keep_parts = {'styles','stylesWithEffects','settings','webSettings','fontTable','theme','numbering'}
     for rid, rel in list(template.part.rels.items()):
         if rel.reltype.rsplit('/',1)[-1] not in keep_parts: del template.part.rels[rid]
-    title = 'Lagged Apriori-Window: Exact Mining of Dense Intervals for Directed Itemset Pairs'
+    title, authors, keywords = manuscript_metadata()
     template.add_paragraph(title, style='Title_document')
-    authors = [('Kanata Takayasu', 'Keio University, Yokohama, Japan; kanata1222@keio.jp (corresponding author)'),
-               ('Taihei Takahashi','Keio University, Yokohama, Japan; taihei-t@keio.jp'),
-               ('Satoshi Suga','Kansai University, Osaka, Japan; s.suga@kansai-u.ac.jp'),
-               ('Satoshi Kurihara','Keio University, Yokohama, Japan; satoshi@keio.jp')]
     for name, affiliation in authors:
         template.add_paragraph(name, style='Authors'); template.add_paragraph(affiliation, style='Affiliation')
     # Copy body relationships with new IDs; never retain template sample media.
@@ -232,11 +273,16 @@ def convert():
             if not remaining: break
     for p in template.paragraphs[1+2*len(authors):]:
         text = p.text.strip(); old = p.style.name
+        # Pandoc emits Heading3 even when that built-in style is absent from the
+        # reference document; python-docx then reports Normal. Read its raw ID.
+        style_node = p._p.find('w:pPr/w:pStyle', p._p.nsmap)
+        if style_node is not None and re.fullmatch(r'Heading\d+', style_node.get(qn('w:val'))):
+            old = 'Heading ' + re.search(r'\d+', style_node.get(qn('w:val')))[0]
         if text in ['ICCDEABSTRACT','ICCDEBODY','ICCDEAPPENDIX']:
             section = text; appendix = text == 'ICCDEAPPENDIX'; in_references = False
             if text == 'ICCDEBODY':
                 p.insert_paragraph_before('CCS CONCEPTS • Information systems → Data mining.', style='CCSDescription')
-                p.insert_paragraph_before('Additional Keywords and Phrases: Data mining, Frequent pattern mining, Temporal pattern mining, Apriori', style='KeyWords')
+                p.insert_paragraph_before('Additional Keywords and Phrases: ' + keywords, style='KeyWords')
             remove.append(p._p); continue
         if section == 'ICCDEABSTRACT': p.style = template.styles['Abstract']; continue
         if old.startswith('Heading') or old.startswith('heading'):
@@ -265,7 +311,7 @@ def convert():
             p.style = template.styles['DisplayFormula']; previous_heading = False
         else:
             p.style = template.styles['PostHeadPara' if previous_heading else 'Para']; previous_heading = False
-            if re.match(r'^(?:Definition|Lemma|Theorem) \d+\.\d+ ', text):
+            if re.match(r'^(?:Definition|Lemma|Theorem) \d+(?:\.\d+)*[ .]', text):
                 p.paragraph_format.keep_with_next = True
     for node in remove: node.getparent().remove(node)
     # Preserve numbering for template section styles; list paragraphs carry
@@ -280,6 +326,63 @@ def convert():
         for row in table.rows:
             for cell in row.cells:
                 for p in cell.paragraphs: p.style = template.styles['TableCell']
+    # Keep paired images in a normal paragraph: LibreOffice clips inline images
+    # in narrow Word table cells. A borderless table aligns their native captions.
+    pair = None
+    for p in list(template.paragraphs):
+        if p.text.startswith('ICCDEFIGPAIRBEGIN '):
+            pair = (p, list(map(float, p.text.split()[1:])), [])
+        elif p.text == 'ICCDEFIGPAIREND':
+            start, (left, right, gap), paragraphs = pair
+            assert len(paragraphs) == 4, 'Each panel needs an image and a caption'
+            sec = template.sections[0]
+            width = sec.page_width-sec.left_margin-sec.right_margin
+            table = template.add_table(rows=1, cols=3)
+            table.autofit = False
+            table.alignment = WD_TABLE_ALIGNMENT.CENTER
+            properties = table._tbl.tblPr
+            preferred = properties.find(qn('w:tblW'))
+            preferred.set(qn('w:type'), 'dxa')
+            preferred.set(qn('w:w'), str(round(width*(left+gap+right)/635)))
+            table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+            borders = OxmlElement('w:tblBorders')
+            for edge in ['top','left','bottom','right','insideH','insideV']:
+                item = OxmlElement('w:' + edge); item.set(qn('w:val'), 'nil'); borders.append(item)
+            properties.append(borders)
+            margins = OxmlElement('w:tblCellMar')
+            for edge in ['top','left','bottom','right']:
+                item = OxmlElement('w:' + edge); item.set(qn('w:w'), '0'); item.set(qn('w:type'), 'dxa'); margins.append(item)
+            properties.append(margins)
+            for col, fraction in zip(table.columns, [left, gap, right]):
+                col.width = int(width*fraction)
+                col.cells[0].width = col.width
+                cell_margins = deepcopy(margins)
+                cell_margins.tag = qn('w:tcMar')
+                col.cells[0]._tc.get_or_add_tcPr().append(cell_margins)
+            paired_images = paragraphs[0]
+            paired_images.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            paired_images.paragraph_format.keep_with_next = True
+            # Keep a small visual gap without another drawing object. The exact
+            # spacing depends on the Word renderer's whitespace metrics.
+            paired_images.add_run(' ' * max(1, round(width*gap/Inches(1)*72/4.5)))
+            for child in list(paragraphs[2]._p):
+                if child.tag != qn('w:pPr'):
+                    paired_images._p.append(child)
+            paragraphs[2]._p.getparent().remove(paragraphs[2]._p)
+            start._p.addprevious(paired_images._p)
+            for cell, node in zip([table.cell(0,0), table.cell(0,2)], [paragraphs[1],paragraphs[3]]):
+                cell._tc.remove(cell.paragraphs[0]._p)
+                node.paragraph_format.left_indent = 0
+                node.paragraph_format.right_indent = 0
+                node.paragraph_format.first_line_indent = 0
+                cell._tc.append(node._p)
+            start._p.addprevious(table._tbl)
+            start._p.getparent().remove(start._p)
+            p._p.getparent().remove(p._p)
+            pair = None
+        elif pair is not None:
+            pair[2].append(p)
+    assert pair is None
     # Encode script alphabet glyphs explicitly: LibreOffice's OMML importer
     # otherwise drops m:scr. Normal text also preserves upright operator names.
     for run in template.element.body.xpath('.//m:r'):
@@ -367,7 +470,7 @@ def convert():
     for key in ['page_width','page_height','top_margin','bottom_margin','left_margin','right_margin']:
         assert getattr(doc.sections[0],key) == getattr(Document(official).sections[0],key)
     (BUILD/'conversion.json').write_text(json.dumps(dict(target=str(target), tables=len(doc.tables),
-        inline_equations=len(doc.element.body.xpath('.//m:oMath')), figures=len(figures),
+        inline_equations=len(doc.element.body.xpath('.//m:oMath')), figures=len(figures), figure_sources=figures,
         template_styles_unchanged=True, template_page_geometry_unchanged=True),indent=2))
     print((BUILD/'conversion.json').read_text())
 

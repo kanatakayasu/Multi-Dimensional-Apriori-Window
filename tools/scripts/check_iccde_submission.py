@@ -1,22 +1,24 @@
-"""Audit the compiled bilingual sources and the rendered official Word paper.
+"""Audit current bilingual TeX and its official-template Word export.
 
-Requires the same Python environment as build_iccde_word.py. Render and visually
-inspect the PDF first; this script supplements, rather than replaces, that review.
+Render and visually inspect the PDF first. Pagination limits are reported
+separately from conversion correctness. Requires the Word builder environment.
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
 import re
+import unicodedata
 import zipfile
 
 from docx import Document
+from docx.oxml.ns import qn
 from lxml import etree
 import pymupdf
 
-ROOT = Path(__file__).resolve().parents[2]
-PAPER = ROOT / 'paper/ICCDE2027'
+from build_iccde_word import BUILD, ENG, PAPER, ROOT, manuscript_metadata
 
 
 def digest(path):
@@ -28,97 +30,156 @@ def pdf_record(path):
         return dict(pages=len(pdf), bytes=path.stat().st_size, pdf_sha256=digest(path))
 
 
-def audit(visual_reviewed=False):
-    result = {}
+def compact(text):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKD', text)).casefold()
+
+
+def paragraph_text(node):
+    return ''.join(node.xpath('.//w:t/text() | .//m:t/text()'))
+
+
+def audit(visual_reviewed=False, renderer='LibreOffice', output=None):
+    result = dict(checked_at=datetime.now(timezone.utc).isoformat(), experiments_rerun=False)
     for lang in ['eng', 'jpn']:
         folder = PAPER / lang / 'out'
         log = (folder / 'main.log').read_text(errors='replace')
         row = pdf_record(folder / 'main.pdf')
+        aux = (folder/'main.aux').read_text()
         row.update(undefined_references=bool(re.search(r'(?:Reference|Citation).*undefined|undefined references', log)),
                    missing_glyphs='Missing character:' in log,
                    overfull_boxes='Overfull ' in log,
+                   bibliography_keys=re.findall(r'\\bibcite\{([^}]+)\}', aux),
                    final_latex_warnings=re.findall(r'.*Warning:.*', log))
         assert not any(row[k] for k in ['undefined_references', 'missing_glyphs', 'overfull_boxes']), row
         result[lang] = row
-    abstract = (PAPER / 'eng/sec/00_abstract.tex').read_text().split(r'\end{abstract}')[0]
-    result['english_abstract_whitespace_words'] = len(abstract.replace(r'\begin{abstract}', '').split())
-    result['shared_tables'] = {p.name:digest(p) for p in sorted((PAPER/'tables').glob('*.tex'))}
-    numbers = ['871,276', '163,900', '315', '3.69', '6.56', '59.6', '124.9', '1.26',
-               '1.52', '14.858', '236.0', '1,580', '49,318', '98,636', '332,035',
-               '337,456', '967,282', '850,357']
-    for lang in ['eng', 'jpn']:
-        source = (PAPER / lang / 'sec/05_experiments.tex').read_text()
-        assert all(n in source for n in numbers)
-    result['checked_numbers_in_both_experiment_sections'] = numbers
+    assert result['eng']['bibliography_keys'] == result['jpn']['bibliography_keys']
+    for command in ['label', 'cite']:
+        tokens = {}
+        for lang in ['eng','jpn']:
+            source = '\n'.join(re.sub(r'(?<!\\)%.*', '', p.read_text())
+                               for p in sorted((PAPER/lang/'sec').glob('*.tex')))
+            tokens[lang] = set(re.findall(r'\\' + command + r'\{([^}]+)\}', source))
+        assert tokens['eng'] == tokens['jpn'], (command, tokens)
+    result['labels_and_citations_match'] = True
 
-    path = PAPER / 'submission/iccde2027_full_paper.docx'
+    path = PAPER/'submission/iccde2027_full_paper.docx'
     pdf_path = path.with_suffix('.pdf')
-    doc, official = Document(path), Document(PAPER / 'template/acm_template.docx')
+    official_path = PAPER/'template/acm_template.docx'
+    doc, official = Document(path), Document(official_path)
     def styles(p):
-        with zipfile.ZipFile(p) as z:
-            return etree.tostring(etree.fromstring(z.read('word/styles.xml')), method='c14n')
-    assert styles(path) == styles(PAPER/'template/acm_template.docx')
+        with zipfile.ZipFile(p) as archive:
+            return etree.tostring(etree.fromstring(archive.read('word/styles.xml')), method='c14n')
+    assert styles(path) == styles(official_path)
     geometry = ['page_width','page_height','top_margin','bottom_margin','left_margin','right_margin']
-    assert all(getattr(doc.sections[0], k) == getattr(official.sections[0], k) for k in geometry)
+    assert all(getattr(doc.sections[0], key) == getattr(official.sections[0], key) for key in geometry)
+    title, authors, keywords = manuscript_metadata()
+    assert doc.paragraphs[0].text == title
+    text = '\n'.join(paragraph_text(p) for p in doc.element.body.xpath('.//w:p'))
+    assert all(name in text and affiliation in text for name, affiliation in authors)
+    assert keywords in text
+    source = '\n'.join(re.sub(r'(?<!\\)%.*', '', p.read_text())
+                       for p in sorted((ENG/'sec').glob('*.tex')))
+    heading_counts = {}
+    for level, command in enumerate(['section','subsection','subsubsection'], 1):
+        expected = len(re.findall(r'\\' + command + r'\{', source))
+        actual = sum(p.style.name == f'Head{level}' for p in doc.paragraphs)
+        assert actual == expected, (command, expected, actual)
+        heading_counts[command] = actual
+    assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ALG|FIG|TABLECAP|LIST)', text)
+    assert 'Directed Itemset Pairs' not in text and 'EX-4' not in text
+    assert 'design only' in text and 'small datasets that permit exhaustive' in text
+
+    # Every intermediate paragraph must survive restyling, including equations,
+    # algorithm lines and captions moved into the two-panel layout table.
+    intermediate = Document(BUILD/'converted.docx')
+    checked_paragraphs = 0
+    for p in intermediate.element.body.xpath('.//w:p'):
+        expected = paragraph_text(p).strip()
+        if not expected or expected.startswith(('ICCDEABSTRACT','ICCDEBODY','ICCDEAPPENDIX','ICCDEFIGPAIR')):
+            continue
+        expected = re.sub(r'^ICCDE(?:ALG\d|ALGCAP|FIGCAP|TABLECAP|LIST)\s+', '', expected)
+        assert compact(expected) in compact(text), expected
+        checked_paragraphs += 1
+
+    aux = (ENG/'out/main.aux').read_text()
+    labels = dict(re.findall(r'\\newlabel\{([^}]+)\}\{\{([^}]+)\}', aux))
+    equation_numbers = sorted(int(v) for k,v in labels.items() if k.startswith('eq:'))
+    figure_numbers = sorted(int(v) for k,v in labels.items() if k.startswith('fig:'))
+    algorithm_numbers = sorted(int(v) for k,v in labels.items() if k.startswith('alg:'))
+    reference_count = len(result['eng']['bibliography_keys'])
+    figures = [{key:value for key,value in item.items() if key != 'path'}
+               for item in json.loads((BUILD/'conversion.json').read_text())['figure_sources']]
+    drawings = doc.element.body.xpath('.//wp:inline')
+    assert len(drawings) == len(figures) == len(figure_numbers)
+    body_width = doc.sections[0].page_width-doc.sections[0].left_margin-doc.sections[0].right_margin
+    for node, figure in zip(drawings, figures):
+        width = int(node.find(qn('wp:extent')).get('cx'))
+        assert abs(width/body_width-figure['width_fraction']) < .0001
+        assert node.find(qn('wp:docPr')).get('descr') == figure['description']
+
     with pymupdf.open(pdf_path) as pdf:
-        text = '\n'.join(page.get_text() for page in pdf)
-        assert 9 <= len(pdf) <= 10
+        rendered = '\n'.join(page.get_text() for page in pdf)
         assert all(tuple(page.rect) == (0, 0, 612, 792) for page in pdf)
-        assert all(re.search(r'^\(' + str(i) + r'\)$', text, re.M) for i in range(1,5))
-        assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ALG|FIGCAP|TABLECAP|LIST)|\ufffd', text)
-        assert all(label in text for label in ['Figure 1.', 'Figure 2.', 'Table 1.', 'Table 2.', 'Table 3.', 'Table 4.'])
-        references = text.split('References\n')[-1].split('REPRODUCIBILITY')[0]
-        assert set(map(int, re.findall(r'^\[(\d+)\]', references, re.M))) == set(range(1,18))
-        compact = re.sub(r'\s+', '', text)
-        cells = 0
-        for table in doc.tables:
-            for row in table.rows:
-                for cell in row.cells:
-                    value = re.sub(r'\s+', '', cell.text)
-                    if re.search(r'\d', value):
-                        assert value in compact, value
-                        cells += 1
-        for marker in ['iccde-20261130-ex5-v1', 'iccde-20261130-poermh-check-v3', 'experiments/reports/']:
-            assert marker in compact
-        # Body text and equation numbers must remain inside the page. Figures
-        # are separately inspected visually; numeric-cell checks catch clipping.
+        assert all(re.search(r'^\(' + str(i) + r'\)$', rendered, re.M) for i in equation_numbers)
+        assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ALG|FIG|TABLECAP|LIST)|\ufffd', rendered)
+        assert all(f'Figure {i}.' in rendered for i in figure_numbers)
+        assert all(f'Algorithm {i}.' in rendered for i in algorithm_numbers)
+        references = re.split(r'References\s*\n', rendered)[-1]
+        assert set(map(int, re.findall(r'^\[(\d+)\]', references, re.M))) == set(range(1, reference_count+1))
+        assert 's.suga@kansai-u.ac.jp' in rendered
+        assert 'EX-4' not in rendered and 'design only' in rendered
+        # Long prose runs detect missing or clipped paragraphs after rendering.
+        # PDF line breaking may introduce hyphens.
+        def prose(s):
+            return compact(s).replace('-', '').replace('\u00ad', '')
+        checked_runs = 0
+        for token in doc.element.body.xpath('.//w:t/text()'):
+            if len(token.strip()) >= 50:
+                assert prose(token) in prose(rendered), token
+                checked_runs += 1
         for page in pdf:
-            assert all(0 <= w[0] < w[2] <= page.rect.width + .5 and
-                       0 <= w[1] < w[3] <= page.rect.height + .5 for w in page.get_text('words'))
-    assert path.stat().st_size <= 4_000_000 and pdf_path.stat().st_size <= 4_000_000
+            assert all(0 <= w[0] < w[2] <= page.rect.width+.5 and
+                       0 <= w[1] < w[3] <= page.rect.height+.5 for w in page.get_text('words'))
+        pages = len(pdf)
+    sources = sorted(set(
+        list((PAPER/'eng/sec').glob('*.tex')) + list((PAPER/'jpn/sec').glob('*.tex')) +
+        list((PAPER/'frontmatter').glob('*.tex')) + [ROOT/f['source'] for f in figures] +
+        [PAPER/'eng/main.tex', PAPER/'jpn/main.tex', PAPER/'jpn/refs_additions.bib',
+         PAPER/'research/refs.bib', official_path, PAPER/'style/association-for-computing-machinery.csl',
+         ROOT/'tools/scripts/build_iccde_word.py', Path(__file__).resolve()]))
     result['submission'] = pdf_record(pdf_path) | dict(
-        docx_bytes=path.stat().st_size, docx_sha256=digest(path),
-        renderer='LibreOffice 26.8.3 ARM, dedicated profile and explicit Fontconfig directories',
+        docx_bytes=path.stat().st_size, docx_sha256=digest(path), renderer=renderer,
         microsoft_word_render_verified=False,
-        visual_reviewed_pages=list(range(1,11)) if visual_reviewed else [],
-        microsoft_word_attempt=(
-            'Word 16.115.2 responded to version. The manuscript, official template, and Pandoc '
-            'intermediate could not be confirmed open via AppleScript or LaunchServices; '
-            'some opens timed out (-1712). A minimal DOCX probe did open. UI inspection '
-            'was unavailable; no native Word PDF was generated. The resumed document-name '
-            'query returned missing value. Native pagination remains unverified.'),
+        visual_reviewed_pages=list(range(1,pages+1)) if visual_reviewed else [],
+        within_published_page_range=9 <= pages <= 10,
+        within_published_size_limit=max(path.stat().st_size,pdf_path.stat().st_size) <= 4_000_000,
         template_styles_unchanged=True, template_page_geometry_unchanged=True,
-        geometry_emu={k:getattr(doc.sections[0], k) for k in geometry},
-        native_tables=len(doc.tables), numeric_cells_checked=cells,
-        editable_math_objects=len(doc.element.body.xpath('.//m:oMath')),
-        figures=len(doc.element.body.xpath('.//wp:docPr')), references=17,
-        equation_numbers_checked=[1,2,3,4], unresolved_markers=False,
-        source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sorted(
-            list((PAPER/'eng/sec').glob('*.tex')) + list((PAPER/'tables').glob('*.tex')) +
-            [PAPER/'eng/main.tex', PAPER/'research/refs.bib', PAPER/'template/acm_template.docx',
-             PAPER/'style/association-for-computing-machinery.csl', ROOT/'tools/scripts/build_iccde_word.py'])},
+        geometry_emu={k:getattr(doc.sections[0],k) for k in geometry},
+        layout_tables=len(doc.tables), editable_math_objects=len(doc.element.body.xpath('.//m:oMath')),
+        heading_counts=heading_counts,
+        figures=figures, reference_count=reference_count, equation_numbers_checked=equation_numbers,
+        algorithm_numbers_checked=algorithm_numbers,
+        intermediate_paragraphs_checked=checked_paragraphs, rendered_prose_runs_checked=checked_runs,
+        source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},
         dependencies={name:importlib.metadata.version(name) for name in
                       ['pypandoc_binary','python-docx','PyMuPDF','lxml']})
-    result['scope'] = ('Bilingual final LaTeX logs and source numbers checked; Word XML styles and geometry, '
-                       'PDF pages/size, equation/caption/reference numbers and every numeric table cell checked. '
-                       'Underfull/BibTeX missing-address and preprint-field notices remain nonfatal.')
-    target = PAPER / 'doc/experiment_build_checks.json'
-    target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps({k:result['submission'][k] for k in ['pages','bytes','docx_bytes','numeric_cells_checked']}, indent=2))
+    result['ex1_status'] = 'Design only; execution remains paused; no partial results published.'
+    result['language_policy_after_sync'] = 'Japanese first; English and Word require separate explicit synchronization instructions.'
+    result['scope'] = ('Bilingual compilation and label/citation parity; complete intermediate-to-Word text/math retention; '
+                       'unchanged official styles and geometry; figure sizes and alternative text; '
+                       'rendered prose, equations, captions, algorithms, references and page bounds. '
+                       'This is a progress synchronization, not a submission-readiness approval.')
+    output = output or PAPER/'doc/word_build_checks.json'
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    print(json.dumps({k:result['submission'][k] for k in
+                      ['pages','bytes','docx_bytes','intermediate_paragraphs_checked',
+                       'rendered_prose_runs_checked','within_published_page_range']}, indent=2))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--visual-reviewed', action='store_true',
-                        help='Record that the current ten-page PDF was visually inspected.')
-    audit(parser.parse_args().visual_reviewed)
+    parser.add_argument('--visual-reviewed', action='store_true', help='Record visual inspection of every page of the current PDF.')
+    parser.add_argument('--renderer', default='LibreOffice', help='Renderer name and version used for this PDF.')
+    parser.add_argument('--output', type=Path, help='JSON audit destination (default: doc/word_build_checks.json).')
+    args = parser.parse_args()
+    audit(args.visual_reviewed, args.renderer, args.output)
