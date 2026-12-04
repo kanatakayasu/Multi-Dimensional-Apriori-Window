@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "support_semantics": "antecedent-window-v2",
+  "T": 256,
+  "W": 31,
+  "theta": 6,
+  "profiles": [
+    "single_burst",
+    "two_bursts",
+    "mixed",
+    "shared_consequent"
+  ],
+  "lag_ranges": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "local_support_grid": [
+    "1/64",
+    "1/32",
+    "1/16",
+    "3/32",
+    "1/8",
+    "3/16",
+    "1/4",
+    "3/8",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "confidence_grid": [
+    "1/100",
+    "1/20",
+    "1/10",
+    "3/10",
+    "1/2",
+    "7/10",
+    "9/10",
+    "1"
+  ],
+  "glsp_modes": [
+    "pairs-strict",
+    "tail-strict"
+  ],
+  "source_input_run": "iccde-20261204-local-ex1-reimplementation-v1",
+  "worker_binary": "runs/iccde-20261204-local-ex1-reimplementation-v1/worker",
+  "minimum_native_counts": [
+    1,
+    6
+  ],
+  "protocol": "paper/ICCDE2027/doc/ex1_glsp_common.md",
+  "status": "common_atomic_input_with_separate_native_and_count_floor_conditions",
+  "scope": "Common atomic symbols for both methods. Native G-LSP and separately labelled minimum-native-occurrence adaptation. Same timestamps; independently regenerated common-task GT. No original runtime claim."
+}
