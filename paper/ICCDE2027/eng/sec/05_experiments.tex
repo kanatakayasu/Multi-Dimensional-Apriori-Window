@@ -2,7 +2,6 @@
 \label{sec:experiments}
 % Current-definition measurements: EX-2/3 iccde-20261203-review-ex23-v1; EX-4 iccde-20261203-ex4-v2.
 % EX-1 remains under reconsideration.
-We evaluate the two acceleration techniques of Lagged Apriori-Window, its computational cost as input size increases, and the information obtained from real data.
 All experiments ran on an Apple M2 Max with 64\,GiB RAM and macOS, using a Rust~1.88.0 release build and one Rayon thread.
 In EX-2 and EX-3, for each condition, we generated inputs with five random seeds and timed each input in three independent processes.
 We first averaged the three runs for each input, then report the mean and sample standard deviation across the five input means.
@@ -49,13 +48,12 @@ Pruning-only and Full use the same ordinary preprocessing with both acceleration
 \paragraph{Analysis.}
 For all 20 inputs, the four variants returned exactly the same patterns, dense intervals, and coverage intervals.
 Figure~\ref{fig:ex2-ablation} shows the runtimes.
-For Localized, Naive took $1{,}043.9\pm381.5$\,ms, Stride-only $110.7\pm65.2$\,ms, Pruning-only $133.1\pm66.3$\,ms, and Full $89.7\pm54.0$\,ms.
 Across the four profiles, Full achieved speedups of 7.3--16.0 times over Naive.
 For Localized, interval pruning reduced the mean number of generated candidates from 93,414 to 45,264 and the sum of candidate search-start counts from approximately 122.74 million to 4.49 million.
 Full actually evaluated approximately 112,000 starts in its lagged stage, skipping the remaining 4.38 million window evaluations.
 Restricting candidates and search ranges, and omitting evaluations within the remaining ranges, each reduced the processing work.
 
-For Fragmented, however, Full took $40.4\pm6.0$\,ms and Stride-only $40.7\pm7.4$\,ms, with only a small difference between their means.
+For Fragmented, however, the mean runtimes of Full and Stride-only differ only slightly.
 
 \subsection{EX-3: Scalability (Synthetic Data)}
 \label{sec:ex3}
@@ -85,9 +83,8 @@ We vary $T$ over $10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$.
 
 \paragraph{Analysis.}
 Figures~\ref{fig:ex3-time} and~\ref{fig:ex3-memory} show the results; all measured conditions completed.
-At $T=10^6$, Localized took $7.41\pm2.80$\,s and Fragmented $5.26\pm1.10$\,s, with mean peak RSS of 177.8\,MiB and 137.6\,MiB, respectively.
-They produced approximately 1.2325 million and 0.7648 million dense intervals on average.
-Under these generation conditions, sequences of one million time points were processed in less than eight seconds on average, including enumeration of the many dense intervals.
+Under these generation conditions, both profiles with one million time points were processed in less than eight seconds on average, with mean peak RSS below 178\,MiB.
+Localized and Fragmented produced approximately 1.2325 million and 0.7648 million dense intervals on average, respectively.
 
 \subsection{EX-4: Application to Real Data}
 \label{sec:ex4}

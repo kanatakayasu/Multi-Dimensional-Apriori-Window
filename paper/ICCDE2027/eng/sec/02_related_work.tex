@@ -1,7 +1,5 @@
 \section{Related Work}
 \label{sec:related}
-We review related work with an emphasis on how occurrences are counted and intervals are defined.
-
 \subsection{Frequent Itemset Mining and Occurrence Lists}
 \label{sec:related-itemsets}
 Frequent itemset mining extracts patterns based on the number or proportion of transactions containing a combination of items.
@@ -41,12 +39,7 @@ POERMH~\cite{chen2021poermh} uses head support, counting each distinct starting 
 \subsection{Positioning of Our Method}
 \label{sec:related-positioning}
 The contribution of ordinary Apriori-Window~\cite{aprioriwindow} is a framework that uses Apriori Interval Pruning and Scan Stride Skipping to accelerate exact enumeration of locally frequent itemsets and all their dense intervals under a fixed window width $W$ and occurrence-count threshold $\theta$.
-Its support and interval definitions differ from those of the local frequent and periodic methods discussed above: it returns all maximal consecutive intervals of window starts whose support reaches the threshold.
-
-We include this ordinary algorithm in the proposed framework and extend its mining target from simultaneous co-occurrence to event patterns with time lags, yielding Lagged Apriori-Window.
-Each side is an itemset whose items occur simultaneously, and each antecedent time with a consequent in the specified lag range is counted once in each observation window.
-Consequents need not lie inside the window; the output contains all dense intervals where this local support reaches the threshold.
+We include this ordinary algorithm in the proposed framework and extend its mining target from simultaneous co-occurrence to event patterns with time lags.
 
 The ordinary-first approach is shared with FITI, and counting distinct starting times is shared with POERMH.
-We reuse dense intervals of antecedents and subpatterns to restrict search ranges and apply ordinary skipping to the occurrence lists of antecedents satisfying the lag constraint.
-These mechanisms accelerate the search for all intervals under the stated density definition.
+Our method accelerates exact extraction of all dense intervals by reusing dense intervals of antecedents and subpatterns to restrict search ranges and applying ordinary skipping to occurrence lists of antecedents satisfying the lag constraint.

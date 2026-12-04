@@ -5,32 +5,11 @@ Narrowing investigations of changes in activities or systems requires identifyin
 Apriori-Window~\cite{aprioriwindow} exactly enumerates itemsets and dense intervals using a threshold on the number of occurrences within a window.
 Apriori Interval Pruning, which uses dense intervals, and Scan Stride Skipping, which adjusts the scan stride, reduce candidate counts and window evaluations while preserving the output.
 
-In this paper, we extend a framework that includes this ordinary algorithm to mining event patterns with time lags.
-We introduce a support measure that counts occurrences satisfying a temporal constraint within each window, together with exact interval mining based on this measure.
-The acceleration mechanisms of ordinary Apriori-Window form the foundation of the framework.
+Besides simultaneous co-occurrence, relationships involving time lags are also of interest.
 Examples include the purchase of one product combination followed by another in retail, or a combination of operations followed by a delay in logistics.
-Analysts first choose the entities to analyze and the time aggregation unit.
-When examining relations within a customer or device, they construct a separate sequence for each entity.
-We call the reference combination of events the antecedent and the combination that follows within the specified lag range the consequent.
-The task is to count, within an observation window, the occurrence times of antecedents having a matching consequent in that lag range, and to identify all locally frequent combinations and periods.
-Consequents may lie outside the window as long as they occur in the observed sequence.
-The periods covered by the windows corresponding to dense intervals indicate when antecedents accompanied by consequents are concentrated.
-
-A naive search must check the lag constraint for each antecedent--consequent combination and evaluate support in many windows.
+These relationships also require identifying locally recurring combinations and the periods in which they are concentrated.
+A naive search must check the lag constraint for each event combination and evaluate support in many windows.
 The challenge is to reduce candidate counts and window evaluations without losing any target pattern or dense interval.
 
-Inter-transaction mining~\cite{tung2003fiti}, episode rules using head support to count distinct starting times~\cite{chen2021poermh},
-and patterns recurring across multiple transactions~\cite{lorpunmanee2019cpgrowth} address related temporal models.
-Our contribution concerns exact dense-interval extraction and its reuse for efficient mining; counting distinct antecedent times is not itself new.
-
-The main contributions are as follows.
-\begin{enumerate}
- \item \textbf{Lagged Apriori-Window.}
- We build on ordinary Apriori-Window to count antecedent occurrences with a consequent in the specified lag range and exactly enumerate event patterns with time lags and all their dense intervals.
- \item \textbf{Extension of Apriori Interval Pruning.}
- We extend pruning for ordinary itemsets to combine dense intervals of the complete antecedent with those of subpatterns that preserve antecedent and consequent roles.
- This restricts the search ranges without losing dense patterns under the lag constraint.
- \item \textbf{Extension of the applicability of Scan Stride Skipping.}
- We construct an occurrence list containing only antecedents with a consequent in the specified lag range.
- The same dense and non-dense skipping rules can then be applied to event patterns with time lags, reducing window evaluations while preserving the output.
-\end{enumerate}
+We propose Lagged Apriori-Window, extending a framework that includes ordinary Apriori-Window to exactly enumerate event patterns with time lags and all their dense intervals.
+We extend Apriori Interval Pruning to this search and broaden the applicability of Scan Stride Skipping, reducing candidate counts and window evaluations while preserving the output.

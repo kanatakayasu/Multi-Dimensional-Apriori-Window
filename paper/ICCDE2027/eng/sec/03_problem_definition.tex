@@ -1,6 +1,7 @@
 \section{Problem Definition}
 \label{sec:problem}
 \label{sec:ordinary-definition}
+Analysts choose the entities to analyze and the time aggregation unit, constructing a separate sequence for each entity when examining relations within a customer or device.
 Let $\mathcal D=(D_0,\ldots,D_{T-1})$ be a finite event sequence, where
 $D_t\subseteq\mathcal I$ and $\mathcal I=\bigcup_t D_t$.
 Times, window starts, window widths, lag bounds, and thresholds are integers.
@@ -36,11 +37,8 @@ Each qualifying antecedent time is counted once, regardless of the number of mat
 Different antecedents may share the same consequent.
 Only the antecedent time $t$ must lie inside the window; the consequent need only satisfy the lag constraint within the observed sequence.
 \end{definition}
-Consider the pattern $A\rightarrow B$.
-For the sequence $A,A,B,B$ at times 0--3, $W=3$, and $G=[1,3]$, support at start 0 is 2 rather than 4.
-Under the same conditions, the sequence $A,A,A,B$ has support 3 even though there is only one consequent.
-As another example, suppose $A$ occurs at times 0 and 1, $B$ occurs at time 4, $G=[3,4]$, and $W=2$.
-The $B$ outside the window $[0,2]$ matches both antecedents, giving support 2.
+For example, suppose $A$ occurs at times 0 and 1, $B$ occurs at time 4, $G=[3,4]$, and $W=2$.
+For $A\rightarrow B$, the single $B$ outside the window $[0,2]$ matches both $A$ occurrences, giving support 2.
 The lag range determines whether an occurrence qualifies, while $W$ and $\theta$ determine concentration of the antecedents.
 Occurrences may qualify even when $g_{\min}>W$.
 An unobserved consequent beyond the end of the sequence is not assumed to exist.

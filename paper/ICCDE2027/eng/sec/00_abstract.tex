@@ -10,8 +10,7 @@ We call the reference combination the antecedent and a matching combination with
 Each antecedent time with a matching consequent is counted once within the window.
 Consequents may lie outside the window, allowing the lag range for consequent matching and the window width for evaluating antecedent density to be specified independently.
 Both acceleration techniques of Apriori-Window are applied to this search.
-Apriori Interval Pruning first uses ordinary Apriori-Window to obtain dense intervals of the complete antecedent and combines them with dense intervals of subpatterns obtained by removing antecedent or consequent items.
-Because a candidate's occurrence count cannot exceed those of its antecedent or subpatterns, evaluation is restricted to windows where they are all dense, and candidates with no common search range are discarded before lag matching.
+Apriori Interval Pruning combines dense intervals of the complete antecedent obtained by ordinary Apriori-Window with those of subpatterns to restrict candidates and search ranges before lag matching.
 Scan Stride Skipping constructs an occurrence list containing only antecedents with a qualifying consequent and adjusts the scan stride using the same rules as the ordinary algorithm, omitting window evaluations over ranges whose dense or non-dense status is established.
 
 We show that pruning and skipped window evaluations preserve every target pattern and dense interval.
