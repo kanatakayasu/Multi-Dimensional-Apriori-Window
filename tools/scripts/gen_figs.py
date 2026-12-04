@@ -12,6 +12,7 @@ Use --arob-labels to correct terminology in the existing AROB PDFs without
 regenerating experimental values. This option additionally requires PyMuPDF.
 Use --iccde-stride for the ordinary stride and lagged postings illustrations.
 Use --iccde-ex23-report for EX-2/EX-3 measurement figures (Japanese by default).
+Use --iccde-ex4-report to render audited CASAS case figures (Japanese by default).
 """
 
 from __future__ import annotations
@@ -240,11 +241,23 @@ def main():
                         help="Regenerate AROB measurement figures from a fresh report.json")
     parser.add_argument("--iccde-ex23-report", type=Path,
                         help="Generate EX-2 ablation and EX-3 sequence-length figures from a completed report")
+    parser.add_argument("--iccde-ex4-report", type=Path,
+                        help="Generate audited EX-4 case figures from frozen inputs")
     parser.add_argument("--language", choices=("jpn", "eng"),
-                        help="Language for --iccde-ex23-report only (default: jpn)")
+                        help="Language for --iccde-ex23-report or --iccde-ex4-report (default: jpn)")
     args = parser.parse_args()
-    if args.language and not args.iccde_ex23_report:
-        parser.error("--language requires --iccde-ex23-report")
+    if args.language and not (args.iccde_ex23_report or args.iccde_ex4_report):
+        parser.error("--language requires --iccde-ex23-report or --iccde-ex4-report")
+    if args.iccde_ex4_report:
+        if any((args.iccde_ex23_report, args.iccde_stride, args.iccde_antecedent,
+                args.iccde_ordinary_en, args.iccde_ordinary_jpn, args.arob_report, args.arob_labels)):
+            parser.error("choose only --iccde-ex4-report for CASAS assets")
+        from iccde_ex4_figs import export
+
+        language = args.language or "jpn"
+        export(args.iccde_ex4_report, args.output_dir or root / "paper/ICCDE2027" / language / "fig",
+               language=language)
+        return
     if args.iccde_ex23_report:
         if any((args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en,
                 args.iccde_ordinary_jpn, args.arob_report, args.arob_labels)):
