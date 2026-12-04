@@ -1,0 +1,18 @@
+{
+  "status": "paused_by_user",
+  "stopped_at": "2026-12-04T09:21:38.172220+00:00",
+  "reason": "User requested design and Japanese writing only; no further execution until explicit instruction.",
+  "completed_inputs": 12,
+  "expected_inputs": 40,
+  "incomplete_inputs": [
+    "two_bursts-lag1-1-s103"
+  ],
+  "process_exit_code": 130,
+  "publish_to_manuscript": false,
+  "restart_requires_explicit_user_instruction": true,
+  "run_id": "iccde-20261204-local-ex1-reference-v1",
+  "original_algorithms_reproduced": false,
+  "all_reference_grids_complete": false,
+  "source_run_dir": "runs/iccde-20261204-local-ex1-reference-v1",
+  "records_sha256": "eca9b27eb62ca50bc921d70e470c7b0d1f1e1e4da7a71da2469df70015f32e8d"
+}
