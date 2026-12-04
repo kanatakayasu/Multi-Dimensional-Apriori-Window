@@ -51,3 +51,37 @@ def test_analysis_keeps_separate_start_components():
     from experiments.iccde.casas_report import components
     assert components(np.array([0, 2, 2, 1, 2, 0]), 2) == [[1, 2], [4, 4]]
     assert components(np.array([], dtype=int), 2) == []
+
+
+def test_antecedent_window_allows_outside_and_long_lag_witnesses():
+    from experiments.iccde.casas_report import directed_curve, literal_support, peak_witnesses
+    left = np.array([1, 1, 0, 0, 0], dtype=bool)
+    right = np.array([0, 0, 0, 0, 1], dtype=bool)
+    assert directed_curve(left, right, 1, 3, 4).tolist() == [2, 1, 0, 0, 0]
+    assert literal_support(left, right, 0, 1, 3, 4) == 2
+    assert peak_witnesses(left, right, 0, 1, 3, 4) == [[0, 4], [1, 4]]
+    # Zero-width windows can also count antecedents with a positive lag.
+    assert directed_curve(left, right, 0, 3, 4).tolist() == [1, 1, 0, 0, 0]
+
+
+def test_random_current_support_curves_match_independent_literal_counting():
+    from experiments.iccde.casas_report import directed_curve, literal_support
+    rng = np.random.default_rng(20261203)
+    for length in (1, 3, 12):
+        for _ in range(12):
+            left, right = rng.random((2, length)) < .35
+            for width in (0, 2, 20):
+                for lower, upper in ((0, 0), (1, 3), (3, 7), (15, 30)):
+                    assert directed_curve(left, right, width, lower, upper).tolist() == [
+                        literal_support(left, right, s, width, lower, upper) for s in range(length)]
+
+
+def test_ex4_prespecified_settings_include_lag_beyond_window_without_length_cap():
+    import json
+    from experiments.iccde.common import ROOT
+    cfg = json.loads((ROOT / 'experiments/configs/iccde2027_ex4_v2.json').read_text())
+    assert cfg['support_semantics'] == 'antecedent-window-v2'
+    assert len(settings(cfg)) == 9
+    assert any(p['min_lag'] > p['window_span'] for p in settings(cfg))
+    assert cfg['houses'] == ['hh113', 'mv001']
+    assert cfg['repetitions'] == 5
