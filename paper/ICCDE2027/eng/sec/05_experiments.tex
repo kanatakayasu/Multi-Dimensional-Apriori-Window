@@ -5,6 +5,12 @@
 \subsection{Experimental Setup}
 \label{sec:experimental-setup}
 
+EX-1 uses small datasets that permit exhaustive ground-truth enumeration and parameter searches for the comparison methods,
+examining how concentrated or dispersed occurrences and shared consequents affect the extracted patterns.
+EX-2 and EX-3 use larger datasets with different durations and placements of active periods
+to assess pruning and skipping, and the computational cost of increasing sequence length.
+To serve these different evaluation purposes, we configure the background frequency, planted relationships, and lag range separately, in addition to dataset size.
+
 \paragraph{Synthetic data for EX-1 (design).}
 We set sequence length $T=256$ and item count $N=6$, with each background item occurring independently at each time with probability 0.01.
 We plant one relationship with two items on each side and another with one item on each side, using mutually disjoint items.
