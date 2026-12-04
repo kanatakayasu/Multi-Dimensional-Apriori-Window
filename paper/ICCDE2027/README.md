@@ -4,20 +4,32 @@
 対象は [ICCDE公式サイト](https://www.iccde.org/) の会議である。
 **投稿区分はFull Paper（論文集掲載を目指す）に決定。ユーザー確認：2026-11-30。**
 
-**最新状態（2026-12-04）：日本語の累積修正を英語TeXへ同期済み。実験は中断中。**
+**最新状態（2026-12-04）：EX-1の自前実装・40入力の再評価・監査が完了。2.3は日本語先行で改訂。**
 
 - 2.2は既存手法の期間の見つけ方、2.3は局所頻度の直接評価にScan Stride Skippingを組み込む利点に整理した。
   POERMHの説明を除き、SSPMTW・G-LSP・CP-growthとの関係を説明する。
+  最新の2.3は、SSPMTWの区間限定とG-LSPの探索・計数の高速化に対し、
+  本手法が連続する窓の判定をまとめて確定し、厳密な結果を保って窓評価を省く点を明示比較する。
+  この修正は日本語のみで、英語・Wordには未反映。
 - 実験章は5.1「実験設定」にEX-1用とEX-2・EX-3用の合成データ生成を分けて集約し、
   測定条件も同節に記載する。5.2のEX-1は設計のみ、
   5.3のEX-2・5.4のEX-3は条件と主要結果を簡潔に記載する。実測値・図は変更していない。
+  小規模なEX-1は正解作成と比較手法の探索、大規模なEX-2・EX-3は高速化と計算費用の評価という、
+  合成データを使い分ける理由も日英・Wordに明記した。
 - EX-1の参照計算は中断済み。12入力完了・13入力目途中の記録を保存し、論文には採用しない。
   著者コード・計数規則の確認事項は[新設計](doc/ex1_local_protocol.md)に記す。
-  今回の同期・プッシュは実験再開の指示ではない。
+  その後の追加指示でEX-1の実行が明示許可され、同じ固定条件を新run
+  `iccde-20261204-local-ex1-reference-v2` で40入力・73,920設定を完了した。
+  続いてSSPMTW/G-LSPの候補区間生成を自前実装し、同じ40入力・70,400設定を
+  `iccde-20261204-local-ex1-reimplementation-v1` で評価・監査を完了した。
+  [結果一覧](../../experiments/reports/iccde-20261204-local-ex1-reimplementation-v1/summary.md)に
+  計数解釈別のF1を保存した。360件の提案手法の全出力が独立正解と一致し、Pythonテスト464件が通過した。
+  [再実装の仕様・仮定](doc/ex1_reimplementation.md)を参照。EX-2・EX-3・EX-4は再実行しない。
 - 日英からEX-4本文・Fig. 5を外し、結論に実データでの検証、パラメータ設定支援、ストリーミング拡張を記した。
   既存の測定・図・再現資料は保持する。
-- [最新の日英同期・検証記録](doc/bilingual_sync_20261204_clarity_checks.json)を参照。
-  今後は再び日本語先行。Wordは保留。以下は過去の同期履歴であり、その時点の構成・ページ数を含む。
+- [最新の日英・Word検証記録](doc/word_build_checks.json)と[Word変換手順](doc/word_build.md)を参照。
+  今後は再び日本語先行。次の英語・Word更新にはそれぞれ明示指示が必要。
+  以下は過去の同期履歴であり、その時点の構成・ページ数を含む。
 
 2026-11-30に、TAIMMAの日英草稿を **ACM投稿用の1段組** へ移行した。
 現在の執筆先はこのフォルダの`eng/`と`jpn/`。移行時の詳細稿を保存したうえで、
@@ -93,8 +105,8 @@ latexmk main.tex
   [前回の日本語改訂検証](doc/jpn_revision_checks.json)、
   [前回の日英同期記録](doc/bilingual_sync_checks.json)を参照。
 - [公式Word稿](submission/iccde2027_full_paper.docx)／[Wordからの確認PDF](submission/iccde2027_full_paper.pdf)：
-  旧版を保持しており、今回のTeX更新は未反映。Word由来の旧PDFはLibreOfficeで10ページ。
-  次のWord反映はユーザーの指示後に行う。[変換・確認記録](doc/word_build.md)を参照。
+  2026-12-04の明示指示に基づき、現在の英語TeX全体を公式テンプレートへ同期した。
+  確認PDFはLibreOfficeで出力。現在のページ数・検証範囲は[変換・確認記録](doc/word_build.md)を参照。
 - [最終内容点検](doc/final_content_review.md)：同期基準時までの定義・枝刈り・実験説明・再現性の修正を日英に反映。
   [投稿条件の再確認](doc/submission_conditions_review.md)：匿名化・提出拡張子・締切時刻の3点は未確定。
   公式出典と未送信の問い合わせ案を記録した。
@@ -111,19 +123,18 @@ latexmk main.tex
 日本語版も同じ設定を使い、見出しと定理名を日本語化した。
 日本語フォントはmacOSのHiragino Mincho ProN／Hiragino Sans。別OSではフォント指定の変更が必要。
 クラス・BibTeXスタイルは`.latexmkrc`が`style/`の固定版を読み込み、参考文献は`research/refs.bib`を共用する。
-前回の同期で、引用するECLATとPrefixSpanの2件を共用書誌へ移した。
-`jpn/refs_additions.bib`には日本語で引用するSSPMTW、採用を保留したG-LSP、未引用の調査用文献3件を保持する。
-共用書誌との重複キーはない。英語同期の指示時には、採用中のSSPMTWの書誌を反映する。
+採用中のSSPMTW・G-LSPを含む本文の7文献は共用書誌で管理する。
+`jpn/refs_additions.bib`には未引用の調査用文献を保持し、共用書誌との重複キーはない。
 クラスとスタイルの原本は変更していない。詳細は[移行記録](doc/migration.md)。
 参考文献の番号はACM標準の著者名アルファベット順で決まり、本文の初出順とは一致しない。
 2026-12-03に順序を確認し、標準スタイルを維持した。
 菅先生のメールは同日の依頼により`s.suga@kansai-u.ac.jp`へ変更した（日英共通の著者情報）。
-Word生成スクリプト内の連絡先も更新したが、Word稿・Word由来PDFは再生成していない。
+今回のWord同期にもこの連絡先を反映した。Wordのタイトル・著者・所属・メール・キーワードはTeXから取得する。
 
 各節は`sec/00_abstract.tex`、`01_intro.tex`〜`06_conclusion.tex`、`07_credits.tex`、
 `08_references.tex`、`09_appendix.tex`に分け、`main.tex`から読み込む。
-日英とも`05_experiments.tex`を読み込み、EX-2〜4を掲載する。
-2026-12-04に`06_conclusion.tex`を日英で更新し、提案手法とEX-2〜4の結果をまとめた結論を追加した。
+日英とも`05_experiments.tex`を読み込み、EX-1の設計とEX-2・EX-3の結果を掲載する。
+`06_conclusion.tex`は提案手法と合成データの結果をまとめ、実データの検証を今後の課題とする。
 両言語の`09_appendix.tex`は現在コメントのみで、改訂履歴の付録は表示しない。
 定義変更・旧実験の保存先は[改訂記録](doc/antecedent_window_revision.md)で管理する。
 ACMに合わせ、アブスト・CCS・キーワードを`\maketitle`の前、参考文献を付録の前へ配置した。
@@ -229,8 +240,9 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
 
 - [現行定義の実験設計](doc/experiment_design.md)を2026-12-03に4実験構成へ整理した。
   EX-1は正解との完全一致・既存手法の標準出力との構造の違い、EX-2はアブレーション、
-  EX-3は系列長のスケール（N=24固定）、EX-4はCASAS実データとする。
-  EX-1の計算時間比較は再検討中。EX-4は`iccde-20261203-ex4-v2`で完了し、日英へ反映済み。
+  EX-3は系列長のスケール（N=24固定）、EX-4はCASAS実データとした。
+  現行のEX-1は[最新プロトコル](doc/ex1_local_protocol.md)に従う設計のみを掲載し、実行を中断している。
+  EX-4は`iccde-20261203-ex4-v2`で完了したが、現行稿から削除し、測定記録を保持する。
 - 現行定義の測定元は[iccde-20261203-review-ex23-v1](../../experiments/reports/iccde-20261203-review-ex23-v1/summary.md)。
   全980試行のうち、[掲載条件](../../experiments/configs/iccde2027_ex23_paper.json)に一致する26条件・520試行を用いた。
   EX-2は時刻シャッフルを除く4配置×4構成、EX-3は系列長5規模×2配置。
@@ -244,7 +256,7 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
   数値・出典ハッシュは各言語の`fig/ex23_measurement_source.json`に保存する。
 - EX-4は[iccde-20261203-ex4-v2](../../experiments/reports/iccde-20261203-ex4-v2/summary.md)。
   2住宅×9条件×5回の90試行がすべて完了した。事前選択の12事例の順逆方向も独立計数と照合済み。
-  日英に[EX-4の結果](doc/ex4_results.md)を反映した。図の再生成は
+  [EX-4の結果](doc/ex4_results.md)は過去に日英へ反映したが、現行稿には掲載しない。保存図の再生成は
   `python3 tools/scripts/gen_figs.py --iccde-ex4-report experiments/reports/iccde-20261203-ex4-v2/report.json`。
   既定は日本語のみ。英語への同期指示時には`--language eng`を追加する。
 - 移行元の [TAIMMA2027](../TAIMMA2027/README.md) は履歴として保管し、以降の執筆はこのフォルダで行う。
@@ -263,4 +275,4 @@ POERMHは49,318条件で候補欠落0、局所化98,636比較で不一致0。
 採用v2の150試行も25群で一致した。[比較結果](doc/poermh_results.md)と
 [原実装の仕様照合](research/poermh_audit.md)を参照。
 これらの数値、表、事例を現行定義の結果として転記しない。
-旧Word稿とその確認PDFも保持し、今後のWordへの反映は最終段階の明示指示後に行う。
+旧Word稿とその確認PDFはGit履歴で参照できる。現行Wordには旧定義の実験結果を転記していない。
