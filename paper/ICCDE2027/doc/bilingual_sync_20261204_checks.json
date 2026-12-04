@@ -1,0 +1,185 @@
+{
+  "date_jst": "2026-12-04",
+  "previous_sync": "bilingual_sync_20261203_checks.json",
+  "scope": [
+    "EX-4 simplified text and Figure 5, including representative-case ratios.",
+    "CASAS abstract sentence and conclusion.",
+    "Figure 2/3/4 widths 64%/32%/32%, i.e. 80% of original size.",
+    "Shared Satoshi Suga email correction."
+  ],
+  "japanese_content_unchanged_during_sync": true,
+  "word_artifacts_unchanged": true,
+  "saved_measurement_reports_unchanged": true,
+  "experiments_rerun": false,
+  "pdfs": {
+    "jpn": {
+      "pages": 11,
+      "sha256": "c5d4feabdf2a814f2cde327e22e95a30a31e2dfab326c0314b7c20f3d8ffa477",
+      "overfull_boxes": false,
+      "undefined_references": false,
+      "missing_glyphs": false,
+      "text_outside_page_bounds": false,
+      "underfull_boxes": 1,
+      "author_email_verified": true,
+      "bibliography_keys": [
+        "agrawal1994apriori",
+        "ao2018precise",
+        "chen2021poermh",
+        "cook2013casas",
+        "fournier2021poerm",
+        "fournier2021lppm",
+        "han2000fpgrowth",
+        "huang2008emma",
+        "kiran2015recurring",
+        "lorpunmanee2019cpgrowth",
+        "lu2000inter",
+        "mahanta2005local",
+        "ouarem2024survey",
+        "pei2001prefixspan",
+        "srikant1996gsp",
+        "aprioriwindow",
+        "tung2003fiti",
+        "local2014",
+        "zaki2000eclat"
+      ]
+    },
+    "eng": {
+      "pages": 13,
+      "sha256": "0537d16cc9cd3b1abe66737b4973168b872e56a456f02c0d846f3969fd35d2c7",
+      "overfull_boxes": false,
+      "undefined_references": false,
+      "missing_glyphs": false,
+      "text_outside_page_bounds": false,
+      "underfull_boxes": 4,
+      "author_email_verified": true,
+      "bibliography_keys": [
+        "agrawal1994apriori",
+        "ao2018precise",
+        "chen2021poermh",
+        "cook2013casas",
+        "fournier2021poerm",
+        "fournier2021lppm",
+        "han2000fpgrowth",
+        "huang2008emma",
+        "kiran2015recurring",
+        "lorpunmanee2019cpgrowth",
+        "lu2000inter",
+        "mahanta2005local",
+        "ouarem2024survey",
+        "pei2001prefixspan",
+        "srikant1996gsp",
+        "aprioriwindow",
+        "tung2003fiti",
+        "local2014",
+        "zaki2000eclat"
+      ]
+    }
+  },
+  "matching_label_reference_citation_sequences": [
+    "00_abstract.tex",
+    "01_intro.tex",
+    "02_related_work.tex",
+    "03_problem_definition.tex",
+    "04_proposed_method.tex",
+    "05_experiments.tex",
+    "06_conclusion.tex",
+    "07_credits.tex",
+    "08_references.tex",
+    "09_appendix.tex"
+  ],
+  "ex4_cases_data_and_excerpts_equal_between_languages": true,
+  "ex4_report_sha256": "886244846cc7ca567d92a9080300a4ee67c99e2a11a7d44937752e02ef958dc8",
+  "figure_metadata_sha256": {
+    "jpn": "dac30adf28a2afeb90dbe57b2c5e4e4e4997369baaef153adc03370ff2a56b70",
+    "eng": "b87cbb871c40b26b87f38440a58c3ff5adaef37e4a697d8eccd89c71c6f62d45"
+  },
+  "format_check": {
+    "command": "python3 .agents/skills/latex-paper-en/scripts/check_format.py paper/ICCDE2027/eng/main.tex",
+    "status": "PASS",
+    "issues": 0
+  },
+  "visual_review": [
+    "English pages 10--13: Figures 2--5, EX-4, conclusion, and references.",
+    "Japanese pages 9--11 reviewed after resizing and conclusion addition; paper content and PDF preserved during synchronization.",
+    "English standalone EX-4 plot labels, shading, threshold, and reference time."
+  ],
+  "tests": {
+    "python": {
+      "command": "python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests apriori_window_pair/python/tests experiments/iccde/tests experiments/taimma/tests/test_frequency_controls.py -q",
+      "passed": 449,
+      "warnings": 2,
+      "log_sha256": "457e1693c06b43d34039e34d4073366a317d25b749d14184ab2bbfc9cb65410a"
+    },
+    "rust_1d": {
+      "command": "cargo test --manifest-path apriori_window_1d/Cargo.toml --all-features --locked",
+      "passed": 21,
+      "log_sha256": "a24ed656101131472ca74c84bd59fac3d1f616068e77bbd6a342ec352fb80290"
+    },
+    "rust_md": {
+      "command": "cargo test --manifest-path apriori_window_md/Cargo.toml --all-features --locked",
+      "passed": 29,
+      "log_sha256": "971afb820af4c0353abefb245749db49048e2c7c2ce09f718b84763c75525541"
+    },
+    "rust_pair": {
+      "command": "cargo test --manifest-path apriori_window_pair/Cargo.toml --all-features --locked",
+      "passed": 54,
+      "log_sha256": "dc3bba22c391493d1058fb39f70a0432d2e52525c8bbf1af97696fbed7eb29f6"
+    }
+  },
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/main.tex": "409a82b389f546e284b85d04c05d2a516b896418fd32589ff9e237972a7ab454",
+    "paper/ICCDE2027/eng/main.tex": "63486521d1a335981be9ba74f4fa99b7fa6cd3117077b47a7956804057f80fa3",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "9b5f97543f3b90db6f36dc28dcd4313298f6a9b9e33b8cfb044fda6a578fac31",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "cdf444970ef9305abb705fc0abe9730b33f51bee8d8643a67f30be340e10c6bd",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "8a0877a436a06377876079353b45be02b95bc49ccc0bf3d7ab06e2f35c5ab1ca",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "93d600e6dfb74fe7a098e9ebea488c3d8833c9847792d1d2dc34b9d783be485c",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "f513422b07ef665303b8afbd10abbec81e1da346a5f9454523042b5b566b7a7e",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "5aa9e7b9dc3c66f09230e18926734d317f2d3bd26e174bbbd11733db53bec193",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "a1682252268fd87bd76af3064231588dd0c83d6a45117ed9cc4aaade3b4032a0",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "906d0840e1c40dbe5a28a883e88c97e7b0a988968fe195cc38bb43b48b784555",
+    "paper/ICCDE2027/eng/sec/01_intro.tex": "fdb89f991c09b5442428556927809e5c7a5286e75f70f4fa3557cf913bb03e9a",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "1522cf79843c6102107ca87758d3bae88a7ec43d73740d9b18c3a9bedc889f82",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "413d64297ee08480d5d8e891d031f1387e2cd150a5d2796b06727291c3633e23",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "98109fd283629cc114a7f5faa68233adde7c21b5d2b761df44d146f22b10c6c1",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "a8a48a03662c30a7850a8626de5bc1041884b8d3a10e9cf3a5c899c9cc2188d6",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "39bfff12e9353fe3066d1ec59b24b76acd4c954ed793085c8ad8468727247ab4",
+    "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+    "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50",
+    "paper/ICCDE2027/frontmatter/authors.tex": "25034beec1c296e7c5190f570d0180e26c3fbede34e115ed00facd34da43f016",
+    "tools/scripts/gen_figs.py": "7b1fc026652781cb5823818f261ea7beaf5eead8a4c80d02ab1d438f7a6e881a",
+    "tools/scripts/iccde_ex4_figs.py": "949b7d3b0971ef85f55567531a607ea820a75f97b8dbc4b4e3fa8dbafe8853fa"
+  },
+  "protected_sha256": {
+    "paper/ICCDE2027/submission/iccde2027_full_paper.pdf": "a0b3a29d89e35ef2e80194b5f6645e41fe99a27faef8d7e9ef9733896ad4e0bf",
+    "paper/ICCDE2027/submission/iccde2027_full_paper.docx": "b55937f8dd0d95eb2319f39feead7dc1ad314036c461034f5ac0b8c75ef097e7",
+    "experiments/reports/iccde-20261203-ex4-v2/ex4_mv001.pdf": "aee2c9a1e3235c53b2755c8399782efe03b102eb7aed625d718df7b363e20ae8",
+    "experiments/reports/iccde-20261203-ex4-v2/ex4_mv001.png": "a5625eba1d6d2870c8ed13aca93748719c7b687ea905be05d44a4c4bc6b37dda",
+    "experiments/reports/iccde-20261203-ex4-v2/report.json": "886244846cc7ca567d92a9080300a4ee67c99e2a11a7d44937752e02ef958dc8",
+    "experiments/reports/iccde-20261203-ex4-v2/summary.md": "b8bbc392ef0544ac88adf82a8a727e6bde5df189a18a4acf8f82c30f37ced9a8",
+    "experiments/reports/iccde-20261203-ex4-v2/records.jsonl": "3e3933ecd04cfc4da3eed9d77676576c6ef5c4c03857bee34d4adaf6a61c8133",
+    "experiments/reports/iccde-20261203-ex4-v2/manifest.json": "1030edcf83e2c44bc3a616d0c5ba6f3a3895acb9d6e7d2e6082906daecbd1318",
+    "experiments/reports/iccde-20261203-ex4-v2/ex4_hh113.png": "fc108bc85b6b9b8e628f138746420faa483898146d7097b48b2c2d6ec485cd51",
+    "experiments/reports/iccde-20261203-ex4-v2/ex4_hh113.pdf": "a84cd36d7b9d234c0140328bac325e7288249837fd119964ad06797e3dba8506",
+    "experiments/reports/iccde-20261203-ex4-pilot-v2/report.json": "8a87dbbaddcf03820ea7d191549d5579e8079c2faa01de2a60f44ec18453550b",
+    "experiments/reports/iccde-20261203-ex4-pilot-v2/summary.md": "812f7e402f68949c8a6d76607004075cad601fbce147145a1ae5b8f9b7d47427",
+    "experiments/reports/iccde-20261203-ex4-pilot-v2/records.jsonl": "17261628a47243ced006e27a668555c281b85e97204963b8448bc41efb17a86b",
+    "experiments/reports/iccde-20261203-ex4-pilot-v2/manifest.json": "620be7d2495444a05e3d905c48598c280197472451a2502deb155d692b8bae2c",
+    "paper/ICCDE2027/jpn/main.tex": "409a82b389f546e284b85d04c05d2a516b896418fd32589ff9e237972a7ab454",
+    "paper/ICCDE2027/jpn/expanded.tex": "60548a1b072b011b89db2b16596ea09261e7001044ac9646a3f80a0609e263c0",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "a1682252268fd87bd76af3064231588dd0c83d6a45117ed9cc4aaade3b4032a0",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "cdf444970ef9305abb705fc0abe9730b33f51bee8d8643a67f30be340e10c6bd",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "5aa9e7b9dc3c66f09230e18926734d317f2d3bd26e174bbbd11733db53bec193",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "8a0877a436a06377876079353b45be02b95bc49ccc0bf3d7ab06e2f35c5ab1ca",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "9b5f97543f3b90db6f36dc28dcd4313298f6a9b9e33b8cfb044fda6a578fac31",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "f513422b07ef665303b8afbd10abbec81e1da346a5f9454523042b5b566b7a7e",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "93d600e6dfb74fe7a098e9ebea488c3d8833c9847792d1d2dc34b9d783be485c"
+  },
+  "editing_policy": "Return to Japanese-only editing after this synchronization; English and Word each require an explicit instruction."
+}

@@ -1,17 +1,17 @@
 \section{実験}
 \label{sec:experiments}
-% 現行定義の測定: iccde-20261203-review-ex23-v1。
-% 今回はEX-2とEX-3のみ掲載する。EX-1の再検討とEX-4の実施は別途行う。
-Lagged Apriori-Windowの二つの高速化の効果と、入力規模に対する計算費用を評価する。
+% 現行定義の測定: EX-2/3 iccde-20261203-review-ex23-v1、EX-4 iccde-20261203-ex4-v2。
+% EX-1の再検討は別途行う。
+Lagged Apriori-Windowの二つの高速化の効果、入力規模に対する計算費用、および実データから得られる情報を評価する。
 全実験はApple M2 Max（64\,GiB RAM、macOS）、Rust~1.88.0のreleaseビルド、
 Rayon 1スレッドで実行した。
-各条件で5種類の乱数seedから入力を生成し、各入力を独立プロセスで3回計時した。
+EX-2・EX-3では、各条件で5種類の乱数seedから入力を生成し、各入力を独立プロセスで3回計時した。
 まず入力ごとに3回の平均を求め、その5入力間の平均と標本標準偏差を示す。
 試行順は無作為化し、直列に実行した。
 実行時間には通常Apriori-Windowによる前処理、候補生成、出現位置列の構築、
 ラグ照合、密集区間の抽出と結果収集を含め、入力読込と出力ファイルへの書込みを除く。
 ピークRSSは入力と収集済みの結果を含むプロセスの最大常駐メモリである。
-候補数・窓評価回数は別の計数用実行で測り、主計時に計数処理を含めない。
+EX-2・EX-3の候補数・窓評価回数は別の計数用実行で測り、主計時に計数処理を含めない。
 パターンサイズの上限は設けない。
 
 \paragraph{合成データ生成.}
@@ -49,7 +49,7 @@ Pruning-onlyとFullでは、通常版の前処理は二つの高速化を併用�
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\columnwidth]{fig/ex2_ablation.pdf}
+\includegraphics[width=0.64\columnwidth]{fig/ex2_ablation.pdf}
 \caption{EX-2：アブレーション実行時間（対数軸、平均$\pm$標準偏差）。}
 \label{fig:ex2-ablation}
 \Description{局所集中、集中期間の不一致、短期反復、全域頻出の4種類の出現配置について、
@@ -81,7 +81,7 @@ $T$は$10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$と変化させる。
 
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[t]{0.4\columnwidth}
+\begin{minipage}[t]{0.32\columnwidth}
 \centering
 \includegraphics[width=\linewidth]{fig/ex3_runtime_T.pdf}
 \caption{EX-3：系列長に対する実行時間
@@ -89,7 +89,7 @@ $T$は$10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$と変化させる。
 \label{fig:ex3-time}
 \Description{局所集中と短期反復について、系列長1万から100万に対する実行時間を示す。}
 \end{minipage}\hspace{0.04\columnwidth}%
-\begin{minipage}[t]{0.4\columnwidth}
+\begin{minipage}[t]{0.32\columnwidth}
 \centering
 \includegraphics[width=\linewidth]{fig/ex3_memory_T.pdf}
 \caption{EX-3：系列長に対するピークRSS
@@ -105,4 +105,48 @@ $T=10^6$では、局所集中が$7.41\pm2.80$\,s、短期反復が$5.26\pm1.10$\
 平均ピークRSSはそれぞれ177.8\,MiB、137.6\,MiBだった。
 このとき、平均約123.25万区間と76.48万区間を出力した。
 本生成条件では、100万時刻の系列について、多数の密集区間の列挙を含めて平均8秒未満で処理できた。
+
+\subsection{EX-4：実データへの適用}
+\label{sec:ex4}
+
+\paragraph{目的・実験設計.}
+同時共起だけでは捉えにくい時間的な関係と、その出現が集中する期間を確認するため、
+CASAS~\cite{cook2013casas}の2住宅hh113、mv001のログに適用する。
+各部屋ラベルのONイベントを1分ごとの二値存在へ変換し、記録のない分は空集合として保持する。
+両住宅とも7種類のラベルを含む。
+先頭7日間を予備確認に用い、その後の723,430分、2,075,404分をそれぞれ評価対象とした。
+分割後の系列を独立に採掘し、分割境界をまたぐ対応付けは行わない。
+以下では基準条件$W=359$（360個の1分枠）、$\theta=12$、$G=[1,30]$分の結果を示す。
+代表例には、前件・後件がアイテムを共有せず、少なくとも一方が複数アイテムからなるパターンのうち、
+各住宅で密集開始点の総数が最大のものを選ぶ（同点はアイテムIDの辞書順）。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/ex4_hh113.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/ex4_mv001.pdf}
+\end{minipage}
+\caption{EX-4：代表例の順方向・逆方向・同時共起の支持度。
+左はhh113、右はmv001。水平点線は$\theta=12$、網掛けは順方向の密集区間を示す。
+時刻0は順方向の支持度が最初に最大となる窓開始点で、
+それぞれ2011年8月12日07:15、2016年9月4日12:02である。}
+\label{fig:ex4-cases}
+\Description{2住宅の代表例について、窓開始時刻に対する順方向・逆方向・同時共起の支持度を示す。
+順方向の密集区間を背景の網掛けで示す。}
+\end{figure}
+
+\paragraph{得られたパターンと期間.}
+hh113の例は$\{\mathrm{Bathroom}\}\rightarrow\{\mathrm{DiningRoom},\mathrm{Kitchen}\}$であり、
+BathroomのONイベントから1〜30分後に、DiningRoomとKitchenのONイベントが同じ1分枠にある関係を表す。
+mv001では$\{\mathrm{Bathroom}\}\rightarrow\{\mathrm{Bedroom},\mathrm{LaundryRoom}\}$が得られた。
+これら2例について評価期間全体で集計すると、順方向が密集する窓開始点のうち、
+前件・後件の全アイテムの同時共起が閾値に達しない割合は、それぞれ98.4\%、88.1\%だった。
+したがって、同時共起だけでは捉えられない時間的な関係と、その出現が集中する期間を抽出できる。
+図~\ref{fig:ex4-cases}では、順方向と逆方向でも支持度や密集する期間が異なることが分かる。
+この情報は、実ログから詳しく調べるイベントの組合せと期間を絞り込むのに役立つ。
+ただし、ONイベントから人物の移動・因果関係は断定できず、記録のない分では欠測と無イベントを区別していない。
 \FloatBarrier

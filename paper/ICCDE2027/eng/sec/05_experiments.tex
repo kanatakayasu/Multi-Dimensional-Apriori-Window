@@ -1,15 +1,15 @@
 \section{Experiments}
 \label{sec:experiments}
-% Current-definition measurements: iccde-20261203-review-ex23-v1.
-% Only EX-2 and EX-3 are included; EX-1 is under reconsideration and EX-4 is pending.
-We evaluate the two acceleration techniques of Lagged Apriori-Window and its computational cost as input size increases.
+% Current-definition measurements: EX-2/3 iccde-20261203-review-ex23-v1; EX-4 iccde-20261203-ex4-v2.
+% EX-1 remains under reconsideration.
+We evaluate the two acceleration techniques of Lagged Apriori-Window, its computational cost as input size increases, and the information obtained from real data.
 All experiments ran on an Apple M2 Max with 64\,GiB RAM and macOS, using a Rust~1.88.0 release build and one Rayon thread.
-For each condition, we generated inputs with five random seeds and timed each input in three independent processes.
+In EX-2 and EX-3, for each condition, we generated inputs with five random seeds and timed each input in three independent processes.
 We first averaged the three runs for each input, then report the mean and sample standard deviation across the five input means.
 Trials were executed sequentially in randomized order.
 Runtime includes ordinary Apriori-Window preprocessing, candidate generation, occurrence-list construction, lag matching, dense-interval extraction, and result collection; it excludes input reading and output-file writing.
 Peak RSS is the maximum resident memory of the process, including its input and collected results.
-Candidate counts and window evaluations were measured in separate instrumented runs, excluding instrumentation from the primary timings.
+In EX-2 and EX-3, candidate counts and window evaluations were measured in separate instrumented runs, excluding instrumentation from the primary timings.
 No upper bound on pattern size was imposed.
 
 \paragraph{Synthetic data generation.}
@@ -40,7 +40,7 @@ Pruning-only and Full use the same ordinary preprocessing with both acceleration
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\columnwidth]{fig/ex2_ablation.pdf}
+\includegraphics[width=0.64\columnwidth]{fig/ex2_ablation.pdf}
 \caption{EX-2: Ablation runtimes (logarithmic axis, mean$\pm$standard deviation).}
 \label{fig:ex2-ablation}
 \Description{Bar chart comparing Naive, Stride-only, Pruning-only, and Full runtimes for the Localized, Misaligned, Fragmented, and Dense occurrence profiles.}
@@ -67,14 +67,14 @@ We vary $T$ over $10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$.
 
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[t]{0.4\columnwidth}
+\begin{minipage}[t]{0.32\columnwidth}
 \centering
 \includegraphics[width=\linewidth]{fig/ex3_runtime_T.pdf}
 \caption{EX-3: Runtime versus sequence length (mean$\pm$standard deviation, logarithmic axes).}
 \label{fig:ex3-time}
 \Description{Runtimes for the Localized and Fragmented profiles at sequence lengths from ten thousand to one million.}
 \end{minipage}\hspace{0.04\columnwidth}%
-\begin{minipage}[t]{0.4\columnwidth}
+\begin{minipage}[t]{0.32\columnwidth}
 \centering
 \includegraphics[width=\linewidth]{fig/ex3_memory_T.pdf}
 \caption{EX-3: Peak RSS versus sequence length (mean$\pm$standard deviation, logarithmic axes).}
@@ -88,4 +88,44 @@ Figures~\ref{fig:ex3-time} and~\ref{fig:ex3-memory} show the results; all measur
 At $T=10^6$, Localized took $7.41\pm2.80$\,s and Fragmented $5.26\pm1.10$\,s, with mean peak RSS of 177.8\,MiB and 137.6\,MiB, respectively.
 They produced approximately 1.2325 million and 0.7648 million dense intervals on average.
 Under these generation conditions, sequences of one million time points were processed in less than eight seconds on average, including enumeration of the many dense intervals.
+
+\subsection{EX-4: Application to Real Data}
+\label{sec:ex4}
+
+\paragraph{Objective and design.}
+To examine temporal relationships that are difficult to capture through simultaneous co-occurrence alone and the periods in which they are concentrated,
+we apply the method to logs from two CASAS~\cite{cook2013casas} homes, hh113 and mv001.
+ON events for each room label are converted to binary presence in one-minute bins; minutes with no records are retained as empty sets.
+Both homes have seven labels.
+We use the first seven days for preliminary checks and the subsequent 723,430 and 2,075,404 minutes, respectively, for evaluation.
+The split sequences are mined independently, without matching events across the split boundary.
+We report the baseline setting $W=359$ (360 one-minute bins), $\theta=12$, and $G=[1,30]$ minutes.
+For each home, we select the pattern with the largest total number of dense window starts among patterns with disjoint antecedent and consequent itemsets and multiple items on at least one side, breaking ties lexicographically by item IDs.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/ex4_hh113.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/ex4_mv001.pdf}
+\end{minipage}
+\caption{EX-4: Forward, reverse, and simultaneous co-occurrence support for the representative patterns.
+Left: hh113; right: mv001. The horizontal dotted line marks $\theta=12$, and shading indicates forward dense intervals.
+Time zero is the earliest window start attaining the maximum forward support: August 12, 2011, 07:15 and September 4, 2016, 12:02, respectively.}
+\label{fig:ex4-cases}
+\Description{Forward, reverse, and simultaneous co-occurrence support versus window start time for representative patterns from two homes. Background shading marks forward dense intervals.}
+\end{figure}
+
+\paragraph{Patterns and periods obtained.}
+The hh113 example is $\{\mathrm{Bathroom}\}\rightarrow\{\mathrm{DiningRoom},\mathrm{Kitchen}\}$:
+ON events in DiningRoom and Kitchen occur within the same one-minute bin, 1--30 minutes after a Bathroom ON event.
+For mv001, the selected pattern is $\{\mathrm{Bathroom}\}\rightarrow\{\mathrm{Bedroom},\mathrm{LaundryRoom}\}$.
+For these two examples over their entire evaluation sequences, simultaneous co-occurrence of all antecedent and consequent items falls below the threshold at 98.4\% and 88.1\%, respectively, of window starts where the forward pattern is dense.
+Thus, the method extracts temporal relationships and their concentrated periods that simultaneous co-occurrence alone does not capture.
+Figure~\ref{fig:ex4-cases} also shows differences in support and dense periods between the forward and reverse directions.
+This information helps narrow the event combinations and periods to investigate in real logs.
+However, ON events do not establish individual movement or causality, and minutes without records do not distinguish missing observations from inactivity.
 \FloatBarrier

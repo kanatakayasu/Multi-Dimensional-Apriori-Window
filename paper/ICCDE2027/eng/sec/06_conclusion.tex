@@ -1,10 +1,12 @@
-% Draft retained for future revision; currently excluded from main.tex.
 \section{Conclusion}
 \label{sec:conclusion}
-Lagged Apriori-Window integrates ordinary dense itemset enumeration with exact extraction of dense intervals for event patterns with time lags.
-It retains only antecedent occurrence times having a consequent in the specified lag range and evaluates window support on that occurrence list.
-Requiring only antecedents to lie in the window allows the lag constraint governing occurrence qualification and the window width governing concentration duration to be specified independently.
-Apriori Interval Pruning based on dense intervals of complete antecedents and subpatterns, together with the ordinary Scan Stride Skipping rules, enumerates exactly the target patterns and dense intervals.
-The output identifies periods in which antecedents followed by particular events are concentrated and can help narrow investigations of logs.
-Performance and real-data usefulness under the current definition remain to be evaluated.
-The paper concerns descriptive extraction from a finite observed sequence and does not establish prediction or causation.
+We proposed Lagged Apriori-Window, which builds on ordinary Apriori-Window to exactly enumerate event patterns with time lags and all their dense intervals.
+Counting antecedent times with a consequent in the specified lag range allows the lag range and the window width for evaluating density to be specified independently.
+Apriori Interval Pruning combines dense intervals of complete antecedents and subpatterns, while Scan Stride Skipping operates on occurrence lists of qualifying antecedents.
+Together, they reduce candidates and window evaluations while preserving output completeness.
+
+In the synthetic-data ablation study, combining both accelerations achieved speedups of 7.3--16.0 times over the variant using neither, measured as ratios of mean runtimes.
+Sequences of one million time points with two occurrence profiles were processed in 5.26--7.41 seconds on average.
+In two CASAS homes, we identified temporal relationships and their concentrated periods that simultaneous co-occurrence alone did not capture.
+These outputs help narrow the event combinations and periods to investigate in real logs.
+Future work will further assess the analytical usefulness of the extracted results through applications to real data from other domains.

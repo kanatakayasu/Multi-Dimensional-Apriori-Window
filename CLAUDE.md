@@ -118,9 +118,11 @@ Pairは2026-12-01に「前件だけが窓内」の定義へ改訂し、ラグ条
 最新テストは `apriori_window_pair/doc/impl_log.md` を参照。
 以前のICCDE EX-1〜5・POERMH測定は両時点窓内条件の凍結記録で、現行定義の結果ではない。
 現行定義のEX-1〜3の記録は `experiments/reports/iccde-20261203-*` に保存済み。
-論文掲載はEX-2・EX-3の26条件・520試行（`iccde2027_ex23_paper.json`）のみ。
-2026-12-03に日本語の累積修正と掲載結果を英語TeXへ一度だけ同期した。
-最新の検証記録は `paper/ICCDE2027/doc/bilingual_sync_20261203_checks.json`。
+日英にEX-2・EX-3の26条件・520試行（`iccde2027_ex23_paper.json`）を掲載。
+EX-4も`iccde-20261203-ex4-v2`で18条件・90試行が完了し、日英へ反映した。
+実データの結果と再現手順は `paper/ICCDE2027/doc/ex4_results.md`。
+2026-12-04にEX-4の簡素化、Fig. 2〜4の縮小、アブスト、結論を英語TeXへ同期した。
+最新の検証記録は `paper/ICCDE2027/doc/bilingual_sync_20261204_checks.json`。
 以後は明示指示まで日本語原稿のみを修正する。Wordへの反映は最終段階の別指示まで保留する。
 実験APIの現行仕様と旧runの区別は `apriori_window_pair/doc/experiments.md` に記載。
 範囲版は `--min-lag` と `--max-lag` を併記し、`--lag` と併用しない。
