@@ -1,0 +1,74 @@
+{
+  "date_jst": "2026-12-04",
+  "run_id": "iccde-20261203-ex4-v2",
+  "support_semantics": "antecedent-window-v2",
+  "scope": "Japanese EX-4 prose and figure simplification; no mining rerun.",
+  "experimental_results_sha256": "886244846cc7ca567d92a9080300a4ee67c99e2a11a7d44937752e02ef958dc8",
+  "changes": [
+    "Removed computational-cost paragraph, sensitivity details, interval/support/witness counts.",
+    "Retained baseline setup, selection rule, whole-evaluation representative-case ratios, and interpretation limitation.",
+    "Figure 5 now shows forward/reverse/co-occurrence support and shaded forward-dense start ranges."
+  ],
+  "plotted_cases_and_excerpt_unchanged": true,
+  "representative_case_ratios": [
+    {
+      "house": "hh113",
+      "dense_start_count": 343967,
+      "without_cooccurrence": 338546,
+      "percentage": 98.4
+    },
+    {
+      "house": "mv001",
+      "dense_start_count": 983981,
+      "without_cooccurrence": 867054,
+      "percentage": 88.1
+    }
+  ],
+  "curve_checks": [
+    {
+      "house": "hh113",
+      "excerpt_start_stop": [
+        73456,
+        74564
+      ],
+      "peak_supports_verified": true,
+      "forward_dense_intervals_verified": true,
+      "dense_start_counts_verified": true,
+      "forward_without_cooccurrence_verified": true
+    },
+    {
+      "house": "mv001",
+      "excerpt_start_stop": [
+        1647303,
+        1648411
+      ],
+      "peak_supports_verified": true,
+      "forward_dense_intervals_verified": true,
+      "dense_start_counts_verified": true,
+      "forward_without_cooccurrence_verified": true
+    }
+  ],
+  "japanese_pdf": {
+    "pages": 11,
+    "previous_pages": 12,
+    "sha256": "97ead9435ef967780b93cf4d5d9456c481f314d4321e518f2cce54891feae3b6",
+    "overfull_boxes": false,
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "underfull_boxes": 1
+  },
+  "visual_review": [
+    "Both standalone figures: labels, threshold, shading, unchanged excerpts.",
+    "Japanese PDF pages 9 and 10: flow of EX-4, compact Fig. 5, and reference placement."
+  ],
+  "saved_measurement_reports_unchanged": true,
+  "english_and_word_unchanged": true,
+  "shared_frontmatter_unchanged": true,
+  "english_sync_pending": true,
+  "protected_files_verified": 59,
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "21cabbc2b9abfbb8d75c7095ceca883e93ff046c5a618bf74bd3fc41dce64243",
+    "paper/ICCDE2027/jpn/fig/ex4_measurement_source.json": "1a61c2eeff9134f19b189958da844f7be0653a5e78471b391e6924085b554a51",
+    "tools/scripts/iccde_ex4_figs.py": "7e0046ad2618bf8dce269e4319be7de38450bc27fdfad0b4f5a679de45d67625"
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "run_id": "iccde-20261203-ex4-pilot-v2",
+  "support_semantics": "antecedent-window-v2",
+  "conditions": [
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.007361917,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.008879667,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13607733399840072,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 4128768,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 864,
+          "sd": 0
+        },
+        "components": {
+          "mean": 2596,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 4128768
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.006168625,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.007608333,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.1344614999834448,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 4030464,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 715,
+          "sd": 0
+        },
+        "components": {
+          "mean": 2359,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 4030464
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.008067334,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.009693042,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.1343082920066081,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 4063232,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 1040,
+          "sd": 0
+        },
+        "components": {
+          "mean": 2698,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 4063232
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.014597083,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.016741958,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13688849995378405,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 4800512,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 2268,
+          "sd": 0
+        },
+        "components": {
+          "mean": 6400,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 4800512
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.003445458,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.004645792,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13291570905130357,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3686400,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 296,
+          "sd": 0
+        },
+        "components": {
+          "mean": 937,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3686400
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.00385775,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.005066291,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.1392060830257833,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3719168,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 281,
+          "sd": 0
+        },
+        "components": {
+          "mean": 904,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3719168
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.005758583,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.007204542,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13631241698749363,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3883008,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 563,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1694,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3883008
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.008232417,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.010020958,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.6788257499574684,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 4177920,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 1027,
+          "sd": 0
+        },
+        "components": {
+          "mean": 3286,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 4177920
+    },
+    {
+      "house": "hh113",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 360,
+        "max_lag": 420
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.006482375,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.007781667,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13710033299867064,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3932160,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 729,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1708,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3932160
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.004988417,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.006396125,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.1353038329980336,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3899392,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 599,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1900,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3899392
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.003952875,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.005311625,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13269358302932233,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3735552,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 540,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1510,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3735552
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.005170208,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.006628333,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13485541701084003,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3817472,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 672,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1886,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3817472
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.011098125,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.013156208,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.1349079579813406,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 4603904,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 1795,
+          "sd": 0
+        },
+        "components": {
+          "mean": 5174,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 4603904
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.002027917,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.003102458,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13725975004490465,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3342336,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 146,
+          "sd": 0
+        },
+        "components": {
+          "mean": 638,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3342336
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.002509167,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.003768917,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.1361174999619834,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3588096,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 152,
+          "sd": 0
+        },
+        "components": {
+          "mean": 602,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3588096
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.004399708,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.005581375,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13334104098612443,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3817472,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 492,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1430,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3817472
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.00548775,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.006979208,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13588091603014618,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3866624,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 681,
+          "sd": 0
+        },
+        "components": {
+          "mean": 2492,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3866624
+    },
+    {
+      "house": "mv001",
+      "T": 10080,
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 360,
+        "max_lag": 420
+      },
+      "statuses": {
+        "ok": 1
+      },
+      "timing": {
+        "mining_seconds": {
+          "mean": 0.003527875,
+          "sd": 0
+        },
+        "worker_wall_seconds": {
+          "mean": 0.004989292,
+          "sd": 0
+        },
+        "wall_seconds": {
+          "mean": 0.13423324999166653,
+          "sd": 0
+        },
+        "peak_rss_bytes": {
+          "mean": 3702784,
+          "sd": 0
+        },
+        "patterns": {
+          "mean": 315,
+          "sd": 0
+        },
+        "components": {
+          "mean": 1260,
+          "sd": 0
+        }
+      },
+      "max_peak_rss_bytes": 3702784
+    }
+  ],
+  "selected_records": 18,
+  "executed_records": 18,
+  "statuses": {
+    "ok": 18
+  },
+  "audit": {
+    "status": "passed",
+    "equality_groups": 18,
+    "inputs_checked": 2,
+    "case_curves_checked": 0,
+    "condition_curves_checked": 0
+  },
+  "records_sha256": "17261628a47243ced006e27a668555c281b85e97204963b8448bc41efb17a86b",
+  "reporter_sha256": "25e6b745cfa72558855847862ceb287170519d19a90746d2f8e55cd7ac286aac",
+  "case_selection": "Base positive-lag setting; disjoint sides only for display; top three by dense-start count in each of singleton/singleton and at-least-one-multiple-item groups, ties lexicographic IDs. All patterns, including self/shared items, remain in raw outputs. Plot first-ranked multi-item pair per home (fallback singleton), centered at earliest maximum-support start.",
+  "cases": [],
+  "condition_checks": [],
+  "execution_status": "completed"
+}
