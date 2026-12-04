@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "cases": 40,
+  "grid_settings": 88000,
+  "native_output_checks": 9640,
+  "timing_outputs_checked": 600,
+  "report_sha256": "a6588bcb5d64c7b1179fe057a5be84259ed6d6f530d3a2c3a6d36439bfd31f00",
+  "timings_sha256": "ea0659993fbc0cddc3053b25e6385cc83e4928130c5e707a872b8ca820afbf4e",
+  "note": "Native Rust/Python full-period equality checked during mining; this audit rechecks frozen integer-count selection, exact scores, ties, explicit-set Jaccard and all timed outputs."
+}
