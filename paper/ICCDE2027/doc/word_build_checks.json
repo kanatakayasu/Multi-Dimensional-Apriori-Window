@@ -1,0 +1,170 @@
+{
+  "checked_at": "2026-12-04T11:07:37.409639+00:00",
+  "experiments_rerun": false,
+  "eng": {
+    "pages": 10,
+    "bytes": 569524,
+    "pdf_sha256": "ab953bbc314d035c583e0eb02ca346ccc95c58e8da10c8146ef879bea52f8466",
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "bibliography_keys": [
+      "agrawal1994apriori",
+      "jin2003glsp",
+      "lorpunmanee2019cpgrowth",
+      "aprioriwindow",
+      "tung2003fiti",
+      "zaki2000eclat",
+      "zhou2021sspmtw"
+    ],
+    "final_latex_warnings": []
+  },
+  "jpn": {
+    "pages": 9,
+    "bytes": 417368,
+    "pdf_sha256": "cd9badc2f50b3280ab6ba3226a7a810182f9acbe9739805350dfe2774ca70aff",
+    "undefined_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": false,
+    "bibliography_keys": [
+      "agrawal1994apriori",
+      "jin2003glsp",
+      "lorpunmanee2019cpgrowth",
+      "aprioriwindow",
+      "tung2003fiti",
+      "zaki2000eclat",
+      "zhou2021sspmtw"
+    ],
+    "final_latex_warnings": []
+  },
+  "labels_and_citations_match": true,
+  "submission": {
+    "pages": 11,
+    "bytes": 583251,
+    "pdf_sha256": "65a389623dcef87e2a6efeebcce711419706fa420d910d169e6e3c5066eba36a",
+    "docx_bytes": 235221,
+    "docx_sha256": "93c3fac132a8ad6815c80774f0d481d43eb112e2460b0ecb1b5fc4b7586cfcdf",
+    "renderer": "LibreOffice 26.8.3 ARM",
+    "microsoft_word_render_verified": false,
+    "visual_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "within_published_page_range": false,
+    "within_published_size_limit": true,
+    "template_styles_unchanged": true,
+    "template_page_geometry_unchanged": true,
+    "geometry_emu": {
+      "page_width": 7772400,
+      "page_height": 10058400,
+      "top_margin": 1117600,
+      "bottom_margin": 1803400,
+      "left_margin": 914400,
+      "right_margin": 1295400
+    },
+    "layout_tables": 1,
+    "editable_math_objects": 197,
+    "heading_counts": {
+      "section": 6,
+      "subsection": 9,
+      "subsubsection": 6
+    },
+    "figures": [
+      {
+        "number": "1",
+        "source": "paper/ICCDE2027/eng/fig/ordinary_stride.pdf",
+        "width_fraction": 1.0,
+        "description": "Before and after positions of windows on the same occurrence list. The dense case moves from window [0,3] to [3,6]; the non-dense case moves from [3,6] to [5,8]."
+      },
+      {
+        "number": "2",
+        "source": "paper/ICCDE2027/eng/fig/ex2_ablation.pdf",
+        "width_fraction": 0.64,
+        "description": "Bar chart comparing Naive, Stride-only, Pruning-only, and Full runtimes for the Localized, Misaligned, Fragmented, and Dense occurrence profiles."
+      },
+      {
+        "number": "3",
+        "source": "paper/ICCDE2027/eng/fig/ex3_runtime_T.pdf",
+        "width_fraction": 0.32,
+        "description": "Runtimes for the Localized and Fragmented profiles at sequence lengths from ten thousand to one million."
+      },
+      {
+        "number": "4",
+        "source": "paper/ICCDE2027/eng/fig/ex3_memory_T.pdf",
+        "width_fraction": 0.32,
+        "description": "Peak RSS for the Localized and Fragmented profiles at sequence lengths from ten thousand to one million."
+      }
+    ],
+    "reference_count": 7,
+    "equation_numbers_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "algorithm_numbers_checked": [
+      1,
+      2
+    ],
+    "intermediate_paragraphs_checked": 137,
+    "rendered_prose_runs_checked": 192,
+    "source_sha256": {
+      "paper/ICCDE2027/eng/fig/ex2_ablation.pdf": "3f381fd2b0ccd182d25765e41dd414541d2e3307a2fb8b1092cafb980678703d",
+      "paper/ICCDE2027/eng/fig/ex3_memory_T.pdf": "2a32b72bb7f8c91cb63e0ba7e412269e6f97fe08e31fb4a073484d76c2d9b2ec",
+      "paper/ICCDE2027/eng/fig/ex3_runtime_T.pdf": "bb9e0e560fa228ee5d11ee5b509eb90db124e2760d2295b2a6136b4431bc0a81",
+      "paper/ICCDE2027/eng/fig/ordinary_stride.pdf": "1742bec2171c62ac14e5ae925d1d1230de3cf4b3aecc23834bb396713217d01e",
+      "paper/ICCDE2027/eng/main.tex": "1c2e8646b7d3687d265a404636e89719d1bb754d41ba643a3fe29090036b3f29",
+      "paper/ICCDE2027/eng/sec/00_abstract.tex": "5b3a50294817609db679015eed6bc0e78b697f1931b8126d4344a851f8215f04",
+      "paper/ICCDE2027/eng/sec/01_intro.tex": "944fd76e4c3fa0e67335bb60c1594a2cb517ce3b20bbe9d387b631f09df0d545",
+      "paper/ICCDE2027/eng/sec/02_related_work.tex": "7ebad4d7fe42980b60548d08e5582e0ff38faa19635b3eef860547c8425e5249",
+      "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "c5aa81013b4dcb123e436c8dbb2ec85af3f4a788e6ff33f1b50d54fc8d825bcc",
+      "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "881b5c670c9dece5fd0841852f5e3615308ddaa47a561dfeed40ab97b1c8d54c",
+      "paper/ICCDE2027/eng/sec/05_experiments.tex": "64cf51a51c53afd46777e136d4a3b59ef47410c9cae00f95dfd9ca98523f863b",
+      "paper/ICCDE2027/eng/sec/06_conclusion.tex": "34c219a682d45784873f7124f4508ce58c8ea7b417f5a3b49711e972663ac6af",
+      "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+      "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+      "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50",
+      "paper/ICCDE2027/frontmatter/authors.tex": "25034beec1c296e7c5190f570d0180e26c3fbede34e115ed00facd34da43f016",
+      "paper/ICCDE2027/frontmatter/ccs.tex": "9dbbef847788c6d145ad03143b28408d8ae8412aafc462716de13953cd8c84b0",
+      "paper/ICCDE2027/frontmatter/venue.tex": "099e75ec2b3c0f1e0901cb7d9417d167f9cbbdb7c7ef1f9d2803e1497c2731f7",
+      "paper/ICCDE2027/jpn/main.tex": "409a82b389f546e284b85d04c05d2a516b896418fd32589ff9e237972a7ab454",
+      "paper/ICCDE2027/jpn/refs_additions.bib": "d7ff87e8c97a639635c337861afc75277dc16b3d9a384d8ccbc550a4a614cfb6",
+      "paper/ICCDE2027/jpn/sec/00_abstract.tex": "b9df38cf7f23f65126f1804e2a401e11e8f2725c4fa29f896779e275ef2dde4b",
+      "paper/ICCDE2027/jpn/sec/01_intro.tex": "e68a9caa27f0b20864d1c829b3358ae757fbb0ea5e78866f8f37938fda0e8e56",
+      "paper/ICCDE2027/jpn/sec/02_related_work.tex": "6a08e655e4c796901421c05790079fdca5d464276a147ca00b7e6d429b28b826",
+      "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "58221099dff7f935ee6a5cc54056cac3dbfe86baca09b167f985fd2eedae6753",
+      "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "408884e1ebabef96ea6751e3da9e37671596840629f9a5e93c3d9a6c27e4e4cc",
+      "paper/ICCDE2027/jpn/sec/05_experiments.tex": "66241e9065e631557674b5aa45655d5323ffa776b08bfbacfe11097c52b85821",
+      "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "0613f3b9ee89ff5ca3d7768bc1322d6d75f6108300a4756f400ded58f51c5dcc",
+      "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+      "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+      "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+      "paper/ICCDE2027/research/refs.bib": "b3fb0872ffa060a3e424ff869d6d8abd19a6b56dfab6da884524d6cdba02ed2a",
+      "paper/ICCDE2027/style/association-for-computing-machinery.csl": "085a33eac864b8a88cfcac2ff25929d038d82a5227b15bdd3b23309d1c418771",
+      "paper/ICCDE2027/template/acm_template.docx": "c465800167d2d9700cf96f755f2b8a27bfced2bf40fd55dfbcf8b3186ee4ccc5",
+      "tools/scripts/build_iccde_word.py": "ea6c6d7b556d04560cc1562a8ae9cab74cc5d8dcc1e66cb9a6ead6f590bfc172",
+      "tools/scripts/check_iccde_submission.py": "7d6bb8aa6fe8579690d2d5fad0561d823b40deee4eb92cacdc54df52622da126"
+    },
+    "dependencies": {
+      "pypandoc_binary": "1.17",
+      "python-docx": "1.2.0",
+      "PyMuPDF": "2.2",
+      "lxml": "6.2.1"
+    }
+  },
+  "ex1_status": "Design only; execution remains paused; no partial results published.",
+  "language_policy_after_sync": "Japanese first; English and Word require separate explicit synchronization instructions.",
+  "scope": "Bilingual compilation and label/citation parity; complete intermediate-to-Word text/math retention; unchanged official styles and geometry; figure sizes and alternative text; rendered prose, equations, captions, algorithms, references and page bounds. This is a progress synchronization, not a submission-readiness approval."
+}
