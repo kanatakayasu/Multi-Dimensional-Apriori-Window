@@ -1,6 +1,8 @@
 # ICCDE 2027：タイトル・著者・アブスト
 
-更新日：2026-11-30。現在の正本は [英語main.tex](../eng/main.tex) と
+初稿記録：2026-11-30（本文概要・語数・ページ数は当時の記録）。
+著者メールのみ2026-12-03の依頼に基づき更新した。最新の本文・構成は[README](../README.md)を参照。
+現在の正本は [英語main.tex](../eng/main.tex) と
 [日本語main.tex](../jpn/main.tex)。書式移行は [migration.md](migration.md) を参照。
 移行前の記録は [TAIMMAの初稿記録](../../TAIMMA2027/doc/frontmatter_draft.md) に保存されている。
 TeXを執筆用の正本とし、最終英語原稿は会議公式Wordテンプレートへ移して仕上げる。
@@ -23,7 +25,7 @@ TeXを執筆用の正本とし、最終英語原稿は会議公式Wordテンプ�
 |---|---|---|---|
 | 1 | Kanata Takayasu | Keio University, Yokohama, Japan | kanata1222@keio.jp |
 | 2 | Taihei Takahashi | Keio University, Yokohama, Japan | taihei-t@keio.jp |
-| 3 | Satoshi Suga | Kansai University, Osaka, Japan | stssg526@gmail.com |
+| 3 | Satoshi Suga | Kansai University, Osaka, Japan | s.suga@kansai-u.ac.jp |
 | 4 | Satoshi Kurihara | Keio University, Yokohama, Japan | satoshi@keio.jp |
 
 Kanata Takayasuを責任著者として表示する。部局・ORCIDは推測して補わない。

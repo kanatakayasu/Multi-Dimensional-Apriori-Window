@@ -195,7 +195,7 @@ def convert():
     template.add_paragraph(title, style='Title_document')
     authors = [('Kanata Takayasu', 'Keio University, Yokohama, Japan; kanata1222@keio.jp (corresponding author)'),
                ('Taihei Takahashi','Keio University, Yokohama, Japan; taihei-t@keio.jp'),
-               ('Satoshi Suga','Kansai University, Osaka, Japan; stssg526@gmail.com'),
+               ('Satoshi Suga','Kansai University, Osaka, Japan; s.suga@kansai-u.ac.jp'),
                ('Satoshi Kurihara','Keio University, Yokohama, Japan; satoshi@keio.jp')]
     for name, affiliation in authors:
         template.add_paragraph(name, style='Authors'); template.add_paragraph(affiliation, style='Affiliation')
