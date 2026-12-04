@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "support_semantics": "antecedent-window-v2",
+  "status": "exploratory_definition_reconstructions_not_author_algorithms",
+  "T": 256,
+  "N": 6,
+  "W": 31,
+  "theta": 6,
+  "background_probability": 0.01,
+  "seeds": [101, 102, 103, 104, 105],
+  "profiles": ["single_burst", "two_bursts", "mixed", "shared_consequent"],
+  "lag_ranges": [[1, 1], [1, 3]],
+  "local_support_grid": ["1/64", "1/32", "1/16", "3/32", "1/8", "3/16", "1/4", "3/8", "1/2", "3/4", "1"],
+  "confidence_grid": ["1/100", "1/20", "1/10", "3/10", "1/2", "7/10", "9/10", "1"],
+  "minwin_grid": [2, 4, 8, 16, 32, 64],
+  "ssp_modes": ["nonoverlap", "head", "tail"],
+  "glsp_modes": ["tail-inclusive", "tail-strict", "pairs-strict"],
+  "ssp_min_time_coverage": 0,
+  "worker_binary": "runs/iccde-v2-build/timing/release/iccde_worker",
+  "protocol": "paper/ICCDE2027/doc/ex1_local_protocol.md",
+  "scope": "Same 40 inputs and full-task ground truth as review-ex1-v1. F1 oracle best per input and interpretation; never optimize interpretation using ground truth. No timing comparison."
+}
