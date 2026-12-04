@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "scope": "Bilingual profile names, English experiment headings and conclusion wording",
+  "profile_labels": {
+    "jpn": {
+      "localized": "局所集中",
+      "fragmented": "短期反復",
+      "misaligned": "集中期間の不一致",
+      "dense": "全域頻出"
+    },
+    "eng": {
+      "localized": "Localized",
+      "fragmented": "Fragmented",
+      "misaligned": "Misaligned",
+      "dense": "Dense"
+    }
+  },
+  "jpn": {
+    "pages": 10,
+    "build_succeeded": true,
+    "ex1_measurements_unchanged": true,
+    "ex23_assets_unchanged": true,
+    "only_authorized_tex_edits": true,
+    "profile_labels": {
+      "localized": "局所集中",
+      "fragmented": "短期反復",
+      "misaligned": "集中期間の不一致",
+      "dense": "全域頻出"
+    },
+    "pdf_sha256": "c15967e1de1a668652d17b30ea8dbf1ab56bde1f7700bae9692d0b6dfbd38034",
+    "pdf_text_extraction_warnings": []
+  },
+  "eng": {
+    "pages": 10,
+    "build_succeeded": true,
+    "ex1_measurements_unchanged": true,
+    "ex23_assets_unchanged": true,
+    "only_authorized_tex_edits": true,
+    "profile_labels": {
+      "localized": "Localized",
+      "fragmented": "Fragmented",
+      "misaligned": "Misaligned",
+      "dense": "Dense"
+    },
+    "pdf_sha256": "cea1258e1b9539a9069f89f2e9690ba11ed035d9cfba4ea4ed7ef35ec5597f1f"
+  },
+  "ex3": {
+    "status": "in_progress",
+    "recorded_trials_at_check": 250,
+    "frozen_sources_unchanged": true
+  },
+  "word_updated": false,
+  "figure_visual_review": "Japanese and English EX-1 labels and cell values inspected; no overlaps.",
+  "source_sha256": {
+    "tools/scripts/iccde_profile_labels.py": "3656d04de1dce285d4b875068d3bd1d063ce12a6bf9a186c07f38dc14e23f830",
+    "tools/scripts/iccde_ex1_figs.py": "b1f03dd04fd8c9f3c6432471028f7c41d2b6e93f8464a26c73b780a8739a7aba",
+    "tools/scripts/iccde_ex23_figs.py": "cca704530981b5cc60ec87ad2821f9a679ee79236bae922365bc28a2638e3726",
+    "tools/scripts/gen_figs.py": "b6d082d1cc75e85e8df29c03c2bd782f539c9da68e4e70cbdd46b5ee0c19ddca"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-05",
+  "scope": "Apply approved compression candidates 1,3,4,5,6 to Japanese and English; retain candidate 2 (Algorithm 1).",
+  "previous_sync": "paper/ICCDE2027/doc/bilingual_sync_20261204_range_only_checks.json",
+  "changes": [
+    "Shortened abstract and scoped the EX-1 comparison to common symbolic sequences and the tested grid.",
+    "Removed repeated method descriptions between related-work sections 2.2 and 2.3.",
+    "Compressed procedural prose and secondary examples while preserving Algorithm 1 and Algorithm 2 verbatim.",
+    "Shortened definitions and experiment prose; retained all generation parameters, metrics and measurement settings.",
+    "Qualified the conclusion comparison by the tested grid and named the two published scalability profiles."
+  ],
+  "english_text_word_counts": {
+    "00_abstract.tex": {
+      "before": 411,
+      "after": 219
+    },
+    "02_related_work.tex": {
+      "before": 855,
+      "after": 488
+    },
+    "03_problem_definition.tex": {
+      "before": 462,
+      "after": 293
+    },
+    "04_proposed_method.tex": {
+      "before": 1225,
+      "after": 929
+    },
+    "05_experiments.tex": {
+      "before": 1100,
+      "after": 811
+    },
+    "06_conclusion.tex": {
+      "before": 189,
+      "after": 187
+    }
+  },
+  "english_text_words_removed": 1315,
+  "builds": {
+    "eng": {
+      "command": "latexmk main.tex",
+      "exit_code": 0,
+      "pages_before": 12,
+      "pages_after": 10,
+      "pdf": "paper/ICCDE2027/eng/out/main.pdf",
+      "pdf_sha256": "61cc2e934cac520194a5525f826fd13ca1783763bfe4d7b30deac6efa25fc83f",
+      "latex_warnings": 0,
+      "undefined_references": 0,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "underfull_vboxes": 1,
+      "format_check": "PASS; 0 issues",
+      "visually_reviewed_pages": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        10
+      ]
+    },
+    "jpn": {
+      "command": "latexmk main.tex",
+      "exit_code": 0,
+      "pages_before": 11,
+      "pages_after": 10,
+      "pdf": "paper/ICCDE2027/jpn/out/main.pdf",
+      "pdf_sha256": "4d1e214286a3da51e63246e787a5622173cec6e11b521d11de1decafd069198e",
+      "latex_warnings": 0,
+      "undefined_references": 0,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "underfull_vboxes": 2,
+      "format_check": "PASS; 0 issues",
+      "visually_reviewed_pages": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "preserved": {
+    "algorithm_environments": 2,
+    "lemmas": 2,
+    "theorems": 1,
+    "proofs": 3,
+    "numbered_equations": 7,
+    "figure_environments": 4,
+    "numbered_figures": 5,
+    "cited_works": 8,
+    "algorithms_lemmas_theorems_proofs_equations_figures_verbatim": true,
+    "citation_and_label_multisets_unchanged": true,
+    "bilingual_citation_label_ref_eqref_multisets_match": true,
+    "figure_files_dimensions_and_captions_unchanged": true,
+    "styles_fonts_margins_frontmatter_and_bibliography_unchanged": true,
+    "word_and_word_pdf_unchanged": true,
+    "protected_file_count": 68
+  },
+  "experimental_scope": {
+    "EX-1": "G=[1,3], 20 inputs; F1/Jaccard: Full 1/1, G-LSP 0.438/0.539, SSPMTW 0.950/0.576",
+    "EX-2": "Four profiles, unchanged 7.4--17.6-fold ratios of mean lag-stage runtimes excluding ordinary preprocessing",
+    "EX-3_published": "Two profiles, Localized/Fragmented; 1e6 timestamps, 7.02/4.83 s, peak RSS <178 MiB",
+    "EX-3_four_profiles": "paused_by_user, 130/400 records; not included in paper"
+  },
+  "experiments_rerun": false,
+  "algorithm_tests_rerun": false,
+  "committed_or_pushed": false,
+  "source_sha256": {
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "a13a4c6c82ae83c396d8bf6b93ccf444a30e6fee2606204fc6ea5ed09c839ded",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "4410ffe29cc0cacd27de4e744863a5576ba852406edb4c690575d76840091b99",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "57a79e3678c0295d5e8af35a659ff6e9abd1e6720d8a4118c19efa5089d13208",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "8e0b85d30d903e50e4ddffa97164ab1bbb9e5f1017c97493b7d1dcea9ed8cfcf",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "de1b87dd48a6789555167275b2fc96a93bde05978e3e9ca05a677eced04d8fcb",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "9cffa08a8980392e4f6770545fe93ed0af6a531506724b35953be0551d5e40ed",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "ebb5ebec45562aeacf7c756f1f87facd302e3ca35911037b45dd9a69213af3ea",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "47b9ef875905aa18ed4423361ad8a5900e6edc2b89120426aabbfb38b1260a58",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "9277863f01495e64c13510ff696bd078a0b5c83697ec50ca2fc53a5c00b98c29",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "7243c5cbf9c2d08a78037f61fda4d4c3fd9fbd8ec53c4490bd291593ebabecd6",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "01fb6a3757903c0182d24fd44bbd55e067111e535091e0cd1cae46d6c8c429de",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "1372903b4d7a197dae26a57159dd40d18ce2a77a6bda60668529153de579edb0"
+  }
+}

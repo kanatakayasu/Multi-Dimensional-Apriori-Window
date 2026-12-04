@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "scope": "Remove only EX-1 external cost comparison; focus related work on definitions and exact enumeration.",
+  "pages": 12,
+  "checks": {
+    "ex1_cost_paragraph_and_table_removed": true,
+    "ex1_cost_conclusion_removed": true,
+    "related_work_cost_comparison_removed": true,
+    "theorem_reference_preserved": true,
+    "ex1_accuracy_values_and_heatmap_unchanged": true,
+    "ex23_text_unchanged": true,
+    "record_and_english_word_hashes_preserved": 59
+  },
+  "artifacts": {
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "a07ff0c30a9c510607b9c64333ee0da11f270d7102f94c70b7a92d0e46c23a4f",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "cd7713f53b62f1fb80fba54eae571127a411c23657f2e64aa995b02c561d86e5",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "6f038b0c0e3fcd48385035a0503f2bfb317c07c769a1af8102eaaa2e69f74130",
+    "paper/ICCDE2027/jpn/out/main.pdf": "13409f109a349201b79312e81087ba973fd97cff281cccca0ab938bc197f37aa"
+  },
+  "build": {
+    "command": "latexmk main.tex",
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "missing_characters": false,
+    "underfull_vboxes": 1
+  },
+  "measurement_records": "Preserved, including all cost measurements and the unreferenced cost-table asset.",
+  "new_experiments": false
+}

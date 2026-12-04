@@ -7,9 +7,9 @@ Each interval set is stored as a sorted list of disjoint maximal consecutive int
 \label{sec:ordinary-method}
 \subsubsection{Algorithm Overview}
 \label{sec:ordinary-algorithm}
-Ordinary Apriori-Window expands itemsets from single items and uses interval pruning and stride skipping to obtain locally frequent itemsets and all their dense intervals (Algorithm~\ref{alg:ordinary}).
-Its output $F:X\mapsto\mathcal D_X$ also restricts antecedent searches in the Lagged extension.
-$\operatorname{AprioriJoin}$ combines itemsets of the same size to generate candidates without duplication, requiring every immediate subset to be dense at the previous level.
+Ordinary Apriori-Window grows itemsets levelwise from singletons (Algorithm~\ref{alg:ordinary}); its output $F:X\mapsto\mathcal D_X$ also restricts antecedent searches in the Lagged extension.
+In a fixed item order, $\operatorname{AprioriJoin}$ joins distinct retained $(k-1)$-itemsets sharing their first $k-2$ items and returns distinct $k$-item candidates whose immediate subsets were all dense.
+The shared prefix is empty for $k=2$.
 
 \begin{algorithm}[htbp]
  \caption{Ordinary Apriori-Window}
@@ -36,54 +36,58 @@ $\operatorname{AprioriJoin}$ combines itemsets of the same size to generate cand
 
 \subsubsection{Apriori Interval Pruning}
 \label{sec:ordinary-pruning}
-A candidate is discarded if any subset obtained by removing one item is absent from the dense itemsets at the previous level.
-Otherwise, the candidate is evaluated only over the range where all its immediate subsets are dense:
+Reject a non-singleton candidate if any immediate subset was not dense at the preceding level; otherwise evaluate it over
 \begin{equation}
  R_X=\bigcap_{Z\subset X,\,|Z|=|X|-1}\mathcal D_Z.
  \label{eq:ordinary-pruning}
 \end{equation}
 If $Z\subseteq X$, then $f_X(s)\leq f_Z(s)$ and $\mathcal D_X\subseteq\mathcal D_Z$; this restriction therefore loses no dense starts.
 For singletons, $R_X=[0,T-1]$.
-The range $R_X$ is an upper bound on where the candidate can be dense, so evaluation using its own occurrence list is still required.
+This upper bound still requires evaluating the candidate's own occurrence list.
 
 \subsubsection{Scan Stride Skipping}
 \label{sec:ordinary-stride}
 Scan Stride Skipping omits window evaluations at starts whose dense or non-dense status is already determined.
-Let $L_X=(\ell_0,\ldots,\ell_{m-1})$.
-At start $s$ in the current search interval $[a,b]\subseteq R_X$, binary searches find $i=\min\{q:\ell_q\geq s\}$ and $j=\min\{q:\ell_q>s+W\}$,
-using $m$ when no such position exists.
-The current window count is $c=j-i$.
+For $L_X=(\ell_0,\ldots,\ell_{m-1})$ and start $s$ in a search interval $[a,b]\subseteq R_X$,
+binary searches give $i=\min\{q:\ell_q\geq s\}$ and $j=\min\{q:\ell_q>s+W\}$ (or $m$ if absent), with window count $c=j-i$.
 
-\paragraph{Dense case ($c\geq\theta$)}
-Even if the $c-\theta$ excess occurrences leave the window, at least $\theta$ remain.
-Density is therefore guaranteed through start $\ell_{i+c-\theta}=\ell_{j-\theta}$.
-Accounting for the end of the search interval, the next evaluation position is
+In the dense case ($c\geq\theta$), the range over which the last $\theta$ occurrences in the current window remain inside the window is classified as dense.
+The next evaluation position is
 \begin{equation}
- s_{\mathrm{next}}=\min\{b+1,\,\ell_{i+c-\theta}+1\}.
+ s_{\mathrm{next}}=\min\{b+1,\,\ell_{i+c-\theta}+1\}
  \label{eq:stride-dense}
 \end{equation}
 The algorithm records $[s,s_{\mathrm{next}}-1]$ as dense starts.
 
-\paragraph{Non-dense case ($c<\theta$)}
-The window cannot become dense until at least $\theta-c$ additional occurrences enter it.
-Let $q=j+\theta-c-1$.
-Even if no current occurrence leaves the window, every start before $\ell_q-W$ remains non-dense.
-The next evaluation position is
+In the non-dense case ($c<\theta$), evaluations are omitted until the missing $\theta-c$ occurrences can enter the window.
+Let $q=j+\theta-c-1$ and define the next evaluation position as
 \begin{equation}
  s_{\mathrm{next}}=
  \begin{cases}
   \min\{b+1,\,\max\{s+1,\,\ell_q-W\}\}, & q<m,\\
-  b+1, & q\geq m.
+  b+1, & q\geq m
  \end{cases}
  \label{eq:stride-sparse}
 \end{equation}
-If $q\geq m$, the remaining occurrences cannot reach the threshold and the scan of this search interval terminates.
-At the destination, some current occurrences may already have left the window, so density is not guaranteed.
+Each step omits $s_{\mathrm{next}}-s-1$ window evaluations.
+Re-evaluate at $s_{\mathrm{next}}\leq b$, since a non-dense jump does not guarantee density at its destination; otherwise proceed to the next search interval.
+Merge adjacent recorded dense starts (Figure~\ref{fig:ordinary-stride}).
 
-The scan stride is $s_{\mathrm{next}}-s$, omitting the intervening $s_{\mathrm{next}}-s-1$ window evaluations.
-If $s_{\mathrm{next}}\leq b$, support is re-evaluated there; if $s_{\mathrm{next}}=b+1$, scanning proceeds to the next search interval.
-Adjacent recorded dense starts are merged.
-Figure~\ref{fig:ordinary-stride} illustrates both branches.
+\begin{lemma}[Exactness of Scan Stride Skipping]
+\label{lem:stride-exact}
+For any finite sorted occurrence list $L$ without duplicates and any search range $R$ consisting of finitely many integer starts,
+the scan defined by Eqs.~\eqref{eq:stride-dense} and~\eqref{eq:stride-sparse} terminates and returns exactly
+$\{s\in R:|L\cap[s,s+W]|\geq\theta\}$.
+\end{lemma}
+\begin{proof}
+Using the notation above for $L$, scan each search interval $[a,b]$ from $s=a$ and consider an integer $v$ with $s\leq v<s_{\mathrm{next}}$.
+In the dense case, $v\leq\ell_{j-\theta}$ and $\ell_{j-1}\leq s+W\leq v+W$, so the $\theta$ occurrences $\ell_{j-\theta},\ldots,\ell_{j-1}$ remain in $[v,v+W]$.
+In the non-dense case, $q=i+\theta-1$ and, if $q<m$, $\ell_q>s+W$.
+Integrality gives $\ell_q-W\geq s+1$, and Eq.~\eqref{eq:stride-sparse} gives $s_{\mathrm{next}}\leq\ell_q-W$.
+Thus $v+W<\ell_q$, and the $\theta$th occurrence at or after $s$ is outside the window.
+If $q\geq m$, the total number of remaining occurrences is $m-i<\theta$.
+Both branches correctly classify $[s,s_{\mathrm{next}}-1]$; since $s<s_{\mathrm{next}}\leq b+1$, the scan terminates after classifying all starts in the finitely many search intervals.
+\end{proof}
 
 \begin{figure}[t]
  \centering
@@ -101,9 +105,8 @@ Figure~\ref{fig:ordinary-stride} illustrates both branches.
 \label{sec:lagged-method}
 \subsubsection{Algorithm Overview}
 \label{sec:lagged-algorithm}
-Lagged Apriori-Window uses the ordinary output $F$ to explore patterns in increasing order of the total number of antecedent and consequent items (Algorithm~\ref{alg:directed}).
-After pruning with dense intervals of antecedents and subpatterns, it applies ordinary skipping to occurrence lists of antecedents satisfying the lag constraint.
-Under a fixed total order on items, a candidate is generated by appending one item larger than the last item on either the antecedent or consequent side.
+Algorithm~\ref{alg:directed} uses $F$ to explore patterns in increasing total size.
+Under the fixed item order, candidates append one item larger than the last item on either side.
 The number of candidates is exponential in the worst case.
 
 \begin{algorithm}[htbp]
@@ -135,53 +138,63 @@ For $P=(X,Y)$, $f_P(s)\leq f_X(s)$.
 Moreover, $f_P(s)\leq f_{(X',Y')}(s)$ for all nonempty $X'\subseteq X$ and $Y'\subseteq Y$.
 \end{lemma}
 \begin{proof}
-Every counted time also contains $X$, and the same consequent satisfies each subpattern obtained by removing items.
-Because each antecedent time is counted once, both support inequalities hold.
+Each counted antecedent time $t$ belongs to $L_X\cap[s,s+W]$.
+For $X'\subseteq X$ and $Y'\subseteq Y$, the same $t$ and consequent time $u$ also establish an occurrence of $(X',Y')$.
+Both inequalities follow from inclusion of the sets being counted.
 \end{proof}
-Let $\operatorname{par}(P)$ be the set of all subpatterns obtained by removing one item from either side while leaving both sides nonempty.
+Let $\operatorname{par}(P)$ contain all one-item deletions from either side that leave both sides nonempty.
 When $g_{\min}<T$, we evaluate only
 \begin{equation}
  R_P=[0,T-g_{\min}-1]\cap\mathcal D_X\cap
  \bigcap_{Q\in\operatorname{par}(P)}\mathcal D_Q.
  \label{eq:directed-pruning}
 \end{equation}
-When both sides are singletons, no restriction from subpatterns applies.
-A candidate is discarded if a required subpattern is absent from the preceding dense patterns or if the intersection of dense intervals is empty.
-For $AB\rightarrow C$, we use the complete antecedent $AB$ and the subpatterns $A\rightarrow C$ and $B\rightarrow C$.
-We do not require the consequent alone to satisfy ordinary density.
-All sets bound the search range in the same window-start coordinates, so no lag-based shifting of intervals is needed.
+Singleton pairs have no subpattern restriction.
+Reject candidates with a missing dense subpattern or empty $R_P$.
+For $AB\rightarrow C$, use intervals of $AB$, $A\rightarrow C$, and $B\rightarrow C$; consequent density is not required.
+All intervals use window-start coordinates, so no lag-based shift is needed.
 
 \subsubsection{Lagged Scan Stride Skipping}
 \label{sec:lag-postings}
-For each antecedent occurrence time $t\in L_X$, we check whether a consequent satisfies the lag constraint and retain qualifying antecedent times in increasing order.
-This test is independent of window position:
+Independently of window position, retain qualifying antecedent times in increasing order:
 \begin{equation}
  L_P=\{t\in L_X:L_Y\cap[t+g_{\min},t+g_{\max}]\ne\emptyset\}.
  \label{eq:lag-postings}
 \end{equation}
-For example, consider $A\rightarrow B$ in the sequence $A,A,B,A,\emptyset,\emptyset$ at times 1--6 with $G=[1,2]$.
-The $B$ at time 3 matches the $A$ occurrences at times 1 and 2.
-The $A$ at time 4 has no matching $B$, giving $L_P=(1,2)$.
+For $A\rightarrow B$ with $G=[1,2]$, the sequence $A,A,B,A,\emptyset,\emptyset$ at times 1--6 gives $L_P=(1,2)$.
 
-\begin{lemma}[Reduction to an ordinary occurrence list]
-\label{lem:contribution}
-For every start $s$, $f_P(s)=|L_P\cap[s,s+W]|$.
-\end{lemma}
+Definition~\ref{def:directed-support} and Eq.~\eqref{eq:lag-postings} give $f_P(s)=|L_P\cap[s,s+W]|$.
+Thus Lemma~\ref{lem:stride-exact} applies to $L_P,R_P$ with unchanged $W,\theta$.
+
+Scan $L_X$ and $L_Y$ in increasing order, retaining $t\in L_X$ exactly when the first consequent at or after $t+g_{\min}$ exists and is at or before $t+g_{\max}$.
+Later consequents cannot repair an upper-bound violation, so this implements Eq.~\eqref{eq:lag-postings}.
+Neither pointer moves backward, giving $O(|L_X|+|L_Y|)$ matching time per candidate, given the occurrence lists.
+
+\begin{theorem}[Exactness of enumeration]
+\label{thm:enumeration-exact}
+For a finite item universe $\mathcal I$, a finite sequence $\mathcal D$, and integer parameters $W\geq0$, $\theta\geq1$, and $0\leq g_{\min}\leq g_{\max}$, both algorithms terminate.
+Algorithm~\ref{alg:ordinary} returns every itemset with $\mathcal D_X\ne\emptyset$ and all its dense intervals.
+Algorithm~\ref{alg:directed} returns every pattern with $\mathcal D_P\ne\emptyset$ and all its dense and coverage intervals.
+Neither algorithm returns spurious results or omits any target result.
+\end{theorem}
 \begin{proof}
-Equation~\eqref{eq:lag-postings} evaluates the consequent-existence condition of Definition~\ref{def:directed-support} independently of window position.
-Counting once each retained antecedent time within the window gives exactly the support.
+Consider the ordinary algorithm by induction on itemset size.
+It starts from all singletons, and scanning $[0,T-1]$ suffices because support is zero for $s\geq T$.
+All immediate subsets of a dense itemset $X=\{x_1<\cdots<x_k\}$ with $k\geq2$ are dense and retained at the previous level by the induction hypothesis.
+In particular, $X\setminus\{x_k\}$ and $X\setminus\{x_{k-1}\}$ share their first $k-2$ items and have union $X$, so $\operatorname{AprioriJoin}$ generates $X$.
+Anti-monotonicity gives $\mathcal D_X\subseteq R_X$, so subset checks and interval pruning lose no dense starts.
+Lemma~\ref{lem:stride-exact} evaluates each candidate exactly; hence $F$ is exact.
+
+Apply the same size induction to the Lagged algorithm.
+If $s\in\mathcal D_P$, matching times $t,u$ exist with $s\leq t\leq u-g_{\min}\leq T-1-g_{\min}$.
+If the previous level is exact, this bound and Lemma~\ref{lem:antecedent} give $\mathcal D_P\subseteq R_P$; the reduction above and Lemma~\ref{lem:stride-exact} then evaluate each candidate exactly.
+Every dense pattern of size 2 is an initial candidate because its antecedent belongs to $F$ and its consequent is observed.
+For a larger dense pattern $P$, removing the largest item from a side containing multiple items gives a dense pattern $Q$, retained by the induction hypothesis.
+Appending the removed item generates $P$.
+Its complete antecedent and all immediate subpatterns are also retained, and $\mathcal D_P\subseteq R_P$ makes its search range nonempty, so $P$ is not discarded.
+
+Size increases at each level, up to $|\mathcal I|$ for the ordinary algorithm and $2|\mathcal I|$ for the Lagged algorithm.
+Each level has finitely many candidates and finite scans, so both algorithms terminate.
+The reasoning above also gives empty outputs for $T=0$ and an empty Lagged output for $g_{\min}\geq T$.
+Merging adjacent dense starts and attaching coverage $[a,b+W]$ yields all intervals specified in the definition.
 \end{proof}
-Thus, we can replace the ordinary occurrence list $L_X$ by $L_P$, preserve the window width $W$ and threshold $\theta$, and apply Scan Stride Skipping from Eqs.~\eqref{eq:stride-dense} and~\eqref{eq:stride-sparse} to each interval in $R_P$.
-There is no need to reduce the window width by the lag.
-As in the ordinary algorithm, each search interval is processed separately; gaps between intervals are not merged into dense ranges.
-
-The occurrence list $L_P$ is constructed by scanning $L_X$ and the list $L_Y$ of simultaneous occurrences of all consequent items in increasing order.
-For each $t\in L_X$, we retain $t$ if the first consequent time at or after $t+g_{\min}$ is at or before $t+g_{\max}$.
-Multiple antecedents may share a consequent.
-Neither scan position moves backward, so lag matching for one candidate takes $O(|L_X|+|L_Y|)$ time given the occurrence lists.
-
-By Lemmas~\ref{lem:antecedent} and~\ref{lem:contribution} and the ordinary scanning rules, pruning and skipping recover exactly the dense starts of each candidate.
-Every dense pattern with a singleton on each side is included among the initial candidates.
-Each larger dense pattern can be generated from the dense subpattern obtained by removing the largest item from a side containing multiple items.
-Because its complete antecedent also belongs to $F$, candidate generation loses no target pattern.
-Pattern size is at most $2|\mathcal I|$, so the search terminates; merging adjacent dense starts for each candidate yields all target patterns and all their dense intervals.

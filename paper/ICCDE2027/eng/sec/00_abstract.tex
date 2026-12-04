@@ -1,22 +1,17 @@
 \begin{abstract}
-In retail, epidemiology, and logistics, analysts need to identify which combinations of events recur and when their occurrences are concentrated.
-Identifying these patterns and periods helps narrow the scope of investigations into changes in purchasing behavior, symptom occurrence, and logistics operations.
-Besides simultaneous combinations, event patterns with time lags are also of interest: one combination is followed by another within a specified range of delays.
-We propose Lagged Apriori-Window to exactly enumerate these locally frequent patterns and all their dense intervals using an occurrence-count threshold within sliding windows.
+In retail, epidemiology, and logistics, identifying recurring event combinations and their periods of concentration helps analysts investigate changes in behavior and operations.
+We propose Lagged Apriori-Window to exactly enumerate locally frequent patterns and all their dense intervals using a threshold on sliding-window occurrence counts.
 
-Our method builds on Apriori-Window, which extracts combinations of events occurring at the same time and the intervals in which their occurrences are concentrated.
-We extend its mining target to event patterns satisfying a specified range of time lags and their dense intervals.
-Local frequency is specified directly by the window width and occurrence-count threshold, without an additional occurrence-gap threshold for segmenting periods.
-Each antecedent time with a consequent in the specified lag range is counted once within the window; the consequent may lie outside it.
-The lag range defining the antecedent--consequent relationship and the window width measuring concentration can be set independently.
-We apply Apriori-Window's two acceleration techniques to this search as well.
-Apriori Interval Pruning combines dense intervals of the complete antecedent itemset obtained by ordinary Apriori-Window with those of subpatterns to restrict candidates and search ranges before lag matching.
-Scan Stride Skipping constructs an occurrence list containing only antecedents with a qualifying consequent, uses the occurrence positions and threshold to determine ranges that are guaranteed to be dense or non-dense, and skips individual window evaluations within them.
-This yields dense intervals over all integer starts without depending on an initial partition or evaluating every window individually.
+Building on Apriori-Window, which extracts simultaneous itemsets and their dense intervals, we extend the target to event patterns satisfying a specified lag range.
+Qualifying antecedent times are counted once; matching consequents may lie outside the window.
+We adapt two acceleration techniques to this search.
+Apriori Interval Pruning uses dense intervals of complete antecedents obtained by ordinary Apriori-Window and those of subpatterns to restrict candidates and search ranges before lag matching.
+Scan Stride Skipping operates on qualifying antecedent occurrence lists and skips window evaluations whose results are already determined.
 
-We show that pruning and omitted window evaluations preserve all target patterns and dense intervals.
-An ablation study with four synthetic occurrence profiles showed that using both accelerations was 7.3--16.0 times faster than using neither, measured as ratios of mean runtimes.
-We also evaluated scalability with sequence length: for two profiles with one million time points, all patterns and dense intervals were extracted in 5.26--7.41 seconds on average.
+We prove that both accelerations preserve the complete output.
+On common symbolic sequences with four synthetic occurrence profiles, our method matched direct enumeration, whereas G-LSP and SSPMTW did not reproduce both patterns and temporal coverage across all inputs within the tested grid.
+Ablation across four profiles showed 7.4--17.6-fold speedups over the variant using neither technique in mean lag-stage runtime, excluding ordinary preprocessing.
+For two profiles with one million time points, mean lag-stage runtime was 4.83--7.02 seconds.
 \end{abstract}
 
 \keywords{data mining, frequent pattern mining, temporal pattern mining, Apriori}

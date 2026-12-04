@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-04T22:50:09.310298+09:00",
+  "request": "Limit Japanese EX-1 to lag [1,3], show F1/Jaccard side by side, and place generation details within EX-1 with EX-2/3 differences.",
+  "source_run": "iccde-20261204-ex1-four-profiles-v1",
+  "source_report_sha256": "03e96bcd728c51569ffe089a875076e7e0d9cb8a9b405e080a207d5f53450de4",
+  "source_audit_sha256": "04dd405ed88b895162117725088d7e8a0883ae0295213f1773420dd593664bfe",
+  "publication_filter": {
+    "lag_range": [
+      1,
+      3
+    ],
+    "profiles": [
+      "localized",
+      "fragmented",
+      "misaligned",
+      "dense"
+    ],
+    "input_count": 20,
+    "seed_range": [
+      101,
+      105
+    ],
+    "all_selected_inputs_have_ground_truth": true,
+    "original_run_inputs_preserved": 40
+  },
+  "subset_means": [
+    {
+      "method": "Full",
+      "inputs": 20,
+      "f1": 1.0,
+      "jaccard": 1.0,
+      "jaccard_optimal": 1.0
+    },
+    {
+      "method": "G-LSP/pairs-strict/min1",
+      "inputs": 20,
+      "f1": 0.43779168253062584,
+      "jaccard": 0.5394162420741535,
+      "jaccard_optimal": 0.6720454359708483
+    },
+    {
+      "method": "G-LSP/pairs-strict/min6",
+      "inputs": 20,
+      "f1": 1.0,
+      "jaccard": 0.7518675089476257,
+      "jaccard_optimal": 0.7518675089476257
+    },
+    {
+      "method": "G-LSP/tail-strict/min1",
+      "inputs": 20,
+      "f1": 0.3669577650235356,
+      "jaccard": 0.6289038510765103,
+      "jaccard_optimal": 0.6695293563714354
+    },
+    {
+      "method": "G-LSP/tail-strict/min6",
+      "inputs": 20,
+      "f1": 0.9928571428571429,
+      "jaccard": 0.7435466363151588,
+      "jaccard_optimal": 0.7435466363151588
+    },
+    {
+      "method": "SSPMTW/nonoverlap",
+      "inputs": 20,
+      "f1": 0.95,
+      "jaccard": 0.5762118918337771,
+      "jaccard_optimal": 0.6597968129103311
+    },
+    {
+      "method": "SSPMTW/head",
+      "inputs": 20,
+      "f1": 0.9416666666666667,
+      "jaccard": 0.6252377308639728,
+      "jaccard_optimal": 0.6722909882227719
+    },
+    {
+      "method": "SSPMTW/tail",
+      "inputs": 20,
+      "f1": 0.9557142857142857,
+      "jaccard": 0.5959382813564392,
+      "jaccard_optimal": 0.684610400451363
+    }
+  ],
+  "confidence_disabled_at_selected_settings": {
+    "f1": 0.3987712189029658,
+    "jaccard": 0.5391936997158495
+  },
+  "checks": {
+    "numerical_claims_match_selected_records": true,
+    "no_parameter_reselection": true,
+    "heatmap_matches_selected_cells": true,
+    "heatmap_layout": "horizontal",
+    "heatmap_shape_per_panel": [
+      3,
+      4
+    ],
+    "generation_moved_into_ex1": true,
+    "ex2_changes_match_saved_generator_and_config": true,
+    "ex3_references_ex2_and_changes_only_T": true,
+    "ai_usage_statement_preserved": true,
+    "ex23_results_and_figures_unchanged": true,
+    "english_word_shared_resources_unchanged": true,
+    "frozen_experiment_records_unchanged": true,
+    "python_compile_passed": true,
+    "git_diff_check_passed": true
+  },
+  "section_numbers": {
+    "ex1": "5.1",
+    "ex2": "5.2",
+    "ex3": "5.3"
+  },
+  "pdf": {
+    "path": "paper/ICCDE2027/jpn/out/main.pdf",
+    "sha256": "8f75bbe409e711d5d6c74893b9c4cf4017cef95256a50a11e38058e59a12187b",
+    "pages_before": 11,
+    "pages_after": 11,
+    "compile_success": true,
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "missing_glyphs": false,
+    "underfull_notices": 2,
+    "visually_reviewed_pages": [
+      8,
+      9,
+      10
+    ]
+  },
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "e743f6e694ef48926cd7c81047ec2867712180de4793439a1ba3bc98c747f946",
+    "tools/scripts/gen_figs.py": "944eed3f7824f70c7c1b40fc89d40dd8c0ded66b3e467e9c79ce917a8346800f",
+    "tools/scripts/iccde_ex1_figs.py": "d79c9dc3caa4d2e38bd6529a71af91874859c27dd80c83250a010feabef2a82e",
+    "paper/ICCDE2027/jpn/fig/ex1_measurement_source.json": "a1e50e983112c4eb62a214e2400bc64c116dae9c694a9d770c6dd4986eea11f8"
+  },
+  "protected_file_count": 109,
+  "experiments_rerun": false,
+  "algorithm_tests_rerun": false,
+  "english_synced": false,
+  "word_synced": false,
+  "previous_paper_record": "ex1_four_profiles_paper_checks.json"
+}

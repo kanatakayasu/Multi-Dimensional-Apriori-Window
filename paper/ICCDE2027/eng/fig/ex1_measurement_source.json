@@ -1,0 +1,88 @@
+{
+  "run_id": "iccde-20261204-ex1-four-profiles-v1",
+  "report_path": "experiments/reports/iccde-20261204-ex1-four-profiles-v1/report.json",
+  "report_sha256": "03e96bcd728c51569ffe089a875076e7e0d9cb8a9b405e080a207d5f53450de4",
+  "language": "eng",
+  "profile_labels": {
+    "localized": "Localized",
+    "fragmented": "Fragmented",
+    "misaligned": "Misaligned",
+    "dense": "Dense"
+  },
+  "audit_sha256": "04dd405ed88b895162117725088d7e8a0883ae0295213f1773420dd593664bfe",
+  "methods": [
+    "Full",
+    "G-LSP/pairs-strict/min1",
+    "SSPMTW/nonoverlap"
+  ],
+  "columns": [
+    [
+      "localized",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      "fragmented",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      "misaligned",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      "dense",
+      [
+        1,
+        3
+      ]
+    ]
+  ],
+  "selected_lag_ranges": [
+    [
+      1,
+      3
+    ]
+  ],
+  "layout": "horizontal",
+  "selected_input_count": 20,
+  "selected_means": [
+    {
+      "method": "Full",
+      "n": 20,
+      "f1": 1.0,
+      "jaccard": 1.0
+    },
+    {
+      "method": "G-LSP/pairs-strict/min1",
+      "n": 20,
+      "f1": 0.43779168253062584,
+      "jaccard": 0.5394162420741535
+    },
+    {
+      "method": "SSPMTW/nonoverlap",
+      "n": 20,
+      "f1": 0.95,
+      "jaccard": 0.5762118918337771
+    }
+  ],
+  "metrics": "Pattern F1 and GT-pattern macro temporal-coverage Jaccard at F1-optimal settings; tie broken by Jaccard.",
+  "color_limits": [
+    0,
+    1
+  ],
+  "jaccard_empty_ground_truth": "Excluded with N/A",
+  "jaccard_valid_inputs": 20,
+  "cost_comparison": false,
+  "files": {
+    "ex1_heatmap.pdf": "8fc49155d2ed372f8a792f6167ddbb228bd11bb8dbe4286a7284a6531b87a811",
+    "ex1_heatmap.png": "29dc844f86e3d891f3bb14593e1443972cfe8ddca7ca4320744b9459a8b1cf9d"
+  }
+}

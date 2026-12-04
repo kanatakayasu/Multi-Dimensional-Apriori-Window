@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "run_id": "iccde-20261204-local-interval-cost-v1",
+  "pages": 12,
+  "report_sha256": "a6588bcb5d64c7b1179fe057a5be84259ed6d6f530d3a2c3a6d36439bfd31f00",
+  "audit_sha256": "a639cb441bf03f83ceb71b95553b6fea47264e87794b3d567eebe5f10a760fd6",
+  "aggregate_checks": {
+    "heatmap_cells": 64,
+    "method_means": 8,
+    "input_costs": 120,
+    "cost_means": 3
+  },
+  "additional_diagnostic_checks": 280,
+  "main_measurement_counts": {
+    "inputs": 40,
+    "grid_settings": 88000,
+    "native_output_checks": 9640,
+    "timing_trials": 600,
+    "batch_repetitions": 884
+  },
+  "artifacts": {
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "08df987943e08d3a6c24a666bfe9c5ab34a15603880665223ad95f9394a6e12a",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "b6cc6958c4f2a913386ed1d649073d0c3aa770e7c4a488703f89b2f8816c6caf",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "efe9feaef09a3cf9d1ea18d2b3d6108a00ec0cc7f8bc7a6c291892d77c36e46b",
+    "paper/ICCDE2027/jpn/fig/ex1_heatmap.pdf": "79ece6d3143f1cbe23af30cb16bda4daa41150ec2913b49f0af400f495ea8609",
+    "paper/ICCDE2027/jpn/fig/ex1_heatmap.png": "119f1e305707072f56453c3e57cdf7a25751bb85b68c130c8b6e68cec14155de",
+    "paper/ICCDE2027/jpn/table/ex1_cost.tex": "d82e5b871cc01c66bc46581afb21d5ceb89b9a84b2e59136f2aa71c24e266c7a",
+    "paper/ICCDE2027/jpn/fig/ex1_measurement_source.json": "d660f82898b28a9fabcbb66c18691c4315edfc5c46a746c8480b215c89df6bf4",
+    "paper/ICCDE2027/jpn/out/main.pdf": "ae6808f35248d01c9261b5bcbdbe52ee2b122de82df23ab0a605ba32cd10f82d"
+  },
+  "latex": {
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "missing_characters": false,
+    "underfull_vboxes": 2,
+    "command": "latexmk -g main.tex"
+  },
+  "visual_review": [
+    "heatmap PNG",
+    "PDF pages 9, 10, 11"
+  ],
+  "english_word_shared_frontmatter_unchanged": true,
+  "ex23_ex4_rerun": false,
+  "scope_notes": [
+    "F1 uses 40 inputs; temporal Jaccard uses 39 nonempty-GT inputs.",
+    "All methods use the same atomic input, a restricted common task.",
+    "G-LSP/SSPMTW are declared reconstructions, not author implementations.",
+    "The proposal is not fastest or lowest-RSS in this EX-1.",
+    "After timing, only the runner CSV line terminator was adjusted; frozen mining sources and measurement files were preserved."
+  ]
+}

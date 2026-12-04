@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "58221099dff7f935ee6a5cc54056cac3dbfe86baca09b167f985fd2eedae6753",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "3a21c7d8621ace03e001527f97471ecf3eebe17fd3471cc779175c3c929caaf4",
+    "paper/ICCDE2027/jpn/main.tex": "409a82b389f546e284b85d04c05d2a516b896418fd32589ff9e237972a7ab454",
+    "paper/ICCDE2027/doc/formalization.md": "719e44fe078ef4eafd989f0a7c638c9e031cdd0d396dc7571d3a9ffa49978c4c",
+    "apriori_window_pair/python/range_prototype.py": "86bb5042f0468b81b1dd333bec2655f3a0990cb54e081937e0cd7181bf5a586f",
+    "apriori_window_pair/python/ordinary_prototype.py": "99a7f9cae0e0c6461fd90b19c8797a5475d6e19bd5226f6ddfe5399e7add58ad",
+    "apriori_window_pair/python/common.py": "c2c73bd67759087c966a6222821bacd6d28f5df9b1ad4a6c23a1af80feaeee00",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_pair/src/range.rs": "5f9b07bbfb3f44b98ebfc5711a7a420022e2cd40912792e2b0bb39caa21152db",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367"
+  },
+  "verifier_sha256": "5f398142bd3fce9c14196cc20a27b6c626feb3db4c9290f941c97d46ee1291a7",
+  "counts": {
+    "stride_cases": 646864,
+    "sparse_steps": 1116943,
+    "dense_steps": 225182,
+    "streams": 158,
+    "ordinary_enumerations": 2996,
+    "lag_enumerations": 37472,
+    "support_set_checks": 339180
+  },
+  "failures": 0,
+  "stride_scope": "All L subsets of [0,T-1], all R subsets of [0,T], T=0..6; W=0..T+1; theta=1..T+2",
+  "enumeration_scope": "All streams over N=2 items for T=0..3 and N=3 for T=0..2; W=0..T+1; theta=1..T+2; all 0<=g_min<=g_max<=T+1",
+  "proof_status": "Finite checks are supporting evidence only; mathematical reasoning is in the review.",
+  "paper_and_implementation_unchanged": true,
+  "experiments_rerun": false
+}

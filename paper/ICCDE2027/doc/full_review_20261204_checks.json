@@ -1,0 +1,171 @@
+{
+  "review_date_jst": "2026-12-04",
+  "scope": "ICCDE2027 Japanese main draft; English and submission PDF cross-check; manuscript source not edited",
+  "formula_checks": {
+    "cases": 37884,
+    "max_T": 8,
+    "W": "0..T+1",
+    "threshold": "1..T+1",
+    "stride_formula_matches_direct": true,
+    "block_interval_union_matches_direct": true
+  },
+  "frozen_output_checks": {
+    "selected_records": 520,
+    "equality_groups": 60,
+    "complete_output_archives_verified": 60,
+    "mismatches": 0,
+    "frozen_sources_checked": 58,
+    "source_hash_failures": []
+  },
+  "numerical_reaggregation": {
+    "conditions": 26,
+    "failures": [],
+    "selected_records": 520,
+    "timing_records": 390,
+    "metrics_records": 130
+  },
+  "tests": {
+    "rust_command": "cargo test --manifest-path apriori_window_pair/Cargo.toml --locked",
+    "rust_passed": 53,
+    "python_command": "python3 -m pytest apriori_window_pair/python/tests/ -q",
+    "python_passed": 118
+  },
+  "pdf_pages": {
+    "jpn": 10,
+    "eng": 10,
+    "submission_libreoffice": 11
+  },
+  "speedup_ratios": {
+    "localized": 11.635618615949825,
+    "misaligned": 12.44249220328117,
+    "fragmented": 15.98447224002369,
+    "dense": 7.253994236626895
+  },
+  "million_timepoints": {
+    "localized": {
+      "seconds": {
+        "mean": 7.411715000133333,
+        "sd": 2.804960116138444
+      },
+      "mean_peak_rss_mib": 177.82604166666667,
+      "mean_components": 1232485.8
+    },
+    "fragmented": {
+      "seconds": {
+        "mean": 5.2596300112,
+        "sd": 1.10065927246243
+      },
+      "mean_peak_rss_mib": 137.57395833333334,
+      "mean_components": 764786.2
+    }
+  },
+  "sources_sha256": {
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "0613f3b9ee89ff5ca3d7768bc1322d6d75f6108300a4756f400ded58f51c5dcc",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "e68a9caa27f0b20864d1c829b3358ae757fbb0ea5e78866f8f37938fda0e8e56",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "e51a05d695e27f9ff6c0258fce6fdabe9100e43c79b8fb4c77d8a58de0c7757e",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "4d7f3a31a64e5af7daa789c60e114e0bb513eb50ed16de13eaa571ded4f30f81",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "b9df38cf7f23f65126f1804e2a401e11e8f2725c4fa29f896779e275ef2dde4b",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "62a3d1a0cec1646b5dcb33e2d364518f17e326db0bd09b5ab92ddb4391c26f83",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "408884e1ebabef96ea6751e3da9e37671596840629f9a5e93c3d9a6c27e4e4cc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "58221099dff7f935ee6a5cc54056cac3dbfe86baca09b167f985fd2eedae6753",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "34c219a682d45784873f7124f4508ce58c8ea7b417f5a3b49711e972663ac6af",
+    "paper/ICCDE2027/eng/sec/01_intro.tex": "944fd76e4c3fa0e67335bb60c1594a2cb517ce3b20bbe9d387b631f09df0d545",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "64cf51a51c53afd46777e136d4a3b59ef47410c9cae00f95dfd9ca98523f863b",
+    "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "7ebad4d7fe42980b60548d08e5582e0ff38faa19635b3eef860547c8425e5249",
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "5b3a50294817609db679015eed6bc0e78b697f1931b8126d4344a851f8215f04",
+    "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "881b5c670c9dece5fd0841852f5e3615308ddaa47a561dfeed40ab97b1c8d54c",
+    "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "c5aa81013b4dcb123e436c8dbb2ec85af3f4a788e6ff33f1b50d54fc8d825bcc",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367",
+    "apriori_window_pair/src/io.rs": "2ce9c61cb00257f3913567fd25939cb8251b12d18d15e329b70519205631fc02",
+    "apriori_window_pair/src/range.rs": "5f9b07bbfb3f44b98ebfc5711a7a420022e2cd40912792e2b0bb39caa21152db",
+    "apriori_window_pair/src/lib.rs": "a2c715dbeba710750d41e43bd3b7a1626a6be959e779f09782627f80d65cfe37",
+    "apriori_window_pair/src/comparators.rs": "9e1e15bb16fbba6fedd37f21b204238fa987e1a04d7c11b3164ddfe2ce3b33c3",
+    "apriori_window_pair/src/main.rs": "ff7b787f63093fcadb9ffd6cc06a0ab94c62658471aa1e690b495e5189b33804",
+    "apriori_window_pair/src/experiment.rs": "840973c2c2d81fd20b13a95c67c2c369e5dce55d39098f39b17eb03ffd340de3",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "experiments/iccde/f1_grid.py": "04206a05f4eb4e943b24b6dfd8daea6d754fe71ac2ae222e17fdde24e86f4c45",
+    "experiments/taimma/generate.py": "49d8299a0526e801a904c01f94429af78d69fe843ae05a9d939a44b3ac6b3af1",
+    "experiments/reports/iccde-20261203-review-ex23-v1/report.json": "880423f78591349687706eef28049e238b9573b5e02018f097b69df331cbea95",
+    "experiments/reports/iccde-20261203-review-ex23-v1/records.jsonl": "54d63e7a75ee9e2ca94294496e6e6cdd8f934a15e16507597f4c541c2043801d"
+  },
+  "limits": [
+    "Finite exhaustive checks do not prove correctness on every input.",
+    "EX-2/3/4 were not rerun.",
+    "No performance comparison against the proposed linear interval-union baseline was run.",
+    "English and Word are intentionally awaiting synchronization.",
+    "Microsoft Word native rendering has not been verified."
+  ],
+  "searches": [
+    {
+      "provider": "Bing",
+      "queries": [
+        "\"Status Set Sequential Pattern Mining\" \"Time Windows\"",
+        "\"local\" \"temporal\" \"pattern\" \"sliding window\" mining interval"
+      ],
+      "status": "Unrelated results; not used as evidence"
+    },
+    {
+      "provider": "OpenAlex",
+      "queries": [
+        "local sequential patterns time intervals",
+        "sliding window frequent episode head support",
+        "title.search:local sequential patterns",
+        "title.search:head support",
+        "title.search:Mining Partially-Ordered Episode Rules with the Head Support"
+      ],
+      "status": "Broad searches noisy; exact title records checked against primary papers"
+    },
+    {
+      "provider": "Crossref",
+      "queries": [
+        "10.20965/jaciii.2019.p0402",
+        "10.1109/TKDE.2003.1161581",
+        "10.1109/69.846291"
+      ],
+      "status": "Title, authors, publication details checked; CP-growth affiliation pseudo-authors excluded using primary PDF"
+    }
+  ],
+  "primary_sources": [
+    {
+      "title": "SSPMTW / TW-Apriori",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8230706/fullTextXML",
+      "scope": "Definitions and Sections 3.1–3.3; retrieved during this review"
+    },
+    {
+      "title": "G-LSP",
+      "url": "https://www.jos.org.cn/1000-9825/14/970.pdf",
+      "scope": "Sections 1 and 2, pp.971–974; retrieved during this review"
+    },
+    {
+      "title": "CP-growth",
+      "url": "https://doi.org/10.20965/jaciii.2019.p0402",
+      "scope": "Saved primary PDF, Definitions 6–11 and Section 4.1; live Crossref metadata"
+    },
+    {
+      "title": "Apriori-window preliminary study",
+      "url": "https://arxiv.org/html/2604.24122v1",
+      "scope": "Definitions 3–6, Sections 4 and 5; retrieved during this review"
+    },
+    {
+      "title": "POERMH",
+      "url": "https://doi.org/10.1007/978-3-030-86534-4_26",
+      "scope": "Saved author PDF, Definition 3; live exact-title OpenAlex search"
+    },
+    {
+      "title": "ACM Policy on Authorship",
+      "url": "https://www.acm.org/publications/policies/new-acm-policy-on-authorship",
+      "scope": "2026-05-14 revision; retrieved through a public text reader"
+    },
+    {
+      "title": "ICCDE submission instructions",
+      "url": "https://www.iccde.org/submission.html",
+      "scope": "Live page limit and submission instructions"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+% ICCDE2027 review suggestions, 2026-12-04. This file is not included in the manuscript.
+% Full evidence and distinctions between errors and limitations: full_review_20261204.md
+
+% File: jpn/sec/05_experiments.tex
+% METHODOLOGY (Line 45) [Severity: Major] [Priority: P1]: F01 EX-1 is still a design without results.
+% Suggested: Complete and document the verified comparison, or revise the submission structure to remove an unfinished experimental claim. Distinguish interpretations from faithful reproductions.
+
+% File: jpn/sec/05_experiments.tex
+% METHODOLOGY (Line 58) [Severity: Major] [Priority: P1]: F02 Pruning-only retains stride skipping in the ordinary prepass.
+% Suggested: State that the variant labels apply to the lag stage, document the prepass in a configuration table, and interpret comparisons at that scope.
+
+% File: jpn/sec/04_proposed_method.tex
+% METHODOLOGY (Line 53) [Severity: Major] [Priority: P1]: F03 A linear interval-union baseline can solve the same fixed-occurrence-list problem but is not evaluated.
+% Suggested: Compare dense-interval construction with a linear merge of feasible-start intervals for consecutive threshold-sized occurrence blocks, keeping candidate generation and lag matching fixed. Do not assume either implementation is faster without measuring it.
+
+% File: submission/iccde2027_full_paper.pdf (page 11)
+% FORMAT (Line 1) [Severity: Major] [Priority: P1]: F04 The saved submission PDF has 11 pages against the public 10-page maximum.
+% Suggested: Verify and reduce the final submission artifact to the allowed length without altering the official template geometry. Recheck after English and Word synchronization.
+
+% File: jpn/sec/03_problem_definition.tex
+% LOGIC (Line 47) [Severity: Moderate] [Priority: P2]: F05 The dense-start, coverage, and end-of-stream conventions differ from the cited preliminary study.
+% Suggested: Explicitly explain the revised coordinate and boundary conventions, and the use of all immediate subsets for ordinary interval pruning.
+
+% File: jpn/sec/03_problem_definition.tex
+% BIBLIOGRAPHY (Line 36) [Severity: Moderate] [Priority: P2]: F06 Distinct-antecedent-time counting is closely related to head support.
+% Suggested: Consider a concise comparison with POERMH/head support, distinguishing its episode representation and global support from the current simultaneous-set and local-window task.
+
+% File: jpn/sec/05_experiments.tex
+% METHODOLOGY (Line 19) [Severity: Moderate] [Priority: P2]: F07 The manuscript lacks an accessible generator/version/seed/grid specification.
+% Suggested: Provide a reproducibility reference to the exact generator, seeds, configuration, comparison grid, and measured source revision.
+
+% File: jpn/sec/05_experiments.tex
+% METHODOLOGY (Line 51) [Severity: Moderate] [Priority: P2]: F08 Pattern F1 does not evaluate interval agreement, and the selected F1 is an oracle best-within-grid score.
+% Suggested: Explicitly limit its interpretation to pattern-set agreement. If evaluating intervals, define a separate compatible metric and distinguish dense starts from coverage.
+
+% File: jpn/sec/05_experiments.tex
+% METHODOLOGY (Line 22) [Severity: Moderate] [Priority: P2]: F09 Distinct antecedent times cannot share one consequent under the fixed lag [1,1].
+% Suggested: Describe this member of the shared-consequent profile as a no-sharing control, and distinguish lag-width and planted-count effects.
+
+% File: jpn/sec/04_proposed_method.tex
+% LOGIC (Line 185) [Severity: Moderate] [Priority: P2]: F10 The stated complexity covers lag matching only.
+% Suggested: Separate prepass, candidate generation, occurrence-list construction, interval intersection, window evaluation, caching, and output-storage costs.
+
+% File: jpn/sec/05_experiments.tex
+% METHODOLOGY (Line 14) [Severity: Moderate] [Priority: P2]: F11 AI disclosure is provisional and tool details remain unconfirmed.
+% Suggested: Add verified tool identities, specific uses, affected implementations, and validation procedures. Do not infer unknown model versions or unperformed human checks.
+
+% File: eng/sec/07_credits.tex and eng/sec/05_experiments.tex
+% TRANSLATION (Line 1) [Severity: Moderate] [Priority: P2]: F12 Japanese acknowledgments, AI disclosure, and related-work revisions are intentionally awaiting synchronization.
+% Suggested: Synchronize the accepted changes to English and Word at the authorized finalization stage, then verify content and page count again.
+
+% File: jpn/sec/05_experiments.tex
+% FORMAT (Line 90) [Severity: Minor] [Priority: P3]: F13 Small figure labels and a large blank area remain in the Japanese PDF.
+% Suggested: Review legibility at final size and permitted float placement, respecting the user's existing layout preferences and the official template.

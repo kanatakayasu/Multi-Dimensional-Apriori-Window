@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-05",
+  "branch": "dev_takayasu",
+  "before_head": "5ed72246a5837acac2a826dc44b607581137c4f6",
+  "checks": [
+    {
+      "name": "rust_1d",
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "apriori_window_1d/Cargo.toml",
+        "--locked",
+        "--jobs",
+        "1",
+        "--",
+        "--test-threads=1"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.0891070420002507,
+      "passed": 20,
+      "log_sha256": "06a1cc706d32fb6eece951ef6d43f6e2d37f8a9ea1a5e46e1bcb3812689506e5"
+    },
+    {
+      "name": "rust_md",
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "apriori_window_md/Cargo.toml",
+        "--locked",
+        "--jobs",
+        "1",
+        "--",
+        "--test-threads=1"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.3247896670000046,
+      "passed": 28,
+      "log_sha256": "6c8064b0948aee77ec90823511eef21dd00da934834d046ac7bb9e388ccccce9"
+    },
+    {
+      "name": "rust_pair",
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "apriori_window_pair/Cargo.toml",
+        "--locked",
+        "--jobs",
+        "1",
+        "--",
+        "--test-threads=1"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.587091916000645,
+      "passed": 57,
+      "log_sha256": "d173809404f7756636d8a8fba230ae415fa8a721d7d9a5e56c4c07cc296c099c"
+    },
+    {
+      "name": "python",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "apriori_window_md/python/tests",
+        "experiments/thesis/tests",
+        "apriori_window_pair/python/tests",
+        "experiments/iccde/tests",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 15.617639000000054,
+      "passed": 486,
+      "log_sha256": "f37e00b8f33655c309a8dc02c7c87c19d1ca4cbccef7706a4fa36bc8e18a4dfa"
+    }
+  ],
+  "rust_passed": 105,
+  "python_passed": 486,
+  "bilingual_build": "Both PDFs compiled successfully; 10 pages each. See profile_names_sync_20261205_checks.json.",
+  "ex3": {
+    "run_id": "iccde-20261204-ex3-four-profiles-v1",
+    "status": "in_progress",
+    "recorded_at_check": 287,
+    "frozen_sources_unchanged": true
+  },
+  "experiments_not_restarted_by_git_work": true,
+  "word_unchanged": true
+}

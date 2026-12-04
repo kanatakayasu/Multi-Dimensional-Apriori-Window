@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-04",
+  "checked_at": "2026-12-04T23:28:31+09:00",
+  "scope": "Synchronize the current Japanese ICCDE2027 manuscript into English TeX at the user's explicit request.",
+  "previous_baseline": "paper/ICCDE2027/doc/bilingual_compaction_20261204_checks.json",
+  "changed_english_sections": [
+    "00_abstract.tex",
+    "05_experiments.tex",
+    "06_conclusion.tex"
+  ],
+  "synced_changes": [
+    "EX-1 uses four occurrence profiles and only G=[1,3], with 20 inputs for both metrics.",
+    "Copied the current horizontal EX-1 heatmap without changing data; caption maps Short bursts to Fragmented and Global to Dense.",
+    "Experiments now use subsections 5.1 EX-1, 5.2 EX-2, and 5.3 EX-3; EX-1 and EX-2 each contain procedure, generation, and results paragraphs.",
+    "Removed the superseded EX-1 auxiliary diagnostics and duplicated setup descriptions to match the shortened Japanese text.",
+    "Matched the Japanese figure widths: EX-1 0.82, EX-2 0.64, EX-3 panels 0.36 each with 0.04 spacing.",
+    "Updated the abstract and conclusion; retained the shortened proofs and prior related-work, acknowledgments, and AI-use content."
+  ],
+  "ex1": {
+    "run_id": "iccde-20261204-ex1-four-profiles-v1",
+    "report_sha256": "03e96bcd728c51569ffe089a875076e7e0d9cb8a9b405e080a207d5f53450de4",
+    "selected_lag_ranges": [
+      [
+        1,
+        3
+      ]
+    ],
+    "selected_inputs": 20,
+    "all_selected_ground_truth_nonempty": true,
+    "means_reaggregated_from_exact_fractions": [
+      {
+        "method": "Full",
+        "inputs": 20,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      {
+        "method": "G-LSP/pairs-strict/min1",
+        "inputs": 20,
+        "f1": 0.43779168253062584,
+        "jaccard": 0.5394162420741535
+      },
+      {
+        "method": "SSPMTW/nonoverlap",
+        "inputs": 20,
+        "f1": 0.95,
+        "jaccard": 0.5762118918337771
+      }
+    ],
+    "full_complete_outputs_match_direct_enumeration": true,
+    "heatmap_identical_to_japanese": true,
+    "asset_sha256": {
+      "ex1_heatmap.pdf": "50e9a49c05da41fbf07cb3380e3ff50fd6dbbd3c269e10835fad757c3739b670",
+      "ex1_heatmap.png": "181a9cf423bee94ad907bb87b8db23ae2267970eb93048ec5259a7a3a9d679df"
+    },
+    "cost_comparison_published": false
+  },
+  "ex3_current_manuscript": {
+    "run_id": "iccde-20261203-review-ex23-v1",
+    "profiles": [
+      "localized",
+      "fragmented"
+    ],
+    "note": "The concurrent four-profile experiment is outside this synchronization. No unpublished result was incorporated."
+  },
+  "checks": {
+    "label_multisets_match": true,
+    "ref_multisets_match": true,
+    "cite_multisets_match": true,
+    "experiment_inline_math_segments_match": 41,
+    "figure_paths_widths_spacing_match": true,
+    "compiled_experiment_section_numbers_match": true,
+    "enumeration_theorem_number": "4.3",
+    "lemmas": 2,
+    "theorems": 1,
+    "proofs": 3,
+    "numbered_equations": 7,
+    "algorithms": 2,
+    "numbered_figures": 5,
+    "cited_works": 8
+  },
+  "builds": {
+    "jpn": {
+      "command": "latexmk -g main.tex",
+      "engine": "XeLaTeX",
+      "exit_code": 0,
+      "pages": 11,
+      "pdf_path": "paper/ICCDE2027/jpn/out/main.pdf",
+      "pdf_sha256": "dd461d276e2f5edf1a142985e4d8d4e0e4c98ba041fb8c9fcb29efc46bd2a62b",
+      "latex_warnings": 0,
+      "undefined_references": 0,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "underfull_vboxes": 3,
+      "format_check": "PASS, 0 issues",
+      "visually_reviewed_pages": [
+        9,
+        10
+      ]
+    },
+    "eng": {
+      "command": "latexmk main.tex",
+      "engine": "pdfLaTeX",
+      "exit_code": 0,
+      "pages": 12,
+      "pdf_path": "paper/ICCDE2027/eng/out/main.pdf",
+      "pdf_sha256": "ca3d56b9bd1081a048f4af51d0a52f6f252b71efc8ce2b3e9b7c36df8ebf671d",
+      "latex_warnings": 0,
+      "undefined_references": 0,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "underfull_vboxes": 2,
+      "format_check": "PASS, 0 issues",
+      "visually_reviewed_pages": [
+        1,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/main.tex": "409a82b389f546e284b85d04c05d2a516b896418fd32589ff9e237972a7ab454",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "dc6b50f05be5c09fa4dc56b5e2534daf1c1ddf9c0a37cae0f88a319cce2ba9e6",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "e68a9caa27f0b20864d1c829b3358ae757fbb0ea5e78866f8f37938fda0e8e56",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "a89b0bcef2ab92231ee3fc2baf876ce01d5a07f8672c511049cfc887c71ccec3",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "58221099dff7f935ee6a5cc54056cac3dbfe86baca09b167f985fd2eedae6753",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "c72b2974c3795ac265068ebee46bf04b77c92988c033ce46c048e67ef13b372a",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "bc09a57b85fb77b030e31c51b63bcc1f13a7d958ee275f53f2d9ba907d54d233",
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "6b3ae609a93316ca2eb3127c4c7f3bbdc469cb66847b621264de705c690a127d",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "62a3d1a0cec1646b5dcb33e2d364518f17e326db0bd09b5ab92ddb4391c26f83",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/eng/main.tex": "f34e1d78ab3e20ff712c4fa27ffc76503eced0d0fd7ea102cee49a3e2deff252",
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "f95bcf2cb30f4a53e92ab4ae583736a9f2658a3d9626cd85bb4ad2afd313b3a7",
+    "paper/ICCDE2027/eng/sec/01_intro.tex": "944fd76e4c3fa0e67335bb60c1594a2cb517ce3b20bbe9d387b631f09df0d545",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "83c44e6e1b3d327c50cf752b0c2d5dd69ff6101a426a923a0d358bb0be72abc8",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "c5aa81013b4dcb123e436c8dbb2ec85af3f4a788e6ff33f1b50d54fc8d825bcc",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "3c24c1e84c3c096378c1377ef9a647053e53eca1ae8406b37a24ec21b1a9ac2c",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "5651618fcbc0ad6908b259b79cffe8cd04961fd082fd54fe8461fabc6cb2c498",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "cd755d560e665746212873da609588bddd81093b637d4e227b6e3a5b37419cbc",
+    "paper/ICCDE2027/eng/sec/07_credits.tex": "98aedc6de89361480d72929025f8aaf4360a08716b4a5d966030a0569b329da9",
+    "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+    "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50"
+  },
+  "preservation": {
+    "japanese_sources_and_assets_unchanged": true,
+    "shared_frontmatter_style_bibliography_unchanged": true,
+    "other_english_sources_and_figures_unchanged": true,
+    "word_and_word_derived_pdf_unchanged": true,
+    "frozen_reports_unchanged": true,
+    "protected_file_count": 122,
+    "word_sha256": {
+      "paper/ICCDE2027/submission/iccde2027_full_paper.docx": "93c3fac132a8ad6815c80774f0d481d43eb112e2460b0ecb1b5fc4b7586cfcdf",
+      "paper/ICCDE2027/submission/iccde2027_full_paper.pdf": "65a389623dcef87e2a6efeebcce711419706fa420d910d169e6e3c5066eba36a"
+    }
+  },
+  "experiments_rerun": false,
+  "algorithm_tests_rerun": false,
+  "visual_review": "No clipped plots, caption overlap, or unresolved references on the inspected pages. Existing underfull vertical-box notices remain."
+}
