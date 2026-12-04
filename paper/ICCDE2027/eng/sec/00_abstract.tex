@@ -6,18 +6,17 @@ We propose Lagged Apriori-Window to exactly enumerate these locally frequent pat
 
 Our method builds on Apriori-Window, which extracts combinations of events occurring at the same time and the intervals in which their occurrences are concentrated.
 We extend its mining target to event patterns satisfying a specified range of time lags and their dense intervals.
-We call the reference combination the antecedent and a matching combination within the specified lag range the consequent.
-Each antecedent time with a matching consequent is counted once within the window.
-Consequents may lie outside the window, allowing the lag range for consequent matching and the window width for evaluating antecedent density to be specified independently.
-Both acceleration techniques of Apriori-Window are applied to this search.
-Apriori Interval Pruning combines dense intervals of the complete antecedent obtained by ordinary Apriori-Window with those of subpatterns to restrict candidates and search ranges before lag matching.
-Scan Stride Skipping constructs an occurrence list containing only antecedents with a qualifying consequent and adjusts the scan stride using the same rules as the ordinary algorithm, omitting window evaluations over ranges whose dense or non-dense status is established.
+Local frequency is specified directly by the window width and occurrence-count threshold, without an additional occurrence-gap threshold for segmenting periods.
+Each antecedent time with a consequent in the specified lag range is counted once within the window; the consequent may lie outside it.
+The lag range defining the antecedent--consequent relationship and the window width measuring concentration can be set independently.
+We apply Apriori-Window's two acceleration techniques to this search as well.
+Apriori Interval Pruning combines dense intervals of the complete antecedent itemset obtained by ordinary Apriori-Window with those of subpatterns to restrict candidates and search ranges before lag matching.
+Scan Stride Skipping constructs an occurrence list containing only antecedents with a qualifying consequent, uses the occurrence positions and threshold to determine ranges that are guaranteed to be dense or non-dense, and skips individual window evaluations within them.
+This yields dense intervals over all integer starts without depending on an initial partition or evaluating every window individually.
 
-We show that pruning and skipped window evaluations preserve every target pattern and dense interval.
-In an ablation study using four occurrence profiles in synthetic data, combining both accelerations achieved speedups of 7.3--16.0 times over the variant using neither, measured as ratios of mean runtimes.
-We also evaluated scalability with sequence length.
-For two occurrence profiles with one million time points, the method extracted all patterns and dense intervals in 5.26--7.41 seconds on average.
-Logs from two CASAS homes revealed concentrated periods of event patterns with time lags that could not be captured by dense intervals of simultaneous co-occurrence alone.
+We show that pruning and omitted window evaluations preserve all target patterns and dense intervals.
+An ablation study with four synthetic occurrence profiles showed that using both accelerations was 7.3--16.0 times faster than using neither, measured as ratios of mean runtimes.
+We also evaluated scalability with sequence length: for two profiles with one million time points, all patterns and dense intervals were extracted in 5.26--7.41 seconds on average.
 \end{abstract}
 
-\keywords{Data mining, Frequent pattern mining, Temporal pattern mining, Apriori}
+\keywords{data mining, frequent pattern mining, temporal pattern mining, Apriori}

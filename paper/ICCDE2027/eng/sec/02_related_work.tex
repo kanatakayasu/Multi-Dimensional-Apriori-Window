@@ -1,45 +1,51 @@
 \section{Related Work}
 \label{sec:related}
-\subsection{Frequent Itemset Mining and Occurrence Lists}
+\subsection{Pattern Mining Based on Global Support}
 \label{sec:related-itemsets}
-Frequent itemset mining extracts patterns based on the number or proportion of transactions containing a combination of items.
-Apriori~\cite{agrawal1994apriori} reduces candidates using the anti-monotonicity of support,
-whereas FP-Growth~\cite{han2000fpgrowth} compresses the data into a tree and explores it recursively.
-ECLAT~\cite{zaki2000eclat} computes support by intersecting occurrence lists for individual items.
-Their basic formulations evaluate support over the entire dataset; we instead compute occurrence counts in each observation window and extract dense intervals.
+Apriori~\cite{agrawal1994apriori} extracts itemsets whose support over the entire dataset meets a threshold.
+It prunes candidates containing an infrequent subset, using the anti-monotonicity of support: every subset of a frequent itemset is also frequent.
+ECLAT~\cite{zaki2000eclat} computes support by intersecting occurrence lists.
+In their basic forms, these methods miss itemsets below the global support threshold even when their occurrences are concentrated in a particular period.
 
-\subsection{Local Frequent and Periodic Patterns and Interval Extraction}
-\label{sec:related-local}
-LPFIM~\cite{mahanta2005local} extracts locally frequent itemsets using occurrence gaps, relative support within an interval, and minimum duration.
-GLFMiner~\cite{local2014} considers globally and locally frequent patterns with temporal intervals.
-LPPM~\cite{fournier2021lppm} evaluates local periodicity through accumulated excess in occurrence gaps and duration,
-while RP-growth~\cite{kiran2015recurring} extracts periods in which periodic occurrences recur after interruptions.
-We define density using a fixed window width $W$ and occurrence-count threshold $\theta$, without requiring periodicity or repeated periods.
-The output contains all maximal consecutive intervals of window starts whose support reaches the threshold.
+FITI~\cite{tung2003fiti} handles relationships across transactions.
+It first finds frequent itemsets within transactions, then uses them to search for intertransaction patterns with relative positions attached to items.
+In addition to such global evaluation, local evaluation is needed to identify when these relationships are concentrated.
 
-\subsection{Pattern Mining with Temporal Relations}
+\subsection{Mining Local Patterns and Their Periods}
 \label{sec:related-temporal}
-Sequential pattern mining searches for subsequences that preserve the order of itemset occurrences.
-GSP~\cite{srikant1996gsp} uses Apriori-style candidate generation and gap constraints,
-whereas PrefixSpan~\cite{pei2001prefixspan} projects data by common prefixes to improve search efficiency.
-Standard support counts the input sequences containing a pattern, counting multiple occurrences within one sequence only once.
+Methods that find patterns and the periods in which their occurrences are concentrated follow two approaches: examining occurrence counts within intervals, or determining periods from the gaps between occurrences.
 
-For inter-transaction relations, Lu et al.~\cite{lu2000inter} introduced a representation that associates items with relative positions.
-FITI~\cite{tung2003fiti} first mines frequent itemsets within transactions and uses them in the inter-transaction search.
-CP-growth~\cite{lorpunmanee2019cpgrowth} extracts inter-transaction patterns and their cyclic occurrence periods using occurrence gaps, support within a period, and the number of recurring periods.
+\paragraph{Examining occurrence counts within intervals.}
+SSPMTW, proposed by Zhou et al.~\cite{zhou2021sspmtw}, finds relationships in which one combination of states is followed by another, together with the time windows in which they are frequent.
+Its mining algorithm, TW-Apriori, partitions the sequence into equal-width intervals and computes support, merging adjacent intervals when the combined support still meets the threshold.
+Intervals of itemsets already found to be frequent also restrict where candidates are evaluated.
+The boundaries of the resulting periods depend on the initial partition width.
 
-Episode mining searches for event combinations within a single sequence.
-Frequency measures include window frequency, which counts windows containing a pattern; head frequency, which counts distinct starting times; and non-overlapping frequency, which counts non-overlapping occurrences~\cite{ouarem2024survey}.
-EMMA~\cite{huang2008emma} handles sequences containing simultaneous events,
-and Ao et al.~\cite{ao2018precise} mine episode rules with fixed delays between events.
+G-LSP, introduced by Jin et al.~\cite{jin2003glsp}, examines relationships in a symbolic sequence in which $B$ occurs within a specified duration after $A$.
+It computes support and confidence within intervals and finds relationships and intervals satisfying these conditions.
+Intervals can vary in length, and $A$ and $B$ are each contiguous strings of symbols.
+Storing occurrence positions in an LP-tree accelerates candidate generation and occurrence counting.
+These approaches select patterns and periods by checking actual occurrence frequencies within candidate intervals.
 
-POERM~\cite{fournier2021poerm} allows a temporal span and arbitrary occurrence order within each antecedent and consequent, using support and confidence based on non-overlapping occurrences.
-POERMH~\cite{chen2021poermh} uses head support, counting each distinct starting time once.
+\paragraph{Determining periods from gaps between occurrences.}
+CP-growth~\cite{lorpunmanee2019cpgrowth} handles patterns with fixed time differences, such as ``$B$ occurs two time points after $A$.''
+It orders occurrences of the same pattern by time and groups adjacent occurrences whose gaps do not exceed a threshold.
+Patterns are selected using the number of occurrences per group and the number of groups; each period extends from the first to the last occurrence in a selected group.
+The constrained gap is between repeated occurrences of a pattern, rather than between $A$ and $B$ within one occurrence.
+
+In such methods, the gap threshold affects both where periods are split and which patterns are retained.
+A small threshold can split periods into smaller groups with too few occurrences to retain a pattern.
+A large threshold can connect sparse portions into a single period.
+Comparing LPFIM, LPPM, and RPM with window-frequency-based density, Takahashi et al.~\cite{aprioriwindow} reported that settings reducing missed patterns can still include non-dense portions in the extracted intervals.
 
 \subsection{Positioning of Our Method}
 \label{sec:related-positioning}
-The contribution of ordinary Apriori-Window~\cite{aprioriwindow} is a framework that uses Apriori Interval Pruning and Scan Stride Skipping to accelerate exact enumeration of locally frequent itemsets and all their dense intervals under a fixed window width $W$ and occurrence-count threshold $\theta$.
-We include this ordinary algorithm in the proposed framework and extend its mining target from simultaneous co-occurrence to event patterns with time lags.
+Our method also aims to find patterns and the periods in which their occurrences are concentrated, sharing the direct evaluation of local frequency with SSPMTW and G-LSP.
+The target periods and occurrence-counting rules, however, are not identical.
+We test whether a pattern occurs at least $\theta$ times in a window of width $W$ at every integer start, and find all ranges of consecutive starts satisfying this condition.
+This avoids inferring density from a threshold on gaps between repeated occurrences.
 
-The ordinary-first approach is shared with FITI, and counting distinct starting times is shared with POERMH.
-Our method accelerates exact extraction of all dense intervals by reusing dense intervals of antecedents and subpatterns to restrict search ranges and applying ordinary skipping to occurrence lists of antecedents satisfying the lag constraint.
+To reduce the work of this direct evaluation, we use Scan Stride Skipping in addition to Apriori Interval Pruning.
+The latter narrows the candidates and periods to examine; the former uses occurrence positions and the threshold to determine how far a window can move without changing its density classification, omitting individual window evaluations within that range.
+Constructing an occurrence list of antecedents with a consequent in the specified lag range makes the same mechanism applicable to patterns with time lags.
+Our distinguishing feature is the integration of this skipping into direct local-frequency evaluation, reducing the number of window evaluations while preserving every dense interval exactly.

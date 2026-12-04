@@ -1,6 +1,8 @@
 # 固定ラグ・2時点集合ペアの関連研究
 
-> 現行の範囲ラグ・左辺前処理版の位置づけは [positioning_range.md](positioning_range.md) を参照。CP-growthの本文確認と、POERMH／FITIとの比較を追加した。
+> **現行仕様の再調査（2026-12-04）**は [resurvey_20261204/literature_review.md](resurvey_20261204/literature_review.md) を参照。
+> 本文は固定ラグ初版の歴史的記録。[positioning_range.md](positioning_range.md) も、両端を窓内に要求した旧仕様を含む。
+> 前件のみを窓内で計数する現在の定義との比較には、新しい調査を用いる。
 
 調査日：2026-11-28。対象実装：`apriori_window_pair/`。
 

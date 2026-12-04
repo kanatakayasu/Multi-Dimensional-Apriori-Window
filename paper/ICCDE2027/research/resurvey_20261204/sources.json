@@ -1,0 +1,624 @@
+[
+  {
+    "key": "jin2003glsp",
+    "title": "Discovery of Generalized Local Sequential Patterns",
+    "author": "Jin, Xiao-Ming and Lu, Yu-Chang and Shi, Chun-Yi",
+    "doi": null,
+    "openalex_url": "https://openalex.org/W31509848",
+    "venue": "Journal of Software",
+    "year": 2003,
+    "volume": "14",
+    "number": "5",
+    "pages": "970--975",
+    "url": "https://www.jos.org.cn/1000-9825/14/970.pdf",
+    "type": "article",
+    "metadata_note": "OpenAlex misidentifies the authors; corrected from primary PDF.",
+    "review_order": 1,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "§1–2, pp.971–974; formal count and §2.3 differ",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/glsp2003.pdf",
+      "runs/iccde-related-resurvey-20261204/glsp2003.txt"
+    ]
+  },
+  {
+    "key": "jin2002distribution",
+    "title": "Distribution Discovery: Local Analysis of Temporal Rules",
+    "author": "Xiaoming Jin and Yuchang Lu and Chunyi Shi",
+    "doi": "10.1007/3-540-47887-6_47",
+    "openalex_url": "https://openalex.org/W1507743750",
+    "venue": "Advances in Knowledge Discovery and Data Mining (PAKDD 2002)",
+    "year": 2002,
+    "pages": "469--480",
+    "type": "inproceedings",
+    "url": "https://doi.org/10.1007/3-540-47887-6_47",
+    "review_order": 2,
+    "checked_on": "2026-12-04",
+    "evidence_level": "publisher_abstract",
+    "checked_sections": "Abstract; PDF redirects to abstract",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/distribution2002-springer.html"
+    ]
+  },
+  {
+    "key": "jin2002indexing",
+    "title": "Indexing and Mining of the Local Patterns in Sequence Database",
+    "author": "Xiaoming Jin and Likun Wang and Yuchang Lu and Chunyi Shi",
+    "doi": "10.1007/3-540-45675-9_12",
+    "openalex_url": "https://openalex.org/W1530790987",
+    "venue": "Intelligent Data Engineering and Automated Learning (IDEAL 2002)",
+    "year": 2002,
+    "pages": "68--73",
+    "type": "inproceedings",
+    "url": "https://doi.org/10.1007/3-540-45675-9_12",
+    "review_order": 3,
+    "checked_on": "2026-12-04",
+    "evidence_level": "publisher_abstract",
+    "checked_sections": "Abstract; precursor cited by G-LSP",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/indexing2002-springer.html"
+    ]
+  },
+  {
+    "key": "zhou2021sspmtw",
+    "title": "Status Set Sequential Pattern Mining Considering Time Windows and Periodic Analysis of Patterns",
+    "author": "Shenghan Zhou and Houxiang Liu and Bang Chen and Wenkui Hou and Xinpeng Ji and Yue Zhang and Wenbing Chang and Yiyong Xiao",
+    "doi": "10.3390/e23060738",
+    "openalex_url": "https://openalex.org/W3167944878",
+    "venue": "Entropy",
+    "year": 2021,
+    "volume": "23",
+    "number": "6",
+    "pages": "738",
+    "type": "article",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8230706/fullTextXML",
+    "review_order": 4,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "Definitions 2/5/9; §3.1–3.3; Table 5",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/sspm-xml.html"
+    ]
+  },
+  {
+    "key": "suwanwiwat2016recurring",
+    "title": "Mining inter-transaction recurring patterns in time series",
+    "author": "Suwanwiwat, Rattana and Kamonsantiroj, Suwatchai and Pipanmaekaporn, Luepol",
+    "doi": "10.1109/ickea.2016.7802986",
+    "openalex_url": "https://openalex.org/W2566652231",
+    "venue": "2016 IEEE International Conference on Knowledge Engineering and Applications (ICKEA)",
+    "year": 2016,
+    "pages": "23--28",
+    "type": "inproceedings",
+    "metadata_note": "Author family order checked against CP-growth reference 30.",
+    "url": "https://doi.org/10.1109/ickea.2016.7802986",
+    "review_order": 5,
+    "checked_on": "2026-12-04",
+    "evidence_level": "indexed_abstract_and_secondary_full_text",
+    "checked_sections": "OpenAlex abstract; CP-growth §2 and reference 30",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": []
+  },
+  {
+    "key": "lorpunmanee2019cpgrowth",
+    "title": "Efficient Mining Recurring Patterns of Inter-Transaction in Time Series",
+    "year": 2019,
+    "author": "Lorpunmanee, Siriluck and Kamonsantiroj, Suwatchai",
+    "venue": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+    "doi": "10.20965/jaciii.2019.p0402",
+    "metadata_url": "https://api.crossref.org/works/10.20965/jaciii.2019.p0402",
+    "openalex_url": "https://openalex.org/W2946582899",
+    "fulltext_url": null,
+    "metadata_correction": "出版社ページの2著者に照合し、Crossref author配列に混入した2件の所属組織を除外。",
+    "publisher_url": "https://www.fujipress.jp/jaciii/jc/jacii002300030402/",
+    "fulltext_request": {
+      "url": "https://www.fujipress.jp/main/wp-content/themes/Fujipress/pdf_subscribed.php",
+      "method": "POST",
+      "form": {
+        "xid": "JACII002300030005",
+        "doi": "10.20965/jaciii.2019.p0402"
+      },
+      "note": "出版社ページの公開PDFボタンによる取得。認証・購入なしでPDFを取得できた。"
+    },
+    "fulltext_sha256": "8319b51cbd3036a08c24a925748600b5305235524caf6a39407390471b63007f",
+    "comparison_note": "positioning_range.md",
+    "review_order": 6,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "Definitions 6–11; §4.1–4.2",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-v2-source-search/cpgrowth2019.pdf",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "yang2003asynchronous",
+    "title": "Mining asynchronous periodic patterns in time series data",
+    "author": "Yang, Jiong and Wang, Wei and Yu, Philip S.",
+    "doi": "10.1109/tkde.2003.1198394",
+    "openalex_url": "https://openalex.org/W2108072252",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "year": 2003,
+    "volume": "15",
+    "number": "3",
+    "pages": "613--628",
+    "type": "article",
+    "url": "https://web.cs.ucla.edu/~weiwang/paper/TKDE03.ps",
+    "review_order": 7,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "Model; min_rep/max_dis; longest valid subsequence",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/async2003-author.ps",
+      "runs/iccde-related-resurvey-20261204/async2003-author.txt"
+    ]
+  },
+  {
+    "key": "li2005partialrules",
+    "title": "Discovering Partial Periodic Sequential Association Rules with Time Lag in Multiple Sequences for Prediction",
+    "author": "Dan Li and Jitender S. Deogun",
+    "doi": "10.1007/11425274_35",
+    "openalex_url": "https://openalex.org/W1581185203",
+    "venue": "Foundations of Intelligent Systems (ISMIS 2005)",
+    "year": 2005,
+    "pages": "332--341",
+    "type": "inproceedings",
+    "url": "https://doi.org/10.1007/11425274_35",
+    "review_order": 8,
+    "checked_on": "2026-12-04",
+    "evidence_level": "publisher_abstract",
+    "checked_sections": "Abstract; interval output not determined",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/partialrules2005.html"
+    ]
+  },
+  {
+    "key": "soulas2015periodicepisodes",
+    "title": "Periodic Episode Discovery Over Event Streams",
+    "author": "Soulas, Julie and Lenca, Philippe",
+    "doi": "10.1007/978-3-319-23485-4_54",
+    "openalex_url": "https://openalex.org/W2400066955",
+    "venue": "Progress in Artificial Intelligence (EPIA 2015)",
+    "year": 2015,
+    "pages": "547--559",
+    "type": "inproceedings",
+    "url": "https://doi.org/10.1007/978-3-319-23485-4_54",
+    "review_order": 9,
+    "checked_on": "2026-12-04",
+    "evidence_level": "publisher_abstract",
+    "checked_sections": "Abstract; full text not retrieved",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/periodicepisode2015-page.html"
+    ]
+  },
+  {
+    "key": "krzywicki2022localperiodicity",
+    "title": "Discovering Periodicity in Locally Repeating Patterns",
+    "author": "Alfred Krzywicki and Ashesh Mahidadia and Michael Bain",
+    "doi": "10.1109/dsaa54385.2022.10032435",
+    "openalex_url": "https://openalex.org/W4319586146",
+    "venue": "2022 IEEE 9th International Conference on Data Science and Advanced Analytics (DSAA)",
+    "year": 2022,
+    "pages": "1--10",
+    "type": "inproceedings",
+    "url": "https://doi.org/10.1109/dsaa54385.2022.10032435",
+    "review_order": 10,
+    "checked_on": "2026-12-04",
+    "evidence_level": "indexed_abstract",
+    "checked_sections": "Abstract says time interval and periodicity; representation unresolved",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/localrepeat2022-crossref.json"
+    ]
+  },
+  {
+    "key": "gu2009lfpminer",
+    "title": "Efficient mining of local frequent periodic patterns in time series database",
+    "author": "Gu, Cheng-Kui and Dong, Xiao-Li",
+    "doi": "10.1109/icmlc.2009.5212535",
+    "openalex_url": "https://openalex.org/W2169999102",
+    "venue": "2009 International Conference on Machine Learning and Cybernetics",
+    "year": 2009,
+    "pages": "183--186",
+    "type": "inproceedings",
+    "url": "https://doi.org/10.1109/icmlc.2009.5212535",
+    "review_order": 11,
+    "checked_on": "2026-12-04",
+    "evidence_level": "indexed_abstract",
+    "checked_sections": "Locality / variable-length segmentation; details unresolved",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/lfp2009-crossref.json"
+    ]
+  },
+  {
+    "key": "galbrun2018mdl",
+    "title": "Mining Periodic Patterns with a MDL Criterion",
+    "author": "Esther Galbrun and Peggy Cellier and Nikolaj Tatti and Alexandre Termier and Bruno Crémilleux",
+    "doi": "10.48550/arxiv.1807.01706",
+    "openalex_url": "https://openalex.org/W2952337838",
+    "venue": "arXiv preprint arXiv:1807.01706",
+    "year": 2018,
+    "type": "article",
+    "url": "https://arxiv.org/abs/1807.01706",
+    "review_order": 12,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "§1–3: MDL objective and periodic pattern representation",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/mdl2018.pdf",
+      "runs/iccde-related-resurvey-20261204/mdl2018.txt"
+    ]
+  },
+  {
+    "key": "local2014",
+    "title": "Association Rule Mining Considering Local Frequent Patterns with Temporal Intervals",
+    "year": 2014,
+    "author": "Yin, Kuo-Cheng and Hsieh, Yu-Lung and Yang, Don-Lin and Hung, Ming-Chuan",
+    "venue": "Applied Mathematics & Information Sciences",
+    "doi": "10.12785/amis/080446",
+    "metadata_url": "https://api.crossref.org/works/10.12785/amis/080446",
+    "openalex_url": "https://openalex.org/W2119570142",
+    "fulltext_url": null,
+    "review_order": 13,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "§2.1; Definitions 1–10; §3.2",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/glf2014-full.pdf",
+      "runs/iccde-related-resurvey-20261204/glf2014-full.txt",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "mahanta2005local",
+    "title": "Finding Locally and Periodically Frequent Sets and Periodic Association Rules",
+    "year": 2005,
+    "author": "Mahanta, A. Kakoti and Mazarbhuiya, F. A. and Baruah, H. K.",
+    "venue": "Pattern Recognition and Machine Intelligence",
+    "doi": "10.1007/11590316_91",
+    "metadata_url": "https://api.crossref.org/works/10.1007/11590316_91",
+    "openalex_url": "https://openalex.org/W1505121069",
+    "fulltext_url": null,
+    "review_order": 14,
+    "checked_on": "2026-12-04",
+    "evidence_level": "prior_publisher_abstract",
+    "checked_sections": "Prior sources.json; not promoted to full-text evidence",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "kiran2015recurring",
+    "title": "Discovering Recurring Patterns in Time Series",
+    "year": 2015,
+    "author": "Kiran, R. Uday and Shang, Haichuan and Toyoda, Masashi and Kitsuregawa, Masaru",
+    "venue": "Proceedings of the 18th International Conference on Extending Database Technology (EDBT)",
+    "doi": "10.5441/002/edbt.2015.10",
+    "metadata_url": "https://api.datacite.org/dois/10.5441/002/edbt.2015.10",
+    "openalex_url": "https://openalex.org/W2403388512",
+    "fulltext_url": "https://openproceedings.org/2015/conf/edbt/paper-23.pdf",
+    "review_order": 15,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "Recurring pattern definitions; RP-growth",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/taimma-pair-literature-20261128/rpm2015.pdf",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "fournier2021lppm",
+    "title": "Mining local periodic patterns in a discrete sequence",
+    "year": 2021,
+    "author": "Fournier-Viger, Philippe and Yang, Peng and Kiran, Rage Uday and Ventura, Sebastian and Luna, José María",
+    "venue": "Information Sciences",
+    "doi": "10.1016/j.ins.2020.09.044",
+    "metadata_url": "https://api.crossref.org/works/10.1016/j.ins.2020.09.044",
+    "openalex_url": "https://openalex.org/W3088781576",
+    "fulltext_url": "https://philippe-fournier-viger.com/2020_LOCAL_PERIODIC_PATTERNS.pdf",
+    "review_order": 16,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "§3; Definition 10; spillover and duration",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/taimma-pair-literature-20261128/lppm2021.pdf",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "mannila1997episodes",
+    "title": "Discovery of Frequent Episodes in Event Sequences",
+    "year": 1997,
+    "author": "Mannila, Heikki and Toivonen, Hannu and Inkeri Verkamo, A.",
+    "venue": "Data Mining and Knowledge Discovery",
+    "doi": "10.1023/A:1009748302351",
+    "metadata_url": "https://api.crossref.org/works/10.1023/A:1009748302351",
+    "openalex_url": "https://openalex.org/W2156026066",
+    "fulltext_url": null,
+    "review_order": 17,
+    "checked_on": "2026-12-04",
+    "evidence_level": "publisher_abstract_and_survey",
+    "checked_sections": "Prior sources.json; episode survey",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "huang2008emma",
+    "title": "Efficient mining of frequent episodes from complex sequences",
+    "year": 2008,
+    "author": "Huang, Kuo-Yu and Chang, Chia-Hui",
+    "venue": "Information Systems",
+    "doi": "10.1016/j.is.2007.07.003",
+    "metadata_url": "https://api.crossref.org/works/10.1016/j.is.2007.07.003",
+    "openalex_url": "https://openalex.org/W2003957650",
+    "fulltext_url": "https://philippe-fournier-viger.com/spmf/MINEPI_plus_EMMA.pdf",
+    "review_order": 18,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text_and_code",
+    "checked_sections": "Definition 3.4; Lemma 4.1; EX-1 source audit",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/taimma-pair-literature-20261128/emma.pdf",
+      "paper/ICCDE2027/research/ex1_baselines.md",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "fournier2021poerm",
+    "title": "Mining Partially-Ordered Episode Rules in an Event Sequence",
+    "year": 2021,
+    "author": "Fournier-Viger, Philippe and Chen, Yangming and Nouioua, Farid and Lin, Jerry Chun-Wei",
+    "venue": "Intelligent Information and Database Systems",
+    "doi": "10.1007/978-3-030-73280-6_1",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-3-030-73280-6_1",
+    "openalex_url": "https://openalex.org/W3149458374",
+    "fulltext_url": "https://philippe-fournier-viger.com/2021_POERM_episode_rules.pdf",
+    "review_order": 19,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text_and_code",
+    "checked_sections": "Problem definition; EX-1 source audit",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/taimma-pair-literature-20261128/poerm.pdf",
+      "paper/ICCDE2027/research/ex1_baselines.md",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "chen2021poermh",
+    "title": "Mining Partially-Ordered Episode Rules with the Head Support",
+    "year": 2021,
+    "author": "Chen, Yangming and Fournier-Viger, Philippe and Nouioua, Farid and Wu, Youxi",
+    "venue": "Big Data Analytics and Knowledge Discovery",
+    "doi": "10.1007/978-3-030-86534-4_26",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-3-030-86534-4_26",
+    "openalex_url": "https://openalex.org/W3197066296",
+    "fulltext_url": "https://philippe-fournier-viger.com/DEXA__Episode_Rules__head_support.pdf",
+    "review_order": 20,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text_and_code",
+    "checked_sections": "Head support; SPMF code; existing poermh_audit.md",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/taimma-pair-literature-20261128/poermh.pdf",
+      "paper/ICCDE2027/research/poermh_audit.md",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "tung2003fiti",
+    "title": "Efficient mining of intertransaction association rules",
+    "year": 2003,
+    "author": "Tung, A.K.H. and Hongjun Lu and Jiawei Han and Ling Feng",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "doi": "10.1109/TKDE.2003.1161581",
+    "metadata_url": "https://api.crossref.org/works/10.1109/TKDE.2003.1161581",
+    "openalex_url": "https://openalex.org/W2039242902",
+    "fulltext_url": null,
+    "review_order": 21,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "FITI full text and existing EX-1 audit",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-baseline-review-20261203/acquisition/fiti_fulltext.txt",
+      "paper/ICCDE2027/research/ex1_baselines.md",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "ao2018precise",
+    "title": "Mining Precise-Positioning Episode Rules from Event Sequences",
+    "year": 2018,
+    "author": "Ao, Xiang and Luo, Ping and Wang, Jin and Zhuang, Fuzhen and He, Qing",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "doi": "10.1109/TKDE.2017.2773493",
+    "metadata_url": "https://api.crossref.org/works/10.1109/TKDE.2017.2773493",
+    "openalex_url": "https://openalex.org/W2768284362",
+    "fulltext_url": null,
+    "review_order": 22,
+    "checked_on": "2026-12-04",
+    "evidence_level": "abstract_and_code_audit",
+    "checked_sections": "Paper abstract plus acquired MIPER implementation; not full paper",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/ex1_baselines.md",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "target2024lpp",
+    "title": "Targeted Mining of Local Periodic Patterns",
+    "year": 2024,
+    "author": "Song, Wei and Ren, Guibin and Gan, Wensheng",
+    "venue": "Proceedings of the 2024 6th International Conference on Big Data Engineering",
+    "doi": "10.1145/3688574.3688593",
+    "metadata_url": "https://api.crossref.org/works/10.1145/3688574.3688593",
+    "openalex_url": "https://openalex.org/W4402512805",
+    "fulltext_url": null,
+    "review_order": 23,
+    "checked_on": "2026-12-04",
+    "evidence_level": "prior_publisher_abstract",
+    "checked_sections": "Targeted LPP mining; existing source audit",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "tamiper2024",
+    "title": "Targeted Mining Precise-Positioning Episode Rules",
+    "author": "Zhu, Jian and Chen, Xiaoye and Gan, Wensheng and Chen, Zefeng and Yu, Philip S.",
+    "doi": "10.1109/tetci.2024.3424492",
+    "openalex_url": "https://openalex.org/W4400525090",
+    "venue": "IEEE Transactions on Emerging Topics in Computational Intelligence",
+    "year": 2024,
+    "type": "article",
+    "url": "https://arxiv.org/abs/2406.05070",
+    "metadata_note": "First author Jian Zhu corrected from author PDF; OpenAlex author entity differs.",
+    "review_order": 24,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "§III: episodes, query episodes, fixed-gap rules",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/tamiper2024.pdf",
+      "runs/iccde-related-resurvey-20261204/tamiper2024.txt"
+    ]
+  },
+  {
+    "key": "milenkovic2025pisrulegrowth",
+    "title": "PISRuleGrowth: mining periodic intra-sequential rules common to multiple sequences",
+    "author": "Milenković, Nevena and Delibašić, Boris",
+    "doi": "10.1007/s10115-025-02401-w",
+    "openalex_url": "https://openalex.org/W4409503895",
+    "venue": "Knowledge and Information Systems",
+    "year": 2025,
+    "volume": "67",
+    "number": "7",
+    "pages": "6071--6114",
+    "type": "article",
+    "url": "https://doi.org/10.1007/s10115-025-02401-w",
+    "review_order": 25,
+    "checked_on": "2026-12-04",
+    "evidence_level": "publisher_abstract",
+    "checked_sections": "Multiple sequences and periodic rules; intervals not determined",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/iccde-related-resurvey-20261204/pis2025-page.html"
+    ]
+  },
+  {
+    "key": "nguyen2024nmitp",
+    "title": "nMITP-Miner: An Efficient Method for Mining Frequent Maximal Inter-transaction Patterns",
+    "year": 2024,
+    "author": "Nguyen, Thanh-Ngo",
+    "venue": "Computational Collective Intelligence",
+    "doi": "10.1007/978-3-031-70816-9_27",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-3-031-70816-9_27",
+    "openalex_url": "https://openalex.org/W4402269349",
+    "fulltext_url": null,
+    "review_order": 26,
+    "checked_on": "2026-12-04",
+    "evidence_level": "prior_publisher_abstract",
+    "checked_sections": "Maximal intertransaction patterns",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "episodes2024maintain",
+    "title": "An Efficient Approach for Maintaining and Mining Frequent Episodes",
+    "year": 2024,
+    "author": "Yen, Show-Jane and Lee, Yue-Shi",
+    "venue": "2024 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
+    "doi": "10.1109/ICAIIC60209.2024.10463199",
+    "metadata_url": "https://api.crossref.org/works/10.1109/ICAIIC60209.2024.10463199",
+    "openalex_url": "https://openalex.org/W4392982095",
+    "fulltext_url": null,
+    "review_order": 27,
+    "checked_on": "2026-12-04",
+    "evidence_level": "prior_abstract",
+    "checked_sections": "Maintenance is distinct from all local interval enumeration",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "nguyen2026toprank",
+    "title": "Mining Top-Rank-K Frequent Inter-Transaction Patterns",
+    "year": 2026,
+    "author": "Nguyen, Thanh-Ngo",
+    "venue": "Computational Collective Intelligence",
+    "doi": "10.1007/978-3-032-09318-9_27",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-3-032-09318-9_27",
+    "openalex_url": "https://openalex.org/W4416023536",
+    "fulltext_url": null,
+    "review_order": 28,
+    "checked_on": "2026-12-04",
+    "evidence_level": "prior_publisher_abstract",
+    "checked_sections": "Top-rank-k / tidset-diffset",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "nguyen2026toprankclosed",
+    "title": "Efficient Algorithms for Mining Top-Rank-k Frequent Closed Inter-transaction Patterns",
+    "year": 2026,
+    "author": "Nguyen, Thanh-Ngo",
+    "venue": "Computational Collective Intelligence",
+    "doi": "10.1007/978-3-032-09318-9_26",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-3-032-09318-9_26",
+    "openalex_url": "https://openalex.org/W4416070753",
+    "fulltext_url": null,
+    "review_order": 29,
+    "checked_on": "2026-12-04",
+    "evidence_level": "prior_publisher_abstract",
+    "checked_sections": "Closed top-rank-k; same lineage as previous",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  },
+  {
+    "key": "ouarem2024survey",
+    "title": "A survey of episode mining",
+    "year": 2024,
+    "author": "Ouarem, Oualid and Nouioua, Farid and Fournier-Viger, Philippe",
+    "venue": "WIREs Data Mining and Knowledge Discovery",
+    "doi": "10.1002/widm.1524",
+    "metadata_url": "https://api.crossref.org/works/10.1002/widm.1524",
+    "openalex_url": "https://openalex.org/W4389150754",
+    "fulltext_url": "https://philippe-fournier-viger.com/Survey_Episode_mining.pdf",
+    "review_order": 30,
+    "checked_on": "2026-12-04",
+    "evidence_level": "full_text",
+    "checked_sections": "Counting and episode representations; citation seed",
+    "comparison_scope": "antecedent-only window; one count per qualifying antecedent time; all dense-start components",
+    "local_evidence": [
+      "runs/taimma-pair-literature-20261128/episode_survey.pdf",
+      "paper/ICCDE2027/research/sources.json"
+    ]
+  }
+]

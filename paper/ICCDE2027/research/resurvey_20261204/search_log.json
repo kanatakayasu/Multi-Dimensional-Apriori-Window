@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-04",
+  "metadata_candidates_unique_openalex_ids": 635,
+  "reviewed_sources": 30,
+  "recent_2024_2026": 8,
+  "full_text_or_full_text_plus_code": 14,
+  "seeds": [
+    "W2946582899",
+    "W3088781576",
+    "W2119570142",
+    "W2003957650",
+    "W4389150754",
+    "W31509848"
+  ],
+  "query_batches": [
+    {
+      "query": "locally frequent episodes",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-00.json"
+    },
+    {
+      "query": "local frequent sequential patterns",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-01.json"
+    },
+    {
+      "query": "local periodic sequential patterns",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-02.json"
+    },
+    {
+      "query": "recurring sequential patterns",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-03.json"
+    },
+    {
+      "query": "recurring inter transaction patterns",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-04.json"
+    },
+    {
+      "query": "burst episodes mining",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-05.json"
+    },
+    {
+      "query": "dense episodes event sequence mining",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-06.json"
+    },
+    {
+      "query": "mining interesting periods sequential patterns",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-07.json"
+    },
+    {
+      "query": "local temporal association rules intervals",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-08.json"
+    },
+    {
+      "query": "periodic episode mining",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-09.json"
+    },
+    {
+      "query": "pattern driven segmentation event sequences",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-10.json"
+    },
+    {
+      "query": "CP growth recurring patterns",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/openalex-search-11.json"
+    },
+    {
+      "name": "seed-W2946582899",
+      "url": "https://api.openalex.org/works/W2946582899?select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/seed-W2946582899.json"
+    },
+    {
+      "name": "cites-W2946582899",
+      "url": "https://api.openalex.org/works?filter=cites%3AW2946582899&per-page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/cites-W2946582899.json"
+    },
+    {
+      "name": "seed-W3088781576",
+      "url": "https://api.openalex.org/works/W3088781576?select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/seed-W3088781576.json"
+    },
+    {
+      "name": "cites-W3088781576",
+      "url": "https://api.openalex.org/works?filter=cites%3AW3088781576&per-page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/cites-W3088781576.json"
+    },
+    {
+      "name": "seed-W2119570142",
+      "url": "https://api.openalex.org/works/W2119570142?select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/seed-W2119570142.json"
+    },
+    {
+      "name": "cites-W2119570142",
+      "url": "https://api.openalex.org/works?filter=cites%3AW2119570142&per-page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/cites-W2119570142.json"
+    },
+    {
+      "name": "seed-W2003957650",
+      "url": "https://api.openalex.org/works/W2003957650?select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/seed-W2003957650.json"
+    },
+    {
+      "name": "cites-W2003957650",
+      "url": "https://api.openalex.org/works?filter=cites%3AW2003957650&per-page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/cites-W2003957650.json"
+    },
+    {
+      "name": "seed-W4389150754",
+      "url": "https://api.openalex.org/works/W4389150754?select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/seed-W4389150754.json"
+    },
+    {
+      "name": "cites-W4389150754",
+      "url": "https://api.openalex.org/works?filter=cites%3AW4389150754&per-page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/cites-W4389150754.json"
+    },
+    {
+      "name": "seed-W31509848",
+      "url": "https://api.openalex.org/works/W31509848?select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/seed-W31509848.json"
+    },
+    {
+      "name": "cites-W31509848",
+      "url": "https://api.openalex.org/works?filter=cites%3AW31509848&per-page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/cites-W31509848.json"
+    },
+    {
+      "name": "deep-search-00",
+      "query": "Distribution discovery Local analysis of temporal rules",
+      "url": "https://api.openalex.org/works?search=Distribution+discovery+Local+analysis+of+temporal+rules&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-00.json"
+    },
+    {
+      "name": "deep-search-01",
+      "query": "Indexing and mining of the local patterns in sequence database",
+      "url": "https://api.openalex.org/works?search=Indexing+and+mining+of+the+local+patterns+in+sequence+database&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-01.json"
+    },
+    {
+      "name": "deep-search-02",
+      "query": "Mining asynchronous periodic patterns in time series data",
+      "url": "https://api.openalex.org/works?search=Mining+asynchronous+periodic+patterns+in+time+series+data&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-02.json"
+    },
+    {
+      "name": "deep-search-03",
+      "query": "Mining Segment Wise Periodic Patterns",
+      "url": "https://api.openalex.org/works?search=Mining+Segment+Wise+Periodic+Patterns&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-03.json"
+    },
+    {
+      "name": "deep-search-04",
+      "query": "Discovering Periodicity in Locally Repeating Patterns",
+      "url": "https://api.openalex.org/works?search=Discovering+Periodicity+in+Locally+Repeating+Patterns&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-04.json"
+    },
+    {
+      "name": "deep-search-05",
+      "query": "temporal association rules time intervals",
+      "url": "https://api.openalex.org/works?search=temporal+association+rules+time+intervals&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-05.json"
+    },
+    {
+      "name": "deep-search-06",
+      "query": "local sequential patterns interval mining",
+      "url": "https://api.openalex.org/works?search=local+sequential+patterns+interval+mining&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-06.json"
+    },
+    {
+      "name": "deep-search-07",
+      "query": "ICCDE sequential pattern mining",
+      "url": "https://api.openalex.org/works?search=ICCDE+sequential+pattern+mining&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-07.json"
+    },
+    {
+      "name": "deep-search-08",
+      "query": "ICCDE temporal pattern mining",
+      "url": "https://api.openalex.org/works?search=ICCDE+temporal+pattern+mining&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Cprimary_location%2Clocations%2Cabstract_inverted_index%2Ccited_by_count%2Creferenced_works",
+      "status": 200,
+      "file": "runs/iccde-related-resurvey-20261204/deep-search-08.json"
+    }
+  ],
+  "limitations": [
+    "EMMA cited-by limited to first 100; no global exhaustiveness claim",
+    "Crossref partial 429; see primary-source corrections",
+    "Bing irrelevant results and Google redirect excluded from evidence",
+    "Some HTTP 200 responses are only abstracts; full-text evidence explicitly marked",
+    "No directly relevant ICCDE paper established; no quota-driven citations"
+  ],
+  "raw_directory": "runs/iccde-related-resurvey-20261204",
+  "evidence_files": [
+    {
+      "path": "runs/iccde-related-resurvey-20261204/async2003-author.pdf",
+      "bytes": 277904,
+      "sha256": "9c85a427303f515a2f16558a15c4d57b948161a3e168a4282b63eb6ffdde3989"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/async2003-author.ps",
+      "bytes": 403683,
+      "sha256": "f60efc3661ffff5edceb72d529b7739cc7dde6fbe3e56c26559ae9252db9ad96"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/candidate_corpus.json",
+      "bytes": 9687798,
+      "sha256": "a34cb0b7eb961f428524ee1d9cf353e0cccf05e673fdc3b39d2b76c6ab4cc1a1"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/glf2014-full.pdf",
+      "bytes": 735140,
+      "sha256": "32a97adc0e154ea9bd5c86ce4861faf7d8d724ed143317338393fd89f3814b04"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/glsp2003.pdf",
+      "bytes": 391495,
+      "sha256": "bf2b99aef17023a5f42aaf88b5fc13a0ca8c503e61cbf7235cc305d47c33c8cc"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/mdl2018.pdf",
+      "bytes": 1363741,
+      "sha256": "fb0234ad6402e25c45a8fbb27c1588bb2dba88672a2c3a294e311383d18b7b7e"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/sspm-xml.html",
+      "bytes": 244162,
+      "sha256": "babd41d05baa73daa86494b21bed71f73d049fad631ee5519fa93f6b26455c3d"
+    },
+    {
+      "path": "runs/iccde-related-resurvey-20261204/tamiper2024.pdf",
+      "bytes": 580747,
+      "sha256": "1213c52bbc78efe8a2805823febd634c78c99b8c309cc1b83c134bc5a1693e59"
+    }
+  ]
+}

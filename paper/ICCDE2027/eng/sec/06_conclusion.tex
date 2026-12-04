@@ -4,5 +4,6 @@ We proposed Lagged Apriori-Window, which builds on ordinary Apriori-Window to ex
 Apriori Interval Pruning uses dense intervals of antecedents and subpatterns, while Scan Stride Skipping operates on occurrence lists of antecedents satisfying the lag constraint, accelerating the search while preserving output completeness.
 
 On synthetic data, the method achieved speedups of 7.3--16.0 times over the variant using neither acceleration, measured as ratios of mean runtimes, and processed two occurrence profiles with one million time points in less than eight seconds on average.
-In two CASAS homes, it extracted temporal relationships and concentrated periods not captured by simultaneous co-occurrence, providing information that helps narrow the scope of log investigations.
-Future work will assess this usefulness on real data from other domains.
+
+Future work will assess the interpretability and usefulness of extracted patterns and periods on real data.
+We will also investigate support for selecting the window width, occurrence-count threshold, and lag range according to analytical objectives, and extensions to streaming data with arriving events.

@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-04T09:26:04.356962+00:00",
+  "language": "jpn only",
+  "pages": 9,
+  "references": 7,
+  "pdf_sha256": "183b07fba0608fd62babcf43411cf8c19bc68fd354c686a70aeea1ef02b70df0",
+  "compile_success": true,
+  "unresolved_citations_or_overflow": [],
+  "underfull_vbox_notices": 2,
+  "visually_reviewed_pages": [
+    1,
+    2,
+    3,
+    7,
+    9
+  ],
+  "protected_files_unchanged": 57,
+  "english_word_shared_resources_unchanged": true,
+  "paper_ex1_status": "design only; no partial results published",
+  "ex4_removed_from_manuscript": true,
+  "ex4_artifacts_preserved": true,
+  "future_work": [
+    "real-data interpretation and utility",
+    "parameter setting assistance",
+    "streaming extension"
+  ],
+  "experiment_status": "paused_by_user",
+  "paused_run": "iccde-20261204-local-ex1-reference-v1",
+  "restart_requires_explicit_instruction": true,
+  "code_tests_before_pause": "9 tests passed: test_local_references.py and test_f1_grid.py",
+  "changed_sources": {
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "0613f3b9ee89ff5ca3d7768bc1322d6d75f6108300a4756f400ded58f51c5dcc",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "e68a9caa27f0b20864d1c829b3358ae757fbb0ea5e78866f8f37938fda0e8e56",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "f3f1159d9d6cb8e6336b77fa536a601f99dc06caafeb8f614d9be976fdb0d9f9",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "39298731fa371e6c9baad325db292498109e0a84398ed647e1df7d9bbc56ec72",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "b9df38cf7f23f65126f1804e2a401e11e8f2725c4fa29f896779e275ef2dde4b",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "408884e1ebabef96ea6751e3da9e37671596840629f9a5e93c3d9a6c27e4e4cc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "58221099dff7f935ee6a5cc54056cac3dbfe86baca09b167f985fd2eedae6753"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "date_jst": "2026-12-04",
+  "checked_at": "2026-12-04T09:47:54.612736+00:00",
+  "previous_sync": "bilingual_sync_20261204_compression_checks.json",
+  "baseline_commit": "4a3bdce41fdbcf3ee263d46face543a4ef49600f",
+  "scope": [
+    "Plain-language related work 2.2 leading to stride-skipping positioning in 2.3.",
+    "Synthetic generation for EX-1 and EX-2/3 is separately described within 5.1 alongside shared timing settings; EX-1 comparison design is in 5.2, concise EX-2/3 are in 5.3/5.4.",
+    "Synchronize all accumulated Japanese changes: abstract, related work, experiment design and EX-4 removal, conclusion future work.",
+    "Promote SSPMTW and G-LSP citations to shared bibliography."
+  ],
+  "pdfs": {
+    "jpn": {
+      "pages": 9,
+      "sha256": "32a142379b790d52896cf51d85fe0fbc1edd8f59115dc986dc5956973cdbdc1b",
+      "bibliography_keys": [
+        "agrawal1994apriori",
+        "jin2003glsp",
+        "lorpunmanee2019cpgrowth",
+        "aprioriwindow",
+        "tung2003fiti",
+        "zaki2000eclat",
+        "zhou2021sspmtw"
+      ],
+      "compile_success": true,
+      "underfull_notices": 0,
+      "undefined_references": false,
+      "overfull_boxes": false,
+      "missing_glyphs": false
+    },
+    "eng": {
+      "pages": 10,
+      "sha256": "ed65b5510b899a36cb04dca114a4008e1cef283bf1a953d570f51a6c318958f4",
+      "bibliography_keys": [
+        "agrawal1994apriori",
+        "jin2003glsp",
+        "lorpunmanee2019cpgrowth",
+        "aprioriwindow",
+        "tung2003fiti",
+        "zaki2000eclat",
+        "zhou2021sspmtw"
+      ],
+      "compile_success": true,
+      "underfull_notices": 1,
+      "undefined_references": false,
+      "overfull_boxes": false,
+      "missing_glyphs": false
+    }
+  },
+  "tests": {
+    "rust-1d": 20,
+    "rust-md": 28,
+    "rust-pair": 53,
+    "python": 451
+  },
+  "english_format_check": "PASS, 0 issues",
+  "protected_files_unchanged": 75,
+  "word_artifacts_unchanged": true,
+  "measurement_reports_unchanged": true,
+  "figure_assets_unchanged": true,
+  "shared_frontmatter_and_style_unchanged": true,
+  "experiments_rerun": false,
+  "ex1_status": "paused_by_user; design only in both manuscripts; no partial results published",
+  "language_policy_after_this_sync": "Japanese only until explicitly instructed; Word separately deferred",
+  "labels_and_citations_match": true,
+  "unchanged_sections_verified_against_previous_sync": true,
+  "visually_reviewed_pages": {
+    "jpn": [
+      3,
+      7,
+      8
+    ],
+    "eng": [
+      3,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "source_sha256": {
+    "paper/ICCDE2027/jpn/sec/06_conclusion.tex": "0613f3b9ee89ff5ca3d7768bc1322d6d75f6108300a4756f400ded58f51c5dcc",
+    "paper/ICCDE2027/jpn/sec/01_intro.tex": "e68a9caa27f0b20864d1c829b3358ae757fbb0ea5e78866f8f37938fda0e8e56",
+    "paper/ICCDE2027/jpn/sec/05_experiments.tex": "f2553f1296ae27140e395a41be7c1a522256c50311908b1bab38857239d7e529",
+    "paper/ICCDE2027/jpn/sec/09_appendix.tex": "9ea04ac7f246ddf21026e73709e5cfdc39b3b487e048404a3f2d5f16a30994c4",
+    "paper/ICCDE2027/jpn/sec/02_related_work.tex": "6a08e655e4c796901421c05790079fdca5d464276a147ca00b7e6d429b28b826",
+    "paper/ICCDE2027/jpn/sec/00_abstract.tex": "b9df38cf7f23f65126f1804e2a401e11e8f2725c4fa29f896779e275ef2dde4b",
+    "paper/ICCDE2027/jpn/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/jpn/sec/04_proposed_method.tex": "408884e1ebabef96ea6751e3da9e37671596840629f9a5e93c3d9a6c27e4e4cc",
+    "paper/ICCDE2027/jpn/sec/08_references.tex": "9f5ecbfddac8bb42d4a8d33ac8c18397e36f52e625260657d40cfaaf0ef1a7fd",
+    "paper/ICCDE2027/jpn/sec/03_problem_definition.tex": "58221099dff7f935ee6a5cc54056cac3dbfe86baca09b167f985fd2eedae6753",
+    "paper/ICCDE2027/eng/sec/06_conclusion.tex": "34c219a682d45784873f7124f4508ce58c8ea7b417f5a3b49711e972663ac6af",
+    "paper/ICCDE2027/eng/sec/01_intro.tex": "944fd76e4c3fa0e67335bb60c1594a2cb517ce3b20bbe9d387b631f09df0d545",
+    "paper/ICCDE2027/eng/sec/05_experiments.tex": "eaa4ed0251c4adc473f65f83feb8e5fcfdf84ee9f93ce25ac4848688db139e25",
+    "paper/ICCDE2027/eng/sec/09_appendix.tex": "4daf6c9453aff6177f08d4477a0c8ab5dc38adc584f37beabd0f03469ebb2c50",
+    "paper/ICCDE2027/eng/sec/02_related_work.tex": "7ebad4d7fe42980b60548d08e5582e0ff38faa19635b3eef860547c8425e5249",
+    "paper/ICCDE2027/eng/sec/00_abstract.tex": "5b3a50294817609db679015eed6bc0e78b697f1931b8126d4344a851f8215f04",
+    "paper/ICCDE2027/eng/sec/07_credits.tex": "c98cfa4996f79ed10d1a7069f178952e09f20fc0c2f708a75f26d07dc26b0bfc",
+    "paper/ICCDE2027/eng/sec/04_proposed_method.tex": "881b5c670c9dece5fd0841852f5e3615308ddaa47a561dfeed40ab97b1c8d54c",
+    "paper/ICCDE2027/eng/sec/08_references.tex": "766330c7c3170d137f6bdeb425f05e69765d5bd1bd76aabd20dce14a1b3f2629",
+    "paper/ICCDE2027/eng/sec/03_problem_definition.tex": "c5aa81013b4dcb123e436c8dbb2ec85af3f4a788e6ff33f1b50d54fc8d825bcc"
+  },
+  "claim_limit": "Local-frequency evaluation is a shared approach, not an assertion of identical tasks. Window-evaluation reduction is distinguished from unmeasured runtime superiority over SSPMTW or G-LSP.",
+  "ex1_synthetic_data_explicit_in_setup": true
+}
