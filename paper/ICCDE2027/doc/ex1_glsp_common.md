@@ -82,3 +82,13 @@ G-LSPの能力の低さやScan Stride Skippingの優位性の根拠にしない�
 集計・監査記録は `experiments/reports/iccde-20261204-glsp-common-v1/`。
 原出力・計数・全グリッド・独立プロセスの時間とメモリは対応する `runs/` に保存した。
 原稿本文・英語・Wordにはこの数値をまだ反映していない。
+
+保存済みコストは、同じ結果ディレクトリの `costs.md`・`costs.json` に集計した。
+候補生成・計数の平均実時間はペア計数4.009 ms、後件計数4.087 ms、
+独立Pythonプロセス全体の平均ピークRSSは36.14 MiB / 36.24 MiB。
+グリッド共通の候補構築処理の計時であり、特定設定の独立採掘時間や原法の性能値ではない。
+Full単独との比較計測・反復は別途必要だが、パラメータ探索を再実行する必要はない。
+
+```sh
+python3 -m experiments.iccde.glsp_cost_report --run-id iccde-20261204-glsp-common-v1
+```
