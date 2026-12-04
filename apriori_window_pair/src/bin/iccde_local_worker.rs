@@ -458,3 +458,76 @@ fn main() -> Result<(), Failure> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn query(
+        baskets: Vec<Vec<i64>>,
+        method: &str,
+        mode: &str,
+        support: &str,
+        confidence: &str,
+    ) -> Query {
+        Query {
+            baskets,
+            params: RangeParameters::new(4, 2, 1, 2),
+            method: method.into(),
+            count_mode: mode.into(),
+            support: support.into(),
+            confidence: confidence.into(),
+            minwin: 5,
+            minimum_count: 1,
+            repetitions: 1,
+        }
+    }
+    #[test]
+    fn published_sspm_table5_counts_and_thresholds() {
+        let q = query(
+            vec![vec![1], vec![2], vec![1], vec![2], vec![1]],
+            "sspm",
+            "nonoverlap",
+            "2/5",
+            "2/3",
+        );
+        let (s, c) = validate(&q).unwrap();
+        let rows = ssp(&q, s, c, &mut Counters::default());
+        let w = &rows
+            .iter()
+            .find(|r| r.left == [1] && r.right == [2])
+            .unwrap()
+            .windows[0];
+        assert_eq!((w.start, w.end, w.count, w.antecedent_count), (0, 4, 2, 3));
+    }
+    #[test]
+    fn glsp_shared_consequent_distinguishes_pairs_and_tail() {
+        let mut q = query(
+            vec![vec![1], vec![1], vec![2]],
+            "glsp",
+            "pairs-strict",
+            "1/2",
+            "3/4",
+        );
+        let (s, c) = validate(&q).unwrap();
+        assert_eq!(
+            glsp(&q, s, c, &mut Counters::default())[0].windows[0].count,
+            2
+        );
+        q.count_mode = "tail-strict".into();
+        assert!(glsp(&q, s, c, &mut Counters::default()).is_empty());
+    }
+    #[test]
+    fn forward_windows_preserve_failure_reset_and_short_tail() {
+        let s = Ratio::parse("1/2").unwrap();
+        assert_eq!(forward_windows(&[0, 1, 4], 5, 2, s), vec![(0, 4)]);
+        assert_eq!(forward_windows(&[2, 3], 4, 2, s), vec![(2, 3)]);
+        assert!(forward_windows(&[0], 1, 2, s).is_empty());
+    }
+    #[test]
+    fn reject_non_atomic_input_and_unknown_counting() {
+        let q = query(vec![vec![1, 2]], "glsp", "pairs-strict", "1/2", "0");
+        assert!(validate(&q).is_err());
+        let q = query(vec![], "sspm", "pairs-strict", "1/2", "0");
+        assert!(validate(&q).is_err());
+    }
+}
