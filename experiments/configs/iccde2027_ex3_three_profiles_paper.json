@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "support_semantics": "antecedent-window-v2",
+  "seeds": [
+    202701,
+    202702,
+    202703,
+    202704,
+    202705
+  ],
+  "pilot_seed": 202699,
+  "repetitions": 3,
+  "order_seed": 20261203,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "base": {
+    "T": 100000,
+    "N": 24,
+    "W": 120,
+    "theta": 10,
+    "min_lag": 1,
+    "max_lag": 12
+  },
+  "ex2": {
+    "T": 10000,
+    "profiles": [],
+    "variants": [],
+    "ordinary_variants": []
+  },
+  "ex3": {
+    "scale_profiles": [
+      "localized",
+      "fragmented",
+      "misaligned"
+    ],
+    "variants": [
+      "full"
+    ],
+    "axes": {
+      "T": [
+        10000,
+        30000,
+        100000,
+        300000,
+        1000000
+      ]
+    }
+  },
+  "notes": [
+    "Publication scope authorized on 2026-12-05: EX-3 only, Localized/Fragmented/Misaligned; Dense is omitted from all three paper experiments.",
+    "Select 15 completed conditions and 300 trials from iccde-20261204-ex3-four-profiles-v1; retain the complete 400-trial run including Dense.",
+    "All three plotted profiles use the same new run, including the remeasured Localized and Fragmented profiles.",
+    "N=24, W=120, theta=10, G=[1,12], Full, no pattern-size cap. Only sequence length changes.",
+    "Five input seeds, three timing repetitions and one metrics trial per seed; plot paired lag-stage time and whole-process peak RSS.",
+    "Reporting selection only: no mining is rerun. The frozen four-profile execution config is unchanged."
+  ]
+}

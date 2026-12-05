@@ -8150,5 +8150,8 @@
       "mode": "timing",
       "repeat": 0
     }
-  ]
+  ],
+  "finished_at": "2026-12-04T16:12:44.581100+00:00",
+  "records_sha256": "7fbf05aaf46176e1839b4857a3092564ea7883c36a302ee6f48ba96c6a064b82",
+  "completed_records": 400
 }
