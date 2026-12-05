@@ -1,5 +1,15 @@
 # Implementation log
 
+## 2026-12-05 — Shared utility implementation
+
+- Replace duplicate sorted-list, interval-intersection and bound helpers in `src/util.rs`
+  with re-exports from the existing 1D dependency; preserve the public MD import paths.
+- Add public-API checks for closed endpoints, duplicate positions and empty inputs.
+- Rust: 108 passed across the three crates (MD 31, including three added tests).
+- Python: 508 passed across MD, thesis, Pair, ICCDE and TAIMMA suites.
+- Repository-wide experiment/tool cleanup: `docs/maintenance/repository-refactor-20261205.md`.
+  Mining semantics, frozen measurements and submission files are unchanged.
+
 ## 2026-11-19 — Multidimensional streaming specialization
 
 - Added the Python exhaustive protocol prototype, then the Rust `MdStreamMiner`.

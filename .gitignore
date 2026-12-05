@@ -8,6 +8,11 @@ apriori_window_1d/target/
 # Python
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Microsoft Word owner/lock files
+~$*
 
 # Fresh experiment inputs, full outputs, source snapshots and per-trial logs
 runs/
@@ -24,6 +29,8 @@ paper/**/*.log
 paper/**/*.out
 paper/**/*.synctex.gz
 paper/**/*.xdv
+paper/**/*.dvi
+paper/**/*.xcp
 paper/**/*-eps-converted-to.pdf
 paper/**/main.pdf
 
@@ -45,3 +52,6 @@ NOC-letter-MinistryOfHomeIndia.pdf
 PDF書類.pdf
 スクリーンショット*.png
 review.txt
+
+# Regenerated DSAA previews (measured results stay tracked)
+experiments/figures/generated/

@@ -14,6 +14,15 @@ applies Scan Stride Skipping. At lag 0, the CLI returns distinct ordinary co-occ
 
 ## Papers
 
+### ICCDE 2027 — Lagged Apriori-Window
+
+[Manuscripts and submission files](paper/ICCDE2027/README.md).
+The current Japanese, English and Word drafts use three synthetic occurrence
+profiles for exactness comparison, ablation and sequence-length scalability.
+[Published selections and figure reproduction](paper/ICCDE2027/doc/three_profiles_20261205.md)
+identify the audited source runs; all four profiles remain in the measurements.
+
+
 ### Master's thesis — batch and multidimensional streaming
 
 [Thesis source and reproduction guide](paper/高安奏多/README.md).
@@ -42,9 +51,9 @@ Given spatio-temporal transaction data, finds every itemset and every spatio-tem
 **Crate**: `apriori_window_md/`
 
 ```bash
-cd apriori_window_md && cargo build --release
-./target/release/md_pipeline run \
-  --input ../experiments/data/<input.tsv> \
+cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
+apriori_window_md/target/release/md_pipeline run \
+  --input experiments/data/<input.tsv> \
   --n-dims 3 --window 24,4,4 --threshold 15
 ```
 
@@ -67,9 +76,8 @@ Exact stateful event-stream mining with scan interval Δ. The miner retains W bo
 **Crate**: `apriori_window_1d/`
 
 ```bash
-cd apriori_window_1d && cargo build --release
-cargo run --release --bin streaming_benchmark -- \
-  ../dataset/casas/hh113_1h.txt 24 10 4
+cargo run --manifest-path apriori_window_1d/Cargo.toml --release --locked --bin streaming_benchmark -- \
+  dataset/casas/hh113_1h.txt 24 10 4
 ```
 
 ---
@@ -81,10 +89,11 @@ apriori_window_1d/   1D streaming algorithm (AROB 2027)
 apriori_window_md/   Multi-dimensional batch and streaming algorithms
 apriori_window_pair/ Fixed-lag and lag-range itemset pairs (Rust, Python, oracle)
 dataset/             Datasets (casas/, chicago_crime/, nyc_311/, ...)
-experiments/         Historical suites and fresh thesis pipeline (thesis/)
-paper/               LaTeX sources and drafts, including 高安奏多/
-doc/                 Research notes and algorithm comparisons
-Presentation/        DSAA 2026 slides
+experiments/         ICCDE, AROB, DSAA and thesis pipelines; frozen reports
+tools/               Figure generation and Word conversion
+paper/               Manuscripts, submission files and research notes
+paper/DSAA/Presentation/  DSAA 2026 slides
+runs/                Raw outputs, source snapshots and previews (gitignored)
 ```
 
 ---
@@ -96,10 +105,10 @@ the Python, Java and TeX dependencies used for evaluation and document builds.
 
 ```bash
 # 1D
-cd apriori_window_1d && cargo build --release
+cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked
 
 # Multi-dimensional
-cd apriori_window_md && cargo build --release
+cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
 ```
 
 For the pair miner, from the repository root:
@@ -115,6 +124,22 @@ cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
 ```
 
 ---
+
+## Tests and maintenance
+
+From the repository root:
+
+```sh
+make test          # Three Rust crates and all project Python test suites
+make test-rust
+make test-python
+```
+
+The [experiment index](experiments/README.md) distinguishes current entry points,
+archived pipelines and frozen measurements. The [tool index](tools/README.md)
+covers figure generation and Word conversion. Tests do not run research benchmarks.
+Historical results, datasets and submission files are retained; disposable caches
+and local builds are ignored by Git.
 
 ## License
 

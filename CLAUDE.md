@@ -54,13 +54,16 @@ dataset/
   nyc_crime/                ← NYC 犯罪データ（DSAA 2026）
   usgs_earthquake/          ← USGS 地震データ（DSAA 2026）
 
-experiments/                ← DSAA 2026 実験スクリプト・結果
+experiments/                ← ICCDE・AROB・DSAA・修論の実験と記録（README.md参照）
   data/                     ← 前処理済み TSV データ
   figures/                  ← 論文図表・生成スクリプト
   preprocess/               ← 前処理スクリプト
   results/                  ← 実験結果（ex1_v2, ex2_extended, ex3 等）
   run/                      ← 実験実行スクリプト
   third_party/              ← 比較手法（catchcore, dcube, mzoom）
+  iccde/, taimma/            ← ラグ実験・比較・監査・集計と継承基盤
+  common.py                 ← ファイルハッシュ・JSON保存・標本統計
+  archive/                  ← 現行稿では使わない旧自動更新処理
   thesis/                   ← 修論A〜Eの新規実験・比較手法・再計測
   reports/                  ← 再計測したデータ統計など
 
@@ -117,13 +120,10 @@ Pairは2026-12-01に「前件だけが窓内」の定義へ改訂し、ラグ条
 出現位置列にScan Stride Skippingを適用する。固定・範囲ラグともWより長いラグを許す。
 最新テストは `apriori_window_pair/doc/impl_log.md` を参照。
 以前のICCDE EX-1〜5・POERMH測定は両時点窓内条件の凍結記録で、現行定義の結果ではない。
-現行定義のEX-1〜3の記録は `experiments/reports/iccde-20261203-*` に保存済み。
-日英にEX-2・EX-3の26条件・520試行（`iccde2027_ex23_paper.json`）を掲載。
-EX-4も`iccde-20261203-ex4-v2`で18条件・90試行が完了し、日英へ反映した。
-実データの結果と再現手順は `paper/ICCDE2027/doc/ex4_results.md`。
-2026-12-04にEX-4の簡素化、Fig. 2〜4の縮小、アブスト、結論を英語TeXへ同期した。
-最新の検証記録は `paper/ICCDE2027/doc/bilingual_sync_20261204_checks.json`。
-以後は明示指示まで日本語原稿のみを修正する。Wordへの反映は最終段階の別指示まで保留する。
+現行稿はEX-1〜3の3配置（局所集中・短期反復・集中期間の不一致）を日英・Wordに反映済み。
+掲載範囲、元run、再現手順、提出用PDFの区別は `paper/ICCDE2027/README.md` を参照する。
+全域頻出・EX-4実データの測定記録は保持し、現行稿には掲載しない。
+以後は日本語先行とし、追加の英語・Word同期にはそれぞれ明示指示を待つ。
 実験APIの現行仕様と旧runの区別は `apriori_window_pair/doc/experiments.md` に記載。
 範囲版は `--min-lag` と `--max-lag` を併記し、`--lag` と併用しない。
 固定・範囲とも元の通常AW密集区間で左辺を枝刈りする。右辺の通常密集は要求しない。
@@ -183,6 +183,19 @@ CLIの `0..0` / `--lag 0` は重複のない共起集合、`0..k`（k>0）は集
 
 ## 5. Git ワークフロー
 
-- ブランチ: `main`（安定版）
-- 論文別作業は `paper/<paper-id>` ブランチを切る
+- 作業ブランチ: `dev_takayasu`（AGENTS.md準拠）。PRのターゲットは `main`。
 - コミット粒度: 1コミット1意図
+
+## 6. 共通処理と検証
+
+- MDの `util` 公開APIは1Dの実装を再エクスポートする。ラグ版も1Dを利用する。
+- 実験の共通I/Oは `experiments/common.py`。旧 `experiments.thesis.runtime` のAPIは維持する。
+- 新規実験のソース凍結には共通モジュールも含める。過去の凍結結果は変更しない。
+- ルートで `make test` により3クレートと全Pythonスイートを実行できる。
+- 構成変更・検証記録: `docs/maintenance/repository-refactor-20261205.md`。
+
+## 7. Test Baseline
+
+2026-12-05の実測: Rust 108 passed（1D 20、MD 31、Pair 57、doc testsを含む）。
+Python 508 passed（MD・thesis・Pair・ICCDE・TAIMMA）。失敗なし。
+Pythonの外部依存 `esda` から既存の非推奨警告2件あり。

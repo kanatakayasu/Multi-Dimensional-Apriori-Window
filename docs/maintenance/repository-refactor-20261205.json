@@ -1,0 +1,58 @@
+{
+  "protected_files": 497,
+  "unchanged_in_place": 489,
+  "archived_without_changes": 8,
+  "direct_entry_points": 3,
+  "date": "2026-12-05",
+  "experiments_rerun": false,
+  "rust_tests": {
+    "apriori_window_1d": 20,
+    "apriori_window_md": 31,
+    "apriori_window_pair": 57
+  },
+  "python_tests": 508,
+  "python_warnings": "Two existing esda conditional-randomization DeprecationWarnings",
+  "dsaa_plot_entrypoints": 3,
+  "figure_aggregate_matches": 6,
+  "png_byte_matches": 8,
+  "archived_assets": 28,
+  "frozen_measurements_modified": false,
+  "submission_files": {
+    "Lagged Apriori.docx": {
+      "bytes": 369312,
+      "sha256": "53fedb69d5c2386d7cb95ab1edf23284713cd7ea82b13ee439734cc24a6de2f2"
+    },
+    "Lagged Apriori.pdf": {
+      "bytes": 1099816,
+      "sha256": "ae98f4ce8237b977b978ecbe6c7a6c737be928edac3e5038cf29052200b7fb46"
+    },
+    "iccde2027_full_paper.docx": {
+      "bytes": 318360,
+      "sha256": "7e9b94b12db3fc36845360c6c89c518d767aeeeaa1dbab9daf6318b4b295c870"
+    },
+    "iccde2027_full_paper.pdf": {
+      "bytes": 697366,
+      "sha256": "9048c55268d621b73824af5ca22f66573fed66a0374c45c04abd5fc1c64d1a54"
+    }
+  },
+  "tex_builds": {
+    "eng/main": {
+      "pages": 10,
+      "success": true
+    },
+    "eng/expanded": {
+      "pages": 21,
+      "success": true
+    },
+    "jpn/main": {
+      "pages": 10,
+      "success": true
+    },
+    "jpn/expanded": {
+      "pages": 21,
+      "success": true
+    }
+  },
+  "word_audit": "Passed current tools/scripts/check_iccde_submission.py against existing generated DOCX/PDF; no regeneration.",
+  "logs": "runs/repository-refactor-20261205/ (local, gitignored)"
+}
