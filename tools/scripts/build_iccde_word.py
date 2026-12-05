@@ -199,6 +199,7 @@ def prepare():
         pattern = r'\\begin\{' + kind + r'\}(?:\[([^\]]*)\])?(.*?)\\end\{' + kind + r'\}'
         s = re.sub(pattern, lambda m,k=kind:theorem(m[2],k,m[1]), s, flags=re.S)
     environment('proof', lambda c:'\n\\textit{Proof.} ' + c + r' $\square$' + '\n')
+    environment('acks', lambda c:'\n\nICCDEACKHEAD Acknowledgments\n\n' + c + '\n\nICCDEACKEND\n\n')
     def equation(content):
         label = re.search(r'\\label\{([^}]+)\}',content)
         number = labels[label[1]] if label else ''
@@ -208,6 +209,10 @@ def prepare():
     s = command(s,'label',1,lambda _: '')
     s = command(s,'path',1,lambda x:r'\texttt{' + x + '}')
     s = command(s,'paragraph',1,lambda x:'\n\\textbf{' + x + '} ')
+    # Pandoc maps \setminus to an ASCII backslash in OMML. LibreOffice
+    # interprets that before a brace as invalid syntax; the mathematical
+    # SET MINUS character preserves the operator in both Word and previews.
+    s = re.sub(r'\\setminus\b', '∖', s)
     s = '\\documentclass{article}\n\\begin{document}\n' + s + '\n\\end{document}\n'
     (BUILD/'flat.tex').write_text(s)
     return figures
@@ -284,6 +289,12 @@ def convert():
                 p.insert_paragraph_before('CCS CONCEPTS • Information systems → Data mining.', style='CCSDescription')
                 p.insert_paragraph_before('Additional Keywords and Phrases: ' + keywords, style='KeyWords')
             remove.append(p._p); continue
+        if text.startswith('ICCDEACKHEAD '):
+            strip_prefix(p, 'ICCDEACKHEAD ')
+            p.style = template.styles['AckHead']; section = 'acks'; continue
+        if text == 'ICCDEACKEND':
+            section = 'ICCDEBODY'; remove.append(p._p); continue
+        if section == 'acks': p.style = template.styles['AckPara']; continue
         if section == 'ICCDEABSTRACT': p.style = template.styles['Abstract']; continue
         if old.startswith('Heading') or old.startswith('heading'):
             if text == 'References':

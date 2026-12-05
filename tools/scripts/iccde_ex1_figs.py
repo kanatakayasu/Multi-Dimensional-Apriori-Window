@@ -18,7 +18,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def generate(report_path, output, *, lag_range=None, language='jpn'):
+def generate(report_path, output, *, lag_range=None, profiles=None, language='jpn'):
     profile_labels=PROFILE_LABELS[language]
     report_path=Path(report_path); output=Path(output)
     report=json.loads(report_path.read_text())
@@ -35,12 +35,20 @@ def generate(report_path, output, *, lag_range=None, language='jpn'):
         if include_costs:
             raise ValueError('Lag filtering is supported only for accuracy-only reports')
         lag_ranges=[lag_range]
+    available_profiles=report.get('profiles',PROFILES)
+    if profiles is None:
+        profiles=available_profiles
+    else:
+        profiles=list(profiles)
+        if not profiles or len(set(profiles))!=len(profiles) or set(profiles)-set(available_profiles):
+            raise ValueError('Select distinct profiles present in the audited report')
+        if include_costs:
+            raise ValueError('Profile filtering is supported only for accuracy-only reports')
     output.mkdir(parents=True,exist_ok=True)
     font_settings=({'font.family':'sans-serif','font.sans-serif':['YuGothic','DejaVu Sans']}
                    if language=='jpn' else {'font.family':'serif','font.serif':['DejaVu Serif']})
     plt.rcParams.update({**font_settings,
         'mathtext.fontset':'stix','font.size':8,'pdf.fonttype':3 if language=='jpn' else 42,'axes.linewidth':0.65})
-    profiles=report.get('profiles',PROFILES)
     columns=[(p,g) for p in profiles for g in lag_ranges]
     index={(r['method'],r['profile'],tuple(r['lag_range'])):r for r in report['cells']}
     horizontal=len(lag_ranges)==1
@@ -91,7 +99,8 @@ def generate(report_path, output, *, lag_range=None, language='jpn'):
         lines.extend([r'\bottomrule',r'\end{tabular}'])
         (table_dir/'ex1_cost.tex').write_text('\n'.join(lines)+'\n')
         files.append(table_dir/'ex1_cost.tex')
-    selected_results=[r for r in report['results'] if tuple(r['lag_range']) in lag_ranges]
+    selected_results=[r for r in report['results']
+                      if r['profile'] in profiles and tuple(r['lag_range']) in lag_ranges]
     ground_truth=[r for r in selected_results if r['method']=='Full']
     selected_means=[]
     for method in METHODS:
@@ -101,7 +110,8 @@ def generate(report_path, output, *, lag_range=None, language='jpn'):
     provenance=dict(run_id=report['run_id'],report_path=str(report_path),report_sha256=sha(report_path),
         language=language,profile_labels={p:labels[p] for p in profiles},
         audit_sha256=sha(audit_path),methods=METHODS,columns=columns,
-        selected_lag_ranges=lag_ranges,layout='horizontal' if horizontal else 'vertical',
+        selected_profiles=profiles,selected_lag_ranges=lag_ranges,
+        layout='horizontal' if horizontal else 'vertical',
         selected_input_count=len(ground_truth),selected_means=selected_means,
         metrics='Pattern F1 and GT-pattern macro temporal-coverage Jaccard at F1-optimal settings; tie broken by Jaccard.',
         color_limits=[0,1],jaccard_empty_ground_truth='Excluded with N/A',

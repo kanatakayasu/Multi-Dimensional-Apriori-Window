@@ -248,6 +248,8 @@ def main():
                         help="Generate EX-1 heatmap and cost table from an audited report")
     parser.add_argument("--iccde-ex1-lag-range", type=int, nargs=2, metavar=("MIN", "MAX"),
                         help="Show one lag range from an accuracy-only EX-1 report in side-by-side panels")
+    parser.add_argument("--iccde-ex1-profiles", nargs="+",
+                        help="Select occurrence profiles from an accuracy-only EX-1 report")
     parser.add_argument("--iccde-ex4-report", type=Path,
                         help="Generate audited EX-4 case figures from frozen inputs")
     parser.add_argument("--language", choices=("jpn", "eng"),
@@ -257,6 +259,8 @@ def main():
         parser.error("--iccde-ex23-config requires --iccde-ex23-report")
     if args.iccde_ex1_lag_range and not args.iccde_ex1_report:
         parser.error("--iccde-ex1-lag-range requires --iccde-ex1-report")
+    if args.iccde_ex1_profiles and not args.iccde_ex1_report:
+        parser.error("--iccde-ex1-profiles requires --iccde-ex1-report")
     if args.iccde_ex1_report:
         if any((args.iccde_ex23_report, args.iccde_ex4_report, args.iccde_stride,
                 args.iccde_antecedent, args.iccde_ordinary_en, args.iccde_ordinary_jpn,
@@ -266,7 +270,7 @@ def main():
 
         language = args.language or "jpn"
         generate(args.iccde_ex1_report, args.output_dir or root / "paper/ICCDE2027" / language / "fig",
-                 lag_range=args.iccde_ex1_lag_range, language=language)
+                 lag_range=args.iccde_ex1_lag_range, profiles=args.iccde_ex1_profiles, language=language)
         return
     if args.language and not (args.iccde_ex23_report or args.iccde_ex4_report):
         parser.error("--language requires --iccde-ex23-report or --iccde-ex4-report")

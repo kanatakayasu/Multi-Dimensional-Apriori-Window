@@ -79,15 +79,28 @@ def audit(visual_reviewed=False, renderer='LibreOffice', output=None):
     assert keywords in text
     source = '\n'.join(re.sub(r'(?<!\\)%.*', '', p.read_text())
                        for p in sorted((ENG/'sec').glob('*.tex')))
+    set_difference_count = len(re.findall(r'\\setminus\b', source))
+    assert ''.join(doc.element.body.xpath('.//m:t/text()')).count('∖') == set_difference_count
     heading_counts = {}
     for level, command in enumerate(['section','subsection','subsubsection'], 1):
         expected = len(re.findall(r'\\' + command + r'\{', source))
         actual = sum(p.style.name == f'Head{level}' for p in doc.paragraphs)
         assert actual == expected, (command, expected, actual)
         heading_counts[command] = actual
-    assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ALG|FIG|TABLECAP|LIST)', text)
+    assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ACK|ALG|FIG|TABLECAP|LIST)', text)
     assert 'Directed Itemset Pairs' not in text and 'EX-4' not in text
-    assert 'design only' in text and 'small datasets that permit exhaustive' in text
+    # Check theorem/proof retention against the current source rather than
+    # requiring wording from a historical experiment-design-only draft.
+    theorem_counts = {}
+    for kind in ['definition', 'lemma', 'theorem', 'proof']:
+        expected = len(re.findall(r'\\begin\{' + kind + r'\}', source))
+        heading = kind.title() + (r'\.' if kind == 'proof' else r' \d+(?:\.\d+)*[ .]')
+        actual = sum(bool(re.match(heading, paragraph_text(p).strip()))
+                     for p in doc.element.body.xpath('.//w:p'))
+        assert actual == expected, (kind, expected, actual)
+        theorem_counts[kind] = actual
+    acknowledgments = len(re.findall(r'\\begin\{acks\}', source))
+    assert sum(p.style.name == 'AckHead' for p in doc.paragraphs) == acknowledgments
 
     # Every intermediate paragraph must survive restyling, including equations,
     # algorithm lines and captions moved into the two-panel layout table.
@@ -95,9 +108,9 @@ def audit(visual_reviewed=False, renderer='LibreOffice', output=None):
     checked_paragraphs = 0
     for p in intermediate.element.body.xpath('.//w:p'):
         expected = paragraph_text(p).strip()
-        if not expected or expected.startswith(('ICCDEABSTRACT','ICCDEBODY','ICCDEAPPENDIX','ICCDEFIGPAIR')):
+        if not expected or expected.startswith(('ICCDEABSTRACT','ICCDEBODY','ICCDEAPPENDIX','ICCDEFIGPAIR','ICCDEACKEND')):
             continue
-        expected = re.sub(r'^ICCDE(?:ALG\d|ALGCAP|FIGCAP|TABLECAP|LIST)\s+', '', expected)
+        expected = re.sub(r'^ICCDE(?:ACKHEAD|ALG\d|ALGCAP|FIGCAP|TABLECAP|LIST)\s+', '', expected)
         assert compact(expected) in compact(text), expected
         checked_paragraphs += 1
 
@@ -121,13 +134,17 @@ def audit(visual_reviewed=False, renderer='LibreOffice', output=None):
         rendered = '\n'.join(page.get_text() for page in pdf)
         assert all(tuple(page.rect) == (0, 0, 612, 792) for page in pdf)
         assert all(re.search(r'^\(' + str(i) + r'\)$', rendered, re.M) for i in equation_numbers)
-        assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ALG|FIG|TABLECAP|LIST)|\ufffd', rendered)
+        assert not re.search(r'ICCDE(?:ABSTRACT|BODY|APPENDIX|ACK|ALG|FIG|TABLECAP|LIST)|\ufffd|¿', rendered)
+        assert rendered.count('∖') == set_difference_count
         assert all(f'Figure {i}.' in rendered for i in figure_numbers)
         assert all(f'Algorithm {i}.' in rendered for i in algorithm_numbers)
         references = re.split(r'References\s*\n', rendered)[-1]
         assert set(map(int, re.findall(r'^\[(\d+)\]', references, re.M))) == set(range(1, reference_count+1))
         assert 's.suga@kansai-u.ac.jp' in rendered
-        assert 'EX-4' not in rendered and 'design only' in rendered
+        assert 'EX-4' not in rendered
+        for prefix, heading in [('lem:', 'Lemma'), ('thm:', 'Theorem')]:
+            assert all(f'{heading} {v}' in rendered for k, v in labels.items() if k.startswith(prefix))
+        assert len(re.findall(r'\bProof\.', rendered)) == theorem_counts['proof']
         # Long prose runs detect missing or clipped paragraphs after rendering.
         # PDF line breaking may introduce hyphens.
         def prose(s):
@@ -156,14 +173,17 @@ def audit(visual_reviewed=False, renderer='LibreOffice', output=None):
         template_styles_unchanged=True, template_page_geometry_unchanged=True,
         geometry_emu={k:getattr(doc.sections[0],k) for k in geometry},
         layout_tables=len(doc.tables), editable_math_objects=len(doc.element.body.xpath('.//m:oMath')),
-        heading_counts=heading_counts,
+        set_difference_operators_checked=set_difference_count,
+        heading_counts=heading_counts, theorem_counts=theorem_counts,
+        acknowledgment_sections=acknowledgments,
         figures=figures, reference_count=reference_count, equation_numbers_checked=equation_numbers,
         algorithm_numbers_checked=algorithm_numbers,
         intermediate_paragraphs_checked=checked_paragraphs, rendered_prose_runs_checked=checked_runs,
         source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},
         dependencies={name:importlib.metadata.version(name) for name in
                       ['pypandoc_binary','python-docx','PyMuPDF','lxml']})
-    result['ex1_status'] = 'Design only; execution remains paused; no partial results published.'
+    result['experiment_subsections'] = re.findall(
+        r'\\subsection\{([^}]+)\}', (ENG/'sec/05_experiments.tex').read_text())
     result['language_policy_after_sync'] = 'Japanese first; English and Word require separate explicit synchronization instructions.'
     result['scope'] = ('Bilingual compilation and label/citation parity; complete intermediate-to-Word text/math retention; '
                        'unchanged official styles and geometry; figure sizes and alternative text; '

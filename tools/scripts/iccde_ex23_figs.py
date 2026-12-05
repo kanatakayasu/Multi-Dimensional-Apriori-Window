@@ -1,8 +1,8 @@
 """Paper assets from frozen, antecedent-window EX-2/EX-3 results.
 
 Entry point: gen_figs.py --iccde-ex23-report <report.json>.
-Use --iccde-ex23-config for a separate EX-3-only run; EX-2 assets are then preserved.
-EX-2 uses four profiles; EX-3 varies only T. Historical measurements remain untouched.
+Use --iccde-ex23-config to select either or both stages without changing other assets.
+EX-2 compares variants; EX-3 varies only T. Historical measurements remain untouched.
 Runtime plots exclude the separately timed ordinary Apriori-Window prepass.
 """
 from __future__ import annotations
@@ -125,6 +125,8 @@ def generate(report_path, output, config_path, language="jpn"):
     report = json.loads(report_path.read_text())
     config = json.loads(config_path.read_text())
     ablation, scales, selected = select_rows(report, config)
+    if not selected:
+        raise ValueError("Select at least one EX-2 or EX-3 condition")
     if set(scales) - {p for p, *_ in SCALE_SERIES}:
         raise ValueError("No plot style for a selected scale profile")
     output.mkdir(parents=True, exist_ok=True)
@@ -170,9 +172,10 @@ def generate(report_path, output, config_path, language="jpn"):
             finish(fig, "ex2_ablation")
 
         xs = config["ex3"]["axes"]["T"]
-        for metric, unit, label, name in [
+        scale_plots = [
                 ("lag_seconds", 1, labels_by_key["runtime_s"], "ex3_runtime_T"),
-                ("peak_rss_bytes", 2**20, labels_by_key["memory"], "ex3_memory_T")]:
+                ("peak_rss_bytes", 2**20, labels_by_key["memory"], "ex3_memory_T")]
+        for metric, unit, label, name in scale_plots if scales else []:
             fig, ax = plt.subplots(figsize=(3.5, 2.4), layout="constrained")
             for profile, color, marker, linestyle in SCALE_SERIES:
                 if profile not in scales:
@@ -207,7 +210,7 @@ def generate(report_path, output, config_path, language="jpn"):
         "variant_labels": {v: label for v, label, *_ in VARIANTS},
         "ex2_profiles": config["ex2"]["profiles"],
         "ex3_profiles": config["ex3"]["scale_profiles"],
-        "ex3_axes": ["T"], "artifacts_sha256": artifacts,
+        "ex3_axes": ["T"] if scales else [], "artifacts_sha256": artifacts,
         "visual_style": {
             "bar_colors": {v: color for v, _, color, _ in VARIANTS},
             "bar_hatches": False, "bar_outlines": False, "bar_annotations": False,
@@ -226,7 +229,8 @@ def generate(report_path, output, config_path, language="jpn"):
             for r in selected
         },
     }
-    source_name = "ex23_measurement_source.json" if ablation else "ex3_measurement_source.json"
+    stage = "ex23" if ablation and scales else "ex2" if ablation else "ex3"
+    source_name = f"{stage}_measurement_source.json"
     (output / source_name).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    stages = "EX-2/EX-3" if ablation else "EX-3"
+    stages = "EX-2/EX-3" if ablation and scales else "EX-2" if ablation else "EX-3"
     print(f"Generated {language} {stages} figures: {len(selected)} conditions from {report['run_id']}")
