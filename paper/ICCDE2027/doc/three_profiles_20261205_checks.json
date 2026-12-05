@@ -1,0 +1,647 @@
+{
+  "date": "2026-12-05",
+  "profiles": [
+    "localized",
+    "fragmented",
+    "misaligned"
+  ],
+  "new_experiment_trials": 0,
+  "word_updated": false,
+  "protected_files_unchanged": 39,
+  "bilingual_figures_data_and_hashes_match": true,
+  "ex1": {
+    "report_sha256": "03e96bcd728c51569ffe089a875076e7e0d9cb8a9b405e080a207d5f53450de4",
+    "selected_inputs": 15,
+    "means_from_exact_raw_scores": [
+      {
+        "method": "Full",
+        "inputs": 15,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "cells": [
+          {
+            "profile": "localized",
+            "f1": 1.0,
+            "jaccard": 1.0
+          },
+          {
+            "profile": "fragmented",
+            "f1": 1.0,
+            "jaccard": 1.0
+          },
+          {
+            "profile": "misaligned",
+            "f1": 1.0,
+            "jaccard": 1.0
+          }
+        ]
+      },
+      {
+        "method": "G-LSP/pairs-strict/min1",
+        "inputs": 15,
+        "f1": 0.5047245186375621,
+        "jaccard": 0.5424019959043491,
+        "cells": [
+          {
+            "profile": "localized",
+            "f1": 0.5931840140535792,
+            "jaccard": 0.7150390625255313
+          },
+          {
+            "profile": "fragmented",
+            "f1": 0.3665934065934066,
+            "jaccard": 0.32173562221529667
+          },
+          {
+            "profile": "misaligned",
+            "f1": 0.5543961352657005,
+            "jaccard": 0.5904313029722192
+          }
+        ]
+      },
+      {
+        "method": "SSPMTW/nonoverlap",
+        "inputs": 15,
+        "f1": 1.0,
+        "jaccard": 0.5420134675669873,
+        "cells": [
+          {
+            "profile": "localized",
+            "f1": 1.0,
+            "jaccard": 0.6254308904400876
+          },
+          {
+            "profile": "fragmented",
+            "f1": 1.0,
+            "jaccard": 0.3725119551541201
+          },
+          {
+            "profile": "misaligned",
+            "f1": 1.0,
+            "jaccard": 0.6280975571067543
+          }
+        ]
+      }
+    ]
+  },
+  "ex2": {
+    "source": "experiments/reports/iccde-20261203-review-ex23-v1/report.json",
+    "conditions": 12,
+    "trials": 240,
+    "distinct_inputs": 15,
+    "timing_trials_checked": 180,
+    "all_metrics_match_raw_records": true,
+    "aggregates": [
+      {
+        "id": "ex-2-1a460f7c6b2305c0805c",
+        "profile": "localized",
+        "T": 10000,
+        "variant": "no-interval-no-skip",
+        "lag_seconds": {
+          "mean": 1.0439164474,
+          "sd": 0.3815176827713558
+        },
+        "peak_rss_bytes": {
+          "mean": 12677939.200000001,
+          "sd": 4735874.483612419
+        },
+        "components": {
+          "mean": 13002.8,
+          "sd": 5916.515418724099
+        }
+      },
+      {
+        "id": "ex-2-07049f87813183dd31f8",
+        "profile": "localized",
+        "T": 10000,
+        "variant": "no-interval",
+        "lag_seconds": {
+          "mean": 0.11074403046666667,
+          "sd": 0.06520486028812267
+        },
+        "peak_rss_bytes": {
+          "mean": 12184234.666666668,
+          "sd": 4747840.216587655
+        },
+        "components": {
+          "mean": 13002.8,
+          "sd": 5916.515418724099
+        }
+      },
+      {
+        "id": "ex-2-26096d8c0b113c71d841",
+        "profile": "localized",
+        "T": 10000,
+        "variant": "start-scan",
+        "lag_seconds": {
+          "mean": 0.12958830833333332,
+          "sd": 0.06595795105821743
+        },
+        "peak_rss_bytes": {
+          "mean": 9345433.6,
+          "sd": 3344926.006512006
+        },
+        "components": {
+          "mean": 13002.8,
+          "sd": 5916.515418724099
+        }
+      },
+      {
+        "id": "ex-2-54bd739c4511778d73a5",
+        "profile": "localized",
+        "T": 10000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.0862493084,
+          "sd": 0.053620502298339985
+        },
+        "peak_rss_bytes": {
+          "mean": 9211084.8,
+          "sd": 3330058.0202664603
+        },
+        "components": {
+          "mean": 13002.8,
+          "sd": 5916.515418724099
+        }
+      },
+      {
+        "id": "ex-2-248d924c6d0359cb1368",
+        "profile": "fragmented",
+        "T": 10000,
+        "variant": "no-interval-no-skip",
+        "lag_seconds": {
+          "mean": 0.6460108471333333,
+          "sd": 0.05529387035429567
+        },
+        "peak_rss_bytes": {
+          "mean": 7273403.733333333,
+          "sd": 759590.7791321441
+        },
+        "components": {
+          "mean": 7475.6,
+          "sd": 1278.503930381131
+        }
+      },
+      {
+        "id": "ex-2-d81bf1a2143ba6dc7dac",
+        "profile": "fragmented",
+        "T": 10000,
+        "variant": "no-interval",
+        "lag_seconds": {
+          "mean": 0.04072514186666667,
+          "sd": 0.007354697170293079
+        },
+        "peak_rss_bytes": {
+          "mean": 6376652.8,
+          "sd": 739003.3626443418
+        },
+        "components": {
+          "mean": 7475.6,
+          "sd": 1278.503930381131
+        }
+      },
+      {
+        "id": "ex-2-7b059245b5a0986189a9",
+        "profile": "fragmented",
+        "T": 10000,
+        "variant": "start-scan",
+        "lag_seconds": {
+          "mean": 0.07257317786666667,
+          "sd": 0.014550474980215503
+        },
+        "peak_rss_bytes": {
+          "mean": 5739861.333333333,
+          "sd": 403787.95593507023
+        },
+        "components": {
+          "mean": 7475.6,
+          "sd": 1278.503930381131
+        }
+      },
+      {
+        "id": "ex-2-f3b272a06bad0756a8b9",
+        "profile": "fragmented",
+        "T": 10000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.0367942084,
+          "sd": 0.005811422807397082
+        },
+        "peak_rss_bytes": {
+          "mean": 5747507.2,
+          "sd": 373504.8948584209
+        },
+        "components": {
+          "mean": 7475.6,
+          "sd": 1278.503930381131
+        }
+      },
+      {
+        "id": "ex-2-43ae9610d6cd55459e24",
+        "profile": "misaligned",
+        "T": 10000,
+        "variant": "no-interval-no-skip",
+        "lag_seconds": {
+          "mean": 0.8269675027333334,
+          "sd": 0.19812123062343426
+        },
+        "peak_rss_bytes": {
+          "mean": 10830916.266666668,
+          "sd": 1995489.2932652773
+        },
+        "components": {
+          "mean": 11705.8,
+          "sd": 4470.209413439151
+        }
+      },
+      {
+        "id": "ex-2-4ff38619a0033ef73146",
+        "profile": "misaligned",
+        "T": 10000,
+        "variant": "no-interval",
+        "lag_seconds": {
+          "mean": 0.083214478,
+          "sd": 0.03351968693528439
+        },
+        "peak_rss_bytes": {
+          "mean": 10398378.666666668,
+          "sd": 2521202.514593912
+        },
+        "components": {
+          "mean": 11705.8,
+          "sd": 4470.209413439151
+        }
+      },
+      {
+        "id": "ex-2-c380175e6ed1343a06a2",
+        "profile": "misaligned",
+        "T": 10000,
+        "variant": "start-scan",
+        "lag_seconds": {
+          "mean": 0.10073556133333333,
+          "sd": 0.034115995069132606
+        },
+        "peak_rss_bytes": {
+          "mean": 8027067.733333333,
+          "sd": 1670754.77941369
+        },
+        "components": {
+          "mean": 11705.8,
+          "sd": 4470.209413439151
+        }
+      },
+      {
+        "id": "ex-2-0f2a1f5bb17a746adcee",
+        "profile": "misaligned",
+        "T": 10000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.06339094706666666,
+          "sd": 0.026558900573612255
+        },
+        "peak_rss_bytes": {
+          "mean": 7962624.0,
+          "sd": 1568729.3804355736
+        },
+        "components": {
+          "mean": 11705.8,
+          "sd": 4470.209413439151
+        }
+      }
+    ],
+    "speedups": {
+      "localized": 12.103476152627328,
+      "fragmented": 17.557405777299813,
+      "misaligned": 13.045514241388956
+    }
+  },
+  "ex3": {
+    "source": "experiments/reports/iccde-20261204-ex3-four-profiles-v1/report.json",
+    "conditions": 15,
+    "trials": 300,
+    "distinct_inputs": 75,
+    "timing_trials_checked": 225,
+    "all_metrics_match_raw_records": true,
+    "aggregates": [
+      {
+        "id": "ex-3-54bd739c4511778d73a5",
+        "profile": "localized",
+        "T": 10000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.08755929726666667,
+          "sd": 0.054157416837615636
+        },
+        "peak_rss_bytes": {
+          "mean": 9106227.2,
+          "sd": 3196712.9884846266
+        },
+        "components": {
+          "mean": 13002.8,
+          "sd": 5916.515418724099
+        }
+      },
+      {
+        "id": "ex-3-a42466cc879010d289e3",
+        "profile": "localized",
+        "T": 30000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.19095754153333333,
+          "sd": 0.10254307098244415
+        },
+        "peak_rss_bytes": {
+          "mean": 15320132.266666668,
+          "sd": 4896091.272872397
+        },
+        "components": {
+          "mean": 37257.8,
+          "sd": 12177.993254227069
+        }
+      },
+      {
+        "id": "ex-3-f750c113353194518f1d",
+        "profile": "localized",
+        "T": 100000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.5492878833333333,
+          "sd": 0.23193280689319076
+        },
+        "peak_rss_bytes": {
+          "mean": 29586227.2,
+          "sd": 7712509.35816996
+        },
+        "components": {
+          "mean": 124542.8,
+          "sd": 40029.4313374547
+        }
+      },
+      {
+        "id": "ex-3-9a84dd4895f7b8be1f15",
+        "profile": "localized",
+        "T": 300000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 1.7155036193333333,
+          "sd": 0.6567350988425291
+        },
+        "peak_rss_bytes": {
+          "mean": 63797111.46666667,
+          "sd": 14514667.806427095
+        },
+        "components": {
+          "mean": 370849.4,
+          "sd": 114040.30607333532
+        }
+      },
+      {
+        "id": "ex-3-59e8f8aaf42b3fde4cb1",
+        "profile": "localized",
+        "T": 1000000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 7.0302471724,
+          "sd": 2.7117594757014323
+        },
+        "peak_rss_bytes": {
+          "mean": 183934429.86666667,
+          "sd": 34165035.32659243
+        },
+        "components": {
+          "mean": 1232485.8,
+          "sd": 392166.9224191403
+        }
+      },
+      {
+        "id": "ex-3-f3b272a06bad0756a8b9",
+        "profile": "fragmented",
+        "T": 10000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.03693310813333334,
+          "sd": 0.005797269349840877
+        },
+        "peak_rss_bytes": {
+          "mean": 5795566.933333334,
+          "sd": 406115.41066866415
+        },
+        "components": {
+          "mean": 7475.6,
+          "sd": 1278.503930381131
+        }
+      },
+      {
+        "id": "ex-3-84f5da8a59e5c53c660c",
+        "profile": "fragmented",
+        "T": 30000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.09505715273333333,
+          "sd": 0.014034089966701906
+        },
+        "peak_rss_bytes": {
+          "mean": 9676390.4,
+          "sd": 979479.1329556066
+        },
+        "components": {
+          "mean": 22170.6,
+          "sd": 3077.9388070590358
+        }
+      },
+      {
+        "id": "ex-3-12d1ee2ec2c23951206a",
+        "profile": "fragmented",
+        "T": 100000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.3267188887333333,
+          "sd": 0.05508773022612303
+        },
+        "peak_rss_bytes": {
+          "mean": 21713169.066666666,
+          "sd": 1794184.7359358633
+        },
+        "components": {
+          "mean": 76695.6,
+          "sd": 11438.060469327831
+        }
+      },
+      {
+        "id": "ex-3-35165580e9e9d916a7c3",
+        "profile": "fragmented",
+        "T": 300000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 1.1517355914,
+          "sd": 0.22410739603737845
+        },
+        "peak_rss_bytes": {
+          "mean": 48734754.13333333,
+          "sd": 3735163.9377381005
+        },
+        "components": {
+          "mean": 229993.6,
+          "sd": 35367.33208484915
+        }
+      },
+      {
+        "id": "ex-3-08c0f1a605f9bd866e8d",
+        "profile": "fragmented",
+        "T": 1000000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 4.786734105666667,
+          "sd": 1.0531359979169863
+        },
+        "peak_rss_bytes": {
+          "mean": 143847150.93333334,
+          "sd": 11629426.471685365
+        },
+        "components": {
+          "mean": 764786.2,
+          "sd": 121349.41472129151
+        }
+      },
+      {
+        "id": "ex-3-0f2a1f5bb17a746adcee",
+        "profile": "misaligned",
+        "T": 10000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.06335465,
+          "sd": 0.02642180799644562
+        },
+        "peak_rss_bytes": {
+          "mean": 7912379.733333333,
+          "sd": 1473929.7892780525
+        },
+        "components": {
+          "mean": 11705.8,
+          "sd": 4470.209413439151
+        }
+      },
+      {
+        "id": "ex-3-ee74fce1ab7ff33d17bb",
+        "profile": "misaligned",
+        "T": 30000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.14891731946666667,
+          "sd": 0.041909606622209356
+        },
+        "peak_rss_bytes": {
+          "mean": 13556121.6,
+          "sd": 1661692.6743937007
+        },
+        "components": {
+          "mean": 33104.8,
+          "sd": 7603.204600693052
+        }
+      },
+      {
+        "id": "ex-3-f5bddb62d6a49162fa15",
+        "profile": "misaligned",
+        "T": 100000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 0.42418366106666666,
+          "sd": 0.1139239500210708
+        },
+        "peak_rss_bytes": {
+          "mean": 26494020.266666666,
+          "sd": 3780401.4439299847
+        },
+        "components": {
+          "mean": 110552.4,
+          "sd": 26557.77662568913
+        }
+      },
+      {
+        "id": "ex-3-1cd6c431520995a2cfb4",
+        "profile": "misaligned",
+        "T": 300000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 1.3101765083333334,
+          "sd": 0.31807258256843285
+        },
+        "peak_rss_bytes": {
+          "mean": 56340206.93333334,
+          "sd": 7480100.401771709
+        },
+        "components": {
+          "mean": 328778.4,
+          "sd": 69892.20747193495
+        }
+      },
+      {
+        "id": "ex-3-155280fddea6c023e6e3",
+        "profile": "misaligned",
+        "T": 1000000,
+        "variant": "full",
+        "lag_seconds": {
+          "mean": 5.181268638866666,
+          "sd": 1.2495423231189215
+        },
+        "peak_rss_bytes": {
+          "mean": 165478400.0,
+          "sd": 19461695.24128644
+        },
+        "components": {
+          "mean": 1095533,
+          "sd": 243021.58351780198
+        }
+      }
+    ],
+    "one_million": [
+      {
+        "profile": "localized",
+        "lag_mean_seconds": 7.0302471724,
+        "lag_sd_seconds": 2.7117594757014323,
+        "mean_peak_rss_mib": 175.41354166666667,
+        "mean_intervals": 1232485.8
+      },
+      {
+        "profile": "fragmented",
+        "lag_mean_seconds": 4.786734105666667,
+        "lag_sd_seconds": 1.0531359979169863,
+        "mean_peak_rss_mib": 137.18333333333334,
+        "mean_intervals": 764786.2
+      },
+      {
+        "profile": "misaligned",
+        "lag_mean_seconds": 5.181268638866666,
+        "lag_sd_seconds": 1.2495423231189215,
+        "mean_peak_rss_mib": 157.8125,
+        "mean_intervals": 1095533
+      }
+    ]
+  },
+  "changed_section_files": {
+    "jpn": [
+      "06_conclusion.tex",
+      "05_experiments.tex",
+      "00_abstract.tex"
+    ],
+    "eng": [
+      "06_conclusion.tex",
+      "05_experiments.tex",
+      "00_abstract.tex"
+    ]
+  },
+  "theory_and_references_preserved": true,
+  "pdf": {
+    "jpn": {
+      "pages": 10,
+      "errors": []
+    },
+    "eng": {
+      "pages": 10,
+      "errors": []
+    }
+  },
+  "english_format_check": "PASS: 0 issues",
+  "visual_review": "Japanese and English experimental chapter pages and figures checked; no clipping or overlapping labels.",
+  "status": "passed"
+}

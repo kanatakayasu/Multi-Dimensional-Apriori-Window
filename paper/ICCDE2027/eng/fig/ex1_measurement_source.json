@@ -6,8 +6,7 @@
   "profile_labels": {
     "localized": "Localized",
     "fragmented": "Fragmented",
-    "misaligned": "Misaligned",
-    "dense": "Dense"
+    "misaligned": "Misaligned"
   },
   "audit_sha256": "04dd405ed88b895162117725088d7e8a0883ae0295213f1773420dd593664bfe",
   "methods": [
@@ -36,14 +35,12 @@
         1,
         3
       ]
-    ],
-    [
-      "dense",
-      [
-        1,
-        3
-      ]
     ]
+  ],
+  "selected_profiles": [
+    "localized",
+    "fragmented",
+    "misaligned"
   ],
   "selected_lag_ranges": [
     [
@@ -52,25 +49,25 @@
     ]
   ],
   "layout": "horizontal",
-  "selected_input_count": 20,
+  "selected_input_count": 15,
   "selected_means": [
     {
       "method": "Full",
-      "n": 20,
+      "n": 15,
       "f1": 1.0,
       "jaccard": 1.0
     },
     {
       "method": "G-LSP/pairs-strict/min1",
-      "n": 20,
-      "f1": 0.43779168253062584,
-      "jaccard": 0.5394162420741535
+      "n": 15,
+      "f1": 0.5047245186375621,
+      "jaccard": 0.5424019959043491
     },
     {
       "method": "SSPMTW/nonoverlap",
-      "n": 20,
-      "f1": 0.95,
-      "jaccard": 0.5762118918337771
+      "n": 15,
+      "f1": 1.0,
+      "jaccard": 0.5420134675669873
     }
   ],
   "metrics": "Pattern F1 and GT-pattern macro temporal-coverage Jaccard at F1-optimal settings; tie broken by Jaccard.",
@@ -79,10 +76,10 @@
     1
   ],
   "jaccard_empty_ground_truth": "Excluded with N/A",
-  "jaccard_valid_inputs": 20,
+  "jaccard_valid_inputs": 15,
   "cost_comparison": false,
   "files": {
-    "ex1_heatmap.pdf": "8fc49155d2ed372f8a792f6167ddbb228bd11bb8dbe4286a7284a6531b87a811",
-    "ex1_heatmap.png": "29dc844f86e3d891f3bb14593e1443972cfe8ddca7ca4320744b9459a8b1cf9d"
+    "ex1_heatmap.pdf": "cf102d47cbe955fcd43139bbdd55ecd3c025aeef2f258c862790c6c61fd521ca",
+    "ex1_heatmap.png": "7519957f9585d67e86d2caadff2f8a57377555e48b1961492caf3a30573448df"
   }
 }

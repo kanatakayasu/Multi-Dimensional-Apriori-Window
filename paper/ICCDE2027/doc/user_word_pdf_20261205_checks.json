@@ -1,0 +1,311 @@
+{
+  "long_prose_runs": {
+    "total": 191,
+    "missing": []
+  },
+  "page_count": 10,
+  "size_bytes": 1099816,
+  "sha256": "ae98f4ce8237b977b978ecbe6c7a6c737be928edac3e5038cf29052200b7fb46",
+  "all_pages_us_letter": true,
+  "no_password": true,
+  "figure_captions": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1
+  },
+  "equation_numbers": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1
+  },
+  "algorithm_captions": {
+    "1": 1,
+    "2": 1
+  },
+  "proof_count": 3,
+  "reference_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "no_unconverted_markers": true,
+  "all_words_within_page": true,
+  "text_bounds_pt": [
+    {
+      "page": 1,
+      "left": 72.0,
+      "top": 92.4720230102539,
+      "right": 510.1263427734375,
+      "bottom": 636.5635375976562
+    },
+    {
+      "page": 2,
+      "left": 72.0,
+      "top": 91.20673370361328,
+      "right": 510.1994934082031,
+      "bottom": 639.4435424804688
+    },
+    {
+      "page": 3,
+      "left": 72.0,
+      "top": 91.20673370361328,
+      "right": 510.18133544921875,
+      "bottom": 634.16357421875
+    },
+    {
+      "page": 4,
+      "left": 72.0,
+      "top": 89.04673767089844,
+      "right": 510.1155700683594,
+      "bottom": 624.2385864257812
+    },
+    {
+      "page": 5,
+      "left": 72.0,
+      "top": 90.69601440429688,
+      "right": 510.0897521972656,
+      "bottom": 637.5235595703125
+    },
+    {
+      "page": 6,
+      "left": 72.0,
+      "top": 91.55953979492188,
+      "right": 510.1005859375,
+      "bottom": 649.6785278320312
+    },
+    {
+      "page": 7,
+      "left": 72.0,
+      "top": 90.69601440429688,
+      "right": 510.0897521972656,
+      "bottom": 630.5635375976562
+    },
+    {
+      "page": 8,
+      "left": 72.0,
+      "top": 90.69601440429688,
+      "right": 510.2220458984375,
+      "bottom": 638.0035400390625
+    },
+    {
+      "page": 9,
+      "left": 72.0,
+      "top": 91.20673370361328,
+      "right": 510.1923828125,
+      "bottom": 647.843505859375
+    },
+    {
+      "page": 10,
+      "left": 72.0,
+      "top": 91.20673370361328,
+      "right": 510.2300109863281,
+      "bottom": 460.8321838378906
+    }
+  ],
+  "fonts": [
+    {
+      "name": "AAAAAB+LinBiolinumOB",
+      "type": "Type1",
+      "embedded_bytes": 73347
+    },
+    {
+      "name": "AAAAAC+LinBiolinumO",
+      "type": "Type1",
+      "embedded_bytes": 51016
+    },
+    {
+      "name": "AAAAAD+LinLibertineO",
+      "type": "Type1",
+      "embedded_bytes": 64048
+    },
+    {
+      "name": "AAAAAE+LinLibertineO",
+      "type": "Type1",
+      "embedded_bytes": 62708
+    },
+    {
+      "name": "AAAAAF+LinLibertineOB",
+      "type": "Type1",
+      "embedded_bytes": 62650
+    },
+    {
+      "name": "AAAAAG+LinLibertineOB",
+      "type": "Type1",
+      "embedded_bytes": 59249
+    },
+    {
+      "name": "AAAAAH+LinBiolinumOB",
+      "type": "Type1",
+      "embedded_bytes": 74006
+    },
+    {
+      "name": "AAAAAJ+Arial-BoldMT",
+      "type": "TrueType",
+      "embedded_bytes": 472
+    },
+    {
+      "name": "AAAAAL+CambriaMath",
+      "type": "TrueType",
+      "embedded_bytes": 10292
+    },
+    {
+      "name": "AAAAAN+CambriaMath",
+      "type": "TrueType",
+      "embedded_bytes": 1112
+    },
+    {
+      "name": "AAAAAP+CambriaMath",
+      "type": "TrueType",
+      "embedded_bytes": 4680
+    },
+    {
+      "name": "AAAAAQ+LinLibertineO",
+      "type": "Type1",
+      "embedded_bytes": 59270
+    },
+    {
+      "name": "AAAAAR+LinBiolinumOI",
+      "type": "Type1",
+      "embedded_bytes": 96758
+    },
+    {
+      "name": "AAAAAT+Arial-ItalicMT",
+      "type": "TrueType",
+      "embedded_bytes": 472
+    },
+    {
+      "name": "AAAAAU+LinBiolinumO",
+      "type": "Type1",
+      "embedded_bytes": 52811
+    },
+    {
+      "name": "AAAAAV+InconsolataN-Bold",
+      "type": "Type1",
+      "embedded_bytes": 4083
+    },
+    {
+      "name": "AAAAAW+InconsolataN-Regular",
+      "type": "Type1",
+      "embedded_bytes": 6489
+    },
+    {
+      "name": "AAAAAX+LinLibertineOI",
+      "type": "Type1",
+      "embedded_bytes": 45008
+    },
+    {
+      "name": "AAAAAZ+AppleColorEmoji",
+      "type": "TrueType",
+      "embedded_bytes": 544
+    },
+    {
+      "name": "AAAABA+InconsolataN-Regular",
+      "type": "Type1",
+      "embedded_bytes": 3559
+    },
+    {
+      "name": "AAAABC+CambriaMath",
+      "type": "TrueType",
+      "embedded_bytes": 692
+    },
+    {
+      "name": "AAAABD+LinLibertineO",
+      "type": "Type1",
+      "embedded_bytes": 58033
+    },
+    {
+      "name": "AAAABF+Calibri",
+      "type": "TrueType",
+      "embedded_bytes": 15096
+    },
+    {
+      "name": "AAAABG+LinLibertineO",
+      "type": "Type1",
+      "embedded_bytes": 63624
+    },
+    {
+      "name": "AAAABH+LinLibertineOI",
+      "type": "Type1",
+      "embedded_bytes": 46474
+    }
+  ],
+  "fonts_and_sizes": {
+    "('LinLibertineO', 9.12)": 20126,
+    "('LinLibertineO', 6.96)": 1645,
+    "('LinLibertineO', 7.92)": 1542,
+    "('CambriaMath', 9.12)": 1408,
+    "('LinBiolinumO', 7.92)": 1035,
+    "('InconsolataN-Regular', 9.12)": 817,
+    "('LinBiolinumOB', 9.12)": 382,
+    "('LinLibertineOB', 9.12)": 369,
+    "('LinLibertineOI', 6.96)": 348,
+    "('LinBiolinumOI', 9.12)": 174,
+    "('CambriaMath', 6.48)": 160,
+    "('LinLibertineO', 6.48)": 96,
+    "('LinBiolinumOB', 12.0)": 95,
+    "('InconsolataN-Bold', 9.12)": 87,
+    "('LinBiolinumO', 11.04)": 63
+  },
+  "key_updates": {
+    "three synthetic occurrence profiles": true,
+    "on all 15 inputs": true,
+    "0.505 and 0.542": true,
+    "1 and 0.542 for SSPMTW": true,
+    "12.1–17.6-fold": true,
+    "7.03, 4.79, and 5.18": true,
+    "175.4, 137.2, and 157.8": true,
+    "4.79–7.03 seconds": true
+  },
+  "checked_at": "2026-12-05T03:06:20.068491+00:00",
+  "pdf_path": "paper/ICCDE2027/submission/Lagged Apriori.pdf",
+  "pdf_metadata": {
+    "format": "PDF 1.4",
+    "title": "",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "",
+    "producer": "macOS バージョン26.6.2（ビルド25G83） Quartz PDFContext",
+    "creationDate": "D:20261205030300Z00'00'",
+    "modDate": "D:20261205030300Z00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "renderer": "Microsoft Word export, as reported by the user; Quartz PDFContext producer",
+  "visual_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "visual_issues": [],
+  "template_page_geometry_match": true,
+  "all_fonts_embedded": true,
+  "within_published_page_range": true,
+  "within_published_size_limit": true,
+  "pdf_unchanged_by_review": true,
+  "official_submission_source": {
+    "url": "https://www.iccde.org/submission.html",
+    "final_url": "https://www.iccde.org/submission.html",
+    "status": 200,
+    "sha256": "d9f63dafc768095a4c5c7267043b24e0423b3bc01dad8580ca3f429cf1a481cf"
+  },
+  "scope": "PDF format, page count, file size, current three-profile content, prose retention, figures, equations and references. Does not verify private submission-form settings or author approvals."
+}

@@ -1,7 +1,8 @@
 \section{Experiments}
 \label{sec:experiments}
-% EX-1: G=[1,3], 20 inputs from iccde-20261204-ex1-four-profiles-v1; all 40 input records retained.
-% EX-2/3: iccde-20261203-review-ex23-v1; measurements and figure data retained.
+% All experiments report Localized, Fragmented, and Misaligned; full measurement records are retained.
+% EX-1: G=[1,3], 15 inputs from iccde-20261204-ex1-four-profiles-v1.
+% EX-2: 12 conditions from iccde-20261203-review-ex23-v1. EX-3: 15 from iccde-20261204-ex3-four-profiles-v1.
 % EX-1 cost comparison and EX-4 are omitted. No experiments were rerun for this synchronization.
 % Add the AI tool names and model/version identifiers after confirmation.
 EX-1 checks agreement with the exact solution and differences in extraction results from comparison methods.
@@ -34,27 +35,26 @@ We set $T=256$, item count $N=6$, and independent background probability 0.01 pe
 We plant two relationships with disjoint items and antecedent--consequent sizes $(2,2)$ and $(1,1)$, placing antecedents every four time points and cycling lags through $G$.
 \textbf{Localized} uses separate width-32 periods; \textbf{Fragmented} repeats four width-24 active periods every 64 time points.
 \textbf{Misaligned} separates the first pair's individual-antecedent-to-consequent relationships and complete-antecedent co-occurrences into different width-32 periods.
-\textbf{Dense} plants occurrences throughout the sequence.
-Five seeds per profile yield 20 inputs, sharing backgrounds across profiles for each seed.
+Five seeds per profile yield 15 inputs, sharing backgrounds across profiles for each seed.
 Each complete simultaneous itemset becomes one symbol, preserving empty times and time positions for all methods.
 The comparison concerns symbol pairs rather than subsets of the original itemsets.
 % Exact placements and seeds are retained in doc/ex1_four_profiles_design.md and the frozen configuration.
 
 \paragraph{Results.}
-Full's patterns and dense-start intervals exactly matched direct enumeration on all 20 inputs, with F1 and Jaccard both 1, checking the implementation of Theorem~\ref{thm:enumeration-exact}.
-Mean F1 and Jaccard were 0.438 and 0.539 for G-LSP, and 0.950 and 0.576 for SSPMTW (Figure~\ref{fig:ex1-heatmap}).
-Within the grid, neither reproduced both pattern sets and temporal coverage across all inputs.
+Full's patterns and dense-start intervals exactly matched direct enumeration on all 15 inputs, with F1 and Jaccard both 1, checking the implementation of Theorem~\ref{thm:enumeration-exact}.
+Mean F1 and Jaccard were 0.505 and 0.542 for G-LSP, and 1 and 0.542 for SSPMTW (Figure~\ref{fig:ex1-heatmap}).
+SSPMTW reproduced the pattern set for every input, but neither comparison method achieved exact temporal coverage within the tested grid.
 Thus, pattern agreement alone does not guarantee extraction of all periods satisfying our window condition.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.82\columnwidth]{fig/ex1_heatmap.pdf}
 \caption{EX-1: Agreement with the solution defined in this paper, with lag range $G=[1,3]$.
-Columns show Localized, Fragmented, Misaligned, and Dense.
+Columns show Localized, Fragmented, and Misaligned.
 Each cell is a mean over five inputs.
 An asterisk denotes our own implementation under the counting conditions described in the text.}
 \label{fig:ex1-heatmap}
-\Description{Heatmaps of pattern F1 on the left and temporal coverage Jaccard on the right for three methods and four profiles with a lag range from 1 to 3.
-The proposed method scores 1 in every condition. For G-LSP and SSPMTW, agreement in patterns and temporal coverage varies by profile.}
+\Description{Heatmaps of pattern F1 on the left and temporal coverage Jaccard on the right for three methods and three profiles with a lag range from 1 to 3.
+The proposed method scores 1 on both metrics in every condition. SSPMTW also achieves a pattern F1 of 1, but neither G-LSP nor SSPMTW reproduces the true temporal coverage.}
 \end{figure}
 
 \subsection{EX-2: Ablation Study}
@@ -72,17 +72,16 @@ We report the mean and sample standard deviation across the five per-input means
 Candidate counts and window evaluations were measured separately.
 
 \paragraph{Synthetic data generation.}
-We use Section~\ref{sec:ex1}'s four profiles with $T=10{,}000$, $N=24$, background probability $1/N$, and four planted pairs with disjoint items and antecedent--consequent sizes $(1,1)$, $(2,1)$, $(1,2)$, and $(2,2)$.
+We use Section~\ref{sec:ex1}'s three profiles with $T=10{,}000$, $N=24$, background probability $1/N$, and four planted pairs with disjoint items and antecedent--consequent sizes $(1,1)$, $(2,1)$, $(1,2)$, and $(2,2)$.
 Within active periods, antecedents occur with probability 0.2 per time and uniform lags 1--12; consequents beyond the sequence end are omitted.
 The active-duration/period pairs are 1,200/6,000 for Localized and 60/300 for Fragmented, with a random phase per pair.
 Misaligned replaces the first two pairs with $a\rightarrow c$, $b\rightarrow c$, and simultaneous $\{a,b\}$ in separate 1,200-time-point intervals per period.
 Background occurrences of these three items are removed; the remaining two pairs follow Localized.
-Dense activates the entire sequence.
 Unlike EX-1, simultaneous itemsets are not converted to symbols.
 
 \paragraph{Results.}
-All four variants returned identical patterns, dense intervals, and coverage on all 20 inputs.
-Full achieved 7.4--17.6-fold speedups over Naive in mean lag-stage runtime (Figure~\ref{fig:ex2-ablation}).
+All four variants returned identical patterns, dense intervals, and coverage on all 15 inputs.
+Full achieved 12.1--17.6-fold speedups over Naive in mean lag-stage runtime (Figure~\ref{fig:ex2-ablation}).
 For Localized, interval pruning reduced searched starts from approximately 122.74 million to 4.49 million, and Full skipped 4.38 million window evaluations within this range.
 Both mechanisms therefore reduced processing, although Full and Stride-only had similar mean runtimes for Fragmented.
 
@@ -90,13 +89,13 @@ Both mechanisms therefore reduced processing, although Full and Stride-only had 
 \includegraphics[width=0.64\columnwidth]{fig/ex2_ablation.pdf}
 \caption{EX-2: Ablation runtime for the lagged stage, excluding ordinary preprocessing (log scale, mean $\pm$ standard deviation).}
 \label{fig:ex2-ablation}
-\Description{Bar chart comparing lagged-stage runtimes, excluding ordinary preprocessing, for Naive, Stride-only, Pruning-only, and Full across Localized, Misaligned, Fragmented, and Dense profiles.}
+\Description{Bar chart comparing lagged-stage runtimes, excluding ordinary preprocessing, for Naive, Stride-only, Pruning-only, and Full across Localized, Fragmented, and Misaligned profiles.}
 \end{figure}
 
 \subsection{EX-3: Scalability}
 \label{sec:ex3}
 
-Using the generation and measurement settings in Section~\ref{sec:ex2}, we increase $T$ through $10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$ for Localized and Fragmented and evaluate Full's lagged-stage runtime and whole-process peak RSS.
+Using the same three profiles and the generation and measurement settings in Section~\ref{sec:ex2}, we increase $T$ through $10^4,\,3\times10^4,\,10^5,\,3\times10^5,\,10^6$ and evaluate Full's lagged-stage runtime and whole-process peak RSS.
 Only sequence length changes; $N$, $W$, $\theta$, and $G$ remain fixed.
 
 \begin{figure}[htbp]
@@ -106,18 +105,19 @@ Only sequence length changes; $N$, $W$, $\theta$, and $G$ remain fixed.
 \includegraphics[width=\linewidth]{fig/ex3_runtime_T.pdf}
 \caption{EX-3: Lagged-stage runtime versus sequence length, excluding ordinary preprocessing (mean $\pm$ standard deviation, log--log scale).}
 \label{fig:ex3-time}
-\Description{Lagged-stage runtime, excluding ordinary preprocessing, versus sequence length from ten thousand to one million for Localized and Fragmented profiles.}
+\Description{Lagged-stage runtime, excluding ordinary preprocessing, versus sequence length from ten thousand to one million for Localized, Fragmented, and Misaligned profiles.}
 \end{minipage}\hspace{0.04\columnwidth}%
 \begin{minipage}[t]{0.36\columnwidth}
 \centering
 \includegraphics[width=\linewidth]{fig/ex3_memory_T.pdf}
 \caption{EX-3: Peak RSS versus sequence length (mean $\pm$ standard deviation, log--log scale).}
 \label{fig:ex3-memory}
-\Description{Peak RSS versus sequence length from ten thousand to one million for Localized and Fragmented profiles.}
+\Description{Peak RSS versus sequence length from ten thousand to one million for Localized, Fragmented, and Misaligned profiles.}
 \end{minipage}
 \end{figure}
 
-All conditions completed successfully.
-At one million time points, the mean lagged-stage runtimes for Localized and Fragmented were 7.02 and 4.83 seconds, respectively, and the mean whole-process peak RSS remained below 178\,MiB for both profiles (Figures~\ref{fig:ex3-time} and~\ref{fig:ex3-memory}).
-At this length, Localized and Fragmented produced approximately 1.2325 million and 0.7648 million intervals on average, respectively.
-Under these generation settings, the method handled long sequences that yielded large numbers of intervals.
+All 15 conditions completed successfully.
+At one million time points, the mean lagged-stage runtimes for Localized, Fragmented, and Misaligned were 7.03, 4.79, and 5.18 seconds, respectively.
+The corresponding mean whole-process peak RSS values were 175.4, 137.2, and 157.8\,MiB (Figures~\ref{fig:ex3-time} and~\ref{fig:ex3-memory}).
+The mean number of enumerated intervals at this length ranged from approximately 0.7648 to 1.2325 million across the profiles.
+Under these generation settings, the method handled long sequences with three types of locally concentrated occurrences.

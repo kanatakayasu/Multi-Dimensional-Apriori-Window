@@ -4,7 +4,31 @@
 対象は [ICCDE公式サイト](https://www.iccde.org/) の会議である。
 **投稿区分はFull Paper（論文集掲載を目指す）に決定。ユーザー確認：2026-11-30。**
 
-**最新の改訂（2026-12-05）：実験の配置名を日英の本文・図で統一し、英語の実験節見出しを日本語へ同期した。**
+**最新の改訂（2026-12-05）：3配置へ統一した英語TeXをWordへ同期した。**
+
+- [更新したWord原稿](submission/iccde2027_full_paper.docx)と[LibreOffice確認PDF](submission/iccde2027_full_paper.pdf)。
+  EX-1〜3の本文・図・数値、要旨・結論を反映した。[同期・確認記録](doc/word_build.md)を参照。
+- 公式スタイルと余白を維持。LibreOffice確認PDFは11ページ。
+  その後、ユーザーのWord出力 [Lagged Apriori.pdf](<submission/Lagged Apriori.pdf>) を全ページ確認し、
+  10ページ・約1.10 MBで3配置の最新版を反映済みと確認した。[検証](doc/user_word_pdf_20261205_checks.json)を参照。
+  ユーザー保存のDOCX・PDFはこちらでは変更していない。
+
+直前の改訂（2026-12-05）：EX-1・EX-2・EX-3を3配置へ統一し、日本語の確認後に英語TeXへ反映した。
+
+- 掲載する配置は「局所集中・短期反復・集中期間の不一致」。全域頻出の元データは保持する。
+  EX-1は15入力、EX-2は12条件・240試行、EX-3は15条件・300試行を、完了済みの測定から選択した。
+- 本文・図・要旨・結論を更新し、日英とも10ページでコンパイル済み。
+  [掲載値・図の再現手順](doc/three_profiles_20261205.md)と[検証記録](doc/three_profiles_20261205_checks.json)を参照。
+- このTeX改訂時点ではWordを保持した。その後、冒頭の追加指示でWordにも3配置を反映した。
+
+直前の改訂（2026-12-05）：当時の英語TeX原稿を公式テンプレートのWord版へ同期した。
+
+- [Word原稿](submission/iccde2027_full_paper.docx)と[確認PDF](submission/iccde2027_full_paper.pdf)。
+  本文・数式・疑似コード・証明・5図・8文献を同期し、詳細を[Word同期記録](doc/word_build.md)へ保存した。
+- 日本語・英語TeXと実験データは編集していない。4配置EX-3は400試行と監査を完了したが、
+  ユーザーの「まだ作成しないで」により論文への反映を保留中。Wordにも現在の英語稿の2配置EX-3を掲載する。
+
+直前の改訂（2026-12-05）：実験の配置名を日英の本文・図で統一し、英語の実験節見出しを日本語へ同期した。
 
 - 「局所集中・短期反復・集中期間の不一致・全域頻出」は英語で「Localized・Fragmented・Misaligned・Dense」とする。
   EX-1図の別名Short bursts・Globalを解消し、日本語図も本文と同じ日本語名にした。生成条件・数値は変更していない。
@@ -29,19 +53,19 @@
   [今回の日英同期・検証記録](doc/bilingual_sync_20261204_range_only_checks.json)を参照。
   英語12ページ、日本語11ページ。Wordは更新していない。
 
-**EX-3の最新状態：2026-12-05のユーザー指示で、保存済み130試行から再開した。**
+**EX-3の最新状態：全400試行・監査を完了し、そのうち3配置の300試行を日英TeXへ反映済み。**
 
-- 再開時点で400試行中130試行が正常完了（計時89・計数41）。残り270試行を同じ設定で実行中。
-  凍結ソース59ファイル・バイナリ2本・実行環境の一致を確認し、終了後の監査・再集計も設定した。
-  [途中結果・再開手順](doc/ex3_four_profiles_results.md)を参照。実行状態はrun内の`resume.json`、ログは`resume_20261205.log`。
-- 4配置の結果は論文未反映。日本語のEX-3本文・図は従来の2配置を保持する。
+- 保存済み130試行から再開し、残り270試行を同じ設定で完了した。出力不一致・カウンタ不整合は0件。
+  [最終集計](../../experiments/reports/iccde-20261204-ex3-four-profiles-v1/summary.md)を参照。
+  [中断・再開の履歴](doc/ex3_four_profiles_results.md)、run内の`resume.json`と`resume_20261205.log`も保持する。
+- 論文の3系列は、局所集中・短期反復も含めて同じ再測定runから選択する。全域頻出の100試行は保存する。
 
-再開した追加実験の設計：
+完了した追加実験の設計と今回の掲載範囲：
 
 - 局所集中・短期反復・集中期間の不一致・全域頻出について、系列長1万〜100万の5段階を測定する。
-  [設計・再現手順](doc/ex3_four_profiles_design.md)に従い、20条件・100入力・400試行を実施する。
-- 再開・完了後に日本語のFig. 4・5、実験章、アブスト、結論を更新する。
-  EX-1・EX-2の結果と図、英語TeX、Wordは今回の対象外。
+  [実行時の設計](doc/ex3_four_profiles_design.md)に従い、20条件・100入力・400試行を実施した。
+- [3配置の掲載設定](../../experiments/configs/iccde2027_ex3_three_profiles_paper.json)で、
+  Fig. 4・5、実験章、要旨、結論を更新した。EX-1・EX-2も同じ3配置へ統一済み。Wordは更新していない。
 
 以下は今回の同期以前の改訂履歴。「英語未反映」「同期待ち」は各改訂時点の状況を表す。
 
@@ -351,7 +375,8 @@ ACM Open参加機関や免除条件でAPCの要否が変わる。著者所属の
   旧2配置の再生成：`python3 tools/scripts/gen_figs.py --iccde-ex23-report experiments/reports/iccde-20261203-review-ex23-v1/report.json`
   （リポジトリルートから実行、日本語のみ。新しい4配置EX-3図を上書きするため、旧稿の再現時は別の`--output-dir`を指定する）。
   4配置EX-3の再生成方法は[追加設計](doc/ex3_four_profiles_design.md)を参照。英語の生成には明示的な同期指示が必要。
-  数値・出典ハッシュは各言語の`fig/ex23_measurement_source.json`に保存する。
+  上記は旧稿の再現手順。現在の3配置の生成は[最新の再現手順](doc/three_profiles_20261205.md)を使う。
+  数値・出典ハッシュは各言語の`fig/ex2_measurement_source.json`と`fig/ex3_measurement_source.json`に保存する。
 - EX-4は[iccde-20261203-ex4-v2](../../experiments/reports/iccde-20261203-ex4-v2/summary.md)。
   2住宅×9条件×5回の90試行がすべて完了した。事前選択の12事例の順逆方向も独立計数と照合済み。
   [EX-4の結果](doc/ex4_results.md)は過去に日英へ反映したが、現行稿には掲載しない。保存図の再生成は

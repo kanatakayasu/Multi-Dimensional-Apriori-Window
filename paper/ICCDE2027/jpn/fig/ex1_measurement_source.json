@@ -6,8 +6,7 @@
   "profile_labels": {
     "localized": "\u5c40\u6240\u96c6\u4e2d",
     "fragmented": "\u77ed\u671f\u53cd\u5fa9",
-    "misaligned": "\u96c6\u4e2d\u671f\u9593\u306e\u4e0d\u4e00\u81f4",
-    "dense": "\u5168\u57df\u983b\u51fa"
+    "misaligned": "\u96c6\u4e2d\u671f\u9593\u306e\u4e0d\u4e00\u81f4"
   },
   "audit_sha256": "04dd405ed88b895162117725088d7e8a0883ae0295213f1773420dd593664bfe",
   "methods": [
@@ -36,14 +35,12 @@
         1,
         3
       ]
-    ],
-    [
-      "dense",
-      [
-        1,
-        3
-      ]
     ]
+  ],
+  "selected_profiles": [
+    "localized",
+    "fragmented",
+    "misaligned"
   ],
   "selected_lag_ranges": [
     [
@@ -52,25 +49,25 @@
     ]
   ],
   "layout": "horizontal",
-  "selected_input_count": 20,
+  "selected_input_count": 15,
   "selected_means": [
     {
       "method": "Full",
-      "n": 20,
+      "n": 15,
       "f1": 1.0,
       "jaccard": 1.0
     },
     {
       "method": "G-LSP/pairs-strict/min1",
-      "n": 20,
-      "f1": 0.43779168253062584,
-      "jaccard": 0.5394162420741535
+      "n": 15,
+      "f1": 0.5047245186375621,
+      "jaccard": 0.5424019959043491
     },
     {
       "method": "SSPMTW/nonoverlap",
-      "n": 20,
-      "f1": 0.95,
-      "jaccard": 0.5762118918337771
+      "n": 15,
+      "f1": 1.0,
+      "jaccard": 0.5420134675669873
     }
   ],
   "metrics": "Pattern F1 and GT-pattern macro temporal-coverage Jaccard at F1-optimal settings; tie broken by Jaccard.",
@@ -79,10 +76,10 @@
     1
   ],
   "jaccard_empty_ground_truth": "Excluded with N/A",
-  "jaccard_valid_inputs": 20,
+  "jaccard_valid_inputs": 15,
   "cost_comparison": false,
   "files": {
-    "ex1_heatmap.pdf": "bb333ceb08971bc1d98f205aec21d6d5c6caa14d7160bfb2705755aac55fae03",
-    "ex1_heatmap.png": "6ceb57181de0cd7baca9f6872f8edbdf3f7135d7e5774f8363e09c6c81b18c40"
+    "ex1_heatmap.pdf": "f7745c5747775c6071ad56a9b0539a6f793e8f2b82deae69c3920c9c67539a99",
+    "ex1_heatmap.png": "735939eaab83fbe654d2807990a74b43ba4676506e031530f6120dd132d298a4"
   }
 }

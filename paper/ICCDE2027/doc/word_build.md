@@ -1,89 +1,88 @@
 # ICCDE Word同期・確認記録
 
-2026-12-04の明示指示により、日本語の最新差分を英語TeXへ反映し、現在の英語原稿全体を会議公式Wordテンプレートへ同期した。
+2026-12-05の「次はWordに反映」という指示に基づき、3配置へ統一した最新の英語TeX全体を公式Wordテンプレートへ同期した。
 
-- 原稿: [Word](../submission/iccde2027_full_paper.docx)
-- 確認用: [Word由来のPDF](../submission/iccde2027_full_paper.pdf)
-- 現行のページ数・ハッシュ・検証結果: [word_build_checks.json](word_build_checks.json)
-- 前回の日英同期: [bilingual_sync_20261204_clarity_checks.json](bilingual_sync_20261204_clarity_checks.json)
-- 旧定義のWord稿に対する過去の監査: [experiment_build_checks.json](experiment_build_checks.json)
+**追加確認：ユーザーがMicrosoft Wordから出力した [Lagged Apriori.pdf](<../submission/Lagged Apriori.pdf>) は10ページ・1,099,816 bytes。**
+3配置の最新版であること、本文191箇所、図5点、番号付き7式、疑似コード2本、参考文献8件を照合し、全10ページを目視確認した。
+用紙・余白・フォント埋込み・図と数式の表示に問題を認めなかった。PDF自体は編集していない。
+[ユーザー出力PDFの検証](user_word_pdf_20261205_checks.json)を参照。下記11ページはLibreOfficeでの確認用出力の結果である。
+
+- [Word原稿](../submission/iccde2027_full_paper.docx)
+- [確認用PDF](../submission/iccde2027_full_paper.pdf)
+- [現行のハッシュ・検証結果](word_build_checks.json)
+- 英語TeXは10ページ。公式Wordテンプレートで変換し、LibreOfficeで出力した確認PDFは**11ページ**。
+  Word約0.32 MB、PDF約0.70 MB。4 MB以下だが、確認PDFは公開上限10ページを超える。
+  今回は内容の同期であり、ページ合わせのための本文削除・フォント縮小・余白変更は行っていない。
 
 ## 反映範囲
 
-タイトル、著者情報、アブスト、関連研究、問題定義、提案手法、実験章、結論、参考文献を同期した。
-5.1には、EX-1では直接列挙と比較手法のパラメータ探索が可能な小規模データを、
-EX-2・EX-3では高速化と計算費用を評価する大規模データを使う理由を追加した。
-背景頻度・埋め込む関係・ラグ範囲も評価目的に合わせて設定する点を明記した。
+タイトル、著者・所属・メール、アブスト、キーワード、関連研究、問題定義、提案手法、実験、結論、謝辞、参考文献を同期した。
+現在の英語TeX・日本語TeXは編集していない。8件の参考文献の番号も英語TeXと照合した。
 
-EX-1は設計のみを掲載する。途中結果は掲載せず、実験は再開していない。
-EX-4本文・図は除き、実データでの解釈性・有用性の評価は結論の今後の課題に含めた。
-EX-2・EX-3の既存測定値と図は変更していない。
+- 全実験で局所集中・短期反復・集中期間の不一致の3配置を掲載する。
+- EX-1：ラグ範囲[1,3]・15入力とF1/Jaccardヒートマップ。
+  平均F1・JaccardはG-LSPで0.505・0.542、SSPMTWで1・0.542。
+  SSPMTWのパターン集合が一致したことと、比較手法の被覆期間が一致しなかったことを区別する。
+- EX-2：3配置のアブレーション。通常版前処理を除くラグ段階時間、12.1〜17.6倍の結果。
+- EX-3：完了・監査済みrunの3配置・15条件・300試行を掲載する。
+  100万時刻で7.03秒・4.79秒・5.18秒、平均ピークRSSは175.4・137.2・157.8 MiB。
+  [3配置への統一記録](three_profiles_20261205.md)の要旨・本文・結論と図を反映済み。
+- 6章、8小節、6つの第3階層見出し、1定義、2補題、1定理、3証明。
+- 編集可能なOMML数式253個、番号付き7式、疑似コード2本。
+- 図5点と代替テキスト。Fig. 1は本文幅、Fig. 2は82%、Fig. 3は64%、Fig. 4・5は各36%幅で横並び。
+- 参考文献8件と謝辞。EX-4は掲載せず、実データ評価は今後の課題とする。
 
-以後も日本語を編集の正本とする。次の英語更新・Word更新は、それぞれユーザーの明示指示後に行う。
+更新先は `submission/iccde2027_full_paper.docx` と同名PDF。
+ユーザーが保存した `submission/Lagged Apriori.docx` と `Lagged Apriori.pdf` は変更していない。
+以後は再び日本語を編集の正本とし、英語・Wordの更新はそれぞれ次の明示指示後に行う。
 
 ## 変換方法
 
-日英の各フォルダで `latexmk main.tex` を実行した後、リポジトリルートから実行する。
+既存環境 `/tmp/iccde-word-env` のPandoc、python-docx、PyMuPDF、lxmlを用いる。
+新規環境が必要な場合の依存関係は `word_build_checks.json` に記録している。
+英語フォルダで `latexmk main.tex` を実行し、auxの参照番号を最新にした後、リポジトリルートで実行する。
 
 ```sh
-python3 -m venv /tmp/iccde-word-env
-/tmp/iccde-word-env/bin/pip install pypandoc_binary==1.17 python-docx==1.2.0 PyMuPDF==2.2 lxml==6.2.1
 /tmp/iccde-word-env/bin/python tools/scripts/build_iccde_word.py
 ```
 
-依存関係は一時環境に置き、プロジェクト・システムの依存ファイルを変更しない。
-中間TeX・DOCX、PNG、変換記録はGit対象外の `runs/iccde-word-build/` に生成する。
-現在の変換処理は次の内容を維持する。
+中間TeX・DOCX、300 dpiの図PNG、変換記録は `runs/iccde-word-build/` に生成する。
+公式 `template/acm_template.docx` のスタイルXML、US Letterの用紙・余白を維持する。
+テンプレートのサンプル本文・画像・ヘッダー・フッターは含めない。
+著者情報は `frontmatter/authors.tex`、本文・図は `eng/`、参考文献は共有BibTeXとACM CSLから取得する。
+図番号・式番号・引用番号は英語TeXのauxに対応させる。
+数式は編集可能なOMML、疑似コードは途中改ページを避ける段落、横並び図のキャプションは罫線なしの配置用表とする。
 
-- 公式 `template/acm_template.docx` のスタイル定義とUS Letterの用紙・余白設定。
-  サンプル本文・画像・ヘッダー・フッターは取り込まない。
-- タイトルは `eng/main.tex`、著者・所属・メールは共通の `frontmatter/authors.tex`、
-  キーワードは英語アブストから取得する。菅先生の連絡先は `s.suga@kansai-u.ac.jp`。
-- 6章、関連研究3小節、提案手法の第3階層見出し、実験章4小節。
-- 編集可能なOMML数式、番号付き7式、2本の疑似コードと2つの補題・証明。
-  疑似コード内で改ページせず、入力・出力行はTeXと同じく行番号に含めない。
-- 現行の4図と代替テキスト。Fig. 1は本文幅、Fig. 2は64%幅、Fig. 3・4は各32%幅で横並び。
-  横並びには罫線なしの配置用Word表を1つ使う。データ表はない。PDF図を300 dpiの画像として取り込む。
-- 引用文献7件を共有BibTeXと保存済みACM CSLから生成する。
-  図・数式・節等の参照番号は英語TeXのauxで解決する。
-  これらは固定文字列なので、TeXの番号が変わった場合は再生成する。
-
-公式スタイルのXML一致と全余白・用紙サイズの一致を変換時にも検証する。
-ページ合わせのためのフォント・余白変更は行わない。
-LibreOfficeでもスクリプト体の数式文字を維持できるようUnicode文字を使い、数式の文字サイズは公式本文の9 ptに合わせる。
-第3階層の見出しは、Pandocが未定義の `Heading3` を付けた場合も公式の `Head3` に対応付ける。
+謝辞の公式 `AckHead` / `AckPara` スタイルを使用し、現行TeXから定義・補題・定理・証明の個数を読み取って照合する。
+今回、Pandocが集合差記号をASCIIバックスラッシュとしてOMMLへ出力し、LibreOfficeで表示が崩れる問題を修正した。
+変換用の中間TeXだけで `\setminus` を数学記号U+2216へ置換し、元のTeXと数式の意味を保持する。
+DOCX・PDFで2箇所の集合差記号を照合し、PDFの数式エラー表示も検査する。
+公式のスタイル定義自体は変更しない。
 
 ## PDF出力と確認
 
-確認PDFはLibreOffice 26.8.3 ARMを専用プロファイルで起動して生成する。
-システムにインストールせず、一時マウントした公式配布アプリから実行できる。
-実行パスとFontconfigはローカル環境に合わせる。今回の例:
+今回の確認PDFはLibreOffice 26.8.3 ARMで出力した。
+変換時にこちらからMicrosoft Word本体での再保存・PDF出力は行っていない。
+その後、ユーザー提供のWord出力PDFで10ページに収まることを確認した（冒頭参照）。
 
 ```sh
 FONTCONFIG_FILE=/tmp/iccde-fonts.conf /tmp/iccde-lo/LibreOffice.app/Contents/MacOS/soffice \
-  -env:UserInstallation=file:///tmp/iccde-lo-profile-20261204 \
-  --headless --convert-to pdf --outdir /tmp/iccde-render \
+  -env:UserInstallation=file:///tmp/iccde-lo-profile-three-profiles-20261205 \
+  --headless --convert-to pdf --outdir runs/iccde-word-sync-three-profiles-20261205 \
   paper/ICCDE2027/submission/iccde2027_full_paper.docx
 ```
 
-Fontconfigには `~/Library/Fonts` のLinux Libertine O・Linux Biolinum O・InconsolataN、
-システムとLibreOfficeのフォントディレクトリを指定する。フォントやアプリ本体をリポジトリには追加しない。
-
-出力PDFの全ページを確認し、本文・数式の欠落、図の切れ、見出し・キャプションの分離を点検してから
-`submission/iccde2027_full_paper.pdf` に保存する。その後:
+全11ページを目視確認し、本文・数式・図・キャプションの欠落や切れがないことを確認した。
+確認後のPDFを `submission/iccde2027_full_paper.pdf` に保存し、次を実行した。
 
 ```sh
 /tmp/iccde-word-env/bin/python tools/scripts/check_iccde_submission.py \
   --visual-reviewed --renderer 'LibreOffice 26.8.3 ARM'
 ```
 
-監査では日英のコンパイルと引用・ラベルの対応、中間DOCXからの全段落・数式の保持、
-図の数・幅・代替テキスト、PDF本文、数式番号・図番号・疑似コード・参考文献、ページ内への収まりを照合する。
-旧実験の数値や旧図表数を検証条件に流用しない。
+監査では、中間DOCXの144段落・数式の保持、PDFの長い本文文字列191箇所、見出し・証明・式番号・疑似コード番号、
+5図の幅・代替テキスト、8文献、ページ内への収まりを照合した。
+別途、3配置の掲載値・文言を照合し、原稿・図・実験記録・ユーザー保存の提出用コピーなど174ファイルの不変を確認した。
+ページ上限・ファイルサイズと、内容変換の正確性は別々に記録する。
 
-Microsoft Word本体での再描画・改ページは未検証であり、PDFはLibreOfficeによる確認結果である。
-9〜10ページ・4 MB以下という保存済みの投稿要件との一致は監査JSONで別途報告する。
-今回は進捗の同期であり、EX-1の完了や投稿準備の完了を意味しない。
-
-前回のソース検証（Python 451件、Rust 101件）は `runs/iccde-20261204-clarity-sync/` に保存済みで、
-以後アルゴリズム・実験コードの変更はない。今回の追加確認はTeX、Word変換処理、生成文書を対象とする。
+今回の旧Word・旧PDF、ソースのハッシュ、画像・ログ・補足検証は `runs/iccde-word-sync-three-profiles-20261205/` に保存した。

@@ -1,10 +1,11 @@
 # EX-3：4配置への拡張（2026-12-04）
 
-**状態：2026-12-05のユーザー指示で再開。保存済み130/400試行を引き継ぎ、残り270試行を実行中。**
-[途中結果・保存内容・再開方法](ex3_four_profiles_results.md)を参照。
+**状態：2026-12-05に全400試行・監査を完了。最新指示で3配置・300試行を日英TeXへ反映済み。**
+[完了結果と中断・再開記録](ex3_four_profiles_results.md)、[現在の掲載範囲](three_profiles_20261205.md)を参照。
+以下の4配置は凍結済みの実行設計。全域頻出も測定記録には残すが、現在の論文には掲載しない。
 
 ユーザーの「2配置ではなく4配置で実施し、完了後に論文へ反映」という指示に基づく。
-日本語稿のみを更新し、英語TeX・Wordは次の同期指示まで保持する。
+当初は日本語のみの更新指示だったが、最新指示で日本語確認後の英語同期も実施した。Wordは保持する。
 
 ## 設計
 
@@ -38,4 +39,5 @@ python3 -m experiments.iccde.v2_report --run-id iccde-20261204-ex3-four-profiles
 python3 tools/scripts/gen_figs.py --iccde-ex23-report experiments/reports/iccde-20261204-ex3-four-profiles-v1/report.json --iccde-ex23-config experiments/configs/iccde2027_ex3_four_profiles.json
 ```
 
-途中結果を `ex3_four_profiles_results.md` に記録した。全試行完了・監査・論文への反映は未実施。
+完了結果を `ex3_four_profiles_results.md` に記録した。現在の3配置の図生成には
+`experiments/configs/iccde2027_ex3_three_profiles_paper.json`を使う。上記4配置の描画コマンドは当初設計の再現用である。
