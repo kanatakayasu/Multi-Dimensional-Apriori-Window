@@ -24,6 +24,8 @@ import subprocess
 import time
 
 
+from experiments.common import digest, write_json
+
 ROOT = Path(__file__).resolve().parents[2]
 VARIANTS = ("Naive", "Stride-only", "Pruning-only", "Full")
 SHAPES = ("rectangle", "moving", "intermittent", "expanding")
@@ -35,19 +37,8 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def digest(path):
-    sha = hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for block in iter(lambda: stream.read(1 << 20), b""):
-            sha.update(block)
-    return sha.hexdigest()
-
-
 def save_json(path, data):
-    path = Path(path)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    write_json(path, data, trailing_newline=True)
 
 
 def stats(values):

@@ -1,5 +1,5 @@
 """Render compact bilingual CASAS figures from audited, frozen inputs."""
-import hashlib
+from artifact_utils import digest
 import json
 from pathlib import Path
 import sys
@@ -22,10 +22,6 @@ LABELS = {
                 cooccurrence='Co-occurrence X ∪ Y', support='Support',
                 time='Window start time relative to reference (h)'),
 }
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def case_curves(report, manifest, case):

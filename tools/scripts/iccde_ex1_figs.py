@@ -1,5 +1,5 @@
 """Generate EX-1 assets exclusively from an audited completed run."""
-import hashlib
+from artifact_utils import digest as sha
 import json
 from pathlib import Path
 from statistics import mean
@@ -12,10 +12,6 @@ from iccde_profile_labels import PROFILE_LABELS
 
 METHODS=['Full','G-LSP/pairs-strict/min1','SSPMTW/nonoverlap']
 PROFILES=['single_burst','two_bursts','mixed','shared_consequent']
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def generate(report_path, output, *, lag_range=None, profiles=None, language='jpn'):

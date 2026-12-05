@@ -5,7 +5,7 @@ separately from conversion correctness. Requires the Word builder environment.
 """
 import argparse
 from datetime import datetime, timezone
-import hashlib
+from artifact_utils import digest
 import importlib.metadata
 import json
 from pathlib import Path
@@ -19,10 +19,6 @@ from lxml import etree
 import pymupdf
 
 from build_iccde_word import BUILD, ENG, PAPER, ROOT, manuscript_metadata
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def pdf_record(path):

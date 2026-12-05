@@ -68,7 +68,8 @@ def command(args):
 def source_paths():
     paths = [ROOT / 'experiments/configs/taimma2027.json',
              ROOT / 'experiments/run/taimma_experiments.py',
-             ROOT / 'experiments/thesis/runtime.py', ROOT / 'experiments/run/thesis_ablation.py']
+             ROOT / 'experiments/thesis/runtime.py', ROOT / 'experiments/common.py',
+             ROOT / 'experiments/run/thesis_ablation.py']
     for name in ['apriori_window_pair', 'apriori_window_1d']:
         paths += [ROOT / name / 'Cargo.toml', ROOT / name / 'Cargo.lock']
         paths += sorted((ROOT / name / 'src').rglob('*.rs'))

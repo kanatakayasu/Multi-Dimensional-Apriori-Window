@@ -7,7 +7,7 @@ Runtime plots exclude the separately timed ordinary Apriori-Window prepass.
 """
 from __future__ import annotations
 
-import hashlib
+from artifact_utils import digest
 import json
 import math
 from pathlib import Path
@@ -44,10 +44,6 @@ SCALE_SERIES = [
     ("misaligned", "#3187ad", "^", "-."),
     ("dense", "#173f61", "D", ":"),
 ]
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def with_lag_timing(row):

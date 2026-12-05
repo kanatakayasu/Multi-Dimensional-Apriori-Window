@@ -13,19 +13,13 @@ import statistics
 
 from experiments.iccde.f1_grid import ROOT, METHODS, pattern_set, score
 from experiments.iccde.v2_report import report as report_ex23
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import describe, digest, write_json
 
 PROFILES = {'single_burst':'一つの集中期間', 'two_bursts':'複数の集中期間',
             'mixed':'集中・分散の混在', 'shared_consequent':'後件の共有'}
 LABELS = {'Lagged Apriori-Window':'提案手法', 'CP-growth-definition-reference':'CP-growth定義参照',
           'FITI-definition-reference':'FITI定義参照'}
 ORDER = ['Lagged Apriori-Window', *METHODS]
-
-
-def describe(values):
-    values=list(values)
-    return dict(mean=statistics.mean(values), sd=statistics.stdev(values) if len(values)>1 else 0,
-                min=min(values), max=max(values), n=len(values)) if values else None
 
 
 def csv_write(path, rows):

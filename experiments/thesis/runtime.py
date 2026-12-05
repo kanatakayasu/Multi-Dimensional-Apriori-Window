@@ -1,5 +1,4 @@
 """Serial subprocess measurements, timeouts, memory limits and durable manifests."""
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,19 +9,8 @@ import time
 from datetime import datetime, timezone
 
 
-def digest(path):
-    sha = hashlib.sha256()
-    with open(path, 'rb') as source:
-        for chunk in iter(lambda: source.read(1 << 20), b''):
-            sha.update(chunk)
-    return sha.hexdigest()
-
-
-def write_json(path, data):
-    path = Path(path)
-    tmp = path.with_suffix(path.suffix + '.tmp')
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False))
-    tmp.replace(path)
+# Re-export for callers of the original runtime API.
+from experiments.common import digest, write_json
 
 
 def process_tree_rss(pid):

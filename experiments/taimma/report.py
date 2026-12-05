@@ -9,18 +9,12 @@ from pathlib import Path
 import shutil
 import statistics
 
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import describe, digest, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
 LABELS = {'full': 'Full', 'parent-only': 'Parent-only', 'left-only': 'Left-only',
           'no-interval': 'No-interval', 'start-scan': 'Start-scan',
           'naive': 'Naive', 'stride-only': 'Stride-only', 'pruning-only': 'Pruning-only'}
-
-
-def describe(values):
-    values = list(values)
-    return dict(mean=statistics.mean(values), sd=statistics.stdev(values) if len(values) > 1 else 0,
-                min=min(values), max=max(values), n=len(values)) if values else None
 
 
 def aggregate(manifest, records):

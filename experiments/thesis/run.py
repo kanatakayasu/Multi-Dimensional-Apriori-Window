@@ -313,7 +313,7 @@ def main():
     runner=Runner(args.out,config)
     snapshot=runner.directory/'source'
     snapshot.mkdir(exist_ok=True)
-    paths=subprocess.check_output(['rg','--files','experiments/thesis','experiments/run', 'experiments/third_party', 'apriori_window_1d','apriori_window_md'],text=True).splitlines()
+    paths=subprocess.check_output(['rg','--files','experiments/common.py','experiments/thesis','experiments/run', 'experiments/third_party', 'apriori_window_1d','apriori_window_md'],text=True).splitlines()
     sources={p:digest(ROOT/p) for p in paths if Path(p).suffix in ['.py','.rs','.toml','.lock','.jar','.java']
              and '/tests/' not in p and '/target/' not in p and not p.endswith(('report.py','metadata.py'))}
     environment=dict(platform=platform.platform(),python=sys.version,

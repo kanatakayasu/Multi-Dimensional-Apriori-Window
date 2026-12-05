@@ -7,7 +7,7 @@ This reports the input as stored; coordinates are never rebased or sampled.
 from __future__ import annotations
 
 import argparse
-import hashlib
+import sys
 import json
 from collections import Counter
 from datetime import date, timedelta
@@ -15,20 +15,16 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from experiments.common import digest as sha256
+
 DATASETS = (
     ("chicago", "Chicago Crime", "chicago_crime_3d_bs0p020", 3),
     ("nypd", "NYPD", "nyc_crime_3d_bs0p010", 3),
     ("nyc311", "NYC 311", "nyc_311_3d_bs0p010", 3),
     ("usgs", "USGS", "usgs_eq_4d_california_blat0.5_blon0.5_bdep35", 4),
 )
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def profile_dataset(key: str, name: str, stem: str, dimensions: int) -> dict:
