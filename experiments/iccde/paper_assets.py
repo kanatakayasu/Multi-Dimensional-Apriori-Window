@@ -1,5 +1,7 @@
-"""Generate bilingual shared table rows and copy verified report figures."""
+"""Regenerate archived, both-endpoints table rows and verified report figures."""
+import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 
@@ -20,10 +22,12 @@ def write_rows(path, command, lines):
                     + '\n'.join(lines) + '\n}\n')
 
 
-def generate():
+def generate(output=None):
     paper = ROOT / 'paper/ICCDE2027'
-    tables = paper / 'tables'
-    tables.mkdir(exist_ok=True)
+    assets = Path(output) if output is not None else paper / 'archive/assets'
+    tables = assets / 'tables'
+    tables.mkdir(parents=True, exist_ok=True)
+    (assets / 'eng/fig').mkdir(parents=True, exist_ok=True)
     source = ROOT / 'experiments/reports/taimma-20261129-ex34-v1'
     report = json.loads((source / 'report.json').read_text())
     ex3 = [r for r in report['conditions'] if r['stage'] == 'EX-3' and r['ordinary_variant'] == 'full']
@@ -41,7 +45,7 @@ def generate():
     write_rows(tables / 'ex4_rows.tex', 'ExFourRows', lines)
     sources = {str(source.relative_to(ROOT) / 'report.json'): digest(source / 'report.json')}
     for name in ['ex4_time.pdf', 'ex4_memory.pdf', 'ex4_output.pdf']:
-        shutil.copy2(source / name, paper / 'eng/fig' / name)
+        shutil.copy2(source / name, assets / 'eng/fig' / name)
         sources[str(source.relative_to(ROOT) / name)] = digest(source / name)
     ex2_path = ROOT / 'experiments/reports/iccde-20261130-ex2-v1/report.json'
     if ex2_path.exists():
@@ -80,7 +84,7 @@ def generate():
         sources[str(ex5_path.relative_to(ROOT))] = digest(ex5_path)
         for house in ['hh113', 'mv001']:
             figure = ex5_path.parent / f'ex5_{house}.pdf'
-            shutil.copy2(figure, paper / 'eng/fig' / figure.name)
+            shutil.copy2(figure, assets / 'eng/fig' / figure.name)
             sources[str(figure.relative_to(ROOT))] = digest(figure)
     native_path = ROOT / 'experiments/reports/iccde-20261130-poermh-v2/report.json'
     if native_path.exists():
@@ -97,10 +101,12 @@ def generate():
             lines.append(f'{profile.capitalize()} & {length:,} & ' + ' & '.join(values) + r' \\')
         write_rows(tables / 'poermh_rows.tex', 'PoermhRows', lines)
         sources[str(native_path.relative_to(ROOT))] = digest(native_path)
-    outputs = list(tables.glob('ex*.tex')) + list(tables.glob('poermh*.tex')) + list((paper / 'eng/fig').glob('ex[45]_*.pdf'))
-    write_json(paper / 'doc/experiment_assets.json', dict(generator='experiments/iccde/paper_assets.py',
-        sources=sources, outputs={str(p.relative_to(ROOT)): digest(p) for p in outputs}))
+    outputs = list(tables.glob('ex*.tex')) + list(tables.glob('poermh*.tex')) + list((assets / 'eng/fig').glob('ex[45]_*.pdf'))
+    write_json(assets / 'experiment_assets.json', dict(generator='experiments/iccde/paper_assets.py',
+        sources=sources, outputs={os.path.relpath(p, ROOT): digest(p) for p in outputs}))
 
 
 if __name__ == '__main__':
-    generate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, help='Override the archive asset directory')
+    generate(parser.parse_args().output_dir)

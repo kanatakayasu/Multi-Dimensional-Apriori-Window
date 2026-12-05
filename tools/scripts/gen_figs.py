@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate ICCDE method illustrations or correct labels in archived AROB figures.
+"""Generate ICCDE figures or correct labels in archived AROB figures.
+
+With no mode selected, regenerate historical illustrations into archive/assets/.
 
 Run from any directory:
     python3 tools/scripts/gen_figs.py
@@ -281,7 +283,7 @@ def main():
         from iccde_ex4_figs import export
 
         language = args.language or "jpn"
-        export(args.iccde_ex4_report, args.output_dir or root / "paper/ICCDE2027" / language / "fig",
+        export(args.iccde_ex4_report, args.output_dir or root / "paper/ICCDE2027/archive/assets" / language / "fig",
                language=language)
         return
     if args.iccde_ex23_report:
@@ -307,9 +309,11 @@ def main():
     if args.arob_labels:
         correct_arob_labels(root / "paper/AROB2027/jpn/fig")
         return
-    output = args.output_dir or root / (
-        "paper/ICCDE2027/jpn/fig" if args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_jpn
-        else "paper/ICCDE2027/eng/fig")
+    language = "jpn" if args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_jpn else "eng"
+    asset_root = root / "paper/ICCDE2027"
+    if not (args.iccde_ordinary_en or args.iccde_ordinary_jpn):
+        asset_root /= "archive/assets"
+    output = args.output_dir or asset_root / language / "fig"
     output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({
         "font.family": "serif", "font.serif": ["DejaVu Serif"],

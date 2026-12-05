@@ -1,5 +1,5 @@
 % ICCDE 2027: Japanese companion, migrated 2026-11-30.
-% Build from this directory with XeLaTeX: latexmk main.tex
+% Build this historical manuscript with XeLaTeX: latexmk expanded.tex
 % TeX is the editing source; the final English paper will use the Word template.
 % No page reduction here.
 \documentclass[manuscript,screen]{acmart}
@@ -10,7 +10,11 @@
 \setCJKmonofont{Hiragino Sans}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\graphicspath{{../eng/}}
+% Resolve historical figure/table paths without changing archived sections.
+\graphicspath{{../archive/assets/eng/}{../archive/assets/jpn/}}
+\makeatletter
+\def\input@path{{../archive/assets/eng/}}
+\makeatother
 \input{../frontmatter/venue}
 
 % Keep ACM theorem styles/counters, translating only the displayed names.

@@ -1,11 +1,16 @@
 % ICCDE 2027: single-column working draft, migrated 2026-11-30.
 % TeX is the editing source; the final paper will use the official Word template.
-% Build from this directory: latexmk main.tex
+% Build this historical manuscript: latexmk expanded.tex
 % Page reduction is deferred; preserve the complete current draft.
 \documentclass[manuscript,screen]{acmart}
 
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+% Resolve historical figure/table paths without changing archived sections.
+\graphicspath{{../archive/assets/eng/}{../archive/assets/jpn/}}
+\makeatletter
+\def\input@path{{../archive/assets/eng/}}
+\makeatother
 \input{../frontmatter/venue}
 
 \begin{document}
