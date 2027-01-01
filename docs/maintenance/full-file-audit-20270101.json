@@ -1,0 +1,421 @@
+{
+  "baseline_commit": "19f996ba22613d6576e5fa8f21684be7aace96ae",
+  "files_examined": 139302,
+  "tracked_before": 1199,
+  "new_project_files": [
+    {
+      "path": "apriori_window_md/tests/candidate_compatibility.rs",
+      "category": "test_source",
+      "action": "add",
+      "bytes": 871,
+      "sha256": "",
+      "current_sha256": "d206bc56642eb6b8f3464f2126aca82293be93015574eab35e0a71bea1a20df1",
+      "checks": "hash_and_role_inventory",
+      "reason": "New shared implementation, regression test or requested architecture proposal."
+    },
+    {
+      "path": "docs/decisions/implementation-layout.md",
+      "category": "project_documentation_or_configuration",
+      "action": "add",
+      "bytes": 5475,
+      "sha256": "",
+      "current_sha256": "c77796ffcad44633b6487c902dd6a195bf649b0cf7e0ecc5ac59c6d6f5b301e6",
+      "checks": "markdown_links_classified",
+      "reason": "New shared implementation, regression test or requested architecture proposal."
+    },
+    {
+      "path": "experiments/preprocess/nyc.py",
+      "category": "project_source",
+      "action": "add",
+      "bytes": 5137,
+      "sha256": "",
+      "current_sha256": "2fa4d56e7a74d2b7c2cb291370536370aa1e4adcc709454324d978c7d7ebc94f",
+      "checks": "python_ast",
+      "reason": "New shared implementation, regression test or requested architecture proposal."
+    },
+    {
+      "path": "experiments/preprocess/tests/test_nyc.py",
+      "category": "test_source",
+      "action": "add",
+      "bytes": 2863,
+      "sha256": "",
+      "current_sha256": "a8ac34cbcf3860b85f917b0d3a04475cc44dce0e457ebc9d1b0d10dd3b3d0d88",
+      "checks": "python_ast",
+      "reason": "New shared implementation, regression test or requested architecture proposal."
+    }
+  ],
+  "inventory_timing": "Snapshot taken after the explicitly requested branch-guidance correction; base commit is recorded for history.",
+  "all_files_read_without_error": true,
+  "unexpected_changes": 0,
+  "dispositions": {
+    "remove": 392,
+    "modify": 53,
+    "retain": 138857
+  },
+  "protected_files_preserved": 107231,
+  "preserved_by_root": {
+    ".agents": 126,
+    ".claude": 10,
+    ".git": 1,
+    ".gitignore": 1,
+    "CLAUDE.md": 1,
+    "LICENSE": 1,
+    "apriori_window_1d": 8752,
+    "apriori_window_md": 8940,
+    "apriori_window_pair": 13627,
+    "dataset": 108,
+    "docs": 4,
+    "experiments": 511,
+    "paper": 405,
+    "pytest.ini": 1,
+    "runs": 106359,
+    "skills-lock.json": 1,
+    "tools": 9
+  },
+  "rust_tests_passed": 109,
+  "python_tests_passed": 516,
+  "python_existing_warnings": 2,
+  "removed_code": [
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "grid_search_lisa",
+      "line": 995,
+      "removed_lines": 12,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "run_lisa_one_pattern",
+      "line": 938,
+      "removed_lines": 55,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "grid_search_stdbscan",
+      "line": 861,
+      "removed_lines": 60,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "block_to_window_positions_3d",
+      "line": 672,
+      "removed_lines": 5,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "collect_mzoom_blocks_nd",
+      "line": 628,
+      "removed_lines": 8,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "mzoom_greedy_nd",
+      "line": 544,
+      "removed_lines": 82,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "_grid_search_unweighted_slice_pi_legacy",
+      "line": 477,
+      "removed_lines": 61,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "_grid_search_same_cell_pi_legacy",
+      "line": 426,
+      "removed_lines": 40,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "mean_jaccard",
+      "line": 368,
+      "removed_lines": 8,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "build_exact_gt_regions",
+      "line": 319,
+      "removed_lines": 34,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex1_v2.py",
+      "function": "compute_gt_dense_cells_4d",
+      "line": 296,
+      "removed_lines": 8,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    },
+    {
+      "path": "experiments/run/run_ex3_best_params.py",
+      "function": "lisa_method",
+      "line": 122,
+      "removed_lines": 11,
+      "reason": "No project Python caller/import/attribute or getattr/eval target; retired implementation"
+    }
+  ],
+  "preprocessing_equivalence": [
+    {
+      "dataset": "311",
+      "file": "nyc_311_3d_bs0p010.tsv",
+      "bytes": 10145628,
+      "sha256": "2f8ca3747c67e80434ef378deb041d5306a88f4ef61b98eb60d4a92e92ce514b",
+      "identical": true
+    },
+    {
+      "dataset": "311",
+      "file": "nyc_311_3d_bs0p010_meta.json",
+      "bytes": 7619,
+      "sha256": "a04c0511686998f3b8911d5cb5431f627d543859b4f98a72a05130c8cd3d6c59",
+      "identical": true
+    },
+    {
+      "dataset": "crime",
+      "file": "nyc_crime_3d_bs0p010.tsv",
+      "bytes": 4905078,
+      "sha256": "b2fa8ff824777422237e903ffaf824e08893be62a9745ffaf828ec90fc5853c9",
+      "identical": true
+    },
+    {
+      "dataset": "crime",
+      "file": "nyc_crime_3d_bs0p010_meta.json",
+      "bytes": 2917,
+      "sha256": "d5a8b99a25bdb2c55da388f7981520601eeae7a0467fbf6fbcf20aa130b24c57",
+      "identical": true
+    }
+  ],
+  "local_cleanup": {
+    "files": 1131,
+    "bytes": 104505149,
+    "removed_empty_directories": [
+      "apriori_window_md/target/debug/incremental/candidate_compatibility-2ki28kd1tc9p1/s-hpmh7p9q17-1i9wjxm-bbkyq6vdvcfjraqolaaeh1cwq",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-0qhifpsrzadkp/s-hpmh7p5pwc-05aaa2h-cq1wd6y7xhnr076mwsqetfbmh",
+      "apriori_window_md/target/debug/incremental/md_pipeline-0h5yf80vded5v/s-hpmh7p9wjs-1fmodmw-bgsqbru7qsu7ft3fvh5flkush",
+      "apriori_window_md/target/debug/incremental/md_stream-3odkfhfdfo1h0/s-hpmh7p9w4x-1flofvt-28fwq9x3c4kgw28tpc8lq26i2",
+      "apriori_window_md/target/debug/incremental/md_pipeline-2026lnhwqggzg/s-hpmh9npf9g-0du38ho-74fg0xbk6q6cjm87hojqn1qal",
+      "apriori_window_md/target/debug/incremental/md_stream-2okrfjm7s91i7/s-hpmh9npjgz-16zd74f-f0j7pirig6ksh35jqol72q6vn",
+      "apriori_window_md/target/debug/incremental/thesis_worker-0tz0rxgv1xzgq/s-hpmh7p9vxw-0a3weam-0f5bmk0au7637lrwt8az771ww",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-0trj93fml6xi0/s-hpmh7p44c2-1bkv7cr-9zo72dvfqvkae6nyyconbbjh1",
+      "apriori_window_md/target/debug/incremental/candidate_compatibility-1hns83j89fuxk/s-hpmh9npbb4-0vcbm2a-3jhqmq83ag5f7255zh5bpv1zm",
+      "apriori_window_md/target/debug/incremental/md_stream-2ly5udspxm4i7/s-hpmh9npedn-0cyckbq-9kv7uasvrhl7exgb7h1r1nsi9",
+      "apriori_window_md/target/debug/incremental/streaming-2jcgrm6dba9da/s-hpmh7p9rwk-0n98dc7-6qnn9mmz7rttkbz2734omf5fi",
+      "apriori_window_md/target/debug/incremental/util_compatibility-1peutulmkww56/s-hpmh7p9sna-0025qcs-4q7z7zr1yf5upm0nihlhiugj2",
+      "apriori_window_md/target/debug/incremental/util_compatibility-0t1tc1qypfaga/s-hpmh9np6lj-10tcvxa-dej11wvdewbotedrbw4uq4yzy",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-1q623p8t4m8r4/s-hpmh7p444q-0fwhfid-dwcgojj3j93b1w5omj2slcht4",
+      "apriori_window_md/target/debug/incremental/thesis_worker-28wk2wsznqgmr/s-hpmh9nplhs-0af8n69-d89v8t696ckwq9ovb58mdrah8",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-3dqgoi1kk4wbl/s-hpmh7p5pvr-04pfprn-9yvh5ez841h4i84wtq7p2x2b3",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-0qe4xhzmtif4e/s-hpmh9nj3zl-18y5o8o-ba7bdkejd1mpsrza9vy28nlb1",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-0ef8gyupt4r55/s-hpmh9nj4dm-15c8sn0-8hq6b8qphroek6rbilfptyg3f",
+      "apriori_window_md/target/debug/incremental/md_pipeline-1gqi7bhicpcvg/s-hpmh9npd8t-0ae6zpe-4aotpypkuel6j50tibx0v6y69",
+      "apriori_window_md/target/debug/incremental/thesis_worker-01r02v9drspux/s-hpmh9nplxp-1mjm4hs-4ky9fwapvkekddh0oprmw4u9f",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-3timu60lxp9uy/s-hpmfxlpt2g-09rb0vb-9e554a842g1muc80kcl7lf8la",
+      "apriori_window_md/target/debug/incremental/md_pipeline-0iwxyq49icpq4/s-hpmh7p9ocu-1xjtatp-bl74evwq36tp58ohntuf9a7wk",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-0ju4zocu1m0bv/s-hpmfxlpt2c-1qm723a-3mxkajjruuh6rqxs15pvo1gtv",
+      "apriori_window_md/target/debug/incremental/streaming-2fdl8de0t7tf2/s-hpmh9np3al-0zu4155-eceso69losy0su091vfjok36b",
+      "apriori_window_md/target/debug/incremental/thesis_worker-267c6ehwlplbu/s-hpmh7p9uyl-1hbzi9n-ahhmzyeomxgxk9f67o0z7y7u0",
+      "apriori_window_md/target/debug/incremental/md_stream-0q819hc7g9gfk/s-hpmh7p9i11-0sy87bc-cp5e1ng8br046b6ixg28x08tu",
+      "apriori_window_md/target/debug/incremental/thesis_worker-267c6ehwlplbu",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-1q623p8t4m8r4",
+      "apriori_window_md/target/debug/incremental/md_pipeline-0h5yf80vded5v",
+      "apriori_window_md/target/debug/incremental/md_pipeline-1gqi7bhicpcvg",
+      "apriori_window_md/target/debug/incremental/md_stream-3odkfhfdfo1h0",
+      "apriori_window_md/target/debug/incremental/streaming-2fdl8de0t7tf2",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-3dqgoi1kk4wbl",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-0ju4zocu1m0bv",
+      "paper/2_AROB2027/jpn/out/sec",
+      "apriori_window_md/target/debug/incremental/thesis_worker-01r02v9drspux",
+      "apriori_window_md/target/debug/incremental/thesis_worker-0tz0rxgv1xzgq",
+      ".agents/skills/latex-paper-en/scripts/__pycache__",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-3timu60lxp9uy",
+      "apriori_window_md/target/debug/incremental/md_stream-2ly5udspxm4i7",
+      "apriori_window_md/target/debug/incremental/candidate_compatibility-1hns83j89fuxk",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-0trj93fml6xi0",
+      "apriori_window_md/target/debug/incremental/candidate_compatibility-2ki28kd1tc9p1",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-0ef8gyupt4r55",
+      "apriori_window_md/target/debug/incremental/md_pipeline-2026lnhwqggzg",
+      "apriori_window_md/target/debug/incremental/md_stream-0q819hc7g9gfk",
+      "apriori_window_md/target/debug/incremental/apriori_window_md-0qe4xhzmtif4e",
+      "apriori_window_md/target/debug/incremental/md_stream-2okrfjm7s91i7",
+      "apriori_window_md/target/debug/incremental/util_compatibility-0t1tc1qypfaga",
+      "apriori_window_md/target/debug/incremental/util_compatibility-1peutulmkww56",
+      "apriori_window_md/target/debug/incremental/streaming-2jcgrm6dba9da",
+      "paper/2_AROB2027/jpn/fig/out",
+      "paper/3_ICCDE2027/jpn/out/sec",
+      "paper/2_AROB2027/eng/out/sec",
+      "apriori_window_md/target/debug/incremental/md_pipeline-0iwxyq49icpq4",
+      "apriori_window_pair/target/debug/incremental/iccde_local_worker-0qhifpsrzadkp",
+      "paper/1_DSAA2026/jpn/out/sec",
+      "apriori_window_md/target/debug/incremental/thesis_worker-28wk2wsznqgmr",
+      "experiments/thesis/tests/__pycache__",
+      "experiments/preprocess/tests/__pycache__",
+      "paper/5_修士論文/out/sec",
+      "experiments/iccde/tests/__pycache__",
+      "apriori_window_pair/target/debug/incremental",
+      "experiments/run/results/ex2_v4",
+      "apriori_window_pair/python/tests/__pycache__",
+      "experiments/taimma/tests/__pycache__",
+      "apriori_window_md/target/debug/incremental",
+      "apriori_window_md/python/tests/__pycache__",
+      "experiments/taimma/__pycache__",
+      "experiments/run/__pycache__",
+      "apriori_window_pair/python/__pycache__",
+      "tools/scripts/__pycache__",
+      "experiments/iccde/__pycache__",
+      "apriori_window_md/python/__pycache__",
+      "experiments/preprocess/__pycache__",
+      "experiments/thesis/__pycache__",
+      "experiments/figures/__pycache__",
+      "experiments/__pycache__"
+    ]
+  },
+  "format_checks": {
+    "hash_and_role_inventory": 338,
+    "markdown_links_classified": 211,
+    "every_delimited_record": 40,
+    "json_parse": 216,
+    "python_ast": 193,
+    "removed_in_this_change": 2,
+    "pdf_structure": 119,
+    "symlink_target_exists": 7,
+    "every_jsonl_record": 27,
+    "image_integrity": 43,
+    "archive_crc_all_members": 10
+  },
+  "format_errors": [],
+  "full_local_ledger": "runs/full-file-audit-20270101/file-dispositions.jsonl",
+  "scope_note": "Per-file content hashes and role/format/dependency audit. Generated audit outputs are excluded from the input snapshot; this is not a mathematical or visual re-review of every paper.",
+  "retained_link_exceptions": [
+    {
+      "path": ".agents/skills/rust-best-practices/references/chapter_01.md",
+      "href": "link/to/adr-123",
+      "disposition": "Illustrative ADR URL placeholder in upstream documentation."
+    },
+    {
+      "path": ".agents/skills/rust-best-practices/references/chapter_08.md",
+      "href": "link/to/adr-12",
+      "disposition": "Illustrative ADR URL placeholder in upstream documentation."
+    },
+    {
+      "path": "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/summary.md",
+      "href": "ex2_ablation.png",
+      "disposition": "Historical pilot summary references images not present in the saved report; measured records retained without reconstructing figures."
+    },
+    {
+      "path": "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/summary.md",
+      "href": "ex3_time.png",
+      "disposition": "Historical pilot summary references images not present in the saved report; measured records retained without reconstructing figures."
+    },
+    {
+      "path": "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/summary.md",
+      "href": "ex3_memory.png",
+      "disposition": "Historical pilot summary references images not present in the saved report; measured records retained without reconstructing figures."
+    },
+    {
+      "path": "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/summary.md",
+      "href": "ex3_patterns.png",
+      "disposition": "Historical pilot summary references images not present in the saved report; measured records retained without reconstructing figures."
+    },
+    {
+      "path": "experiments/reports/iccde-20261203-v2-ex23-pilot-v1/summary.md",
+      "href": "ex3_components.png",
+      "disposition": "Historical pilot summary references images not present in the saved report; measured records retained without reconstructing figures."
+    },
+    {
+      "path": "experiments/third_party/catchcore/README.md",
+      "href": "user_guide.pdf",
+      "disposition": "Upstream README references a manual not included in the vendored distribution; original code/license retained."
+    },
+    {
+      "path": "experiments/third_party/dcube/README.md",
+      "href": "user_guide.pdf",
+      "disposition": "Upstream README references a manual not included in the vendored distribution; original code/license retained."
+    },
+    {
+      "path": "experiments/third_party/mzoom/README.md",
+      "href": "user_guide.pdf",
+      "disposition": "Upstream README references a manual not included in the vendored distribution; original code/license retained."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "migration.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex12_protocol.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex34_protocol.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex34_results.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex12_protocol.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex12_results.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "poermh_protocol.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "poermh_results.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex5_protocol.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "ex5_results.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "../research/positioning_range.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "../../../apriori_window_pair/doc/design.md",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "../../2_AROB2027/eng/sec/experiments.tex",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/3_ICCDE2027/archive/both-endpoints-20261201/experiment_design.md",
+      "href": "../../1_DSAA2026/eng/sec/05_experiments.tex",
+      "disposition": "Archived manuscript document retains links relative to its historical location; current paper entry points remain valid."
+    },
+    {
+      "path": "paper/5_修士論文/doc/repository_understanding.md",
+      "href": "../../ICCDE2027/doc/three_profiles_20261205.md",
+      "disposition": "Historical memo explicitly required by the user to remain byte-identical."
+    }
+  ]
+}
