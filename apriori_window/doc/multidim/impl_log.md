@@ -1,5 +1,12 @@
 # Implementation log
 
+## 2027-01-01 パッケージ統合
+
+共通処理・1D・MD・Laggedを `apriori_window/` に統合した。
+新しい入口・API対応表は [統合構成](../../../docs/decisions/implementation-layout.md)、
+検証は [統合記録](../../../docs/maintenance/package-integration-20270101.md) を参照。
+以下の過去の実装記録・計測結果は当時の構成に対応する。
+
 ## 2027-01-01 — Shared Apriori candidates
 
 - Reuse 1D candidate generation and subset pruning through the existing dependency.

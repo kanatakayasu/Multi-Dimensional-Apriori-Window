@@ -1,4 +1,4 @@
-# Apriori-Window Pair
+# Lagged Apriori-Window
 
 固定ラグまたはラグ範囲で隔てた2時点のアイテム集合 `X(t) → Y(u)` と、その出現が
 密集する時間区間を厳密に列挙する。例は `{A,C} → B`、`A → {B,C}`。
@@ -6,22 +6,22 @@
 
 現行定義は **前件だけを窓内で数える**（`antecedent-window-v2`）。
 変更前の `2f994f8` 以前の両時点窓内条件・端点走査による実験値は現行版に転用しない。
-現行定義のEX-1〜3の再評価は[実行記録](../paper/3_ICCDE2027/doc/v2_execution.md)を参照。
+現行定義のEX-1〜3の再評価は[実行記録](../../../paper/3_ICCDE2027/doc/v2_execution.md)を参照。
 実データのEX-4はユーザー指示により保留している。
 
 固定ラグ・範囲ラグとも、次の二段階で探索する。
 
 1. **通常のApriori-Window**を元のバスケット列・窓幅・閾値で実行し、左辺候補と
-   密集になる窓の開始位置区間を求める。Rustは既存 `apriori_window_1d` のFullを使う。
+   密集になる窓の開始位置区間を求める。Rustは `apriori_window::oned` のFullを使う。
 2. **左辺の密集区間に限定してラグを探索**する。拡張候補では、小さい矢印パターンの
    密集区間とも交差して枝刈りし、残った区間を正確に評価する。
 
 例えば `{A,B}→C` の探索範囲は、通常の `{A,B}`、`A→C`、`B→C` の密集開始位置の
 共通部分。右辺Cの通常の密集は要求しない。計数方法と枝刈りの根拠は
-[doc/design.md](doc/design.md) に記載した。
+[design.md](design.md) に記載した。
 
 現行のICCDE EX-1〜3と、旧定義の比較器・凍結runを区別した構成切替・計測・再現手順は
-[doc/experiments.md](doc/experiments.md) を参照。
+[experiments.md](experiments.md) を参照。
 
 ## 定義と仕様
 
@@ -68,8 +68,8 @@
 リポジトリのルートから実行する。
 
 ```sh
-cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
-  --input apriori_window_pair/examples/baskets.txt \
+cargo run --release --locked --manifest-path apriori_window/Cargo.toml -- lagged \
+  --input apriori_window/examples/lagged/baskets.txt \
   --window-span 3 --threshold 2 --lag 1
 ```
 
@@ -107,8 +107,8 @@ cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
 Python プロトタイプも同じ入力・出力仕様を持つ。
 
 ```sh
-python3 -m apriori_window_pair.python \
-  --input apriori_window_pair/examples/baskets.txt \
+python3 -m apriori_window.python.lagged \
+  --input apriori_window/examples/lagged/baskets.txt \
   --window-span 3 --threshold 2 --lag 1
 ```
 
@@ -118,8 +118,8 @@ python3 -m apriori_window_pair.python \
 ## ラグ範囲で実行する
 
 ```sh
-cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
-  --input apriori_window_pair/examples/lag_range.txt \
+cargo run --release --locked --manifest-path apriori_window/Cargo.toml -- lagged \
+  --input apriori_window/examples/lagged/lag_range.txt \
   --window-span 6 --threshold 2 --min-lag 1 --max-lag 3
 ```
 
@@ -133,15 +133,15 @@ cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
 同じフラグでPython版も実行でき、`--reference` にも対応する。
 
 ```sh
-python3 -m apriori_window_pair.python \
-  --input apriori_window_pair/examples/lag_range.txt \
+python3 -m apriori_window.python.lagged \
+  --input apriori_window/examples/lagged/lag_range.txt \
   --window-span 6 --threshold 2 --min-lag 1 --max-lag 3
 ```
 
 Rust APIは従来の `Parameters` / `find_dense_pairs` を維持し、範囲用APIを追加した。
 
 ```rust
-use apriori_window_pair::{find_dense_pairs_in_range, RangeParameters};
+use apriori_window::lagged::{find_dense_pairs_in_range, RangeParameters};
 
 let baskets = vec![vec![1], vec![1], vec![1], vec![2]];
 let params = RangeParameters::new(3, 3, 1, 3);
@@ -158,8 +158,8 @@ let patterns = find_dense_pairs_in_range(&baskets, &params)?;
 ## ラグ0で従来の共起を求める
 
 ```sh
-cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
-  --input apriori_window_pair/examples/baskets.txt \
+cargo run --release --locked --manifest-path apriori_window/Cargo.toml -- lagged \
+  --input apriori_window/examples/lagged/baskets.txt \
   --window-span 3 --threshold 2 --min-lag 0 --max-lag 0
 ```
 
@@ -183,33 +183,33 @@ Rustの既存ペアAPIは戻り値の型を維持し、ラグ0でも `left` / `r
 
 ## 構成と検証
 
+`apriori_window/` を起点とする。
+
 ```text
-src/lib.rs              型・固定ラグAPI（範囲版を共用）
-src/ordinary.rs         通常のApriori-Window前処理・共起API
-src/range.rs            前件・部分パターン区間枝刈り・ラグ出現位置列・ストライドスキップ
-src/io.rs               空行を保持するテキスト入力
-src/main.rs             Rust CLI
-python/prototype.py     固定ラグのPython API（範囲版を共用）
-python/ordinary_prototype.py 通常のApriori-WindowのPythonプロトタイプ
-python/range_prototype.py 範囲ラグのPythonプロトタイプ
-python/reference.py     元の窓を直接数える独立参照実装
-tests/exactness.rs      Rust境界値・独立総当たり照合
-tests/range_exactness.rs 範囲ラグの独立総当たり・乱数照合
-tests/ordinary_exactness.rs 通常共起・ラグ0との同値性検証
-python/tests/           Python検証・Rust/Python CLI出力一致
-doc/design.md           問題定義・二段階枝刈りの根拠・ラグ0との同値性
-doc/impl_log.md         実装と検証の記録
+src/lagged/mod.rs               型・固定ラグAPI（範囲版を共用）
+src/lagged/ordinary.rs          通常Apriori-Window前処理・共起API
+src/lagged/range.rs             範囲ラグの採掘
+src/common/baskets.rs           空行を保持するテキスト入力
+src/cli/lagged.rs               aw laggedと旧CLIの共通処理
+python/lagged/prototype.py      固定ラグのPython API
+python/lagged/ordinary_prototype.py 通常共起プロトタイプ
+python/lagged/range_prototype.py 範囲ラグのPythonプロトタイプ
+python/lagged/reference.py      元の窓を直接数える独立参照
+tests/lagged_*exactness.rs      Rust境界値・独立総当たり照合
+python/lagged/tests/            Python検証・Rust/Python CLI一致
+doc/lagged/design.md            問題定義・枝刈り・ラグ0との同値性
+doc/lagged/impl_log.md          実装と検証の記録
 ```
 
 ```sh
-cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
-cargo clippy --manifest-path apriori_window_pair/Cargo.toml --all-targets --all-features --locked -- -D warnings
-python3 -m pytest apriori_window_pair/python/tests -q
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+cargo clippy --manifest-path apriori_window/Cargo.toml --all-targets --all-features --locked -- -D warnings
+python3 -m pytest apriori_window/python/lagged/tests -q
 ```
 
 Python の CLI 照合テストは Rust バイナリを自動ビルドする。
 検証には小規模系列の網羅照合と、乱数シードを固定した系列の照合を含む。
-最新のテスト件数・内容は [実装ログ](doc/impl_log.md) を参照。
+最新のテスト件数・内容は [実装ログ](impl_log.md) を参照。
 
 ## 拡張前に詰める点
 

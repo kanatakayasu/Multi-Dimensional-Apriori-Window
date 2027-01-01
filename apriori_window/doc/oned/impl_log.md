@@ -1,8 +1,15 @@
 # Implementation log
 
+## 2027-01-01 パッケージ統合
+
+共通処理・1D・MD・Laggedを `apriori_window/` に統合した。
+新しい入口・API対応表は [統合構成](../../../docs/decisions/implementation-layout.md)、
+検証は [統合記録](../../../docs/maintenance/package-integration-20270101.md) を参照。
+以下の過去の実装記録・計測結果は当時の構成に対応する。
+
 ## 2026-11-28 — Exact stateful AROB streaming
 
-- Prototyped direct-count streaming in `apriori_window_md/python/arob_streaming_reference.py`,
+- Prototyped direct-count streaming in `apriori_window/python/multidim/arob_streaming_reference.py`,
   then implemented `StreamMiner` in Rust.
 - Added a restricted-start version of the Full kernel, retaining the existing
   batch API and its padding convention.

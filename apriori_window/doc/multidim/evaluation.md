@@ -29,11 +29,11 @@ CASAS探索用スクリプトなど、今回の修論比較経路以外の設定
 以下は実験Cだけを個別に再現する手順。A〜Eの正式な統合実行は末尾のランナーを用いる。
 
 ```sh
-cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked --bin ablation_worker
-cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked --bin ablation_worker --features window-metrics --target-dir apriori_window_1d/target/metrics
+cargo build --manifest-path apriori_window/Cargo.toml --release --locked --bin ablation_worker
+cargo build --manifest-path apriori_window/Cargo.toml --release --locked --bin ablation_worker --features window-metrics --target-dir apriori_window/target/metrics
 python3 experiments/run/thesis_ablation.py \
-  --binary apriori_window_1d/target/release/ablation_worker \
-  --count-binary apriori_window_1d/target/metrics/release/ablation_worker \
+  --binary apriori_window/target/release/ablation_worker \
+  --count-binary apriori_window/target/metrics/release/ablation_worker \
   --length 100000 --items 48 --window-span 120 --threshold 50 --seed 42
 ```
 
@@ -61,12 +61,12 @@ Naiveの全区間とも照合する。比較は順序の正規化のみであり
 ## 小規模テスト
 
 ```sh
-cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
-cargo test --manifest-path apriori_window_md/Cargo.toml --locked
-cargo test --manifest-path apriori_window_md/Cargo.toml --locked --features window-metrics candidate_path_no_stride_evaluates_every_start
-cargo build --manifest-path apriori_window_1d/Cargo.toml --locked --bin ablation_worker
-cargo build --manifest-path apriori_window_1d/Cargo.toml --locked --bin ablation_worker --features window-metrics --target-dir apriori_window_1d/target/metrics
-python3 -m pytest apriori_window_md/python/tests -q --tb=short
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+cargo test --manifest-path apriori_window/Cargo.toml --locked --features window-metrics candidate_path_no_stride_evaluates_every_start
+cargo build --manifest-path apriori_window/Cargo.toml --locked --bin ablation_worker
+cargo build --manifest-path apriori_window/Cargo.toml --locked --bin ablation_worker --features window-metrics --target-dir apriori_window/target/metrics
+python3 -m pytest apriori_window/python/multidim/tests -q --tb=short
 ```
 
 ## 上限なしの独立正解計算
@@ -86,7 +86,7 @@ python3 -m pytest apriori_window_md/python/tests -q --tb=short
 処理中の1パターン分の開始点頻度を保持し、CLI出力はパターンごとにJSONLで流す。
 
 ```sh
-python3 -m apriori_window_md.python.exact_reference \
+python3 -m apriori_window.python.multidim.exact_reference \
   --input events.json --window-span 20,5 --threshold 30
 ```
 
@@ -132,7 +132,7 @@ python3 -m experiments.thesis.report --run-dir runs/thesis-new
 ```
 
 バイナリ3本の準備、依存関係、各出力の説明は
-[修論README](../../paper/5_修士論文/README.md)を参照する。
+[修論README](../../../paper/5_修士論文/README.md)を参照する。
 初回の新規実験は `runs/thesis-20261119-fresh/` に記録済み。
 ステージ終了と全試行成功は別であり、集約は `records.json` の各終了状態を使う。
 

@@ -40,8 +40,8 @@ W_0 + Δ ビン。ただし入力密度、未確定成分数、候補数に依�
 ## CLI
 
 ```sh
-cargo build --manifest-path apriori_window_md/Cargo.toml --release --bin md_stream
-apriori_window_md/target/release/md_stream \
+cargo build --manifest-path apriori_window/Cargo.toml --release --bin md_stream
+apriori_window/target/release/md_stream \
   --input input_sorted.tsv --window-span 24,4,4 --threshold 15 \
   --scan-interval 10
 ```
@@ -59,9 +59,9 @@ CLIは実験Dの計時ハーネスではなく、逐次入出力の実行口。�
 ## 検証
 
 ```sh
-cargo test --manifest-path apriori_window_md/Cargo.toml --locked
-python3 -m pytest apriori_window_md/python/tests -q
-cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+python3 -m pytest apriori_window/python/multidim/tests -q
+cargo test --manifest-path apriori_window/Cargo.toml --locked
 ```
 
 Pythonは全列挙プロトタイプ、Rustは既存バッチカーネルを再利用する実装。

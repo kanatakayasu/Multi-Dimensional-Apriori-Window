@@ -5,15 +5,15 @@ description: Apriori-Windowの機能をPython参照実装・Rust実装・独立�
 
 # Implement a feature
 
-ルート `AGENTS.md` の不変条件と、対象クレートの `doc/` を先に読む。
+ルート `AGENTS.md` の不変条件と、対象モジュールの `apriori_window/doc/` を先に読む。
 
 ## 対象
 
 | 機能 | Rust | Python参照・テスト |
 |---|---|---|
-| 一次元・ストリーミング | `apriori_window_1d/src/` | `apriori_window_md/python/` |
-| 多次元 | `apriori_window_md/src/` | `apriori_window_md/python/` |
-| 固定・範囲ラグの集合ペア | `apriori_window_pair/src/` | `apriori_window_pair/python/` |
+| 一次元・ストリーミング | `apriori_window/src/oned/` | `apriori_window/python/multidim/` |
+| 多次元 | `apriori_window/src/multidim/` | `apriori_window/python/multidim/` |
+| 固定・範囲ラグの集合ペア | `apriori_window/src/lagged/` | `apriori_window/python/lagged/` |
 
 ## 手順
 
@@ -28,9 +28,9 @@ description: Apriori-Windowの機能をPython参照実装・Rust実装・独立�
 6. 関係する実装記録を更新し、push前には `make test` で全体を確認する。
 
 ```sh
-cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
-python3 -m pytest apriori_window_pair/python/tests -q
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+python3 -m pytest apriori_window/python/lagged/tests -q
 ```
 
-他クレートを変更した場合は対応するmanifestとテストを選ぶ。必要のない最大パターン長や
+方式に応じたテストを選ぶ。manifestは統合パッケージに共通。必要のない最大パターン長や
 閾値調整を導入せず、既存の公開APIを保持する。計測コード変更後も凍結済み実験は書き換えない。

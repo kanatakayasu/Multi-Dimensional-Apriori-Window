@@ -2,27 +2,33 @@
 
 スライディングウィンドウ内の出現頻度に基づき、密集アイテムセットとその区間・領域を厳密に列挙する。
 
-| 実装 | 対象 | 詳細 |
+実装は `apriori_window/` の1パッケージに統合している。`aw` のサブコマンドで方式を選ぶ。
+
+| コマンド / Rustモジュール | 対象 | 詳細 |
 |---|---|---|
-| `apriori_window_1d/` | 1次元のバッチ・ストリーミング | [ストリーミングAPI](apriori_window_1d/doc/streaming.md) |
-| `apriori_window_md/` | 多次元のバッチ・ストリーミング | [評価規約](apriori_window_md/doc/evaluation.md) |
-| `apriori_window_pair/` | 固定ラグ・範囲ラグを持つ集合ペア | [使い方](apriori_window_pair/README.md) |
+| `aw 1d` / `oned` | 1次元のバッチ・ストリーミング | [ストリーミングAPI](apriori_window/doc/oned/streaming.md) |
+| `aw md` / `multidim` | 多次元のバッチ・ストリーミング | [評価規約](apriori_window/doc/multidim/evaluation.md) |
+| `aw lagged` / `lagged` | Lagged Apriori-Window。固定ラグ・範囲ラグの集合ペア | [使い方](apriori_window/doc/lagged/usage.md) |
 
 ## ビルドと実行
 
 リポジトリルートで実行する。検証環境はRust 1.88.0。
 
 ```sh
-cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked
-cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
+cargo build --manifest-path apriori_window/Cargo.toml --release --locked
 
 # ラグが1〜3の範囲にある集合ペアを列挙する
-cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
-  --input apriori_window_pair/examples/lag_range.txt \
+cargo run --release --locked --manifest-path apriori_window/Cargo.toml -- lagged \
+  --input apriori_window/examples/lagged/lag_range.txt \
   --window-span 6 --threshold 2 --min-lag 1 --max-lag 3
 
-make test  # Rust 3クレートと全Pythonテスト。研究実験は実行しない
+make test  # Rustの全方式・計測featureとPython。研究実験は実行しない
 ```
+
+バイナリは `apriori_window/target/release/aw`。`aw 1d --help`、`aw md --help`、
+`aw lagged --help` で各方式の引数を確認できる。`aw pair` は `aw lagged` の別名。
+1D・MDは `--scan-interval N` を付けると逐次処理になり、EOFで未確定区間を確定する。
+入力・出力形式、旧CLI・Rust/Pythonの移行先は [統合構成](docs/decisions/implementation-layout.md) を参照。
 
 ## 原稿・実験
 

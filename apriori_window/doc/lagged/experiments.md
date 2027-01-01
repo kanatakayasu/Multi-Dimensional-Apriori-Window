@@ -4,14 +4,14 @@
 
 現行の4実験構成は、EX-1＝厳密解と標準出力構造、EX-2＝アブレーション、
 EX-3＝系列長のスケール、EX-4＝実データ。EX-4も追加指示により18条件・90試行で実施済み。
-[EX-4の結果と再現手順](../../paper/3_ICCDE2027/doc/ex4_results.md)を参照。
-実行済み結果と不足は[実行記録](../../paper/3_ICCDE2027/doc/v2_execution.md)にまとめる。
+[EX-4の結果と再現手順](../../../paper/3_ICCDE2027/doc/ex4_results.md)を参照。
+実行済み結果と不足は[実行記録](../../../paper/3_ICCDE2027/doc/v2_execution.md)にまとめる。
 外部手法への局所化追加・計算速度比較は今回の範囲に含めない。
 
 ```sh
-cargo build --release --locked --manifest-path apriori_window_pair/Cargo.toml \
+cargo build --release --locked --manifest-path apriori_window/Cargo.toml \
   --bin taimma_worker --bin iccde_worker --target-dir runs/iccde-v2-build/timing
-cargo build --release --locked --manifest-path apriori_window_pair/Cargo.toml \
+cargo build --release --locked --manifest-path apriori_window/Cargo.toml \
   --bin taimma_worker --features experiment-metrics --target-dir runs/iccde-v2-build/metrics
 python3 -m experiments.iccde.correctness \
   --config experiments/configs/iccde2027_v2_ex1.json --run-id iccde-NEW-ex1
@@ -54,16 +54,16 @@ Java原実装との新定義での統合検証は未実施。
 通常Apriori-Windowは提案フレームワークの構成要素として評価する。
 この実験は有限系列のバッチ採掘であり、AROBの逐次処理の測定とは異なる。
 2026-11-30に投稿先をICCDE 2027へ変更した。凍結したrun ID・実行ファイル名は保持する。
-主測定と監査は完了。[結果と解釈](../../paper/3_ICCDE2027/doc/ex34_results.md)を参照。
+主測定と監査は完了。[結果と解釈](../../../paper/3_ICCDE2027/doc/ex34_results.md)を参照。
 
 ## 実行
 
 リポジトリルートで、計時用と計数用を別のtargetディレクトリにビルドする。
 
 ```sh
-cargo build --release --locked --manifest-path apriori_window_pair/Cargo.toml \
+cargo build --release --locked --manifest-path apriori_window/Cargo.toml \
   --bin taimma_worker --target-dir runs/taimma-build/timing
-cargo build --release --locked --manifest-path apriori_window_pair/Cargo.toml \
+cargo build --release --locked --manifest-path apriori_window/Cargo.toml \
   --bin taimma_worker --features experiment-metrics --target-dir runs/taimma-build/metrics
 python3 experiments/run/taimma_experiments.py --run-id taimma-NEW
 ```
@@ -115,7 +115,7 @@ Start-scanは各候補開始位置sで二つの二分探索によりL_P∩[s,s+W
 
 ## 凍結条件
 
-詳細は [`experiments/configs/taimma2027.json`](../../experiments/configs/taimma2027.json)。
+詳細は [`experiments/configs/taimma2027.json`](../../../experiments/configs/taimma2027.json)。
 パターン長は無制限。窓は閉区間、出現は前件時刻ごとに1回、空時刻を保持する。
 EX-3はT=10,000で4種類の時間配置と出現数保存のシャッフル対照を評価する。
 EX-4はT=100,000を基準に6軸を一つずつ動かし、Tは最大1,000,000まで扱う。
@@ -175,11 +175,11 @@ SHA-256と、内容を重複排除したgzipアーカイブへの完全バイト
 
 ## ICCDE EX-1 / EX-2（追加実験）
 
-[確定プロトコル](../../paper/3_ICCDE2027/doc/ex12_protocol.md)に従う。
+[確定プロトコル](../../../paper/3_ICCDE2027/doc/ex12_protocol.md)に従う。
 旧runを上書きせず，別のrun IDとソース・バイナリのスナップショットを作る。
 
 ```sh
-CARGO_TARGET_DIR=runs/iccde-build/timing cargo build --manifest-path apriori_window_pair/Cargo.toml --release --bin iccde_worker --locked
+CARGO_TARGET_DIR=runs/iccde-build/timing cargo build --manifest-path apriori_window/Cargo.toml --release --bin iccde_worker --locked
 python3 -m experiments.iccde.correctness --run-id iccde-NEW-ex1
 python3 -m experiments.iccde.benchmark --config experiments/configs/iccde2027_ex2.json --run-id iccde-NEW-ex2
 python3 -m experiments.iccde.report iccde-NEW-ex2
@@ -201,4 +201,4 @@ EX-2は5 seed×3反復をseed単位で集計する。`--resume`は凍結した�
 - `experiments.iccde.poermh` builds the unchanged SPMF Java miner plus the adapter and checks candidate completeness. `poermh_worker` localizes candidates without adding missing pairs.
 - Main results: EX-5 `iccde-20261130-ex5-v1` (80 trials, 16 exact groups); native `iccde-20261130-poermh-v2` (150 trials, 25 exact groups).
 - Native check `iccde-20261130-poermh-check-v3`: 49,318 cases, zero candidate misses, 98,636 exact comparisons.
-- Reproduction commands and resource-accounting boundaries: [EX-5 protocol](../../paper/3_ICCDE2027/doc/ex5_protocol.md), [POERMH protocol](../../paper/3_ICCDE2027/doc/poermh_protocol.md). Earlier runs and binaries remain archived.
+- Reproduction commands and resource-accounting boundaries: [EX-5 protocol](../../../paper/3_ICCDE2027/doc/ex5_protocol.md), [POERMH protocol](../../../paper/3_ICCDE2027/doc/poermh_protocol.md). Earlier runs and binaries remain archived.

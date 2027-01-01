@@ -7,11 +7,11 @@ timestamp; repeated items count once and blank rows are retained as empty slots.
 ## API and output
 
 ```rust
-let mut miner = apriori_window_1d::StreamMiner::new(24, 14, None)?;
+let mut miner = apriori_window::oned::StreamMiner::new(24, 14, None)?;
 miner.push(&[1, 2])?; // next complete timestamp, beginning at zero
 let closed = miner.scan()?;
 let tail = miner.finish(); // explicit end of stream; absent future is empty
-# Ok::<(), apriori_window_1d::StreamError>(())
+# Ok::<(), apriori_window::oned::StreamError>(())
 ```
 
 Call `scan()` after every Δ complete rows. It emits only components whose
@@ -55,8 +55,8 @@ the immutable-output contract.
 From the repository root:
 
 ```sh
-cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked --bin aw_stream
-apriori_window_1d/target/release/aw_stream dataset/casas/hh113_0.25h.txt 24 14 24 4
+cargo build --manifest-path apriori_window/Cargo.toml --release --locked --bin aw_stream
+apriori_window/target/release/aw_stream dataset/casas/hh113_0.25h.txt 24 14 24 4
 # INPUT W THRESHOLD DELTA [MAX_LENGTH]; use '-' for streaming standard input.
 ```
 
@@ -67,7 +67,7 @@ is preserved. The repeatable paper experiments use `arob_worker` and
 
 ## Independent validation
 
-`apriori_window_md/python/arob_streaming_reference.py` enumerates all subsets and
+`apriori_window/python/multidim/arob_streaming_reference.py` enumerates all subsets and
 all window starts by direct counts. It uses neither Apriori pruning nor stride
 skipping. Rust tests compare the stream to direct enumeration and the existing
 batch solver; Python tests compare exact CLI records, including timestamps and

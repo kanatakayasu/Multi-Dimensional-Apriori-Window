@@ -1,5 +1,12 @@
 # 実装ログ
 
+## 2027-01-01 パッケージ統合
+
+共通処理・1D・MD・Laggedを `apriori_window/` に統合した。
+新しい入口・API対応表は [統合構成](../../../docs/decisions/implementation-layout.md)、
+検証は [統合記録](../../../docs/maintenance/package-integration-20270101.md) を参照。
+以下の過去の実装記録・計測結果は当時の構成に対応する。
+
 ## 2026-12-03 — 現行定義の4実験構成とアブレーションの補完
 
 - `no-interval-no-skip`をPythonからRustへ追加。通常前処理と区間制限を省き、
@@ -17,7 +24,7 @@
 - Python 429テスト、Rust Pair 54（metrics有効）・1D 20・MD 28テスト、strict Clippy通過。
   非推奨警告2件は従来のPython依存ライブラリ由来。
 - 実験範囲はEX-1〜3。EX-4・CASASはユーザー指示で保留。
-  [実行結果・状態](../../paper/3_ICCDE2027/doc/v2_execution.md)を正本とする。
+  [実行結果・状態](../../../paper/3_ICCDE2027/doc/v2_execution.md)を正本とする。
 
 ## 2026-12-01 — 前件のみの窓内計数とラグ出現位置列へのScan Stride Skipping
 
@@ -57,7 +64,7 @@
 - `iccde_worker --check`で全構成をJSONLストリームで検証し，EX-2は新しい
   workerプロセスで計時する。入力・バイナリ・ソースを凍結し，全出力を照合・保存する。
 - EX-1は49,318条件，871,276ペア出力比較，163,900ラグ0比較で不一致0。
-  EX-2の設定・予備測定からの選定は[確定プロトコル](../../paper/3_ICCDE2027/doc/ex12_protocol.md)。
+  EX-2の設定・予備測定からの選定は[確定プロトコル](../../../paper/3_ICCDE2027/doc/ex12_protocol.md)。
 - 検証：Pair Rust 48件（通常／all-featuresとも；単体6・固定16・通常3・範囲20・doc-test 3），
   Pair Python 104件，ICCDE設備5件，既存TAIMMA設備8件，既存MD・修論Python 291件。
   Python合計408件通過。既存の依存ライブラリ警告2件のみ。
@@ -167,14 +174,14 @@
 実行コマンド：
 
 ```sh
-python3 -m pytest apriori_window_pair/python/tests/test_pair.py apriori_window_pair/python/tests/test_range.py -q
-RAYON_NUM_THREADS=2 cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
-python3 -m pytest apriori_window_pair/python/tests -q
-cargo clippy --manifest-path apriori_window_pair/Cargo.toml --all-targets --all-features --locked -- -D warnings
-cargo fmt --manifest-path apriori_window_pair/Cargo.toml -- --check
-cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
-cargo test --manifest-path apriori_window_md/Cargo.toml --locked
-python3 -m pytest apriori_window_md/python/tests experiments/thesis/tests -q
+python3 -m pytest apriori_window/python/lagged/tests/test_pair.py apriori_window/python/lagged/tests/test_range.py -q
+RAYON_NUM_THREADS=2 cargo test --manifest-path apriori_window/Cargo.toml --locked
+python3 -m pytest apriori_window/python/lagged/tests -q
+cargo clippy --manifest-path apriori_window/Cargo.toml --all-targets --all-features --locked -- -D warnings
+cargo fmt --manifest-path apriori_window/Cargo.toml -- --check
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+python3 -m pytest apriori_window/python/multidim/tests experiments/thesis/tests -q
 ```
 
 範囲版では長さ0〜3・2アイテムの全系列を、6通りのラグ範囲、4通りの窓幅、
@@ -223,12 +230,12 @@ Rust CLIと独立Python参照の間で100本の乱数系列を追加照合した
 実行コマンド：
 
 ```sh
-RAYON_NUM_THREADS=2 cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
-cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
-cargo test --manifest-path apriori_window_md/Cargo.toml --locked
-python3 -m pytest apriori_window_pair/python/tests apriori_window_md/python/tests experiments/thesis/tests -q
-cargo clippy --manifest-path apriori_window_pair/Cargo.toml --all-targets --all-features --locked -- -D warnings
-cargo fmt --manifest-path apriori_window_pair/Cargo.toml -- --check
+RAYON_NUM_THREADS=2 cargo test --manifest-path apriori_window/Cargo.toml --locked
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+cargo test --manifest-path apriori_window/Cargo.toml --locked
+python3 -m pytest apriori_window/python/lagged/tests apriori_window/python/multidim/tests experiments/thesis/tests -q
+cargo clippy --manifest-path apriori_window/Cargo.toml --all-targets --all-features --locked -- -D warnings
+cargo fmt --manifest-path apriori_window/Cargo.toml -- --check
 ```
 
 Pythonプロトタイプを先に作成し、独立参照との27テストを通過させてからRustへ移植。
