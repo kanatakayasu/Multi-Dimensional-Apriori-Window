@@ -4,7 +4,7 @@
 //! into a temporal multiset and the 1-D dense-interval solver is applied directly.
 //! Output is stored as `spatial_start -> [time_interval, ...]` rather than dense cells.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use apriori_window_1d::compute_dense_intervals_naive_with_candidates;
 use apriori_window_1d::interval::dense_start_ranges;
@@ -12,52 +12,20 @@ use apriori_window_1d::{
     compute_dense_intervals_multiset, compute_dense_intervals_with_candidates_multiset,
     intersect_interval_lists, lower_bound, upper_bound,
 };
+#[cfg(test)]
 use itertools::Itertools;
 
 // ---------------------------------------------------------------------------
 // Apriori candidate generation and pruning
 // ---------------------------------------------------------------------------
 
+pub use apriori_window_1d::prune_candidates;
+
+/// Reuse the shared join while preserving the MD API's deterministic ordering.
 pub fn generate_candidates(prev_frequents: &[Vec<i64>], k: usize) -> Vec<Vec<i64>> {
-    let mut prev_sorted = prev_frequents.to_vec();
-    prev_sorted.sort();
-    let mut candidates = BTreeSet::new();
-
-    for i in 0..prev_sorted.len() {
-        for j in (i + 1)..prev_sorted.len() {
-            if k > 2 && prev_sorted[i][..k - 2] != prev_sorted[j][..k - 2] {
-                break;
-            }
-            let mut candidate = prev_sorted[i].clone();
-            for item in &prev_sorted[j] {
-                if !candidate.contains(item) {
-                    candidate.push(*item);
-                }
-            }
-            candidate.sort_unstable();
-            if candidate.len() == k {
-                candidates.insert(candidate);
-            }
-        }
-    }
-
-    candidates.into_iter().collect()
-}
-
-pub fn prune_candidates(
-    candidates: Vec<Vec<i64>>,
-    prev_frequents_set: &HashSet<Vec<i64>>,
-) -> Vec<Vec<i64>> {
+    let mut candidates = apriori_window_1d::generate_candidates(prev_frequents, k);
+    candidates.sort_unstable();
     candidates
-        .into_iter()
-        .filter(|candidate| {
-            candidate
-                .iter()
-                .cloned()
-                .combinations(candidate.len() - 1)
-                .all(|subset| prev_frequents_set.contains(&subset))
-        })
-        .collect()
 }
 
 // ---------------------------------------------------------------------------
