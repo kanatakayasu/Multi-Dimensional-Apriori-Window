@@ -13,7 +13,7 @@ Part B: θ 感度分析（固定 N=10^6）
 
 使い方:
   cd <repo_root>
-  cd apriori_window_md && cargo build --release --bin md_pipeline && cd ..
+  cd apriori_window && cargo build --release --bin md_pipeline && cd ..
   python3 experiments/run_ex2_scalability_v4.py
 """
 
@@ -29,7 +29,7 @@ import numpy as np
 # ---------------------------------------------------------------------------
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent.parent
-BIN = REPO_ROOT / "apriori_window_md" / "target" / "release" / "md_pipeline"
+BIN = REPO_ROOT / "apriori_window" / "target" / "release" / "md_pipeline"
 OUT_DIR = REPO_ROOT / "experiments" / "results" / "ex2_v4"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -175,7 +175,7 @@ def main():
     if not BIN.exists():
         sys.exit(
             f"Error: binary not found: {BIN}\n"
-            "Run: cd apriori_window_md && cargo build --release --bin md_pipeline"
+            "Run: cd apriori_window && cargo build --release --bin md_pipeline"
         )
 
     print("=" * 70, flush=True)

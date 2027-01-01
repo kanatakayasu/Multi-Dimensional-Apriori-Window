@@ -9,12 +9,12 @@ description: RustとPythonのテスト失敗を再現し、仕様・実装・環
 
 1. 失敗ログ全文・直前の差分・使用環境を取得する。
 2. 失敗したケースだけを再実行し、入力・期待値・実際の完全出力を比較する。
-3. 対象クレートの `doc/` と独立参照により期待値を確認する。
+3. 対象モジュールの `apriori_window/doc/` と独立参照により期待値を確認する。
 4. 原因に対応する最小の修正を行い、関連テスト、必要な全体検証の順に確認する。
 
 ```sh
-cargo test --manifest-path apriori_window_1d/Cargo.toml --locked -- --nocapture
-python3 -m pytest apriori_window_md/python/tests/test_exact_reference.py -q -x
+cargo test --manifest-path apriori_window/Cargo.toml --locked -- --nocapture
+python3 -m pytest apriori_window/python/multidim/tests/test_exact_reference.py -q -x
 make test
 ```
 

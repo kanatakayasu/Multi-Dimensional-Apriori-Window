@@ -5,7 +5,7 @@ import random
 import numpy as np
 import pytest
 
-from apriori_window_md.python.exact_reference import exact_blocks
+from apriori_window.python.multidim.exact_reference import exact_blocks
 from experiments.thesis.reference import dense_starts_array, exact_truth
 
 

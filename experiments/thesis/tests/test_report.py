@@ -327,8 +327,9 @@ def test_changed_item_name_metadata_is_rejected(run_dir_factory, real_fixture):
         report.summarize_real(report.Run(run_dir_factory([record], datasets=[dataset])), 5)
 
 
-@pytest.fixture
-def real_followup_fixture(run_dir_factory, real_fixture):
+@pytest.fixture(params=["apriori_window/target/release/thesis_worker",
+                        "apriori_window_md/target/release/thesis_worker"])
+def real_followup_fixture(run_dir_factory, real_fixture, request):
     from experiments.thesis.config import CONFIG
 
     dataset, record, _ = real_fixture
@@ -340,7 +341,7 @@ def real_followup_fixture(run_dir_factory, real_fixture):
     replacement = run_dir_factory([record], datasets=[dataset],
                                   config=dict(original_config, real_timeout_seconds=86400))
     environment = dict(platform='test platform', hardware=['test CPU', 'test RAM'], rust='test rust',
-                       binary_sha256={'apriori_window_md/target/release/thesis_worker': 'same-binary'})
+                       binary_sha256={request.param: 'same-binary'})
     for directory in (base, replacement):
         write_json(directory / 'environment.json', environment)
     return base, replacement
@@ -417,7 +418,7 @@ def test_real_followup_rejects_incompatible_or_missing_trials(real_followup_fixt
         path = replacement / {'binary': 'environment.json', 'repeats': 'config.json', 'metadata': 'metadata.json'}[change]
         data = json.loads(path.read_text())
         if change == 'binary':
-            data['binary_sha256']['apriori_window_md/target/release/thesis_worker'] = 'different'
+            data['binary_sha256'][next(iter(data['binary_sha256']))] = 'different'
         elif change == 'repeats':
             data['repeats'] = 5
         else:

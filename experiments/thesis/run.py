@@ -17,9 +17,9 @@ from experiments.common import digest, write_json
 from experiments.thesis.runtime import execute
 
 ROOT = Path(__file__).resolve().parents[2]
-MD = ROOT / 'apriori_window_md/target/release/thesis_worker'
-ABLATION = ROOT / 'apriori_window_1d/target/release/ablation_worker'
-COUNTER = ROOT / 'apriori_window_1d/target/metrics/release/ablation_worker'
+MD = ROOT / 'apriori_window/target/release/thesis_worker'
+ABLATION = ROOT / 'apriori_window/target/release/ablation_worker'
+COUNTER = ROOT / 'apriori_window/target/metrics/release/ablation_worker'
 
 
 def canonical_output(path):
@@ -314,7 +314,7 @@ def main():
     runner=Runner(args.out,config)
     snapshot=runner.directory/'source'
     snapshot.mkdir(exist_ok=True)
-    paths=subprocess.check_output(['rg','--files','experiments/common.py','experiments/thesis','experiments/run', 'experiments/third_party', 'apriori_window_1d','apriori_window_md'],text=True).splitlines()
+    paths=subprocess.check_output(['rg','--files','experiments/common.py','experiments/thesis','experiments/run', 'experiments/third_party', 'apriori_window'],text=True).splitlines()
     sources={p:digest(ROOT/p) for p in paths if Path(p).suffix in ['.py','.rs','.toml','.lock','.jar','.java']
              and '/tests/' not in p and '/target/' not in p and not p.endswith(('report.py','metadata.py'))}
     environment=dict(platform=platform.platform(),python=sys.version,

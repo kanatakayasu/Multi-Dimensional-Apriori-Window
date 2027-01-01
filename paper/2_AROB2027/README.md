@@ -7,10 +7,10 @@
 
 Run: `arob-20261128-streaming-v1`.
 [Measured results](../../experiments/reports/arob-20261128-streaming-v1/summary.md)
-and [streaming API](../../apriori_window_1d/doc/streaming.md).
+and [streaming API](../../apriori_window/doc/oned/streaming.md).
 
 ```sh
-cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked --bin arob_worker --bin aw_stream
+cargo build --manifest-path apriori_window/Cargo.toml --release --locked --bin arob_worker --bin aw_stream
 python3 experiments/run/arob_remeasure.py --run-id arob-new-run
 python3 tools/scripts/gen_figs.py --arob-report experiments/reports/arob-new-run/report.json
 ```

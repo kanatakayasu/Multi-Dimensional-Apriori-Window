@@ -4,7 +4,7 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-from apriori_window_pair.python.common import RangeParameters
+from apriori_window.python.lagged.common import RangeParameters
 from experiments.iccde.f1_grid import direct_ground_truth, pattern_set
 from experiments.iccde.glsp_common_f1 import (
     atomic_encode, count_floor, decode_evidence, direct_atomic_ground_truth,

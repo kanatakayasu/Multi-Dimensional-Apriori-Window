@@ -22,7 +22,7 @@ import subprocess
 import sys
 from time import perf_counter, process_time
 
-from apriori_window_pair.python.common import RangeParameters, make_record, sort_records
+from apriori_window.python.lagged.common import RangeParameters, make_record, sort_records
 from experiments.iccde.common import ROOT, freeze, publish_metadata
 from experiments.iccde.f1_grid import encode, pattern_set, score, store_gzip
 from experiments.iccde.local_f1 import aggregate

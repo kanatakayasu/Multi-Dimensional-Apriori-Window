@@ -41,6 +41,26 @@ def test_invalid_json_does_not_replace_existing_artifact(tmp_path, value):
 def test_new_runs_freeze_shared_helpers():
     root = Path(__file__).resolve().parents[3]
     assert root / 'experiments/common.py' in source_paths()
+    sources = source_paths()
+    assert len(sources) == len(set(sources))
+    assert all(path.is_file() for path in sources)
+    assert root / 'apriori_window/Cargo.toml' in sources
+    assert root / 'apriori_window/src/common/candidates.rs' in sources
+    assert root / 'apriori_window/src/cli/lagged.rs' in sources
+
+
+def test_paper_source_audit_uses_original_snapshot_and_rejects_tampering(tmp_path):
+    from tools.scripts.wssit_figs import verify_mining_sources
+
+    name = 'apriori_window_1d/src/apriori.rs'
+    snapshot = tmp_path / 'runs/measured/sources' / name
+    snapshot.parent.mkdir(parents=True)
+    snapshot.write_bytes(b'original measured source')
+    report = dict(run_id='measured', environment=dict(source_sha256={name: digest(snapshot)}))
+    assert verify_mining_sources(tmp_path, report) == report['environment']['source_sha256']
+    snapshot.write_bytes(b'different algorithm')
+    with pytest.raises(ValueError, match='hash differs'):
+        verify_mining_sources(tmp_path, report)
 
 
 def test_sample_summary_preserves_empty_and_singleton_contracts():

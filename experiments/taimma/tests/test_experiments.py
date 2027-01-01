@@ -8,8 +8,8 @@ import subprocess
 import numpy as np
 import pytest
 
-from apriori_window_pair.python.common import RangeParameters
-from apriori_window_pair.python.reference import mine as reference
+from apriori_window.python.lagged.common import RangeParameters
+from apriori_window.python.lagged.reference import mine as reference
 from experiments.taimma.generate import generate, write_input
 from experiments.taimma.runner import ROOT, archive_exact, conditions
 

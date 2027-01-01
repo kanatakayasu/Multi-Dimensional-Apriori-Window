@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from apriori_window_pair.python.common import RangeParameters
+from apriori_window.python.lagged.common import RangeParameters
 from dataclasses import asdict
 from experiments.iccde.glsp_common_f1 import direct_atomic_ground_truth
 from experiments.iccde.local_interval_run import Worker, assert_native, native_query

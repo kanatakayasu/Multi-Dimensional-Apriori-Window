@@ -23,6 +23,13 @@
 共通コードの変更後に過去の未完了runを現在のコードで再開すると、ハッシュ不一致で停止する場合がある。
 既存の凍結ソースと測定結果は書き換えない。
 
+2027-01-01以降のRust実装は `apriori_window/` に統合した。新規runのビルド入口は
+`cargo build --manifest-path apriori_window/Cargo.toml --release --locked`。
+各workerの名前・引数は維持し、出力先は `apriori_window/target/release/` に揃えた。
+計数用ビルドと時間計測用ビルドを分ける手順・importの移行先は
+[統合構成](../docs/decisions/implementation-layout.md)を参照する。
+過去のプロトコルにある旧パスは当時のコミット・凍結ソースに対応する。
+
 ## 修論の集計と原稿への反映
 
 - `thesis/report.py`：指定runの検証・集計、Markdown、台帳、旧A〜E形式の出力を扱う入口。

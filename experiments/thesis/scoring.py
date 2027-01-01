@@ -1,6 +1,6 @@
 """Exact scoring of compact outputs, without enumerating a 40-item power set."""
 from itertools import product
-from apriori_window_md.python.evaluation import pattern_scores, scores
+from apriori_window.python.multidim.evaluation import pattern_scores, scores
 
 
 def union_power_sets_count(item_sets):

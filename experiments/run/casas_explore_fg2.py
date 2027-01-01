@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT     = Path(__file__).resolve().parents[2]
-BIN      = ROOT / "apriori_window_1d" / "target" / "release" / "apriori_window_1d"
+BIN      = ROOT / "apriori_window" / "target" / "release" / "apriori_window_1d"
 DATA_DIR = ROOT / "dataset" / "casas"
 OUT_DIR  = ROOT / "experiments" / "run" / "results"
 OUT_MD   = OUT_DIR / "casas_fg2_exploration.md"

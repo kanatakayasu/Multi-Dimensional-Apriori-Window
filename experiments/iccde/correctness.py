@@ -13,10 +13,10 @@ import random
 import subprocess
 import time
 
-from apriori_window_pair.python.common import CooccurrenceParameters, RangeParameters
-from apriori_window_pair.python.comparators import mine as comparator
-from apriori_window_pair.python.range_prototype import mine as proposed
-from apriori_window_pair.python.reference import mine as reference
+from apriori_window.python.lagged.common import CooccurrenceParameters, RangeParameters
+from apriori_window.python.lagged.comparators import mine as comparator
+from apriori_window.python.lagged.range_prototype import mine as proposed
+from apriori_window.python.lagged.reference import mine as reference
 from experiments.iccde.common import ROOT, freeze, publish_metadata
 from experiments.common import digest, write_json
 

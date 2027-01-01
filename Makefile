@@ -6,9 +6,8 @@ PYTHON ?= python3
 test: test-rust test-python
 
 test-rust:
-	cargo test --manifest-path apriori_window_1d/Cargo.toml --locked
-	cargo test --manifest-path apriori_window_md/Cargo.toml --locked
-	cargo test --manifest-path apriori_window_pair/Cargo.toml --locked
+	cargo test --manifest-path apriori_window/Cargo.toml --locked
+	cargo test --manifest-path apriori_window/Cargo.toml --locked --all-features --lib --test oned_pruning_metrics
 
 test-python:
-	$(PYTHON) -m pytest apriori_window_md/python/tests experiments/thesis/tests apriori_window_pair/python/tests experiments/iccde/tests experiments/taimma/tests experiments/preprocess/tests -q
+	$(PYTHON) -m pytest apriori_window/python experiments/thesis/tests experiments/iccde/tests experiments/taimma/tests experiments/preprocess/tests -q

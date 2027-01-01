@@ -12,7 +12,7 @@ from experiments.iccde.local_paper_methods import (
     glsp_procedure_evidence, select_frontiers, select_procedure,
     ssp_procedure_evidence, threshold_frontiers,
 )
-from apriori_window_pair.python.common import RangeParameters
+from apriori_window.python.lagged.common import RangeParameters
 from experiments.thesis.runtime import digest, write_json
 
 

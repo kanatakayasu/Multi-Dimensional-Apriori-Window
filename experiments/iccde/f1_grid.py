@@ -20,7 +20,7 @@ import subprocess
 
 import numpy as np
 
-from apriori_window_pair.python.common import RangeParameters, make_record, sort_records
+from apriori_window.python.lagged.common import RangeParameters, make_record, sort_records
 from experiments.iccde.common import ROOT, freeze
 from experiments.iccde.cpgrowth_reference import mine as cp_mine
 from experiments.iccde.fiti_reference import mine as fiti_mine

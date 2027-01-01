@@ -9,8 +9,8 @@ import shutil
 import subprocess
 import zipfile
 
-from apriori_window_pair.python.common import RangeParameters
-from apriori_window_pair.python.reference import mine as reference
+from apriori_window.python.lagged.common import RangeParameters
+from apriori_window.python.lagged.reference import mine as reference
 from experiments.iccde.common import ROOT, publish_metadata
 from experiments.common import digest, write_json
 

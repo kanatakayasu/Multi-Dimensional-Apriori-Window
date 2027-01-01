@@ -1,6 +1,6 @@
 """Tiny protocol checks; build both Rust binaries before running these tests.
 
-cargo build --manifest-path apriori_window_md/Cargo.toml --bin thesis_worker --bin md_stream
+cargo build --manifest-path apriori_window/Cargo.toml --bin thesis_worker --bin md_stream
 """
 import json
 from pathlib import Path
@@ -8,12 +8,12 @@ import subprocess
 
 import pytest
 
-from apriori_window_md.python.exact_reference import exact_blocks
+from apriori_window.python.multidim.exact_reference import exact_blocks
 from experiments.thesis.reference import exact_truth
 
 
 ROOT = Path(__file__).resolve().parents[3]
-WORKER = ROOT / "apriori_window_md/target/debug/thesis_worker"
+WORKER = ROOT / "apriori_window/target/debug/thesis_worker"
 STREAM = WORKER.with_name("md_stream")
 
 

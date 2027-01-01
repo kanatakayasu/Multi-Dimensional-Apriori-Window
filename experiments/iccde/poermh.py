@@ -12,8 +12,8 @@ import subprocess
 import time
 import zipfile
 
-from apriori_window_pair.python.common import RangeParameters
-from apriori_window_pair.python.comparators import localize_candidates
+from apriori_window.python.lagged.common import RangeParameters
+from apriori_window.python.lagged.comparators import localize_candidates
 from experiments.iccde.common import ROOT, publish_metadata
 from experiments.iccde.correctness import hashed
 from experiments.common import digest, write_json

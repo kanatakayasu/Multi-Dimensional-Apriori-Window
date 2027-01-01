@@ -7,24 +7,28 @@ Apply the user’s latest instructions and any more specific `AGENTS.md`.
 
 ## Architecture and invariants
 
-- `apriori_window_1d/`: ordinary Apriori-Window and stateful event-stream mining.
-- `apriori_window_md/`: multidimensional batch and streaming APIs; depends on 1D.
-- `apriori_window_pair/`: fixed-lag and lag-range itemset pairs; depends on 1D.
-- Prototype and independent references live in the MD and Pair `python/` folders.
-- MD’s public `util` API and candidate pruning re-export the 1D implementation.
-  Candidate generation also uses the 1D join and preserves MD's sorted output.
-  Preserve these public APIs.
+- `apriori_window/` is one Rust package, one lockfile and one build target.
+- `src/common/`: shared interval operations, candidate joins, counters and basket input.
+- `src/oned/`: ordinary Apriori-Window and stateful event-stream mining.
+- `src/multidim/`: multidimensional batch and streaming APIs; uses `common`.
+- `src/lagged/`: Lagged Apriori-Window (formerly Pair); uses ordinary 1D preprocessing.
+- `src/cli/` implements `aw 1d`, `aw md`, `aw lagged` (`pair` alias).
+  `src/bin/` also retains the legacy CLI/worker names and their argument formats.
+- Independent Python references are in `python/multidim/` and `python/lagged/`.
+  They must not depend on optimized Rust internals.
+- Preserve module APIs; `oned::util`, `oned::interval` and `oned::metrics` re-export
+  shared modules. MD candidate generation keeps its deterministic sorted order.
 - Paper windows use the closed span W. MD `--window-span` accepts W;
   the existing `--window` accepts B=W+1 bins. Do not interchange them.
 - Streaming retains boundary rows and unfinished components and requires explicit EOF.
-  See each crate’s `doc/streaming.md` for API semantics.
+  See `apriori_window/doc/{oned,multidim}/streaming.md` for API semantics.
 - Pair support counts each qualifying antecedent once. Only the antecedent must
   be inside the observation window; a consequent may be outside it within the
   specified lag range, including lags greater than W. Ordinary AW preprocessing
   prunes the left side; ordinary density of the right side is not required.
 - Pair `--min-lag` and `--max-lag` must be provided together, without `--lag`.
   `--lag 0` / range `0..0` returns distinct ordinary itemsets; `0..k` for k>0
-  returns directed pairs. See `apriori_window_pair/doc/design.md` and `impl_log.md`.
+  returns directed pairs. See `apriori_window/doc/lagged/design.md` and `impl_log.md`.
 
 ## Work and Git conventions
 
@@ -41,23 +45,21 @@ Apply the user’s latest instructions and any more specific `AGENTS.md`.
 Run from the repository root. Rust 1.88.0 was used for the recorded baseline.
 
 ```sh
-cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked
-cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
-cargo build --manifest-path apriori_window_pair/Cargo.toml --release --locked
+cargo build --manifest-path apriori_window/Cargo.toml --release --locked
 make test-rust
 make test-python
 make test
 ```
 
-`make test-rust` runs all three crates. `make test-python` runs the MD, thesis,
-Pair, ICCDE, TAIMMA and preprocessing suites. Tests do not run research benchmarks.
+`make test-rust` runs the package and separate instrumentation checks.
+`make test-python` runs unified CLI, MD, Lagged, thesis, ICCDE, TAIMMA and
+preprocessing suites. Tests do not run research benchmarks.
 Use targeted tests while editing and the required full checks before pushing.
 
-Test baseline, measured 2027-01-01: **Rust 109 passed** (1D 20, MD 32, Pair 57,
-including doc tests); **Python 516 passed**, with two existing `esda` deprecation
-warnings. macOS RSS tests require access to sysctl; the final Python suite was
-verified outside the filesystem sandbox. Do not mistake a denied measurement
-for an algorithm failure.
+The pre-integration baseline was Rust 109 and Python 516 (2027-01-01).
+Integration verification is recorded in `docs/maintenance/package-integration-20270101.md`.
+macOS RSS tests require access to sysctl. Do not mistake a denied measurement
+for an algorithm failure. Two existing `esda` deprecation warnings are expected.
 
 ## Experiments and evidence
 
@@ -87,7 +89,7 @@ for an algorithm failure.
   maximum pattern length. Distinguish completed real-data conditions from timeouts,
   disclose dimensional-comparison confounders, and attribute the 128.2× result to 1D.
 - Thesis reproduction: `python3 -m experiments.thesis.manuscript`.
-  Consult the thesis README and `apriori_window_md/doc/evaluation.md`.
+  Consult the thesis README and `apriori_window/doc/multidim/evaluation.md`.
 - AROB concerns 1D streaming; DSAA concerns multidimensional batch mining.
   Reproduction instructions are in the paper README or experiment guide.
 
@@ -96,7 +98,7 @@ for an algorithm failure.
 ### Architect
 - System design and algorithm planning
 - Task decomposition into modules
-- Documents design decisions in the relevant crate’s `doc/`
+- Documents design decisions in `docs/decisions/` and implementation details in `apriori_window/doc/`
 - Ensures Phase1/Phase2 design constraints are maintained
 
 ### Researcher
@@ -107,8 +109,8 @@ for an algorithm failure.
 
 ### Coder
 - Implements features following Python → Rust workflow
-- Python prototypes and independent references in `apriori_window_md/python/`
-- Rust implementations in the three crates’ `src/` directories
+- Python prototypes and independent references in `apriori_window/python/multidim/`
+- Rust implementations in `apriori_window/src/{common,oned,multidim,lagged}/`
 - Must not break the Python and Rust tests (see Build and tests)
 - Uses `/impl-feature` skill for structured implementation
 
@@ -147,13 +149,13 @@ Check every occurrence in `paper/2_AROB2027/**/*.tex` and `paper/2_AROB2027/doc/
 - arxiv:2604.24122 is cited as a self-citation for the preliminary study (`\cite{takayasu2025arxiv}`)
 
 **3. Implementation alignment**
-Cross-check paper algorithm descriptions against `apriori_window_1d/src/`:
-- "Full (proposed)" → `find_dense_itemsets` in `lib.rs`
+Cross-check paper algorithm descriptions against `apriori_window/src/oned/` and `src/common/`:
+- "Full (proposed)" → `find_dense_itemsets` in `oned/apriori.rs`
 - "Naive" → `find_dense_itemsets_naive`
 - "Stride-only" → `find_dense_itemsets_stride_only`
 - "Pruning-only" → `find_dense_itemsets_pruning_only`
 - Confirm parameter names in function signatures match paper notation (Δ, W, θ, T, N)
-- Confirm Scan Stride Skipping description matches the stride-skip logic in `apriori.rs` / `interval.rs`
+- Confirm Scan Stride Skipping matches `oned/apriori.rs` / `common/interval.rs`
 - Confirm Apriori Interval Pruning description matches the (k−1)-subset interval intersection logic
 
 **4. Experiment number consistency**

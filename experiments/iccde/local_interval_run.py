@@ -15,7 +15,7 @@ import shutil
 import statistics
 import subprocess
 
-from apriori_window_pair.python.common import RangeParameters
+from apriori_window.python.lagged.common import RangeParameters
 from experiments.iccde.common import ROOT, freeze, publish_metadata
 from experiments.iccde.f1_grid import store_gzip
 from experiments.iccde.glsp_common_f1 import direct_atomic_ground_truth
