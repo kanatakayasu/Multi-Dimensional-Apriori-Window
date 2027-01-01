@@ -1,0 +1,66 @@
+{
+  "layout": "multidimensional-thesis-20270101",
+  "source_report": "experiments/reports/thesis-20261120-real-32g/report.json",
+  "source_report_sha256": "8720722052a102913b794ff1bcd9046d543a9f1b6337a1b92299c76c9c1a62a4",
+  "renderer": "experiments/thesis/manuscript.py",
+  "renderer_sha256": "a82c5a7190dbe5f4897115e0e405708136168fc1bc8a2a4d8fb12958bd063517",
+  "main_experiments": {
+    "A": "archived A2 cases",
+    "B": "archived B",
+    "C": "archived E"
+  },
+  "supplements": {
+    "one_dimensional_comparison": "archived A1 cases",
+    "one_dimensional_ablation": "archived C"
+  },
+  "omitted_from_manuscript": [
+    "archived D"
+  ],
+  "main_accuracy_cases": [
+    "A2_rectangle_seed42",
+    "A2_moving_seed42",
+    "A2_intermittent_seed42",
+    "A2_expanding_seed42",
+    "A2_rectangle_seed55",
+    "A2_moving_seed55",
+    "A2_intermittent_seed55",
+    "A2_expanding_seed55",
+    "A2_rectangle_seed68",
+    "A2_moving_seed68",
+    "A2_intermittent_seed68",
+    "A2_expanding_seed68"
+  ],
+  "main_accuracy_matched_repeats": 36,
+  "supplement_accuracy_cases": [
+    "A1_seed42",
+    "A1_seed55",
+    "A1_seed68"
+  ],
+  "source_stage_run_directories": {
+    "A": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/thesis-20261119-fresh",
+    "B": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/thesis-20261119-fresh",
+    "C": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/thesis-20261119-fresh",
+    "D": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/thesis-20261119-fresh",
+    "E": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/thesis-20261120-real-32g"
+  },
+  "generated_artifacts": {
+    "paper/高安奏多/table/thesis_main_A.tex": "013d03fd183064e84a6e5ac7746ca4b561da3df37aa196cb2c43f321b733ea8b",
+    "paper/高安奏多/table/thesis_main_A_params.tex": "738ceb4acf5534a13761729adfe2863476e0ac5541bfda08c3c02655a844f679",
+    "paper/高安奏多/table/thesis_main_C.tex": "6f4e5738b8ec8d0e20020e6fa5c8a4f09f6448a8a2788fafd3de2eea4be60ca7",
+    "paper/高安奏多/table/thesis_main_C_patterns.tex": "2c62ff7d4a407e38bdbec08676b9f4fb1dc0639fb2392d9b4b2b65d4037eb5c8",
+    "paper/高安奏多/table/thesis_main_C_summary.tex": "e7cc3558a1558272fd66432e910e9cee2223fa21f1e7e909b2fe4dd166c1bc76",
+    "paper/高安奏多/table/thesis_main_C_text.tex": "8e232900661cfcdeb30a875b8fadd9d5d06a58c4a615e0ba0bd6df01155b06eb",
+    "paper/高安奏多/table/thesis_supplement_1d.tex": "af118cd5b8f7408ad37a12de2850b03653605b66a1b547c91215646af3e65688",
+    "paper/高安奏多/table/thesis_supplement_1d_params.tex": "56b0246cf68e58caffefe868de2a4f54e2bf1acf9f312c273961f18cd3aa0be4",
+    "paper/高安奏多/table/thesis_supplement_ablation.tex": "3e639ca11a83b01057399cf6fa1439e5da698e4c27d8bcfd9e5530c576b86b79",
+    "paper/高安奏多/images/thesis_main_A.pdf": "12d0e988ff9742cef426c2b59a05531991459c998c5728d9e1f3d06cd5e07930",
+    "paper/高安奏多/images/thesis_supplement_1d.pdf": "214a370a96d69ccb0dce134d736b8f37d57dce5f520626447577a8f6a16ae690"
+  },
+  "reused_artifacts": {
+    "paper/高安奏多/table/thesis_results_B.tex": "fcd0d9c46efc1cc3d96497c477d323f280d33af41ceb0bce712274848eb7f594",
+    "paper/高安奏多/images/thesis_results_B.pdf": "2defc01f1666fd09eb452908f94298804ceb10fe3dd312b983d7d97ada58255c",
+    "paper/高安奏多/images/thesis_results_C.pdf": "7d3a68cdab03925750c588ade226318c517f6aaa30233b0c916e136563b6978e",
+    "paper/高安奏多/images/thesis_results_E.pdf": "13ba08e07186aa87e0c8b30d804dc08c2736b2c14fc5230bad8b226f39638414"
+  },
+  "experiments_rerun": false
+}
