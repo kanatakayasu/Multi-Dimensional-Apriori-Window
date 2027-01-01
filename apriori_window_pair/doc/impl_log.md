@@ -68,7 +68,7 @@
 - コンパイル負荷とホスト時計の不連続を、保存時刻に基づいて検出し、対象55計時試行を再測定した。元試行・選定理由を保存する。
 - 完全出力・入力統計・計数の整合性・パラメータ単調性・サイズ別生成候補数を監査し、主測定1,580試行の監査を通過した。
 - 選定・置換・seed別集計のテスト3件を追加し、実験設備のPythonテストは合計8件通過。
-- 集計と解釈は [実験結果](../../paper/TAIMMA2027/doc/ex34_results.md) に記録。投稿先はICCDE 2027へ変更し、凍結済みrun IDは維持する。
+- 集計と解釈は [実験結果（Git保存版）](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/2a236d8/paper/TAIMMA2027/doc/ex34_results.md) に記録。投稿先はICCDE 2027へ変更し、凍結済みrun IDは維持する。
 
 ## 2026-11-29 — TAIMMAの正確なアブレーション・性能測定設備
 
