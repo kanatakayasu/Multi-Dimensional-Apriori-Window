@@ -1,0 +1,402 @@
+{
+  "checked_date": "2026-11-25",
+  "timezone": "Asia/Tokyo",
+  "target": {
+    "method": "STCP-Miner",
+    "title": "Mining spatio-temporal co-location patterns with weighted sliding window",
+    "authors": [
+      "Feng Qian",
+      "Liang Yin",
+      "Qinming He",
+      "Jiangfeng He"
+    ],
+    "year": 2009,
+    "doi": "10.1109/ICICISYS.2009.5358192",
+    "pages": "181-185"
+  },
+  "status": "blocked_source_unavailable",
+  "original_fulltext_obtained": false,
+  "official_implementation_found": false,
+  "validated_related_pdf_count": 8,
+  "checks": [
+    {
+      "source": "Crossref JSON and deposit XML",
+      "url": "https://api.crossref.org/works/10.1109%2FICICISYS.2009.5358192",
+      "result": "metadata_only",
+      "finding": "正式題目・著者・会議・頁・DOIを確認。配布先はIEEE documentとxplorestagingのPDF。"
+    },
+    {
+      "source": "OpenAlex",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1109/ICICISYS.2009.5358192",
+      "result": "metadata_only",
+      "finding": "closed、any_repository_has_fulltext=false、PDF URLなし。abstractにSTCP-MinerとWSW-Model。"
+    },
+    {
+      "source": "Semantic Scholar",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ICICISYS.2009.5358192?fields=title,authors,openAccessPdf,url,abstract",
+      "result": "metadata_only",
+      "finding": "CLOSED、公開PDF URLなし。"
+    },
+    {
+      "source": "OpenAIRE",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1109%2FICICISYS.2009.5358192&format=json",
+      "result": "metadata_only",
+      "finding": "該当1件、原著abstractを取得。本文配布先はDOIのみ。"
+    },
+    {
+      "source": "IEEE direct PDF",
+      "url": "https://ieeexplore.ieee.org/ielx5/5351119/5357745/05358192.pdf",
+      "result": "http_error",
+      "http_status": 418,
+      "outside_sandbox_retry": "same_error"
+    },
+    {
+      "source": "IEEE getPDF",
+      "url": "https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?tp=&arnumber=5358192",
+      "result": "http_error",
+      "http_status": 418,
+      "outside_sandbox_retry": "same_error"
+    },
+    {
+      "source": "IEEE stamp (earlier in this investigation)",
+      "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5358192",
+      "result": "http_error",
+      "http_status": 418
+    },
+    {
+      "source": "IEEE deposited PDF (earlier in this investigation)",
+      "url": "https://xplorestaging.ieee.org/ielx5/5351119/5357745/05358192.pdf?arnumber=5358192",
+      "result": "http_error",
+      "http_status": 418
+    },
+    {
+      "source": "Northumbria old repository",
+      "url": "https://nrl.northumbria.ac.uk/id/eprint/13107/",
+      "result": "dns_error",
+      "outside_sandbox_retry": "same_error"
+    },
+    {
+      "source": "Northumbria current portal",
+      "url": "https://researchportal.northumbria.ac.uk/en/publications/spatial-co-location-pattern-discovery-without-thresholds/",
+      "result": "related_metadata_only",
+      "finding": "著者の2012年論文の書誌を取得。原著の本文・実装へのリンクは確認できず。"
+    },
+    {
+      "source": "ZORA related paper",
+      "url": "https://www.zora.uzh.ch/handle/20.500.14742/116740",
+      "result": "bot_challenge_html",
+      "finding": "返却HTMLは閲覧確認画面。論文本文として数えない。後続論文自体はSpringerから取得。"
+    },
+    {
+      "source": "ZJU author-page candidate",
+      "url": "https://person.zju.edu.cn/qfeng",
+      "result": "http_error",
+      "http_status": 404,
+      "finding": "同著者2012年論文の公開連絡先から導いた候補URL。実在する著者ページとは確認できなかった。"
+    },
+    {
+      "source": "ORCID author lead",
+      "url": "https://pub.orcid.org/v3.0/0000-0003-2781-332X/person",
+      "result": "no_researcher_urls",
+      "finding": "原著へのOpenAlex/OpenAIREのORCID対応は一致せず、人物同定の根拠にしない。"
+    },
+    {
+      "source": "GitHub repository search",
+      "url": "https://api.github.com/search/repositories?q=%22STCP-Miner%22",
+      "result": "zero_repositories",
+      "finding": "STCP miner、およびco-location + Qianも0件。検索対象で未発見という結果であり、非公開実装の不存在を示さない。"
+    }
+  ],
+  "related_fulltexts": [
+    {
+      "doi": "10.1007/s10115-012-0506-9",
+      "title": "Spatial co-location pattern discovery without thresholds",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10115-012-0506-9.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 27,
+      "reviewed_evidence_pdf_pages": [
+        3,
+        4,
+        26
+      ],
+      "finding": "著者自身の後続論文。時間差による重み付けへの言及はあるが、STCP-Minerの式はない。本文のweighted prevalence measureはこの2012年の別手法の式。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-author-thresholds-20261125.pdf",
+        "bytes": 2265919,
+        "sha256": "f2ca835fdd7eb8201772bd255c3052205739e10b25ffc0eae1300fdaaf700a93"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-author-thresholds-20261125.txt",
+        "bytes": 87412,
+        "sha256": "bae1dceab2dad6096d9ec7d15c1ed27e0b6bd40ae82d94a207740c3ed32bf2a9"
+      }
+    },
+    {
+      "doi": "10.1007/978-3-642-02457-3_57",
+      "title": "Mining Spread Patterns of Spatio-temporal Co-occurrences over Zones",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-642-02457-3_57.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 16,
+      "reviewed_evidence_pdf_pages": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "finding": "同じ著者の2009年論文だが、定義とアルゴリズムはSPCOZ-Miner。STCP-Minerと同一視できない。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-author-spread-20261125.pdf",
+        "bytes": 742066,
+        "sha256": "eb0ff5c53840d974aa4cd24e009bc0633e502c05e4f24535e85299a4f2234457"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-author-spread-20261125.txt",
+        "bytes": 60596,
+        "sha256": "fba7d7ed2c6c346c7536db8c634eca685804cf38513a6cb5330641081aac5d23"
+      }
+    },
+    {
+      "doi": "10.1007/s10109-015-0216-4",
+      "title": "A generic regional spatio-temporal co-occurrence pattern mining model: a case study for air pollution",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10109-015-0216-4.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 26,
+      "reviewed_evidence_pdf_pages": [
+        2,
+        3,
+        4,
+        26
+      ],
+      "finding": "原著への引用はあるが、重み付き窓の定義は再掲していない。本文の提案手法はRST-CoM。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-airpollution-20261125.pdf",
+        "bytes": 4640672,
+        "sha256": "811c647c6aa0381aea86c9bbb51d02cd7a7d53f776bd8119f170776aa432de76"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-airpollution-20261125.txt",
+        "bytes": 65546,
+        "sha256": "a0a4d80da92ec56330e0cf9c1adbed697ff6a2fdbe8586f8c9b8001a15bb0333"
+      }
+    },
+    {
+      "doi": "10.3390/ijgi11080454",
+      "title": "Discovering Spatio-Temporal Co-Occurrence Patterns of Crimes with Uncertain Occurrence Time",
+      "url": "https://mdpi-res.com/d_attachment/ijgi/ijgi-11-00454/article_deploy/ijgi-11-00454.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 19,
+      "reviewed_evidence_pdf_pages": [
+        3,
+        18
+      ],
+      "finding": "非重複の時間分割が隣接時間帯の近傍関係を切断する問題として原著[21]を引用。STCP-Minerの計算式・実装はなし。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-crimes-20261125.pdf",
+        "bytes": 4197896,
+        "sha256": "8ccd9dd333034b93fbcb03257bfc0754690a7a36608736995bf0b03c70394f3c"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-crimes-20261125.txt",
+        "bytes": 181594,
+        "sha256": "b00857638ee5fc5dc19abdac441a49751a2f96b8f53eb7b8feebb5befa400c4a"
+      }
+    },
+    {
+      "doi": "10.1007/s10796-022-10344-8",
+      "title": "Maximal Mixed-Drove Co-occurrence Patterns",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10796-022-10344-8.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 24,
+      "reviewed_evidence_pdf_pages": [
+        1,
+        2,
+        3,
+        23
+      ],
+      "finding": "原著を引用するが、本文はMaxMDCOP/MDCOP。STCP-Minerの再現仕様として使えない。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-mixeddrove-20261125.pdf",
+        "bytes": 4389747,
+        "sha256": "1cef1dc867d75236c71fca2b9e0bc631358b2a44790fa69e3800349b58ac9316"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-mixeddrove-20261125.txt",
+        "bytes": 141300,
+        "sha256": "f9c2181bef534a7c0e2680c2716fdba94e6a77e13d52895655c47088d4cb6710"
+      }
+    },
+    {
+      "doi": "10.1007/978-981-33-4604-8_18",
+      "title": "A Survey on Spatiotemporal Co-occurrence Pattern Mining Techniques",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-981-33-4604-8_18.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 14,
+      "reviewed_evidence_pdf_pages": [
+        9,
+        13
+      ],
+      "finding": "原著[31]のobjective spatiotemporal participation ratio/index、重み付きスライディングモデル、Apriori方式を概説。具体的な式・擬似コードはなし。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-survey-20261125.pdf",
+        "bytes": 471715,
+        "sha256": "d15ea491872ae21165190529645b5347ca2988e08888513de9c0225d913749fc"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-survey-20261125.txt",
+        "bytes": 36259,
+        "sha256": "6055ad79f59ecb3e1f3c0656099fbd31d6b6a29b288a0c3c078fcc26e89cf974"
+      }
+    },
+    {
+      "doi": "10.1007/s12065-019-00332-4",
+      "title": "Mining traffic congestion propagation patterns based on spatio-temporal co-location patterns",
+      "url": "https://link.springer.com/content/pdf/10.1007/s12065-019-00332-4.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 13,
+      "reviewed_evidence_pdf_pages": [
+        2,
+        13
+      ],
+      "finding": "原著[21]の時間差を考慮した重み付き窓を概説。交通伝播用の別定義が中心で、STCP-Minerの式はなし。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-traffic-20261125.pdf",
+        "bytes": 2296767,
+        "sha256": "1e4325fafd2661ab01c403539ccafc3017a9fba897d96bdab51a28c14f94c4ec"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-traffic-20261125.txt",
+        "bytes": 55877,
+        "sha256": "ee2406fbd43cbc7449890e9c502af55104ac278efadc4190e42d07ea66f8a40a"
+      }
+    },
+    {
+      "doi": "10.32604/cmc.2023.026607",
+      "title": "Identification and Visualization of Spatial and Temporal Trends in Textile Industry",
+      "url": "https://file.techscience.com/ueditor/files/cmc/TSP_CMC-74-2/TSP_CMC_26607/TSP_CMC_26607.pdf",
+      "result": "validated_related_pdf",
+      "pdf_pages": 17,
+      "reviewed_evidence_pdf_pages": [
+        5,
+        16
+      ],
+      "finding": "WSW-ModelとSTCP-Minerの名称への言及のみ。本文の引用番号と参考文献番号、出版年にもずれがあり、原著仕様の根拠にはしない。",
+      "sufficient_to_implement_stcp": false,
+      "pdf": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-textile-20261125.pdf",
+        "bytes": 920062,
+        "sha256": "856a4d4bc6e6b72ce13725654b83bbd597b3520771f12534a13d45b7b7ec5a95"
+      },
+      "extracted_text": {
+        "path": "runs/stcp-source-audit-20261125/stcp-citing-textile-20261125.txt",
+        "bytes": 54691,
+        "sha256": "738b56401a1c8e1a9eeba5b0fc30e878463f98fe83487d6830ad159c90b42d68"
+      }
+    }
+  ],
+  "metadata_artifacts": [
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-crossref-20261125.json",
+      "bytes": 3561,
+      "sha256": "23990003f3d6f27ead61d74498a62978056750654ac307cd7474af52656c63bc"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-crossref-deposit-20261125.xml",
+      "bytes": 7147,
+      "sha256": "b5bd7fe161f416cada3019ef49cecab6ac63d7852938eedd108f9cea90799ac6"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-openalex-20261125.json",
+      "bytes": 14732,
+      "sha256": "60262e9a75c1d526b7259570f9ba61bf949802188e2abe375596bf4cf770baee"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-semantic-20261125.json",
+      "bytes": 966,
+      "sha256": "a1655c77c7df0e4a1d8e8aefb258d9d4535f92f9ac5ece0ddfc04444161dd8a1"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-openaire-20261125.json",
+      "bytes": 11211,
+      "sha256": "47eacc3abb32cdc3bc8350766eb0ed67aa023951f2cfdeb8afff098f8a7098a1"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-citing-20261125.json",
+      "bytes": 414262,
+      "sha256": "83759affb5e6c61a93bb6d0db8a48d5d69305e7d274dec6d29a840ea954b4156"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-openalex-name-20261125.json",
+      "bytes": 42925,
+      "sha256": "456ac1c6cd703f88d2aa75995cc6043153ed2e1e8b70d93d6d5df265158cac59"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-qian-orcid-20261125.json",
+      "bytes": 925,
+      "sha256": "7b747376ba8a9f927d36a0a052cc904372db04b101d898cfc13c46289114415f"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-qian-works-20261125.json",
+      "bytes": 1657766,
+      "sha256": "fe7ca1218e2b21cee332e1f4733376e191c967d28b663fc8c54fd6797a427b0c"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-qian-author-20261125.json",
+      "bytes": 25315,
+      "sha256": "b934922d5070c018ebd613c57f3241ccb08b9ac8bc6d64771697699dc1f9ef55"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-qian-weighted-20261125.json",
+      "bytes": 17057,
+      "sha256": "a8886f57f49873390389e1e574eed23d8ab7b1a3cfd09d6ac2ae3e55f212446e"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-github-20261125.json",
+      "bytes": 73,
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-github-author-20261125.json",
+      "bytes": 73,
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-github-broad-20261125.json",
+      "bytes": 73,
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-northumbria-current-20261125.html",
+      "bytes": 47350,
+      "sha256": "5523a29917ea4fff2646b3be39099cfbb5329fdb4e0652480880a91daa09089a"
+    },
+    {
+      "path": "runs/stcp-source-audit-20261125/stcp-zora-20261125.html",
+      "bytes": 4373,
+      "sha256": "6f203dbf791d9f1929bd34e4f34fbc5fa8966173022fb7f36865b123849dd08a"
+    }
+  ],
+  "unverified_semantics": [
+    "時間差から重みを計算する関数・パラメータ・正規化",
+    "窓の幅、移動位置、端点、データ端と空窓の扱い",
+    "objective spatiotemporal participation ratio/indexの分子・分母・集約と閾値",
+    "時空間近傍、同時刻・同座標の別出現、単一featureの扱い",
+    "候補生成・枝刈り・停止条件と原著の検証例",
+    "出力がパターンだけか、固有の区間・領域も含むか"
+  ],
+  "experiment_effect": {
+    "new_stcp_trials": 0,
+    "existing_stcp_status": "unavailable",
+    "existing_unavailable_inputs": 12,
+    "unweighted_time_slice_substituted": false,
+    "experiment_B_design": "deferred",
+    "maximum_seconds_per_future_trial": 3600
+  },
+  "next_step": "原著本文または原著との対応を確認できる公式実装を入手して意味論を確定する。その後に実装・独立検証・パラメータ探索・出典を保持した集計・原稿更新を行う。"
+}

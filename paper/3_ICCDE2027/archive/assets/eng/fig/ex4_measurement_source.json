@@ -1,0 +1,87 @@
+{
+  "run_id": "iccde-20261203-ex4-v2",
+  "language": "eng",
+  "support_semantics": "antecedent-window-v2",
+  "report": "experiments/reports/iccde-20261203-ex4-v2/report.json",
+  "report_sha256": "886244846cc7ca567d92a9080300a4ee67c99e2a11a7d44937752e02ef958dc8",
+  "manifest_sha256": "1030edcf83e2c44bc3a616d0c5ba6f3a3895acb9d6e7d2e6082906daecbd1318",
+  "records_sha256": "3e3933ecd04cfc4da3eed9d77676576c6ef5c4c03857bee34d4adaf6a61c8133",
+  "generator_sha256": "949b7d3b0971ef85f55567531a607ea820a75f97b8dbc4b4e3fa8dbafe8853fa",
+  "curve_source_sha256": "25e6b745cfa72558855847862ceb287170519d19a90746d2f8e55cd7ac286aac",
+  "display": "Three support curves; shaded forward-dense start ranges; original cases and excerpts.",
+  "curve_checks": [
+    {
+      "house": "hh113",
+      "excerpt_start_stop": [
+        73456,
+        74564
+      ],
+      "peak_supports_verified": true,
+      "forward_dense_intervals_verified": true,
+      "dense_start_counts_verified": true,
+      "forward_without_cooccurrence_verified": true
+    },
+    {
+      "house": "mv001",
+      "excerpt_start_stop": [
+        1647303,
+        1648411
+      ],
+      "peak_supports_verified": true,
+      "forward_dense_intervals_verified": true,
+      "dense_start_counts_verified": true,
+      "forward_without_cooccurrence_verified": true
+    }
+  ],
+  "case_selection": "Base positive-lag setting; disjoint sides only for display; top three by dense-start count in each of singleton/singleton and at-least-one-multiple-item groups, ties lexicographic IDs. All patterns, including self/shared items, remain in raw outputs. Plot first-ranked multi-item pair per home (fallback singleton), centered at earliest maximum-support start.",
+  "artifacts_sha256": {
+    "ex4_hh113.pdf": "0836bdad7f5939a1e77ee5ad8da9dbc1dbde38dc946d7263b60bd666fa296fc8",
+    "ex4_hh113.png": "c642f2d361f8364b9f95ba5cf4594b1a58467357c5583497e92a1fa71d26ca75",
+    "ex4_mv001.pdf": "2fb26708ebb211a8d23ea9d527a3becc4cf85b59e3b332c6167045192bbc394d",
+    "ex4_mv001.png": "0cd13e9b37a3c612c76993659554e12546f16b47782e38a6e2d139f6471e7106"
+  },
+  "plotted_cases": [
+    {
+      "house": "hh113",
+      "left": [
+        1
+      ],
+      "right": [
+        3,
+        4
+      ],
+      "group": "multi-item",
+      "rank": 1,
+      "peak_start": 73815,
+      "peak_timestamp": "2011-08-12T07:15:00",
+      "support_at_peak": {
+        "left": 119,
+        "right": 39,
+        "cooccurrence": 16,
+        "forward": 91,
+        "reverse": 37
+      }
+    },
+    {
+      "house": "mv001",
+      "left": [
+        1
+      ],
+      "right": [
+        2,
+        4
+      ],
+      "group": "multi-item",
+      "rank": 1,
+      "peak_start": 1647662,
+      "peak_timestamp": "2016-09-04T12:02:00",
+      "support_at_peak": {
+        "left": 151,
+        "right": 54,
+        "cooccurrence": 53,
+        "forward": 151,
+        "reverse": 54
+      }
+    }
+  ]
+}

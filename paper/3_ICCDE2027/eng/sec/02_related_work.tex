@@ -1,0 +1,43 @@
+\section{Related Work}
+\label{sec:related}
+\subsection{Pattern Mining Based on Global Support}
+\label{sec:related-itemsets}
+Apriori~\cite{agrawal1994apriori} extracts globally frequent itemsets and prunes candidates with infrequent subsets using support anti-monotonicity.
+ECLAT~\cite{zaki2000eclat} computes support by intersecting occurrence lists.
+Their basic forms can miss locally concentrated itemsets whose global support falls below the threshold.
+FITI~\cite{tung2003fiti} reuses frequent itemsets within transactions to mine intertransaction patterns with relative positions attached to items.
+POERMH~\cite{chen2021poermh} mines partially ordered episode rules, allowing unordered events within each side to occur over a period.
+It evaluates rules over the entire sequence using confidence and head support, which counts distinct rule start times without duplication.
+These global criteria do not identify all periods of local concentration.
+
+\subsection{Mining Local Patterns and Their Periods}
+\label{sec:related-temporal}
+Local methods either evaluate occurrence counts within intervals or determine periods from gaps between occurrences.
+SSPMTW~\cite{zhou2021sspmtw} finds relationships between successive combinations of states and their frequent time windows.
+Its TW-Apriori algorithm computes support in equal-width initial intervals and merges adjacent intervals while the support condition holds.
+Intersections of frequent-itemset intervals form candidate periods for sequential patterns; output boundaries depend on the initial partition.
+
+G-LSP~\cite{jin2003glsp} finds relationships in which a string $B$ occurs within a specified duration after a string $A$, each consisting of contiguous symbols.
+It selects variable-length periods based on occurrence positions, using support normalized by interval length and confidence.
+Thus, both methods select patterns and periods by evaluating local occurrence frequencies.
+
+CP-growth~\cite{lorpunmanee2019cpgrowth} instead handles patterns with fixed time differences, such as $B$ occurring two time points after $A$.
+It groups successive occurrences of a pattern when their gaps do not exceed a threshold, selects patterns by occurrences per group and number of groups, and returns periods from each group's first to last occurrence.
+This gap concerns repeated pattern occurrences, rather than the time difference within one occurrence.
+A small gap threshold can split periods until groups have too few occurrences; a large one can join sparse portions.
+Comparing LPFIM, LPPM, and RPM with window-frequency-based density, Takahashi et al.~\cite{aprioriwindow} reported that settings reducing missed patterns can still include non-dense portions in the extracted intervals.
+
+\subsection{Positioning of Our Method}
+\label{sec:related-positioning}
+Like SSPMTW and G-LSP, our method evaluates local occurrence counts.
+It specifies concentration directly as at least $\theta$ occurrences within a window of width $W$, without a separate occurrence-gap threshold for segmenting periods.
+It shares POERMH's removal of duplicate start times, but requires simultaneous items within each side and a specified lag range, and evaluates concentration locally.
+Unlike SSPMTW, it examines all integer window starts without restricting boundaries to an initial partition.
+
+In contrast to G-LSP's conditions, we count qualifying antecedent times within a fixed-width window without imposing a confidence threshold.
+This retains relationships with many qualifying occurrences even when their proportion among all antecedents is low.
+The objective is to enumerate frequent periods, not guarantee predictive reliability; confidence can be assessed after extraction.
+The lag range for matching and the window width for concentration are independent.
+
+Theorem~\ref{thm:enumeration-exact} proves exact enumeration of every qualifying pattern and all maximal consecutive intervals of dense window starts.
+Differences from existing outputs reflect different mining conditions, not errors under those methods' own definitions.

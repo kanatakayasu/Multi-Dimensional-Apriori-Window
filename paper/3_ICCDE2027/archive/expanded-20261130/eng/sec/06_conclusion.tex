@@ -1,0 +1,37 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an Apriori-Window framework for identifying both locally
+concentrated simultaneous itemsets and the periods in which antecedent
+occurrences have qualifying subsequent itemsets. The ordinary component
+combines Apriori Interval Pruning and Scan Stride Skipping. The directed
+extension reuses ordinary antecedent dense-start sets and directed-parent
+intersections, and computes exact local support through earliest witnesses
+and endpoint sweeps. Counting each antecedent once preserves the intended
+interpretation when several consequents match it or several antecedents
+share one consequent.
+
+The implementations agreed with independent enumeration in 49,318 test
+cases. On five synthetic settings, Full was 3.69--6.56 times faster than
+the comparison implementation based on global matching and localization.
+On the four main synthetic regimes, Full was 1.26--1.52 times faster
+than the ablation without interval restrictions, including preprocessing.
+It processed a million-position sequence in 14.86\,s on average under the
+tested setting. Partial configurations were faster for some parameter
+choices, showing that the benefits of restricting candidates must offset
+the cost of constructing and managing the additional information.
+
+The CASAS cases illustrate how directed intervals locate concentrations
+of preceding events with specified subsequent combinations, including
+cases with too few consequents to satisfy ordinary density. The unchanged
+POERMH candidate generator, with compatible settings and exact localization,
+also reproduces our output. This places the contribution in the integration
+of local interval enumeration and safe acceleration, rather than in
+counting distinct heads alone.
+
+The evaluation concerns finite-sequence batch mining. It does not establish
+predictive accuracy, causal relationships, or streaming performance, and
+worst-case output remains exponential. The cross-language native comparison
+includes JVM and conversion costs. Future work includes matching restricted
+to surviving start domains, reducing redundant reported patterns, and
+user studies of interval-guided log investigation.

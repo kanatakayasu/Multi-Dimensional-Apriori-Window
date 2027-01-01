@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "cases": 40,
+  "grid_settings": 88000,
+  "native_output_checks": 9640,
+  "timing_outputs_checked": 0,
+  "report_sha256": "03e96bcd728c51569ffe089a875076e7e0d9cb8a9b405e080a207d5f53450de4",
+  "timings_sha256": null,
+  "cost_comparison": false,
+  "note": "Native Rust/Python full-period equality checked during mining; rechecks frozen integer-count selection, exact scores, F1/Jaccard optima, ties, explicit-set Jaccard. Accuracy-only runs also regenerate inputs, encoding, ground truth and aggregates; cost runs verify all timed outputs."
+}

@@ -1,0 +1,53 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problem Formulation}
+
+\subsection{Event Stream}
+
+Let ${\mathcal{I}}$ be a finite set of items.
+An \textbf{event stream} is a sequence of events
+$I_0, I_1, I_2, \ldots$, where each $I_t \subseteq {\mathcal{I}}$,
+and each event is assigned a discrete timestamp $t \in \mathbb{Z}_{\geq 0}$.
+Like sensor observations or agent logs, events are generated
+continuously over time with no predetermined end,
+making the stream's termination unknown in advance.
+We assume complete event sets arrive in timestamp order, including empty
+slots, and previously received sets are never modified.
+
+\subsection{Dense Interval}
+
+We fix a window width $W \in \mathbb{Z}_{>0}$ and a density threshold $\theta \in \mathbb{Z}_{>0}$.
+
+\begin{definition}[Interval Support]
+Let $\mathit{occ}(X) = \{t : X \subseteq I_t\}$ be the occurrence list of
+pattern $X \subseteq {\mathcal{I}}$.
+The \textbf{interval support} of $X$ with left endpoint $l$ is
+\[
+  \mathrm{sup}(X, l, W) = |\{t \in \mathit{occ}(X) : l \leq t \leq l + W\}|.
+\]
+The window $[l,\, l{+}W]$ contains $W{+}1$ discrete timesteps.
+\end{definition}
+
+\begin{definition}[Dense Starts and Intervals]
+For support threshold $\theta$, the \textbf{dense start point set} of $X$ is
+\[
+  {\mathcal{T}}_\theta(X) = \{l \in \mathbb{Z}_{\geq 0} : \mathrm{sup}(X, l, W) \geq \theta\}.
+\]
+For each maximal contiguous component $[a,\, b] \subseteq {\mathcal{T}}_\theta(X)$,
+we call $[a,\, b{+}W]$ a \textbf{dense interval} of $X$.
+We write $\mathrm{DI}(X)$ for the set of all dense intervals of $X$.
+\end{definition}
+
+\subsection{Streaming Dense Interval Mining}
+
+The system scans after every $\Delta \in \mathbb{Z}_{>0}$ received events.
+With zero-based timestamps, scan positions are $s=m\Delta-1$ for
+$m=1,2,\ldots$. At position $s$, windows with $l+W\leq s$ are fully observed.
+The goal is to emit each finite dense interval $(X,[l_s,l_e])$ exactly once,
+at the first scan with $l_e+1\leq s$, when the next start point is known
+to be non-dense. Unfinished components remain pending.
+
+The scan interval $\Delta$ bounds the scheduling wait after closure can
+be observed by $\Delta-1$ event steps, excluding computation time.
+It does not bound the time from a component's start until its closure.
+For finite input of length $T$, an explicit end-of-stream notification
+defines $I_t=\emptyset$ for $t\geq T$ and permits remaining outputs to be flushed.

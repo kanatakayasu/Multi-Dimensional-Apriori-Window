@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "seeds": [
+    202701,
+    202702,
+    202703,
+    202704,
+    202705
+  ],
+  "pilot_seed": 202699,
+  "repetitions": 3,
+  "order_seed": 20261129,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "base": {
+    "T": 100000,
+    "N": 24,
+    "W": 120,
+    "theta": 10,
+    "min_lag": 1,
+    "max_lag": 12
+  },
+  "ex3": {
+    "profiles": [
+      "localized",
+      "misaligned",
+      "fragmented",
+      "dense"
+    ],
+    "variants": [
+      "no-interval",
+      "left-only",
+      "parent-only",
+      "full",
+      "start-scan"
+    ],
+    "ordinary_variants": [
+      "naive",
+      "stride-only",
+      "pruning-only"
+    ],
+    "frequency_control": "shuffled",
+    "T": 10000
+  },
+  "ex4": {
+    "variants": [
+      "full",
+      "parent-only"
+    ],
+    "axes": {
+      "T": [
+        1000,
+        10000,
+        100000,
+        1000000
+      ],
+      "N": [
+        12,
+        24,
+        48,
+        96
+      ],
+      "W": [
+        30,
+        60,
+        120,
+        240
+      ],
+      "theta": [
+        5,
+        10,
+        20,
+        40
+      ],
+      "max_lag": [
+        1,
+        3,
+        6,
+        12,
+        24,
+        60
+      ],
+      "min_lag": [
+        0,
+        1,
+        6,
+        12
+      ]
+    }
+  },
+  "notes": [
+    "No maximum pattern size. Empty timestamps retained. Windows are closed [s,s+W].",
+    "EX-4 compares Full with Parent-only because EX-2 external comparators are outside this run.",
+    "Primary timing includes all ordinary prepass and directed mining work; I/O is outside mining time.",
+    "Counters are separate feature-enabled processes; no counter-run timing enters primary summaries.",
+    "Background p=1/N. Four disjoint motifs have sizes (1,1),(2,1),(1,2),(2,2).",
+    "Localized duty=.2, active length=1200, motif probability=.2, planted lag=uniform 1..12.",
+    "Fragmented active length=60 and period=300, with the same probability and duty.",
+    "Dense motif activity lasts the whole sequence. Misaligned reserves A,B,C without background.",
+    "Shuffled permutes localized baskets, preserving exact item counts and basket-size histogram.",
+    "EX-3 uses T=10000 in every regime after pilot feasibility checks; EX-4 retains the original T=100000 baseline and sweep through 1000000."
+  ]
+}

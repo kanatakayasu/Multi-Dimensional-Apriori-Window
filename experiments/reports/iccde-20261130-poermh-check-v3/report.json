@@ -1,0 +1,32 @@
+{
+  "run_id": "iccde-20261130-poermh-check-v3",
+  "status": "passed",
+  "cases": 49318,
+  "groups": {
+    "exhaustive": 49104,
+    "random": 200,
+    "two-antecedents-not-four-pairs": 1,
+    "reject-four-pair-count": 1,
+    "one-consequent-three-antecedents": 1,
+    "no-false-joint-consequent": 1,
+    "later-joint-witness": 1,
+    "inclusive-lag-and-window-end": 1,
+    "separate-starts-overlapping-coverage": 1,
+    "zero-span-duplicates-self-shared": 1,
+    "empty-trailing-times": 1,
+    "self-transition": 1,
+    "shared-items": 1,
+    "upper-lag-clipped-to-window": 1,
+    "minimum-lag-outside-stream": 1,
+    "extreme-item-identifiers": 1
+  },
+  "native_calls": 13854,
+  "cached_candidate_reuses": 35464,
+  "tagged_cases": 24595,
+  "candidate_pair_checks": 106545,
+  "missing_candidates": 0,
+  "complete_output_mismatches": 0,
+  "localization_comparisons": 98636,
+  "wall_seconds": 9.144724082987523,
+  "checks_sha256": "d4e728336cd9f820e8c419090c34ff13933f2bfc882a3e9136269448af02df71"
+}

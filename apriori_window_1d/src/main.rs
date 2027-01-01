@@ -62,5 +62,5 @@ fn main() {
     write_output_csv(&out_path, &frequents).expect("failed to write output");
     println!("Wrote output to {}.", out_path.display());
     let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
-    println!("Elapsed time: {:.3} ms", elapsed_ms);
+    println!("Elapsed time: {elapsed_ms:.3} ms");
 }

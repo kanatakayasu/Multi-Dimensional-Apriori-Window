@@ -1,0 +1,9 @@
+{
+  "run_id": "iccde-20261203-v2-ex23-pilot-v1",
+  "decision": "Retain all initial EX-2/3 settings without modification. EX-4 remains deferred.",
+  "completed_trials": 192,
+  "all_ok": true,
+  "maximum_mining_seconds": 18.478533667,
+  "maximum_observed_rss_bytes": 836403200,
+  "timing_use": "Feasibility only; excludes pilot values from main statistics. Development and regression work occurred concurrently during pilot."
+}

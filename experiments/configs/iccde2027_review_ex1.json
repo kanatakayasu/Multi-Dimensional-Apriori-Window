@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "support_semantics": "antecedent-window-v2",
+  "T": 256,
+  "N": 6,
+  "W": 31,
+  "theta": 6,
+  "background_probability": 0.01,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "profiles": [
+    "single_burst",
+    "two_bursts",
+    "mixed",
+    "shared_consequent"
+  ],
+  "lag_ranges": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "support_grid": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "confidence_grid": [
+    0.01,
+    0.05,
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.0
+  ],
+  "per_grid": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "min_rec_grid": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "java_timeout_seconds": 180,
+  "worker_binary": "runs/iccde-v2-build/timing/release/iccde_worker",
+  "reference_implementations": [
+    "CP-growth-definition-reference",
+    "FITI-definition-reference"
+  ],
+  "scope": "Full proposed-task ground truth per input. No itemset size limit, self-transitions and shared items included. Pattern F1 only; oracle maximum per input/method."
+}

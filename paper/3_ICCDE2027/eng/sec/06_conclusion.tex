@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+We proposed Lagged Apriori-Window, which builds on ordinary Apriori-Window to exactly enumerate event patterns with time lags and all their dense intervals.
+Apriori Interval Pruning uses dense intervals of antecedents and subpatterns, while Scan Stride Skipping operates on occurrence lists of antecedents satisfying the lag constraint, accelerating the search while preserving output completeness.
+
+In a comparison experiment with three occurrence profiles converted to a common symbolic representation, all outputs of the proposed method matched direct enumeration.
+SSPMTW also reproduced every pattern set.
+Coverage differences for G-LSP and SSPMTW were evaluated against our window condition, separately from accuracy on their own objectives.
+In the ablation study, the lagged stage, excluding ordinary preprocessing, was 12.1--17.6 times faster than the variant using neither acceleration, measured as ratios of mean runtimes.
+For all three profiles with one million time points, mean lag-stage runtime remained below eight seconds.
+
+Future work will assess the interpretability and usefulness of extracted patterns and periods on real data.
+We will also investigate support for selecting the window width, occurrence-count threshold, and lag range according to analytical objectives, and extensions to streaming data with arriving events.

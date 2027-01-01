@@ -1,0 +1,33 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+Autonomous AI systems and robotic agents generate streams of sensor events
+that encode behavioral patterns.
+Understanding \textit{when} these patterns densely co-occur --- not merely whether
+they exist globally --- is essential for real-time monitoring, anomaly detection,
+and adaptive control in intelligent environments.
+In multi-agent systems and sensor-equipped robotic platforms,
+detecting that a specific set of events repeatedly clusters within particular
+time intervals can reveal coordinated behaviors, routine structures,
+or emerging anomalies that demand timely response.
+The approach also has broad applicability across domains such as retail and epidemiology.
+
+We propose \textit{Streaming Apriori-Window}, a dense interval mining
+algorithm for event streams parameterized by a scan interval $\Delta$.
+The algorithm enumerates maximal dense intervals defined by itemset
+occurrence counts within a fixed-width sliding window.
+Two speedup techniques --- Scan Stride Skipping and Apriori Interval Pruning --- are incorporated to achieve practical processing speed.
+Our preliminary study~\cite{takayasu2025arxiv} introduced Apriori-Window
+with Scan Stride Skipping and Apriori Interval Pruning.
+This paper extends it with a streaming formulation, persistent interval
+state, and a confirmed output guarantee.
+
+The main contributions of this paper are as follows:
+\begin{itemize}
+  \item We formalize streaming dense interval mining with a scan interval
+        $\Delta$ controlling scan frequency and the wait after interval closure.
+  \item We prove that closed dense start-point components yield outputs
+        unaffected by future events under ordered, immutable input.
+  \item We evaluate batch processing and local co-occurrence extraction on
+        synthetic and CASAS data, and separately check streaming output equivalence.
+\end{itemize}

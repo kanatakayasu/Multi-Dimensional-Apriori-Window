@@ -1,0 +1,34 @@
+% !TEX program = platex
+% UTF-8 / build: latexmk main.tex
+\documentclass[a4j,10pt]{jarticle}
+\usepackage{jsaisig}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{アルゴリズム}
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\newtheorem{proposition}{命題}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{証明}
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+\input{metadata}
+\maketitle
+\thispagestyle{empty}
+
+\input{sec/01_introduction}
+\input{sec/02_related_work}
+\input{sec/03_problem}
+\input{sec/04_method}
+\input{sec/05_experiments}
+\input{sec/06_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

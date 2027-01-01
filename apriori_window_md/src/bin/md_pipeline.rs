@@ -27,6 +27,7 @@
 //!   --wx N            x ウィンドウビン数（デフォルト 3）
 //!   --wy N            y ウィンドウビン数（デフォルト 3）
 //!   --window N,...    全次元共通ウィンドウビン数（コンマ区切り、--n-dims と同数）
+//!   --window-span W,... 閉区間幅（修論表記 W、内部で B=W+1 へ変換）
 //!   --threshold N     サポート閾値（デフォルト 3）
 //!   --max-length N    実験用の最大パターン長（省略時は無制限）
 //!   --prefix-sum      互換性のため残している legacy flag（現行 interval-based 実装では no-op）
@@ -155,12 +156,12 @@ fn cmd_gen(args: &HashMap<String, String>) {
         // 書き出し
         let mut f = fs::File::create(out).expect("出力ファイル作成失敗");
         let coord_headers: Vec<String> = std::iter::once("t".to_string())
-            .chain((1..n_dims).map(|i| format!("x{}", i)))
+            .chain((1..n_dims).map(|i| format!("x{i}")))
             .collect();
         writeln!(f, "# {}\titems...", coord_headers.join("\t")).unwrap();
 
         for (coords, items) in &records {
-            let coords_str: Vec<String> = coords.iter().map(|c| format!("{:.3}", c)).collect();
+            let coords_str: Vec<String> = coords.iter().map(|c| format!("{c:.3}")).collect();
             let items_str: Vec<String> = items.iter().map(|i| i.to_string()).collect();
             writeln!(f, "{}\t{}", coords_str.join("\t"), items_str.join(",")).unwrap();
         }
@@ -238,12 +239,12 @@ fn cmd_gen(args: &HashMap<String, String>) {
     // 書き出し（ヘッダ）
     let mut f = fs::File::create(out).expect("出力ファイル作成失敗");
     let coord_headers: Vec<String> = std::iter::once("t".to_string())
-        .chain((1..n_dims).map(|i| format!("x{}", i)))
+        .chain((1..n_dims).map(|i| format!("x{i}")))
         .collect();
     writeln!(f, "# {}\titems...", coord_headers.join("\t")).unwrap();
 
     for (coords, items) in &records {
-        let coords_str: Vec<String> = coords.iter().map(|c| format!("{:.3}", c)).collect();
+        let coords_str: Vec<String> = coords.iter().map(|c| format!("{c:.3}")).collect();
         let items_str: Vec<String> = items.iter().map(|i| i.to_string()).collect();
         writeln!(f, "{}\t{}", coords_str.join("\t"), items_str.join(",")).unwrap();
     }
@@ -357,8 +358,22 @@ fn cmd_run(args: &HashMap<String, String>) {
 
     eprintln!("入力: {input}  次元数: {n_dims}");
 
+    assert!(
+        !(args.contains_key("window-span")
+            && ["window", "wt", "wx", "wy"]
+                .iter()
+                .any(|k| args.contains_key(*k))),
+        "--window-span cannot be combined with bin-count window options"
+    );
+
     // n_dims == 3 かつ --bin-size / --window オプション未指定の場合は既存 3D パスを使用
-    if n_dims == 3 && args.get("bin-size").is_none() && args.get("window").is_none() {
+    if n_dims == 3
+        && args.get("bin-size").is_none()
+        && args.get("window").is_none()
+        && !args.contains_key("window-span")
+        && !args.contains_key("no-t-stride")
+        && !args.contains_key("no-apriori-prune")
+    {
         let params = Md3DParams {
             bin_sizes: (
                 args.get("dt").and_then(|s| s.parse().ok()).unwrap_or(1.0),
@@ -389,11 +404,32 @@ fn cmd_run(args: &HashMap<String, String>) {
         // ビン幅: --bin-size または --dt/dx/... デフォルト 1.0
         let bin_sizes: Vec<f64> = if let Some(s) = args.get("bin-size") {
             s.split(',').filter_map(|x| x.trim().parse().ok()).collect()
+        } else if n_dims == 3 {
+            ["dt", "dx", "dy"]
+                .iter()
+                .map(|key| args.get(*key).and_then(|v| v.parse().ok()).unwrap_or(1.0))
+                .collect()
         } else {
             vec![1.0f64; n_dims]
         };
-        let window_bins: Vec<usize> = if let Some(s) = args.get("window") {
+        let window_bins: Vec<usize> = if let Some(s) = args.get("window-span") {
+            let spans = s
+                .split(',')
+                .map(|x| x.trim().parse())
+                .collect::<Result<Vec<usize>, _>>()
+                .expect("invalid --window-span");
+            apriori_window_md::window::bins_from_spans(&spans).expect("invalid --window-span")
+        } else if let Some(s) = args.get("window") {
             s.split(',').filter_map(|x| x.trim().parse().ok()).collect()
+        } else if n_dims == 3 {
+            [("wt", 5), ("wx", 3), ("wy", 3)]
+                .iter()
+                .map(|(key, default)| {
+                    args.get(*key)
+                        .and_then(|v| v.parse().ok())
+                        .unwrap_or(*default)
+                })
+                .collect()
         } else {
             // デフォルト: t=5, space=3
             let mut w = vec![3usize; n_dims];

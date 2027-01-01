@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-04T12:10:55.291704+00:00",
+  "cases": 40,
+  "grid_trials": 14080,
+  "proposed_complete_output_comparisons": 360,
+  "exact_mismatches": 0,
+  "all_hashes_verified": true,
+  "atomic_encoding_verified": true,
+  "all_native_glsp_evidence_equal_previous_after_decoding": true,
+  "all_predictions_f1_maxima_and_ties_verified": true,
+  "cost_records_verified": true,
+  "alphabet_size_range": [
+    6,
+    13
+  ],
+  "audit_source_sha256": "a316e94db97e1de3710c67e3561890d91bb80c7109b68e20ae01347034a76271"
+}

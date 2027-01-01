@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "command": [
+    "latexmk",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-outdir=out",
+    "main.tex"
+  ],
+  "returncode": 0,
+  "checked_at": "2026-11-21T16:26:31.665543+00:00",
+  "problems": [],
+  "pdf": "/Users/kanata/Documents/GitHub/apriori-window-C/paper/高安奏多/out/main.pdf",
+  "pdf_sha256": "61c4dd8694d09bd92aa36ae75ed5e8c585bc579cc51dc0ef43dfae697376c92a"
+}

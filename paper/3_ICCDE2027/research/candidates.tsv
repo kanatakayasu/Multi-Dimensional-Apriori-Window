@@ -1,0 +1,79 @@
+status	title	metadata_year	doi	source	selection_note
+reviewed	Beyond intratransaction association analysis: mining multidimensional intertransaction association rules	2000	10.1145/358108.358114	https://openalex.org/W2063529879	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Efficient mining of intertransaction association rules	2003	10.1109/TKDE.2003.1161581	https://openalex.org/W2039242902	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	A template model for multidimensional inter-transactional association rules	2002	10.1007/s00778-002-0069-6	https://openalex.org/W2052870551	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	An efficient algorithm for mining frequent inter-transaction patterns	2007	10.1016/j.ins.2007.03.007	https://openalex.org/W2033825993	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	An N-List-Based Approach for Mining Frequent Inter-Transaction Patterns	2020	10.1109/ACCESS.2020.3004530	https://openalex.org/W3037667894	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	nMITP-Miner: An Efficient Method for Mining Frequent Maximal Inter-transaction Patterns	2024	10.1007/978-3-031-70816-9_27	https://openalex.org/W4402269349	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining Top-Rank-K Frequent Inter-Transaction Patterns	2026	10.1007/978-3-032-09318-9_27	https://openalex.org/W4416023536	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Efficient Algorithms for Mining Top-Rank-k Frequent Closed Inter-transaction Patterns	2026	10.1007/978-3-032-09318-9_26	https://openalex.org/W4416070753	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	ITHUIM: An efficient algorithm for mining inter-transaction high utility itemsets	2026	10.1371/journal.pone.0361061	https://openalex.org/W7224754769	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Discovery of Frequent Episodes in Event Sequences	1997	10.1023/A:1009748302351	https://openalex.org/W2156026066	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Efficient mining of frequent episodes from complex sequences	2008	10.1016/j.is.2007.07.003	https://openalex.org/W2003957650	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining Precise-Positioning Episode Rules from Event Sequences	2017	10.1109/ICDE.2017.45	https://openalex.org/W2616017992	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining Precise-Positioning Episode Rules from Event Sequences	2018	10.1109/TKDE.2017.2773493	https://openalex.org/W2768284362	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining Partially-Ordered Episode Rules in an Event Sequence	2021	10.1007/978-3-030-73280-6_1	https://openalex.org/W3149458374	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining Partially-Ordered Episode Rules with the Head Support	2021	10.1007/978-3-030-86534-4_26	https://openalex.org/W3197066296	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	MARBLES: Mining association rules buried in long event sequences	2014	10.1002/sam.11199	https://openalex.org/W2041665683	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	MaxFEM: Mining Maximal Frequent Episodes in Complex Event Sequences	2022	10.1007/978-3-031-20992-5_8	https://openalex.org/W4312634424	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	An Efficient Approach for Maintaining and Mining Frequent Episodes	2024	10.1109/ICAIIC60209.2024.10463199	https://openalex.org/W4392982095	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Scalable Maximal Frequent Episode Mining with Desbordante	2026	10.23919/FRUCT70069.2026.11506559	https://openalex.org/W7160924366	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	A survey of episode mining	2024	10.1002/widm.1524	https://openalex.org/W4389150754	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Finding Locally and Periodically Frequent Sets and Periodic Association Rules	2005	10.1007/11590316_91	https://openalex.org/W1505121069	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	GLFMiner: Global and local frequent pattern mining with temporal intervals	2010	10.1109/ICIEA.2010.5515373	https://openalex.org/W1975622297	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Association Rule Mining Considering Local Frequent Patterns with Temporal Intervals	2014	10.12785/amis/080446	https://openalex.org/W2119570142	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Discovering Recurring Patterns in Time Series	2015	10.5441/002/edbt.2015.10	https://openalex.org/W2403388512	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Efficient Mining Recurring Patterns of Inter-Transaction in Time Series	2019	10.20965/jaciii.2019.p0402	https://openalex.org/W2946582899	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining local periodic patterns in a discrete sequence	2021	10.1016/j.ins.2020.09.044	https://openalex.org/W3088781576	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Targeted Mining of Local Periodic Patterns	2024	10.1145/3688574.3688593	https://openalex.org/W4402512805	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Mining sequential patterns: Generalizations and performance improvements	1996	10.1007/BFb0014140	https://openalex.org/W1641039719	本文/要旨等の確認範囲はliterature_review.mdに記載
+reviewed	Efficient Mining of Temporally Annotated Sequences	2006	10.1137/1.9781611972764.31	https://openalex.org/W148444222	本文/要旨等の確認範囲はliterature_review.mdに記載
+title_screened	Inter-transactional association rules for multi-dimensional contexts for prediction and their application to studying meteorological data	2001	https://doi.org/10.1016/s0169-023x(01)00003-9	https://openalex.org/W2149934057	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	From intra-transaction to generalized inter-transaction: Landscaping multidimensional contexts in association rule mining	2004	https://doi.org/10.1016/j.ins.2004.07.006	https://openalex.org/W1980277420	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Frequent episode rules for internet anomaly detection	2004	https://doi.org/10.1109/nca.2004.1347773	https://openalex.org/W1502190807	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	An efficient algorithm for mining closed inter-transaction itemsets	2008	https://doi.org/10.1016/j.datak.2008.02.001	https://openalex.org/W2020967122	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Internet Anomaly Detection with Weighted Fuzzy Matching over Frequent Episode Rules	2008	https://doi.org/10.1109/icacia.2008.4770028	https://openalex.org/W1968005874	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Internet worms identification through serial episodes mining	2010		https://openalex.org/W1525561699	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Using a projection-based approach to mine frequent inter-transaction patterns	2011	https://doi.org/10.1016/j.eswa.2011.02.146	https://openalex.org/W2150450084	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining Non-Redundant Inter-Transaction Rules	2015	https://doi.org/10.6688/jise.2015.31.6.2	https://openalex.org/W2279277151	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Efficient Mining of Profit Rules from Closed Inter-Transaction Itemsets	2016	https://doi.org/10.6688/jise.2016.32.3.4	https://openalex.org/W2536973384	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	An improved algorithm for mining frequent Inter-transaction patterns	2017	https://doi.org/10.1109/inista.2017.8001174	https://openalex.org/W2742253646	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Interactive evaluation of recommender systems with SNIPER: an episode mining approach	2019	https://doi.org/10.1145/3298689.3346965	https://openalex.org/W2972489831	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Efficient Method for Mining Maximal Inter-transaction Patterns	2020	https://doi.org/10.1007/978-3-030-63007-2_25	https://openalex.org/W3108299240	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	A Fast Algorithm for Mining Closed Inter-transaction Patterns	2020	https://doi.org/10.1007/978-3-030-55789-8_70	https://openalex.org/W3083099715	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	dMITP-Miner: An Efficient Method for Mining Maximal Inter-transaction Patterns	2022	https://doi.org/10.1007/978-981-19-8234-7_32	https://openalex.org/W4312963946	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Stock market prediction using weighted inter-transaction class association rule mining and evolutionary algorithm	2022	https://doi.org/10.1080/1331677x.2022.2043762	https://openalex.org/W4281860952	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering Frequent Episodes in Sequences.	1995		https://openalex.org/W20722260	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering generalized episodes using minimal occurrences	1996		https://openalex.org/W58080530	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining fuzzy association rules and fuzzy frequency episodes for intrusion detection	2000	https://doi.org/10.1002/1098-111x(200008)15:8<687::aid-int1>3.0.co;2-x	https://openalex.org/W2094138658	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining sequential patterns	2002	https://doi.org/10.1109/icde.1995.380415	https://openalex.org/W2158454296	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Fuzzy frequent episodes for real-time intrusion detection	2002	https://doi.org/10.1109/fuzz.2001.1007325	https://openalex.org/W1846738553	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering Unbounded Episodes in Sequential Data	2003	https://doi.org/10.1007/978-3-540-39804-2_10	https://openalex.org/W1594479771	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining Frequent Episodes for Relating Financial Events and Stock Trends	2003	https://doi.org/10.1007/3-540-36175-8_4	https://openalex.org/W4253573770	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Constraint-Based Mining of Episode Rules and Optimal Window Sizes	2004	https://doi.org/10.1007/978-3-540-30116-5_30	https://openalex.org/W1552658290	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining episode rules in STULONG dataset	2004		https://openalex.org/W144014641	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Reliable detection of episodes in event sequences	2004	https://doi.org/10.1109/icdm.2003.1250904	https://openalex.org/W2113636321	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Finding Constrained Frequent Episodes Using Minimal Occurrences	2005	https://doi.org/10.1109/icdm.2004.10043	https://openalex.org/W1603772051	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering frequent episodes and learning hidden Markov models: a formal connection	2005	https://doi.org/10.1109/tkde.2005.181	https://openalex.org/W2159924615	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	On anti-monotone frequency measures for extracting sequential patterns from a single very-long data sequence	2005	https://doi.org/10.1109/iccis.2004.1460414	https://openalex.org/W2129063259	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering Frequent Generalized Episodes When Events Persist for Different Durations	2007	https://doi.org/10.1109/tkde.2007.1055	https://openalex.org/W2133535525	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining periodic patterns with gap requirement from sequences	2007	https://doi.org/10.1145/1267066.1267068	https://openalex.org/W1998959019	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Sequential Change Detection on Data Streams	2007	https://doi.org/10.1109/icdmw.2007.89	https://openalex.org/W2100735174	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	A fast algorithm for finding frequent episodes in event streams	2007	https://doi.org/10.1145/1281192.1281238	https://openalex.org/W2153567088	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Stream prediction using a generative model based on frequent episodes in event sequences	2008	https://doi.org/10.1145/1401890.1401947	https://openalex.org/W2137502531	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Exploiting Frequent Episodes in Weighted Suffix Tree to Improve Intrusion Detection System	2008	https://doi.org/10.1109/waina.2008.144	https://openalex.org/W2166069657	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering Periodic-Frequent Patterns in Transactional Databases	2009	https://doi.org/10.1007/978-3-642-01307-2_24	https://openalex.org/W180183775	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovery and prevention of attack episodes by frequent episodes mining and finite state machines	2009	https://doi.org/10.1016/j.jnca.2009.10.003	https://openalex.org/W1993690978	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Significance of Episodes Based on Minimal Windows	2009	https://doi.org/10.1109/icdm.2009.23	https://openalex.org/W2151264756	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	A unified view of Automata-based algorithms for Frequent Episode Discovery	2010	https://doi.org/10.48550/arxiv.1007.0690	https://openalex.org/W1504664931	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining Closed Strict Episodes	2010	https://doi.org/10.1109/icdm.2010.89	https://openalex.org/W2097686452	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Frequent Episode Mining to Support Pattern Analysis in Developmental Biology	2010	https://doi.org/10.1007/978-3-642-16001-1_22	https://openalex.org/W1521743831	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	An Efficient Depth-first Search Algorithm for Extracting Frequent Diamond Episodes from Event Sequences	2010	https://doi.org/10.2197/ipsjtrans.3.1	https://openalex.org/W2078137820	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining Closed Episodes from Event Sequences Efficiently	2010	https://doi.org/10.1007/978-3-642-13657-3_34	https://openalex.org/W2164893776	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Efficient Episode Mining with Minimal and Non-overlapping Occurrences	2010	https://doi.org/10.1109/icdm.2010.25	https://openalex.org/W2150642692	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	A unified view of the apriori-based algorithms for frequent episode discovery	2011	https://doi.org/10.1007/s10115-011-0408-2	https://openalex.org/W2130296213	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Discovering injective episodes with general partial orders	2011	https://doi.org/10.1007/s10618-011-0233-y	https://openalex.org/W2146334655	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining closed episodes with simultaneous events	2011	https://doi.org/10.1145/2020408.2020589	https://openalex.org/W2001456586	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Mining closed strict episodes	2011	https://doi.org/10.1007/s10618-011-0232-z	https://openalex.org/W2036514379	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	Stream prediction using representative episode rules	2011	https://doi.org/10.1109/icdmw.2011.160	https://openalex.org/W2042991918	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。
+title_screened	An Efficient Approach to Mine Periodic-Frequent Patterns in Transactional Databases	2012	https://doi.org/10.1007/978-3-642-28320-8_22	https://openalex.org/W352013816	今回の精読対象外。無関係・機能未対応と判断したという意味ではない。

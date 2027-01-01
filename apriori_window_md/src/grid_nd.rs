@@ -335,14 +335,14 @@ pub fn find_dense_cells_nd(surface: &GridND, theta: u32) -> Vec<Vec<usize>> {
 // Union-Find connected components (2d-neighborhood, ±1 per axis)
 // ---------------------------------------------------------------------------
 
-fn uf_find(parent: &mut Vec<usize>, x: usize) -> usize {
+fn uf_find(parent: &mut [usize], x: usize) -> usize {
     if parent[x] != x {
         parent[x] = uf_find(parent, parent[x]);
     }
     parent[x]
 }
 
-fn uf_union(parent: &mut Vec<usize>, rank: &mut Vec<u8>, a: usize, b: usize) {
+fn uf_union(parent: &mut [usize], rank: &mut [u8], a: usize, b: usize) {
     let ra = uf_find(parent, a);
     let rb = uf_find(parent, b);
     if ra == rb {
@@ -458,8 +458,8 @@ mod tests {
         let n = 10usize;
         let values: Vec<u32> = (0..n).map(|i| (i % 3) as u32 + 1).collect();
         let mut g = GridND::new(vec![n]);
-        for i in 0..n {
-            g.add(&[i], values[i]);
+        for (i, &value) in values.iter().enumerate() {
+            g.add(&[i], value);
         }
         let ps = build_prefix_sum_nd(&g);
 
@@ -469,8 +469,7 @@ mod tests {
                 let got = query_range_nd(&ps, &[s], &[w]);
                 assert_eq!(
                     got, expected,
-                    "1D: s={} w={}: got={} expected={}",
-                    s, w, got, expected
+                    "1D: s={s} w={w}: got={got} expected={expected}"
                 );
             }
         }

@@ -1,0 +1,30 @@
+{
+  "baskets": [
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [],
+    [],
+    [
+      2
+    ]
+  ],
+  "params": {
+    "window_span": 1,
+    "threshold": 2,
+    "min_lag": 3,
+    "max_lag": 4,
+    "max_length": null
+  },
+  "target": {
+    "left": [
+      1
+    ],
+    "right": [
+      2
+    ]
+  }
+}

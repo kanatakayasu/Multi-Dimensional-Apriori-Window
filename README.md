@@ -1,145 +1,41 @@
-# Multi-Dimensional Apriori-Window
+# Apriori-Window
 
-Exact mining of dense itemset regions over arbitrary $d$-dimensional grids.
+スライディングウィンドウ内の出現頻度に基づき、密集アイテムセットとその区間・領域を厳密に列挙する。
 
-Given spatio-temporal transaction data, this tool finds every itemset $P$ and every spatio-temporal window in which $P$ occurs densely — simultaneously and exactly.
+| 実装 | 対象 | 詳細 |
+|---|---|---|
+| `apriori_window_1d/` | 1次元のバッチ・ストリーミング | [ストリーミングAPI](apriori_window_1d/doc/streaming.md) |
+| `apriori_window_md/` | 多次元のバッチ・ストリーミング | [評価規約](apriori_window_md/doc/evaluation.md) |
+| `apriori_window_pair/` | 固定ラグ・範囲ラグを持つ集合ペア | [使い方](apriori_window_pair/README.md) |
 
-> **Paper:** "Multi-Dimensional Apriori-Window: Exact Mining of Dense Itemset Regions over Arbitrary Dimensions" (DSAA 2026, submitted)
+## ビルドと実行
 
----
+リポジトリルートで実行する。検証環境はRust 1.88.0。
 
-## What it does
+```sh
+cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked
+cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
 
-Standard frequent itemset mining (Apriori, FP-Growth) reports globally frequent patterns and discards locality.
-This tool answers the finer question:
+# ラグが1〜3の範囲にある集合ペアを列挙する
+cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
+  --input apriori_window_pair/examples/lag_range.txt \
+  --window-span 6 --threshold 2 --min-lag 1 --max-lag 3
 
-> *Which itemsets are dense, and **when and where**?*
-
-**Output** — for each dense pattern $P$, a list of spatio-temporal windows $(s_1, \ldots, s_{d-1}, t_{\rm start}, t_{\rm end})$ in which $P$ exceeds the density threshold.
-
----
-
-## Repository layout
-
-```
-apriori_window_md/   main implementation (d-dimensional, Rust)
-apriori_window_1d/   1-D interval solver used as a library by apriori_window_md
-experiments/         scripts to reproduce paper experiments
-paper/DSAA2026_eng/  LaTeX source of the paper
+make test  # Rust 3クレートと全Pythonテスト。研究実験は実行しない
 ```
 
----
+## 原稿・実験
 
-## Build
+- [修士論文](paper/5_修士論文/README.md)：多次元バッチ処理。
+- [ICCDE 2027](paper/3_ICCDE2027/README.md)：Lagged Apriori-Windowと提出ファイル。
+- [AROB 2027](paper/2_AROB2027/README.md)：Streaming Apriori-Windowと再現手順。
+- [WSSIT 2027](paper/4_WSSIT2027/README.md)：1次元バッチ処理の日本語原稿と申込案。
+- [DSAA](paper/1_DSAA2026/eng/main.tex)：多次元領域の厳密列挙。[発表資料](paper/1_DSAA2026/Presentation/)。
+- [実験ガイド](experiments/README.md)：実行入口、保存run、設定、前処理。
+- [図・Word生成ツール](tools/README.md)。
 
-Requires [Rust](https://rustup.rs/) (stable, 1.75+).
-
-```bash
-cd apriori_window_md
-cargo build --release
-```
-
-The binary is at `apriori_window_md/target/release/md_pipeline`.
-
----
-
-## Quick start
-
-### 1. Generate synthetic data
-
-```bash
-cd apriori_window_md
-./target/release/md_pipeline gen \
-  --out data/sample.tsv \
-  --n-dims 3 \
-  --n-txn 50000 \
-  --p-item 0.15 \
-  --n-items 20 \
-  --space-max 50.0 \
-  --t-max 200.0 \
-  --seed 42
-```
-
-### 2. Run the algorithm
-
-```bash
-./target/release/md_pipeline run \
-  --input data/sample.tsv \
-  --n-dims 3 \
-  --window 24,4,4 \
-  --threshold 15
-```
-
----
-
-## Input format
-
-Tab-separated values (TSV), one transaction per line:
-
-```
-<t>   <x1>  <x2>  ...  <item1> <item2> ...
-```
-
-- Columns 0 … d−1: continuous coordinates (time first, then spatial axes)
-- Remaining columns: item IDs (integers ≥ 1, variable number per row)
-
-Coordinates are discretized internally using `--bin-size` (default 1.0 per axis) or per-axis flags (`--dt`, `--dx`, …).
-
----
-
-## Key parameters
-
-| Flag | Description | Default |
-|------|-------------|---------|
-| `--window N,...` | Window size in bins for each axis (d values, comma-separated) | `5,3,3` |
-| `--threshold N` | Minimum occurrence count within a window | `3` |
-| `--bin-size F,...` | Bin width for each axis (d values, comma-separated) | `1.0` per axis |
-| `--n-dims N` | Number of dimensions (time + spatial) | `3` |
-| `--max-length N` | Maximum pattern size | unlimited |
-
-The window along axis $k$ covers $W_k$ discrete bins.
-A pattern is **dense** at a window if it occurs at least $\theta$ times within it.
-
----
-
-## Algorithm overview
-
-Three techniques realize exact multi-dimensional dense region enumeration:
-
-1. **1-D reduction per spatial start point** — for each fixed spatial origin $(s_1,\ldots,s_{d-1})$, occurrences falling inside the spatial window are collapsed into a temporal multiset.
-2. **Duplicate-aware $t$-axis stride** — the 1-D Apriori-Window interval solver is extended to handle duplicate timestamps arising from multi-dimensional data, processing contiguous dense blocks in bulk.
-3. **Apriori pruning via $(k-1)$-subset interval map intersection** — candidate temporal intervals for a size-$k$ pattern are restricted to the intersection of dense intervals of all $(k-1)$-subsets, enabling efficient exact enumeration without redundant scan.
-
----
-
-## Reproducing paper experiments
-
-```bash
-# EX-1: exactness verification on synthetic data (4 region shapes)
-python3 experiments/run/run_ex1_v2.py
-
-# EX-2: scalability (T, S, d, |I| axes)
-python3 experiments/run/run_ex2_extended.py
-
-# Regenerate figures
-python3 experiments/figures/gen_fig_ex1_heatmap.py
-python3 experiments/run/plot_ex2_extended.py
-```
-
----
-
-## Citation
-
-```bibtex
-@inproceedings{takayasu2026mdaprioriwindow,
-  title     = {Multi-Dimensional Apriori-Window: Exact Mining of Dense Itemset Regions over Arbitrary Dimensions},
-  author    = {Takayasu, Kanata and Takahashi, Taihei and Suga, Satoshi and Kurihara, Satoshi},
-  booktitle = {Proceedings of the 2026 IEEE International Conference on Data Science and Advanced Analytics (DSAA)},
-  year      = {2026}
-}
-```
-
----
+開発ルール・検証基準は [AGENTS.md](AGENTS.md) に集約する。
+整理内容と削除・移動の記録は [保守記録](docs/maintenance/repository-refactor-20270101.md) を参照する。
 
 ## License
 

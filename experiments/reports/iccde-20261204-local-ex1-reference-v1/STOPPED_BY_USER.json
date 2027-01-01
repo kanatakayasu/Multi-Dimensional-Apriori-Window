@@ -1,0 +1,13 @@
+{
+  "status": "paused_by_user",
+  "stopped_at": "2026-12-04T09:21:38.172220+00:00",
+  "reason": "User requested design and Japanese writing only; no further execution until explicit instruction.",
+  "completed_inputs": 12,
+  "expected_inputs": 40,
+  "incomplete_inputs": [
+    "two_bursts-lag1-1-s103"
+  ],
+  "process_exit_code": 130,
+  "publish_to_manuscript": false,
+  "restart_requires_explicit_user_instruction": true
+}

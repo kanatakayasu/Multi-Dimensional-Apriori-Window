@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-04T11:40:41.169606+00:00",
+  "cases": 40,
+  "grid_trials": 70400,
+  "proposed_complete_output_comparisons": 360,
+  "exact_mismatches": 0,
+  "all_frozen_hashes_verified": true,
+  "inputs_and_ground_truth_byte_identical": true,
+  "all_predictions_verified_from_integer_evidence": true,
+  "all_f1_best_settings_and_ties_verified": true,
+  "author_code_verified": false,
+  "audit_source_sha256": "09ad9c2ccf65a9e143949df8f222f195884e48f331f83c55ff189785e3525594"
+}

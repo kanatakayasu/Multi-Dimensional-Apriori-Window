@@ -1,0 +1,47 @@
+\section{問題定義}
+\label{sec:problem}
+\label{sec:ordinary-definition}
+時刻の集約単位を定め、分析対象ごとに系列を作成する。
+有限イベント系列を$\mathcal D=(D_0,\ldots,D_{T-1})$とし、
+$D_t\subseteq\mathcal I$、$\mathcal I=\bigcup_t D_t$とする。
+アイテムはイベントの種類を表し、各時刻の有無を二値とする。重複記録を除き、空時刻を保持する。
+時刻と全パラメータは整数とし、空でないアイテム集合$X$の出現位置列を$L_X=\{t:X\subseteq D_t\}$とする。
+閉区間窓$[s,s+W]$は$W+1$個の整数時刻を含む（$W\geq0$）。
+開始点は$s\geq0$とし、$T-1$より後の未観測時刻は空とする。
+閾値$\theta\geq1$に対し、通常の支持度と密集開始点の集合を次式で定める。
+\begin{equation}
+ f_X(s)=|L_X\cap[s,s+W]|,\qquad
+ \mathcal D_X=\{s\geq0:f_X(s)\geq\theta\}.
+ \label{eq:ordinary-support}
+\end{equation}
+密集開始点の極大連続区間を密集区間と呼ぶ。
+
+\label{sec:pair-definition}
+時間差を伴うイベントパターン$P=(X,Y)$を$X\rightarrow Y$と表す。
+前件$X$と後件$Y$は空でないアイテム集合であり、それぞれの集合内では全アイテムが同じ時刻に出現する。
+サイズは$|X|+|Y|$であり、前件と後件に共通のアイテムを含む場合や、両者が同じ集合になる場合も許す。
+探索全体で共通の、両端を含むラグ範囲$G=[g_{\min},g_{\max}]$
+（$0\leq g_{\min}\leq g_{\max}$）を固定する。
+\begin{definition}[時間差を伴うパターンの窓内支持度]
+\label{def:directed-support}
+\begin{equation}
+ f_P(s)=\bigl|\{t\in L_X\cap[s,s+W]:
+ L_Y\cap[t+g_{\min},t+g_{\max}]\ne\emptyset\}\bigr|.
+ \label{eq:directed-support}
+\end{equation}
+対応する後件の個数にかかわらず、条件を満たす前件時刻を一度だけ数える。
+異なる前件が同じ後件を共有してよい。
+窓への包含を要求するのは前件時刻$t$だけであり、後件は観測系列内でラグ条件を満たせばよい。
+\end{definition}
+例えば、時刻0と1に$A$、時刻4に$B$があり、$G=[3,4]$、$W=2$とする。
+$A\rightarrow B$では、窓$[0,2]$の外にある一つの$B$が両方の$A$に対応し、支持度は2となる。
+対応付けと集中の条件は独立であり、$g_{\min}>W$でも出現は成立し得る。
+
+\label{sec:dense-task}
+$\mathcal D_P=\{s\geq0:f_P(s)\geq\theta\}$とする。
+出力は$\mathcal D_P$が空でない全パターンと、密集開始点の全極大連続区間$[a,b]$、その被覆区間$[a,b+W]$である。
+被覆区間は対応する窓が覆う期間を表し、すべての後件を含むとは限らない。
+被覆が重なっても別々の密集区間は統合せず、被覆区間を$T-1$で切り詰めない。
+パターンサイズの上限は設けない。$s\geq T$では正の閾値に達しないため、出力は有限である。
+$G=[0,0]$では$f_{(X,Y)}(s)=f_{X\cup Y}(s)$なので、$X\cup Y$ごとにまとめると通常の出力を得る。
+単一アイテム集合も$X=Y$から得られる。

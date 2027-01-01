@@ -1,0 +1,190 @@
+\section{Experiments}
+\label{sec:experiments}
+\input{../tables/ex2_rows}
+\input{../tables/poermh_rows}
+\input{../tables/ex3_rows}
+\input{../tables/ex4_rows}
+\input{../tables/ex5_rows}
+
+\subsection{Setup and Exactness (EX-1)}
+We use Rust 1.88.0 release builds on an Apple M2 Max with 64\,GiB memory
+(macOS 26.6.2), one Rayon thread, fresh serial processes, and seeded randomized
+trial order. Limits are 600\,s and 8\,GiB, without a pattern-size cap.
+Mining time includes the ordinary prepass, caches, search, and result collection,
+excluding input parsing and output serialization. Peak RSS includes input and
+output. Synthetic results report mean $\pm$ sample SD across five seeds after
+averaging three repetitions per seed; ratios use these means. Counters run
+separately. Real-input SD instead describes five process repetitions.
+
+Synthetic inputs use $N$ items with independent background probability $1/N$.
+Four planted directed pairs have side sizes $(1,1),(2,1),(1,2),(2,2)$;
+antecedents occur with probability 0.2 in active periods and simultaneous
+consequents at uniform lags 1--12. Localized periods last 1,200 positions per
+6,000-position cycle; fragmented periods last 60 per 300; dense periods cover
+the sequence. Periodic placements have seeded random phase offsets.
+Misaligned inputs replace the first two planted pairs with separate phases for
+$AB$, $A\rightarrow C$, and $B\rightarrow C$, suppressing background on
+these three items and retaining the other two planted pairs.
+A shuffled control preserves complete baskets, but not directed support.
+Empty positions remain and overlapping insertions unite as sets.
+
+An independent Python oracle enumerates original windows and all endpoint
+choices. We test 49,104 exhaustive cases over two items and lengths 0--4,
+200 random cases, and 14 boundary cases, including shared consequents,
+self/shared sides, later joint witnesses, empty times, and inclusive endpoints.
+All 871,276 complete-output comparisons for directed mining agree; all 163,900 additional zero-lag
+comparisons with ordinary output agree. These finite checks support the proofs.
+
+\subsection{Same-Task Comparisons (EX-2)}
+\label{sec:ex2}
+Our Rust \emph{Window-Apriori} searches every original window, sharing posting
+caches but not frequent-pair lattices. \emph{Global-Match + Localize} grows
+pairs with at least $\theta$ globally qualifying antecedents and reuses earliest
+matches for localization. Both produce the same complete output; they are
+comparison implementations, not native external miners.
+We use $N=24$, $W=120$, $\theta=10$, $G=[1,12]$, and the five settings in
+Table~\ref{tab:ex2-time}. A separate pilot fixed the largest common tested
+length at which all methods finished within 30\,s, plus larger localized
+lengths satisfying that criterion. All 315 main trials, including fixed-lag
+comparisons, succeed with exact output agreement in 40 groups.
+
+\begin{table}[t]
+ \caption{EX-2 mining seconds (between-seed mean $\pm$ SD).
+ Window and Global denote the two same-task comparison implementations.}
+ \label{tab:ex2-time}
+ \centering\small
+ \begin{tabular}{lrrrr}
+ \toprule Regime & $T$ & Full & Window & Global \\
+ \midrule\ExTwoRows\bottomrule
+ \end{tabular}
+\end{table}
+Full is 59.6--124.9 times faster than Window and 3.69--6.56 times faster than
+Global. On dense inputs, maximum RSS is 21.0\,MiB for Full,
+99.7\,MiB for Global, and 14.0\,MiB for Window.
+For fixed lags 1, 6, and 12 at localized $T=10,000$, a side-tagged ordinary
+Apriori-Window reduction produces identical output in similar time
+(12--14\,ms). Fixed-lag outputs cannot simply be united or their counts added
+for a range: antecedents can match several lags, while individually subthreshold
+lag contributions can jointly make a window dense.
+
+\subsection{Native POERMH Adaptation (EX-2)}
+\label{sec:ex2-native}
+Unchanged SPMF POERMH~\cite{chen2021poermh} supplies candidates using explicit
+timestamps, $\mathrm{XSpan}=\mathrm{YSpan}=1$, and
+$\mathrm{Winlen}=\min(g_{\max},W)+1$.
+Native antecedent support is $\theta$; confidence is just below
+$\min(1/\theta,\theta/M)$, where $M$ is the largest singleton count.
+Thus consequent preprocessing retains even one occurrence, and every
+antecedent count $A\leq M$ satisfies $A\,\mathrm{confidence}\leq\theta$.
+Rules with native global head support below $\theta$ are discarded before
+exact Rust localization; missing candidates are never repaired.
+For zero-lag cases, left/right tags at $2t+1$/$2t+2$ map lag $d$ to $2d+1$,
+using $\mathrm{Winlen}=2\min(g_{\max},W)+2$.
+All 49,318 EX-1 cases have zero candidate misses and agree after Python/Rust
+localization (98,636 comparisons).
+
+\begin{table}[t]
+ \caption{Native comparison: worker wall seconds including input/output,
+ JVM startup, conversion, candidate generation/transfer, and localization.}
+ \label{tab:poermh}
+ \centering
+ \begin{tabular}{lrrr}
+ \toprule Regime & $T$ & Full & POERMH + Localize \\
+ \midrule\PoermhRows\bottomrule
+ \end{tabular}
+\end{table}
+All 150 trials on EX-2's five settings succeed; 25 input groups have identical
+outputs. POERMH + Localize takes 9.66--23.57 times Full's worker wall time
+(Table~\ref{tab:poermh}). For dense $T=1,000$, native mining takes 1.641\,s
+and localization 0.133\,s; 42,831.2 candidates yield 7,806 local patterns on
+average. This is a cold-JVM Java/Rust pipeline comparison, including OpenJDK
+23.0.2 with one active processor and Serial GC, not an algorithm-only ratio.
+Sampled aggregate RSS and conservative kernel-peak sums are archived; the sums
+can overcount child memory and are not precise simultaneous peaks.
+
+\subsection{Acceleration and Sensitivity (EX-3/EX-4)}
+For EX-3, $T=10,000$, $N=24$, $W=120$, $\theta=10$, and $G=[1,12]$.
+No-interval removes ordinary-left and directed-parent interval restrictions;
+Left-only and Parent-only retain one restriction each; Full combines both.
+Start-scan replaces Full's endpoint sweep with evaluation at each allowed start.
+All retain parent-existence checks and distinct-antecedent counting.
+
+\begin{table}[t]
+ \caption{EX-3 mining seconds, including preprocessing (mean $\pm$ SD).
+ Complete outputs are identical for each input.}
+ \label{tab:ex3}
+ \centering\small
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabular}{lrrrrr}
+ \toprule Regime & No-interval & Left-only & Parent-only & Full & Start-scan \\
+ \midrule\ExThreeRows\bottomrule
+ \end{tabular}
+\end{table}
+Across the four main regimes, Full improves on No-interval by 1.26--1.52 times.
+Localized candidates decrease from 90,970 to 44,105, and summed allowed starts
+from 118.29 million to 4.14 million. Surviving candidates still scan full
+postings, so these reductions are not proportional runtime guarantees.
+Ordinary Full's prepass is 7.85--14.62 times faster than ordinary Naive and
+occupies 0.9--5.6\% of total mining time. Partial variants can be faster:
+Left-only takes 0.094\,s versus Full's 0.100\,s on misaligned inputs.
+We claim no significance for small timing differences.
+
+EX-4 varies $T$ through $10^6$, $N$, $W$, $\theta$, and both lag bounds from a
+localized base of $T=100,000$, $N=24$, $W=120$, $\theta=10$, $G=[1,12]$.
+Full processes one million positions in $14.858\pm4.631$\,s with maximum RSS
+236.0\,MiB; Parent-only takes $15.788\pm6.215$\,s and 257.5\,MiB.
+At $\theta=40$, times are 0.060 versus 0.312\,s; at $\theta=5$, they reverse
+to 6.299 versus 4.835\,s. Thus pruning must offset construction and management
+costs. Across EX-3/4, 1,580 selected trials succeed with exact outputs in 125
+groups. The archive retains 55 measurements excluded for concurrent compilation
+or civil/monotonic clock disagreement, using criteria independent of speed.
+
+\subsection{CASAS Interpretation (EX-5)}
+We bin ON messages from CASAS~\cite{cook2013casas} hh113 and mv001 into
+binary room-label presence per minute, retaining empty minutes and seven labels
+per home. Reaggregation exactly reproduces the archived 15-minute inputs.
+The first seven days are pilot only; frozen settings are applied to the rest,
+without cross-split windows or matches. The base is $W=359$ (360 positions),
+$\theta=12$, $G=[1,30]$ minutes. One-axis variations give eight settings over
+$W\in\{119,359,719\}$, $\theta\in\{6,12,24\}$, and lag ranges
+$[1,5],[1,15],[1,30],[0,30]$. All 80 trials succeed and 16 groups agree exactly.
+
+\begin{table}[t]
+ \caption{CASAS base setting: time is mean $\pm$ repetition SD; RSS is the
+ maximum over five processes. Counts include self/shared-side pairs.}
+ \label{tab:ex5}
+ \centering
+ \begin{tabular}{lrrrr}
+ \toprule Home & $T$ & Time (s) & RSS (MiB) & Patterns \\
+ \midrule\ExFiveRows\bottomrule
+ \end{tabular}
+\end{table}
+Display selection takes the top three disjoint pairs by dense-start count in
+each singleton and multi-item group, with lexicographic ties; raw outputs are
+unfiltered. The first multi-item hh113 case is Bathroom $\rightarrow$
+\{DiningRoom, Kitchen\} (Fig.~\ref{fig:ex5-hh113}). At its earliest maximum,
+antecedent/consequent/forward/reverse/union counts are 119/40/91/37/16.
+Of 337,456 dense starts, 332,035 lack a dense ordinary union.
+The second case, Bathroom $\rightarrow$ \{Bedroom, Kitchen\}, has 101
+antecedents and only 11 consequents but forward support 90, illustrating why
+right-side density is unsafe. The first mv001 multi-item pair, Bathroom
+$\rightarrow$ \{Bedroom, LaundryRoom\}, has 967,282 dense starts, including
+850,357 without a dense union.
+All 12 selected cases match Rust components; 990 windows per direction also
+match direct counting. ON events are not occupancy, activity labels, or causal
+transitions; forward and reverse counts have different antecedent bases.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=.86\linewidth]{fig/ex5_hh113.pdf}
+ \caption{Prespecified hh113 case: original ON events (top), ordinary counts,
+ and directed counts as functions of window start. The marked start attains
+ the earliest maximum; shading in the top panel shows that window.}
+ \label{fig:ex5-hh113}
+ \Description{Bathroom followed by simultaneous DiningRoom and Kitchen.
+ Directed density can hold without dense ordinary co-occurrence.}
+\end{figure}
+
+The evaluation concerns exact batch output. It does not establish predictive
+accuracy, causality, streaming performance, or superiority on POERMH's original
+confidence-selected task. Worst-case candidate/output size remains exponential.

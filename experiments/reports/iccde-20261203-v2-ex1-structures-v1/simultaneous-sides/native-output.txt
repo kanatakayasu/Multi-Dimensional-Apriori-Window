@@ -1,0 +1,11 @@
+@FILETYPE="Frequent episode rules"
+@SOURCE="SPMF SOFTWARE https://philippe-fournier-viger.com/spmf/"
+1 ==> 2 #SUP: 2 #CONF: 1
+1 ==> 2 4 #SUP: 2 #CONF: 1
+1 ==> 4 #SUP: 2 #CONF: 1
+3 ==> 2 #SUP: 2 #CONF: 1
+3 ==> 2 4 #SUP: 2 #CONF: 1
+3 ==> 4 #SUP: 2 #CONF: 1
+1 3 ==> 2 #SUP: 2 #CONF: 1
+1 3 ==> 2 4 #SUP: 2 #CONF: 1
+1 3 ==> 4 #SUP: 2 #CONF: 1

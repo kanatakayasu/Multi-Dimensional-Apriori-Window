@@ -1,0 +1,636 @@
+openalex_id	year_online_or_indexed	title	doi	selection	review_key_or_note
+https://openalex.org/W2533248932	1973	Linear pattern matching algorithms	10.1109/swat.1973.13	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1995663008	1988	Credit Assignment in Rule Discovery Systems Based on Genetic Algorithms	10.1007/bf00113898	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2082213281	1988	Effects of straw polls on group decision making: Sequential voting pattern, timing, and local majorities.	10.1037/0022-3514.55.6.918	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W982071210	1990	Sequential Analysis: A Guide for Behavorial Researchers	10.1017/cbo9780511529696	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1970226935	1991	Sequential configuration model for firing patterns in local neural networks	10.1007/bf00216967	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1521532369	1991	Temporal, cognitive and behavioral dimensions of transaction costs : To an understanding of hybrid vertical inter-firm relations		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2166559705	1993	Mining association rules between sets of items in large databases	10.1145/170035.170072	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2998574808	1993	Mining association rules between sets of items in large databases	10.1145/170036.170072	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3039539181	1994	Fast algorithm for mining association rules		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2104136509	1994	LEARNING TEMPORAL SEQUENCES FROM EXAMPLES IN A LOCAL FEEDBACK NEURAL NETWORK	10.1142/s0129065794000062	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2067944782	1994	Organisation of design activities: opportunistic, with hierarchical episodes	10.1016/0953-5438(94)90015-9	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W20722260	1995	Discovering Frequent Episodes in Sequences.		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W58080530	1996	Discovering generalized episodes using minimal occurrences		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2061564019	1996	Effectiveness correlates of transformational and transactional leadership: A meta-analytic review of the mlq literature	10.1016/s1048-9843(96)90027-2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1641039719	1996	Mining sequential patterns: Generalizations and performance improvements	10.1007/bfb0014140	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2268683859	1996	Routines and Other Recurring Action Patterns of Organizations: Contemporary Research Issues	10.1093/icc/5.3.653	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2048975853	1996	Sequential patterns in information systems development: an application of a social process model	10.1145/214174.214178	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1505659874	1997	Discovering Patterns from Large and Dynamic Sequential Data	10.1023/a:1008689103430	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2156026066	1997	Discovery of Frequent Episodes in Event Sequences	10.1023/a:1009748302351	reviewed	mannila1997episodes
+https://openalex.org/W1516294280	1997	Periodic pattern search on time-related data sets		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1484413656	1998	Fast algorithms for mining association rules		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2147440465	1998	Mining segment-wise periodic patterns in time-related databases		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2045407991	1998	Sequential Changes of Angiotensin-Converting Enzyme Gene Expression in Lung and Myocardium after Myocardial Infarction in Rat: Different Patterns of Expression and Regulation between Circulating and Local System	10.4070/kcj.1998.28.7.1192	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2594374759	1998	Sequential scouring, alternating patterns of erosion and deposition, laboratory experiments and mathematical modelling		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1585646276	1999	Discovering Frequent Closed Itemsets for Association Rules	10.1007/3-540-49257-7_25	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2038812321	1999	Efficient mining of emerging patterns: discovering trends and differences	10.1145/312129.312191	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2126310301	1999	Efficient mining of partial periodic patterns in time series database	10.1109/icde.1999.754913	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2089743085	1999	Local Forms of Spatial Analysis	10.1111/j.1538-4632.1999.tb00989.x	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2045487373	2000	Algorithms for association rule mining — a general survey and comparison	10.1145/360402.360421	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1967430507	2000	An approach to discovering temporal association rules	10.1145/335603.335770	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1493246353	2000	Data Mining for Association Rules and Sequential Patterns: Sequential and Parallel Algorithms		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1500664693	2000	Discovering Temporal Patterns for Interval-based Events	10.1007/3-540-44466-1_32	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1990800901	2000	FreeSpan: frequent pattern-projected sequential pattern mining	10.1145/347090.347167	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2039152947	2000	Mining asynchronous periodic patterns in time series data	10.1145/347090.347150	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1984606279	2000	Mining frequent patterns by pattern-growth: methodology and implications	10.1145/380995.381002	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4252403066	2000	Mining frequent patterns without candidate generation	10.1145/342009.335372	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2064853889	2000	Mining frequent patterns without candidate generation	10.1145/335191.335372	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2094138658	2000	Mining fuzzy association rules and fuzzy frequency episodes for intrusion detection	10.1002/1098-111x(200008)15:8<687::aid-int1>3.0.co;2-x	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2099404336	2000	Scalable algorithms for association mining	10.1109/69.846291	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2136197452	2000	Sequence mining in categorical domains: incorporating constraints	10.1145/354756.354849	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1724920484	2001	Discovering Temporal Patterns in Multiple Granularities	10.1007/3-540-45244-3_2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2149558335	2001	Discovery of Temporal Patterns: Learning Rules about the Qualitative Behaviour of Time Series	10.1007/3-540-44794-6_16	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2050400354	2001	Infominer: mining surprising periodic patterns	10.1145/502512.502571	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2019763932	2001	Local Sequential Patterns: The Structure of Lynching in the Deep South, 1882-1930	10.1353/sof.2001.0026	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1608194207	2001	SPADE: An Efficient Algorithm for Mining Frequent Sequences	10.1023/a:1007652502315	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1576965886	2001	Temporal Rule Discovery for Time-Series Satellite Images and Integration with RDB	10.1007/3-540-44794-6_17	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2162419714	2002	Discovering calendar-based temporal association rules	10.1109/time.2001.930706	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2144267426	2002	Discovering calendar-based temporal association rules	10.1016/s0169-023x(02)00135-0	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1507743750	2002	Distribution Discovery: Local Analysis of Temporal Rules	10.1007/3-540-47887-6_47	reviewed	jin2002distribution
+https://openalex.org/W2138660495	2002	Efficiently mining maximal frequent itemsets	10.1109/icdm.2001.989514	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1576901208	2002	Fast Algorithms for Mining Emerging Patterns	10.1007/3-540-45681-3_4	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1846738553	2002	Fuzzy frequent episodes for real-time intrusion detection	10.1109/fuzz.2001.1007325	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1530790987	2002	Indexing and Mining of the Local Patterns in Sequence Database	10.1007/3-540-45675-9_12	reviewed	jin2002indexing
+https://openalex.org/W2125337722	2002	Inferences of Predictability Associated with Warm Season Precipitation Episodes	10.1175/1520-0469(2002)059<2033:iopaww>2.0.co;2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1492616987	2002	Mining Frequent Max and Closed Sequential Patterns		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2118887058	2002	Mining partially periodic event patterns with unknown periods	10.1109/icde.2001.914829	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2158454296	2002	Mining sequential patterns	10.1109/icde.1995.380415	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2022551085	2002	Mining sequential patterns with regular expression constraints	10.1109/tkde.2002.1000341	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2108440555	2002	Neoadjuvant radiochemotherapy for locally advanced gastric cancer: a phase I–II study	10.1093/annonc/mdg023	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2138984534	2002	On mining general temporal association rules in a publication database	10.1109/icdm.2001.989537	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2115826098	2002	On the Discovery of Weak Periodicities in Large Time Series	10.1007/3-540-45681-3_5	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2068383400	2002	Sequential PAttern mining using a bitmap representation	10.1145/775047.775109	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2066015311	2002	Sequential fragmentation: The origin of columnar quasihexagonal patterns	10.1103/physreve.65.026203	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2483085729	2002	The performance of Brunswick Mine's rockburst support system during a severe seismic episode		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1632057558	2003	Characterization of the Circuits That Generate Spontaneous Episodes of Activity in the Early Embryonic Mouse Spinal Cord	10.1523/jneurosci.23-02-00587.2003	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1594479771	2003	Discovering Unbounded Episodes in Sequential Data	10.1007/978-3-540-39804-2_10	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W31509848	2003	Discovery of Generalized Local Sequential Patterns		reviewed	jin2003glsp
+https://openalex.org/W112917032	2003	Efficient Dense Correspondences using Temporally Encoded Light Patterns		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2039242902	2003	Efficient mining of intertransaction association rules	10.1109/tkde.2003.1161581	reviewed	tung2003fiti
+https://openalex.org/W2080632942	2003	Fast vertical mining using diffsets	10.1145/956750.956788	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4253573770	2003	Mining Frequent Episodes for Relating Financial Events and Stock Trends	10.1007/3-540-36175-8_4	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2115482638	2003	Mining Frequent Patterns without Candidate Generation: A Frequent-Pattern Tree Approach	10.1023/b:dami.0000005258.31418.83	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2108072252	2003	Mining asynchronous periodic patterns in time series data	10.1109/tkde.2003.1198394	reviewed	yang2003asynchronous
+https://openalex.org/W1208197292	2003	Mining frequent episodes for relating financial events and stock trends		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4238258980	2003	Mining frequent sequential patterns under regular expressions: a highly adaptative strategy for pushing constraints	10.1137/1.9781611972733.37	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2160119185	2003	PERUSE: An unsupervised algorithm for finding recurring patterns in time series	10.1109/icdm.2002.1183920	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2150706940	2003	Progressive partition miner: An efficient algorithm for mining general temporal association rules	10.1109/tkde.2003.1209015	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7698833	2003	Real-Time Mining of Partial Periodic Patterns.		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1592026086	2003	Representing models for local sequential behaviors in temporal sequence database	10.1109/icsmc.2002.1176329	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2168407421	2003	Segmentation: mono- or polyphyletic?	10.1387/ijdb.14756334	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2017960715	2004	A Road Map of Interval Temporal Logics and Duration Calculi	10.3166/jancl.14.9-54	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2061779725	2004	Advances in frequent itemset mining implementations: report on FIMI'03	10.1145/1007730.1007744	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2036302401	2004	Aerosol-ozone correlations during dust transport episodes	10.5194/acp-4-1201-2004	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2410488981	2004	Approximate mining of consensus sequential patterns		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2049584301	2004	CBAR: an efficient method for mining association rules	10.1016/j.knosys.2004.04.010	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1552658290	2004	Constraint-Based Mining of Episode Rules and Optimal Window Sizes	10.1007/978-3-540-30116-5_30	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1588237568	2004	Cyclopenta-Fused Polycyclic Aromatic Hydrocarbons (CP-PAH). Recurring Combustion Effluents and Their Biological Significance		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1493210464	2004	Discovering Partial Periodic Patterns in Discrete Data Sequences	10.1007/978-3-540-24775-3_77	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2130506326	2004	Discovering Spike Patterns in Neuronal Responses	10.1523/jneurosci.4649-03.2004	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2127821303	2004	Discovery of Fuzzy Temporal Association Rules	10.1109/tsmcb.2004.835352	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1502190807	2004	Frequent episode rules for internet anomaly detection	10.1109/nca.2004.1347773	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2160983331	2004	Mapping Cortical Thickness and Gray Matter Concentration in First Episode Schizophrenia	10.1093/cercor/bhh172	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W144014641	2004	Mining episode rules in STULONG dataset		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2168196587	2004	Mining sequential patterns by pattern-growth: the PrefixSpan approach	10.1109/tkde.2004.77	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1515088233	2004	PROWL: An Efficient Frequent Continuity Mining Algorithm on Event Sequences	10.1007/978-3-540-30076-2_35	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2602790319	2004	Quiescent Burst Evidence for Two Distinct Gamma‐Ray Burst Emission Components	10.1086/421060	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2113636321	2004	Reliable detection of episodes in event sequences	10.1109/icdm.2003.1250904	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4211005697	2004	Segmentation	10.1016/j.devcel.2004.08.008	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2125352627	2005	A Two-Phase Algorithm for Fast Discovery of High Utility Itemsets	10.1007/11430919_79	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1963602326	2005	An Action Pattern Model of Inter‐firm Cooperation*	10.1111/j.1467-6486.2005.00536.x	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1524489222	2005	Detection of Significant Sets of Episodes in Event Sequences	10.1109/icdm.2004.10090	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1581185203	2005	Discovering Partial Periodic Sequential Association Rules with Time Lag in Multiple Sequences for Prediction	10.1007/11425274_35	reviewed	li2005partialrules
+https://openalex.org/W1580345435	2005	Discovering Richer Temporal Association Rules from Interval-Based Data	10.1007/11546849_31	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2159924615	2005	Discovering frequent episodes and learning hidden Markov models: a formal connection	10.1109/tkde.2005.181	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1603772051	2005	Finding Constrained Frequent Episodes Using Minimal Occurrences	10.1109/icdm.2004.10043	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2038798970	2005	Long‐Lag, Wide‐Pulse Gamma‐Ray Bursts	10.1086/430294	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2129063259	2005	On anti-monotone frequency measures for extracting sequential patterns from a single very-long data sequence	10.1109/iccis.2004.1460414	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3160446123	2005	Reliable detection of episodes in event sequences	10.1007/s10115-004-0174-5	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2127516258	2005	SMCA: a general model for mining asynchronous periodic patterns in temporal databases	10.1109/tkde.2005.98	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W60057533	2005	Sequential Conditional Simulation Using Classification of Local Training Patterns	10.1007/978-1-4020-3610-1_27	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W141002019	2005	Temporal data mining methodologies in a geo-spatial decision support system		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1536395052	2006	A Framework for the Application of Association Rule Mining in Large Intrusion Detection Infrastructures	10.1007/11856214_1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4247210760	2006	A transaction mapping algorithm for frequent itemsets mining	10.1109/tkde.2006.1599386	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2010569611	2006	ARMADA – An algorithm for discovering richer relative temporal association rules from interval-based data	10.1016/j.datak.2006.10.009	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1974203468	2006	BitTableFI: An efficient mining frequent itemsets algorithm	10.1016/j.knosys.2006.08.005	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1556480481	2006	Efficient Discovery of Structural Motifs from Protein Sequences with Combination of Flexible Intra- and Inter-block Gap Constraints	10.1007/11731139_62	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2108800919	2006	Extracting Frequent Subsequences from a Single Long Data Sequence: A Novel Anti-Monotonic Measure and a Simple On-Line Algorithm	10.1109/icdm.2005.60	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2461943278	2006	FINDING TEMPORAL ASSOCIATION RULES BETWEEN FREQUENT PATTERNS IN MULTIVARIATE TIME SERIES		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2144249866	2006	Fast and memory efficient mining of frequent closed itemsets	10.1109/tkde.2006.10	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2149820283	2006	Mining frequent stem patterns from unaligned RNA sequences	10.1093/bioinformatics/btl431	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1506381685	2006	On-Line Association Rules Mining with Dynamic Support	10.1007/11893004_114	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2018990327	2006	Periodic association mining in a geospatial decision support system	10.1145/1146598.1146732	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2533474681	2006	SPEED : Mining Maxirnal Sequential Patterns over Data Strearns	10.1109/is.2006.348478	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2165355433	2006	Sequential demodulation of a single fringe pattern guided by local frequencies	10.1364/ol.32.000127	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W207908689	2006	Towards Value-based Design Patterns for Inter-Organizational Control		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2117145599	2006	VOGUE: A Novel Variable Order-Gap State Machine for Modeling Sequences	10.1007/11871637_9	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2153567088	2007	A fast algorithm for finding frequent episodes in event streams	10.1145/1281192.1281238	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2711078342	2007	Approaches For Validating Frequent Episodes Based On Periodicity In Time-series Data		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1509591817	2007	Architectural Decisions and Patterns for Transactional Workflows in SOA	10.1007/978-3-540-74974-5_7	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2113944089	2007	Automated time series forecasting for biosurveillance	10.1002/sim.2835	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2133535525	2007	Discovering Frequent Generalized Episodes When Events Persist for Different Durations	10.1109/tkde.2007.1055	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2356699814	2007	Discovering Temporal Association Rules from Interval-based Data		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2123716444	2007	Discovery of Association Rules in Temporal Databases	10.1109/itng.2007.78	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2097426120	2007	Efficient Discovery of Frequent Approximate Sequential Patterns	10.1109/icdm.2007.75	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2003957650	2007	Efficient mining of frequent episodes from complex sequences	10.1016/j.is.2007.07.003	reviewed	huang2008emma
+https://openalex.org/W2154844266	2007	Fault growth at a nascent slow-spreading ridge: 2005 Dabbahu rifting episode, Afar	10.1111/j.1365-246x.2007.03584.x	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2071106373	2007	Fine‐scale microhabitat selection for dense vegetation in a heathland rodent, Rattus lutreolus: Insights from intraspecific and temporal patterns	10.1111/j.1442-9993.2007.01697.x	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2110893883	2007	Frequent pattern mining: current status and future directions	10.1007/s10618-006-0059-1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2372222258	2007	Global sequential pattern mining in distributed environment		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2101056238	2007	H-Mine: Fast and space-preserving frequent pattern mining in large databases	10.1080/07408170600897460	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2166008115	2007	Mining correlated bursty topic patterns from coordinated text streams	10.1145/1281192.1281276	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1998959019	2007	Mining periodic patterns with gap requirement from sequences	10.1145/1267066.1267068	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2113617961	2007	PepBank - a database of peptides based on sequence text mining and public peptide data sources	10.1186/1471-2105-8-280	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2104476748	2007	Plasticity of recurring spatiotemporal activity patterns in cortical networks	10.1088/1478-3975/4/3/005	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2017271336	2007	Principles of Event Segmentation in Language: The Case of Motion Events	10.1353/lan.2007.0116	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2100735174	2007	Sequential Change Detection on Data Streams	10.1109/icdmw.2007.89	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1997174558	2007	Sequential and parallel patterning by local chemical nanolithography	10.1088/0957-4484/18/8/084021	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2275191176	2007	Study of First Local Maximum of Confidence in Mining Sequential Patterns		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2006746888	2007	Tourism demand modelling and forecasting—A review of recent research	10.1016/j.tourman.2007.07.016	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2160217803	2008	A periodic pattern generator for dental diversity	10.1186/1741-7007-6-32	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2162262128	2008	Alignment and classification of time series gene expression in clinical studies	10.1093/bioinformatics/btn152	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W159728442	2008	Complex pattern search in sequential data	10.25549/usctheses-m1568	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1978196276	2008	Determining significance of pairwise co-occurrences of events in bursty sequences	10.1186/1471-2105-9-336	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2166069657	2008	Exploiting Frequent Episodes in Weighted Suffix Tree to Improve Intrusion Detection System	10.1109/waina.2008.144	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2062751323	2008	Index-BitTableFI: An improved algorithm for mining frequent itemsets	10.1016/j.knosys.2008.03.011	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2163470862	2008	Inferring Neuronal Network Connectivity from Spike Data: A Temporal Data Mining Approach	10.1155/2008/324626	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1968005874	2008	Internet Anomaly Detection with Weighted Fuzzy Matching over Frequent Episode Rules	10.1109/icacia.2008.4770028	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1566683123	2008	LCM over ZBDDs: Fast Generation of Very Large-Scale Frequent Itemsets Using a Compact Graph-Based Representation	10.1007/978-3-540-68125-0_22	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2073977380	2008	Mining temporal interval relational rules from temporal data	10.1016/j.jss.2008.07.037	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2127595159	2008	On the frequency, intensity, and duration of starburst episodes triggered by galaxy interactions and mergers	10.1051/0004-6361:200809480	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2137502531	2008	Stream prediction using a generative model based on frequent episodes in event sequences	10.1145/1401890.1401947	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W23641749	2009	A new constraint for mining sets in sequences	10.1137/1.9781611972795.28	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2056407257	2009	An effective mining approach for up-to-date patterns	10.1016/j.eswa.2009.02.029	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2118722497	2009	Conditional Probability-Based Significance Tests for Sequential Patterns in Multineuronal Spike Trains	10.1162/neco.2009.12-08-928	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W180183775	2009	Discovering Periodic-Frequent Patterns in Transactional Databases	10.1007/978-3-642-01307-2_24	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2112154958	2009	Discovering Transitional Patterns and Their Significant Milestones in Transaction Databases	10.1109/tkde.2009.59	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1993690978	2009	Discovery and prevention of attack episodes by frequent episodes mining and finite state machines	10.1016/j.jnca.2009.10.003	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2098955263	2009	Dot product based time series asynchronous periodic patterns mining algorithm	10.1109/icmlc.2009.5212536	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2169999102	2009	Efficient mining of local frequent periodic patterns in time series database	10.1109/icmlc.2009.5212535	reviewed	gu2009lfpminer
+https://openalex.org/W2030132106	2009	Identification of temporal association rules from time-series microarray data sets	10.1186/1471-2105-10-s3-s6	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1484140279	2009	Inferring Dynamic Bayesian Networks using Frequent Episode Mining	10.48550/arxiv.0904.2160	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W128175867	2009	Mining Top-K Periodic-Frequent Pattern from Transactional Databases without Support Threshold	10.1007/978-3-642-10392-6_3	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2000311527	2009	Mining frequent itemsets in data streams using the weighted sliding window model	10.1016/j.eswa.2009.03.025	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2131865149	2009	PPCI Algorithm for Mining Temporal Association Rules in Large Databases	10.1142/s0219649209002440	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2127758989	2009	Periodic subgraph mining in dynamic networks	10.1007/s10115-009-0253-8	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2082670841	2009	Prism: An effective approach for frequent sequence mining via prime-block encoding	10.1016/j.jcss.2009.05.008	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2116970134	2009	Rule generation for categorical time series with Markov assumptions	10.1007/s11222-009-9141-z	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2151264756	2009	Significance of Episodes Based on Minimal Windows	10.1109/icdm.2009.23	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2498258591	2009	The Use of Frequent Episodes in Intrusion Detection		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1793126043	2009	Towards Chip-on-Chip Neuroscience: Fast Mining of Frequent Episodes Using Graphics Processors	10.48550/arxiv.0905.2200	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2543803768	2010	A Parallel Algorithm Based on Prefix Tree for Sequence Pattern Mining	10.1109/cdee.2010.10	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2133811720	2010	A Study on the Accuracy of Frequency Measures and Its Impact on Knowledge Discovery in Single Sequences	10.1109/icdmw.2010.83	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2106595237	2010	A review on time series data mining	10.1016/j.engappai.2010.09.007	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1504664931	2010	A unified view of Automata-based algorithms for Frequent Episode Discovery	10.48550/arxiv.1007.0690	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2128862724	2010	Algorithms for Extracting Frequent Episodes in the Process of Temporal Data Mining		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2078137820	2010	An Efficient Depth-first Search Algorithm for Extracting Frequent Diamond Episodes from Event Sequences	10.2197/ipsjtrans.3.1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1967721236	2010	An efficient algorithm for incremental mining of temporal association rules	10.1016/j.datak.2010.03.002	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2036045038	2010	An intelligent prediction system for time series data using periodic pattern mining in temporal databases	10.1145/1963564.1963592	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2601727941	2010	Asynchronous Periodic Pattern Mining for Cyclic and Incremental Sequential Time Stamp		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3140799942	2010	Automatic assertion extraction via sequential data mining of simulation traces	10.1109/aspdac.2010.5419813	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3084460977	2010	Automatic recognition of repeating patterns in rectified facade images		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2150642692	2010	Efficient Episode Mining with Minimal and Non-overlapping Occurrences	10.1109/icdm.2010.25	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2099968240	2010	Efficient Trajectory Pattern Mining for both Sparse and Dense Dataset	10.5120/1378-1857	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2042386076	2010	Fault-pattern discovery in sequences of voltage sag events	10.1109/ichqp.2010.5625504	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2262454442	2010	Finding temporal associative rules in financial time-series: a case of study in Madrid stock exchange (IGBM)		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1521743831	2010	Frequent Episode Mining to Support Pattern Analysis in Developmental Biology	10.1007/978-3-642-16001-1_22	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W176359538	2010	From bursty patterns to bursty facts: The effectiveness of temporal text mining for news	10.3233/978-1-60750-606-5-517	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1975622297	2010	GLFMiner: Global and local frequent pattern mining with temporal intervals	10.1109/iciea.2010.5515373	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2057785102	2010	GTRACE: Mining Frequent Subsequences from Graph Sequences	10.1587/transinf.e93.d.2792	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1525561699	2010	Internet worms identification through serial episodes mining		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2164893776	2010	Mining Closed Episodes from Event Sequences Efficiently	10.1007/978-3-642-13657-3_34	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2044023374	2010	Mining periodic behaviors for moving objects	10.1145/1835804.1835942	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2062826247	2010	Parallel Sequential Pattern Mining of Massive Trajectory Data	10.1080/18756891.2010.9727705	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2084176144	2010	Patterning a Complex Organ: Branching Morphogenesis and Nephron Segmentation in Kidney Development	10.1016/j.devcel.2010.04.008	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2079630901	2010	Patterning pentacene surfaces by local oxidation nanolithography	10.1016/j.ultramic.2010.02.040	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1982989592	2010	Sequence pattern discovery of events caused by ground fault trips in power distribution systems	10.1109/med.2010.5547603	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2727809370	2010	Sequential Pattern Recognition by Local Classifiers and Dynamic Time Warping		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1992868762	2010	Similarity search and pattern discovery in hydrological time series data mining	10.1002/hyp.7583	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W24016361	2010	Temporal association rules mining: a heuristic methodology applied to time series databases (TSDBs)		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2144412956	2010	Text clustering using frequent itemsets	10.1016/j.knosys.2010.01.011	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2343177898	2010	The development of marketing in CN and CP Rail	10.14288/1.0093987	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W174333354	2010	Towards Efficient Mining of Periodic-Frequent Patterns in Transactional Databases	10.1007/978-3-642-15251-1_16	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2337567150	2011	A NEW FRAMEWORK OF MINING ASSOCIATION RULES WITH TIME-WINDOWS ON REAL-TIME TRANSACTION DATABASE		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2170618555	2011	A new type of intelligent network security model of the campus study	10.1109/iccrd.2011.5764142	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2022189843	2011	A sequential pattern mining algorithm using rough set theory	10.1016/j.ijar.2011.03.002	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2130296213	2011	A unified view of the apriori-based algorithms for frequent episode discovery	10.1007/s10115-011-0408-2	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1985388548	2011	Analysis of frequent episodes in sequences of incidents collected in power distribution systems	10.1109/isgteurope.2011.6162727	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2153218475	2011	Cascading Spatio-Temporal Pattern Discovery	10.1109/tkde.2011.146	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2142865875	2011	CloudLines: Compact Display of Event Episodes in Multiple Time-Series	10.1109/tvcg.2011.179	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2146334655	2011	Discovering injective episodes with general partial orders	10.1007/s10618-011-0233-y	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2353736961	2011	Efficiently Mining Positive Correlation Rules		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1853818640	2011	Fast Mining of Non-derivable Episode Rules in Complex Sequences	10.1007/978-3-642-22589-5_8	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2145078288	2011	Mining Train Delays	10.1007/978-3-642-24800-9_13	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2001456586	2011	Mining closed episodes with simultaneous events	10.1145/2020408.2020589	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2036514379	2011	Mining closed strict episodes	10.1007/s10618-011-0232-z	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2083401537	2011	Parallel Mining of Neuronal Spike Streams on Graphics Processing Units	10.1007/s10766-011-0181-6	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2042991918	2011	Stream prediction using representative episode rules	10.1109/icdmw.2011.160	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W194230349	2011	Time sequence summarization: theory and applications	10.26190/unsworks/14983	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1970956591	2011	Towards the effective temporal association mining of spam blacklists	10.1145/2030376.2030385	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2098345556	2011	Transactional Analysis Psychotherapy - Three Methods Describing a Transactional Analysis Group Therapy	10.13140/rg.2.1.3331.2807	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2540211320	2012	A Novel Methodology for Stock Investment Using Episode Mining and Technical Indicators	10.1109/taai.2012.26	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2061265257	2012	A correlation analysis method of network security events based on rough set theory	10.1109/icnidc.2012.6418807	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2165969310	2012	A log mining approach for process monitoring in SCADA	10.1007/s10207-012-0163-8	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2029515842	2012	A new framework for detecting high-utility episodes in event sequence	10.1109/omee.2012.6343581	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1716545090	2012	Algorithms to Discover Complete Frequent Episodes in Sequences	10.1007/978-3-642-28320-8_23	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W352013816	2012	An Efficient Approach to Mine Periodic-Frequent Patterns in Transactional Databases	10.1007/978-3-642-28320-8_22	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2126642153	2012	An Efficient Approach to Mining Maximal Contiguous Frequent Patterns from Large DNA Sequence Databases	10.5808/gi.2012.10.1.51	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2209026894	2012	An Improved Process Event Log Artificial Negative Event Generator	10.2139/ssrn.2165204	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W56182335	2012	An efficient one-pass method for discovering bases of recently frequent episodes over online data streams		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2023451864	2012	Analysis of sequences of events for the characterisation of faults in power systems	10.1016/j.epsr.2012.01.010	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2403625848	2012	Classification of Voice Signals through Mining Unique Episodes in Temporal Information Systems: A Rough Set Approach.		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2156200385	2012	Constraint Based Periodicity Mining in Time Series Databases	10.5815/ijcnis.2012.10.04	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2027447481	2012	DBV-Miner: A Dynamic Bit-Vector approach for fast mining frequent closed itemsets	10.1016/j.eswa.2012.01.062	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2061507057	2012	Detecting and monitoring abrupt emergences and submergences of episodes over data streams	10.1016/j.is.2012.05.009	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2088431533	2012	Discovering Frequent Closed Episodes from an event sequence	10.1109/ijcnn.2012.6252683	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2306252163	2012	Discovering frequent and significant episodes. Application to sequences of events recorded in power distribution networks		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2051292379	2012	Efficient Episode Mining of Dynamic Event Streams	10.1109/icdm.2012.84	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1574579290	2012	Efficient Mining Regularly Frequent Patterns in Transactional Databases	10.1007/978-3-642-29038-1_20	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2404138020	2012	Frequent and Significant Episodes in Sequences of Events - Computation of a New Frequency Measure based on Individual Occurrences of the Events	10.5220/0004118003240328	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W65541227	2012	Improved Artificial Negative Event Generation to Enhance Process Event Logs	10.1007/978-3-642-31095-9_17	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2006151816	2012	Learning and disrupting invariance in visual recognition with a temporal association rule	10.3389/fncom.2012.00037	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W806176414	2012	Learning lost temporal fuzzy association rules		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2329287711	2012	Local Position Classification for Pattern Discovery in Multivariate Sequential Data	10.4156/pica.vol1.issue2.3	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W80042962	2012	MINING CONDENSED SETS OF FREQUENT EPISODES WITH MORE ACCURATE FREQUENCIES FROM COMPLEX SEQUENCES		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1997310010	2012	Mining association rules from time series to explain failures in a hot-dip galvanizing steel line	10.1016/j.cie.2012.01.013	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1981810492	2012	Periodic patterns in distributions of peptide masses	10.1016/j.biosystems.2012.04.008	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2015125370	2012	Projection Position-Based Sequential Pattern Mining Algorithm	10.4028/www.scientific.net/amm.239-240.1298	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W189464760	2012	Subsequence Frequency Measurement and its Impact on Reliability of Knowledge Discovery in Single Sequences	10.1007/978-1-4614-1903-7_14	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2081028405	2012	Time-series data mining	10.1145/2379776.2379788	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1506471763	2012	Vehicular Movement Patterns: A Sequential Patterns Data Mining Approach Towards Vehicular Route Prediction	10.20381/ruor-5776	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2403192927	2012	Wahlkreis- oder Listenabgeordneter, Typus oder Episode? Eine Sequenzanalyse der Wege in den Bundestag	10.5771/0032-3470-2012-1-53	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1987004515	2013	A Framework for Periodic Outlier Pattern Detection in Time-Series Sequences	10.1109/tsmcc.2013.2261984	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2286922749	2013	A MULTI-FUNCTIONAL PROVENANCE ARCHITECTURE: CHALLENGES AND SOLUTIONS		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2256934506	2013	Approximately Recurring Motif Discovery Using Shift Density Estimation	10.1007/978-3-642-38577-3_15	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1839175975	2013	Discovering Quasi-Periodic-Frequent Patterns in Transactional Databases	10.1007/978-3-319-03689-2_7	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W321602546	2013	Finding Frequent Patterns in Parallel Point Processes	10.1007/978-3-642-41398-8_11	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2041665683	2013	MARBLES: Mining association rules buried in long event sequences	10.1002/sam.11199	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1993719392	2013	Mining Dependent Frequent Serial Episodes from Uncertain Sequence Data	10.1109/icdm.2013.35	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1974385700	2013	Mining Periodic Workload Patterns in Database Audit Trails	10.14257/ijdta.2013.6.6.06	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2188952829	2013	Mining Sequential Pattern with Time-Constraint		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W186335096	2013	Mining Serial-Episode Rules Using Minimal Occurrences with Gap Constraint	10.1007/978-3-642-39637-3_44	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1542648096	2013	Mining Therapeutic Patterns from Clinical Data for Juvenile Diabetes	10.3233/fi-2013-924	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1996554352	2013	Mining both frequent and rare episodes in multiple data streams	10.1109/fskd.2013.6816295	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1971697515	2013	Mining high utility episodes in complex event sequences	10.1145/2487575.2487654	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2057804984	2013	PMBC: Pattern mining from biological sequences with wildcard constraints	10.1016/j.compbiomed.2013.02.006	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W188289891	2013	Pattern-growth based frequent serial episode discovery	10.1016/j.datak.2013.06.005	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1670244893	2013	Periodic patterns in human mobility		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2761194021	2013	Review on Mining Methods of Correlated Bursty Topic Patterns	10.11925/infotech.1003-3513.2012.10.05	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2075122775	2013	SeqNLS: Nuclear Localization Signal Prediction Based on Frequent Pattern Mining and Linear Motif Scoring	10.1371/journal.pone.0076864	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2073684309	2013	Survey on Sequential Pattern Mining Algorithms	10.5120/13301-0782	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2144126865	2013	Web usage mining with evolutionary extraction of temporal fuzzy association rules	10.1016/j.knosys.2013.09.003	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W5308574	2013	p53-stabilizing Agent CP-31398 Prevents Growth and Invasion of Urothelial Cancer of the Bladder in Transgenic UPII-SV40T Mice	10.1593/neo.13704	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2099419573	2014	A survey on concept drift adaptation	10.1145/2523813	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1986167697	2014	An efficient method for mining non-redundant sequential rules using attributed prefix-trees	10.1016/j.engappai.2014.02.019	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2542652489	2014	Analysis and modeling of sequential pattern as multimedia data representation	10.1109/icodse.2014.7062488	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2119570142	2014	Association Rule Mining Considering Local Frequent Patterns with Temporal Intervals	10.12785/amis/080446	reviewed	local2014
+https://openalex.org/W1994448767	2014	BicSPAM: flexible biclustering using sequential patterns	10.1186/1471-2105-15-130	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7143843157	2014	Data mining of temporal sequences for the prediction of infrequent failure events : application on floating train data for predictive maintenance	10.70675/8ee9f205z9301z4193z9e10z2111e5021a74	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2269406663	2014	Discovering and learning sensational episodes of news events	10.1145/2567948.2577290	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2394538375	2014	Discovery of Rare Sequential Topic Patterns in Document Stream	10.1137/1.9781611973440.61	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2038479195	2014	Efficient Algorithms for Mining Frequent Patterns from Sparse and Dense Databases	10.1515/jisys-2014-0040	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2026056074	2014	Episode Rules Mining Algorithm for Distant Event Prediction	10.5220/0005027600050013	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2129464734	2014	Event segmentation and seven types of narrative discontinuity in popular movies	10.1016/j.actpsy.2014.03.003	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2099398039	2014	FHM: Faster High-Utility Itemset Mining Using Estimated Utility Co-occurrence Pruning	10.1007/978-3-319-08326-1_9	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2076927042	2014	Frequent temporal pattern mining incrementally from educational databases in an academic credit system	10.1109/atc.2014.7043404	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1565792179	2014	High Utility Episode Mining Made Practical and Fast	10.1007/978-3-319-14717-8_6	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2140813591	2014	How to Compress Sequential Memory Patterns into Periodic Oscillations: General Reduction Rules	10.1162/neco_a_00618	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2220701022	2014	Mining Frequent Partite Episodes with Partwise Constraints	10.1007/978-3-319-08407-7_8	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1974421616	2014	Mining Temporal Sequential Patterns Based on Multi-granularities	10.15837/ijccc.2012.3.1390	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2189105636	2014	Mining local climate data to assess spatiotemporal dengue fever epidemic patterns in French Guiana	10.1136/amiajnl-2013-002348	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W159322950	2014	Novel Techniques to Reduce Search Space in Periodic-Frequent Pattern Mining	10.1007/978-3-319-05813-9_25	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2188289871	2014	Pattern Mining Techniques of Data Mining		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3006715861	2014	Periodic Pattern Mining – Algorithms and Applications		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2668985406	2014	SEQUENTIAL PATTERN CHANGES IN TISSUE DIELECTRIC CONSTANT (TDC)TO ASSESS LOCAL SKIN-TO-FAT WATER CHANGESIN WOMEN TREATED FOR BREAST CANCER		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2126046032	2014	SPMF: a Java open-source pattern mining library		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2015508247	2014	Shift density estimation based approximately recurring motif discovery	10.1007/s10489-014-0531-3	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2025027094	2014	Statistical learning of recurring sound patterns encodes auditory objects in songbird forebrain	10.1073/pnas.1412109111	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2058352803	2014	Statistical significance of episodes with general partial orders	10.1016/j.ins.2014.09.063	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2400521169	2014	Stock Market Trend Prediction Based on Text Mining of Corporate Web and Time Series Data	10.20965/jaciii.2014.p0022	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2154831559	2014	The origin and loss of periodic patterning in the turtle shell	10.1242/dev.109041	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1858325863	2014	Towards the Use of Sequential Patterns for Detection and Characterization of Natural and Agricultural Areas	10.1007/978-3-319-08795-5_11	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4251833831	2015	An Efficient Method for Generating Local Association Rules	10.5120/ijais15-451368	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W863049760	2015	Burst Time Prediction in Cascades	10.1609/aaai.v29i1.9157	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1746756054	2015	Constraint-Based Sequence Mining Using Constraint Programming	10.1007/978-3-319-18008-3_20	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2952112270	2015	Constraint-based sequence mining using constraint programming	10.48550/arxiv.1501.01178	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1810406100	2015	Data Mining for the Internet of Things: Literature Review and Challenges	10.1155/2015/431047	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2403388512	2015	Discovering Recurring Patterns in Time Series	10.5441/002/edbt.2015.10	reviewed	kiran2015recurring
+https://openalex.org/W2033727591	2015	Discovering utility-based episode rules in complex event sequences	10.1016/j.eswa.2015.02.022	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2293868261	2015	Efficient Discovery of Episode Rules with a Minimal Antecedent and a Distant Consequent	10.1007/978-3-319-25840-9_1	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2141332038	2015	Efficient discovery of periodic-frequent patterns in very large databases	10.1016/j.jss.2015.10.035	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2238973317	2015	Fast Frequent Episode Mining Based on Finite-State Machines	10.1007/978-3-319-22635-4_18	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3118828234	2015	Improved Periodicity Mining in Time Series Databases	10.33915/etd.6850	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2397154641	2015	Influencer Events in Episode Rules: A Way to Impact the Occurrence of Events	10.1016/j.procs.2015.08.174	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2185058606	2015	Interestingness measure for mining sequential patterns in sports	10.3233/ifs-151676	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1783918314	2015	Mining Frequent Parallel Episodes with Selective Participation	10.2991/ifsa-eusflat-15.2015.97	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1990142825	2015	Mining Partially-Ordered Sequential Rules Common to Multiple Sequences	10.1109/tkde.2015.2405509	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4255449402	2015	Mining and Communities in Northern Canada: History, Politics, and Memory	10.1515/9781552388068	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2207880611	2015	Mining hierarchical relations in building management variables	10.1016/j.pmcj.2015.10.009	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2531262253	2015	Mining high utility sequential patterns		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2209487935	2015	Mining top-k Regular Episodes from Sensor Streams	10.1016/j.procs.2015.10.008	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1525412602	2015	Online Frequent Episode Mining	10.1109/icde.2015.7113342	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2494363212	2015	Patterning of the Oxide Mask for Nanowire Growth by Dry Etching		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1974289955	2015	Patterns of relapse and growth kinetics of surgery- and radiation-refractory meningiomas	10.1007/s11060-015-1778-1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2400066955	2015	Periodic Episode Discovery Over Event Streams	10.1007/978-3-319-23485-4_54	reviewed	soulas2015periodicepisodes
+https://openalex.org/W1972554000	2015	Predicting database workloads through mining periodic patterns in database audit trails	10.1007/s40595-015-0042-0	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2027714979	2015	Sequential Analysis of Player Behavior	10.1145/2793107.2793112	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2295086149	2015	Sequential Pattern Mining on Multimedia Data		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1657473648	2015	Sequential Patterns: A new Corpus-Based Method to Inform the Teaching of Language for Specific Purposes	10.3844/jssp.2015.128.138	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W1464985606	2015	Spatiotemporal Mining of Time-Series Remote Sensing Images Based on Sequential Pattern Mining	10.5194/isprsannals-ii-4-w2-111-2015	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2137838946	2015	Temporal Association Rule Mining: With Application to US Stock Market	10.14738/tmlai.35.1051	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W1027802508	2015	Temporal Mining for Distributed Systems	10.25148/etd.fi15032122	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2569163658	2016	A Hash-based Algorithm for Mining Non-redundant Asynchronous Periodic Patterns	10.1504/ijbidm.2016.081864	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2274829541	2016	A Subsequence Interleaving Model for Sequential Pattern Mining	10.1145/2939672.2939787	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2636122354	2016	A comprehensive study on periodicity mining algorithms	10.1109/icgtspicc.2016.7955365	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2557741071	2016	A scalable complex event analytical system with incremental episode mining over data streams	10.1109/cec.2016.7743854	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2465830465	2016	An Efficient Tree-based Rule Mining Algorithm for Sequential Rules with Explicit Timestamps in Temporal Educational Databases	10.1007/978-3-319-31277-4_36	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2308279915	2016	Automatic data-driven real-time segmentation and recognition of surgical workflow	10.1007/s11548-016-1371-x	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2766888807	2016	Constraint Fuzzy Sequential Pattern Mining with TOPSIS Method	10.22436/jmcs.016.01.12	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2548835351	2016	Data-Driven Motion Pattern Segmentation in a Crowded Environments	10.1007/978-3-319-48881-3_53	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2475554194	2016	Discovering Periodic-Frequent Patterns in Transactional Databases Using All-Confidence and Periodic-All-Confidence	10.1007/978-3-319-44403-1_4	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2605518499	2016	Mining Frequent Sequential Patterns From Multiple Databases Using Transaction Ids		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2546505525	2016	Mining frequent episodes from multivariate spatiotemporal event sequences	10.1145/3003421.3003428	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2566652231	2016	Mining inter-transaction recurring patterns in time series	10.1109/ickea.2016.7802986	reviewed	suwanwiwat2016recurring
+https://openalex.org/W2473992899	2016	Mining local process models	10.1016/j.jides.2016.11.001	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2493805912	2016	PHM: Mining Periodic High-Utility Itemsets	10.1007/978-3-319-41561-1_6	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7147583979	2016	Prédire et influencer l'apparition des événements dans une séquence complexe	10.70675/31832184z2f26z44d2z9a90z89b7190e1e20	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2471755703	2016	Sequential pattern mining of land cover dynamics based on time-series remote sensing images	10.1007/s11042-016-3730-6	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2528606671	2016	Spatio-Temporal Patterns of GPS Trajectories Using Association Rule Mining		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2560113742	2016	The Application of Data Mining Algorithm Based on Association Rules in the Analysis of Football Tactics	10.1109/icris.2016.87	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2491759239	2016	Two-Phase Mining for Frequent Closed Episodes	10.1007/978-3-319-39937-9_5	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W78245881	2016	Visualizing association rules in hierarchical groups	10.1007/s11573-016-0822-8	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2537782971	2016	Winning the Peace Locally: UN Peacekeeping and Local Conflict	10.1017/s0020818316000333	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7217920613	2017	A Comprehensive Literature Review on Sequential Patterns Algorithms in Web Usage Mining: Exploring Sequential Patterns Algorithms for Web Usage Mining		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2591864700	2017	A Review of Data Mining Techniques and Applications	10.20965/jaciii.2017.p0031	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2621335494	2017	A novel methodology for stock investment using high utility episode mining and genetic algorithm	10.1016/j.asoc.2017.05.032	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2724859488	2017	A survey of itemset mining	10.1002/widm.1207	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2604504584	2017	An up-to-date comparison of state-of-the-art classification algorithms	10.1016/j.eswa.2017.04.003	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2766959906	2017	DEER : Distant and Essential Episode Rules for early prediction	10.1016/j.eswa.2017.10.035	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2607208202	2017	Discovering Periodic Patterns in Non-uniform Temporal Databases	10.1007/978-3-319-57529-2_47	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2783343970	2017	Discovering co-occurrence patterns of heterogeneous events from unevenly-distributed spatiotemporal data	10.1109/bigdata.2017.8258023	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2570497341	2017	Effects of cues to event segmentation on subsequent memory	10.1186/s41235-016-0043-2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2766367879	2017	Evolving temporal association rules in recommender system	10.1007/s00521-017-3217-z	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2765279214	2017	Extracting useful knowledge from event logs: A frequent itemset mining approach	10.1016/j.knosys.2017.10.016	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2775613034	2017	Finding Spatiotemporal Co-occurrence Patterns of Heterogeneous Events for Prediction	10.1145/3152465.3152475	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2594897408	2017	Livelihood resilience in the face of recurring floods: an empirical evidence from Northwest Ethiopia	10.1186/s40677-017-0074-0	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2768284362	2017	Mining Precise-Positioning Episode Rules from Event Sequences	10.1109/tkde.2017.2773493	reviewed	ao2018precise
+https://openalex.org/W2616017992	2017	Mining Precise-Positioning Episode Rules from Event Sequences	10.1109/icde.2017.45	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2757828982	2017	Mining temporal association rules with frequent itemsets tree	10.1016/j.asoc.2017.09.013	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2739403480	2017	Movie editing and cognitive event segmentation in virtual reality video	10.1145/3072959.3073668	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2585022837	2017	PFPM: Discovering Periodic Frequent Patterns with Novel Periodicity Measures	10.5772/66780	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2903240632	2017	Parallel Methods for Mining Frequent Sequential patterns		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2605712282	2017	Sensorimotor Representations in Cerebellar Granule Cells in Larval Zebrafish Are Dense, Spatially Organized, and Non-temporally Patterned	10.1016/j.cub.2017.03.029	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2555390249	2017	Spatial and temporal patterns of surface–atmosphere energy exchange in a dense urban environment using scintillometry	10.1002/qj.2967	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2287065228	2017	Spatio-Temporal Analysis of Team Sports	10.1145/3054132	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2884137586	2017	Temporal Mining Approaches for Smart Buildings Research		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2616760529	2017	Why Do Parotid Pleomorphic Adenomas Recur? A Systematic Review of Pathological and Surgical Variables	10.3389/fsurg.2017.00026	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2938790472	2018	A General Depth-First-Search based Algorithm for Frequent Episode Discovery	10.1109/fskd.2018.8687152	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2805911993	2018	A Review on Heterogeneous, Multi-source and Multi-dimensional data mining		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2781697399	2018	A sequential pattern mining model for application workload prediction in cloud environment	10.1016/j.jnca.2017.12.015	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2883991885	2018	An efficient algorithm for mining periodic high-utility sequential patterns	10.1007/s10489-018-1227-x	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2803386330	2018	Discovering and learning sensational episodes of news events	10.1016/j.is.2018.05.003	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2754582394	2018	Discovery of Temporal Association Rules in Multivariate Time Series	10.12783/dtcse/mmsta2017/19653	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2904466743	2018	Episode-Rule Mining with Minimal Occurrences via First Local Maximization in Confidence	10.1145/3287921.3287982	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3163150850	2018	Episode-Rule Mining with Minimal Occurrences via First Local Maximization in Confidence		context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2805095886	2018	EpisodeSupport: A Global Constraint for Mining Frequent Patterns in a Long Sequence of Events	10.1007/978-3-319-93031-2_7	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4252009306	2018	Faculty Opinions recommendation of Sensorimotor Representations in Cerebellar Granule Cells in Larval Zebrafish Are Dense, Spatially Organized, and Non-temporally Patterned.	10.3410/f.727547700.793548416	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2993807802	2018	Gamma-Ray Burst Classification: New Insights from Mining Pulse Data		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2809138304	2018	Gaussian Process Based Motion Pattern Recognition with Sequential Local Models	10.1109/ivs.2018.8500676	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2912049099	2018	Improved Algorithm of Association Mining and Classification Fusion based on Temporal Interval Lattice	10.2991/meici-18.2018.114	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2798041817	2018	Mining Fuzzy Time Interval Periodic Patterns in Smart Home Data	10.11591/ijece.v8i5.pp3374-3385	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2906147244	2018	Mining Periodic Patterns from Non-binary Transactions	10.6025/jic/2018/9/4/144-156	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2952337838	2018	Mining Periodic Patterns with a MDL Criterion	10.48550/arxiv.1807.01706	reviewed	galbrun2018mdl
+https://openalex.org/W2885524215	2018	Mining Trending High Utility Itemsets from Temporal Transaction Databases	10.1007/978-3-319-98812-2_42	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2885100399	2018	Mining Weighted Frequent Closed Episodes over Multiple Sequences	10.17559/tv-20180218021747	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2938718485	2018	Periodic pattern mining from spatio-temporal trajectory data	10.25903/5c89cdf41ca5b	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2901887519	2018	Progressive sequential pattern mining: steerable visual exploration of patterns with PPMT		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2894622220	2018	Source-Informed Segmentation: A Data-Driven Approach for the Temporal Segmentation of EEG	10.1109/tbme.2018.2874167	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2963214893	2018	Spatio-Temporal Data Mining: A Survey of Problems and Methods	10.1145/3161602	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2789634069	2018	Warm Arctic episodes linked with increased frequency of extreme winter weather in the United States	10.1038/s41467-018-02992-9	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2803163798	2019	A Survey of Parallel Sequential Pattern Mining	10.1145/3314107	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2804685987	2019	A Survey of Utility-Oriented Pattern Mining	10.1109/tkde.2019.2942594	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2952450397	2019	A new efficient approach for extracting the closed episodes for workload prediction in cloud	10.1007/s00607-019-00734-3	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2967348048	2019	Bluetooth Tracking Approach for User Assistance Based in Sequential Patterns Analysis	10.1007/978-3-030-27928-8_10	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2965562874	2019	Counting the frequency of time-constrained serial episodes in a streaming sequence	10.1016/j.ins.2019.07.098	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2947950257	2019	Detecting taxi movements using Random Swap clustering and sequential pattern mining	10.1186/s40537-019-0203-6	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2922053267	2019	Discovering frequent chain episodes	10.1007/s10115-019-01349-y	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2946582899	2019	Efficient Mining Recurring Patterns of Inter-Transaction in Time Series	10.20965/jaciii.2019.p0402	reviewed	lorpunmanee2019cpgrowth
+https://openalex.org/W2934670393	2019	Event-Based Motion Segmentation by Motion Compensation	10.1109/iccv.2019.00734	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2944242740	2019	Factors affecting transaction costs and collaboration in projects	10.1108/ijmpb-09-2018-0197	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2961234535	2019	Frequent itemset mining: A 25 years review	10.1002/widm.1329	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2988005020	2019	HUE-Span: Fast High Utility Episode Mining	10.1007/978-3-030-35231-8_12	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2965295609	2019	Industrial Network Topology Analysis with Episode Mining	10.24406/publica-fhg-404887	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2972489831	2019	Interactive evaluation of recommender systems with SNIPER: an episode mining approach	10.1145/3298689.3346965	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2963212997	2019	Large-Scale Frequent Episode Mining from Complex Event Sequences with Hierarchies	10.1145/3326163	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2969427473	2019	Management of Locally Advanced Esthesioneuroblastoma in a Pregnant Woman	10.1155/2019/3789317	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2974501330	2019	Mining Changes in Temporal Patterns in Latest Time Window for Knowledge Discovery	10.1142/s021964921950028x	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2961471087	2019	Mining Insights from Weakly-Structured Event Data	10.48550/arxiv.1909.01421	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2909013749	2019	Mining Local Process Models and Their Correlations	10.1007/978-3-030-11638-5_4	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2989566844	2019	Mining cost-effective patterns in event logs	10.1016/j.knosys.2019.105241	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2908474881	2019	Mining local and peak high utility itemsets	10.1016/j.ins.2018.12.070	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2914166141	2019	Patterns of Local Failure After Stereotactic Body Radiation Therapy and Sequential Chemotherapy as Initial Treatment for Pancreatic Cancer: Implications of Target Volume Design	10.1016/j.ijrobp.2019.01.075	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4416473326	2019	Recurring Storms	10.21955/gatesopenres.1115771.1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2910996880	2019	Reference to a past learning event in teacher turns in an L2 instructional setting	10.1016/j.pragma.2018.12.023	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2945747767	2019	Sequences in popular cinema generate inconsistent event segmentation	10.3758/s13414-019-01757-w	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2949285482	2019	Unsupervised discovery of temporal sequences in high-dimensional datasets, with applications to neuroscience	10.7554/elife.38471	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3008729672	2019	Utility-Driven Mining of High Utility Episodes	10.1109/bigdata47090.2019.9006152	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3064784540	2020	A multi-valued and sequential-labeled decision tree method for recommending sequential patterns in cold-start situations	10.1007/s10489-020-01806-0	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3112329819	2020	Ant-based clustering for flow graph mining	10.34768/amcs-2020-0041	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3035797230	2020	Boost and Burst: Bubbles in the Bitcoin Market	10.1007/978-3-030-50371-0_31	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3177521778	2020	Distant Event Prediction Based on Sequential Rules		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3010482093	2020	Enhancing sequential pattern mining with time and reasoning		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3094052957	2020	Extracting Seasonal Gradual Patterns from Temporal Sequence Data Using Periodic Patterns Mining	10.48550/arxiv.2010.10289	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W2990718568	2020	Financial time series forecasting with deep learning : A systematic literature review: 2005–2019	10.1016/j.asoc.2020.106181	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7149266478	2020	Interaction in Progressive Visual Analytics : an application to progressive sequential pattern mining	10.70675/1c16df48z1f62z42e9z8814zc9cb551c371c	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3040868865	2020	Internet of things and data mining: An application oriented survey	10.1016/j.jksuci.2020.07.002	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3025180762	2020	Mining Sequential Patterns with VC-Dimension and Rademacher Complexity	10.3390/a13050123	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3088781576	2020	Mining local periodic patterns in a discrete sequence	10.1016/j.ins.2020.09.044	reviewed	fournier2021lppm
+https://openalex.org/W3026923569	2020	Motif discovery algorithms in static and temporal networks: A survey	10.1093/comnet/cnaa031	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3030304602	2020	Multi-Source Data Stream Online Frequent Episode Mining	10.1109/access.2020.2997337	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3031329803	2020	Multiscale Frequent Co-movement Pattern Mining	10.1109/icde48307.2020.00077	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3013769259	2020	NetNCSP: Nonoverlapping closed sequential pattern mining	10.1016/j.knosys.2020.105812	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3121068996	2020	Representation and exploitation of event sequences		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3121105116	2020	Research on Recognition and Classification of Folk Music Based on Feature Extraction Algorithm	10.31449/inf.v44i4.3388	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3017683472	2020	Seeking frequent episodes in baseline data of In-Situ Decommissioning (ISD) Sensor Network Test Bed with temporal data mining tools	10.1016/j.pnucene.2020.103372	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3083038160	2020	TKE: Mining Top-K Frequent Episodes	10.1007/978-3-030-55789-8_71	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3105298541	2020	The World of Defacers: Looking Through the Lens of Their Activities on Twitter	10.1109/access.2020.3037015	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3091809528	2020	Transaction Cost Theory: Past Progress, Current Challenges, and Suggestions for the Future	10.5465/annals.2019.0051	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3018022663	2020	Visualization of Generic Utility of Sequential Patterns	10.1109/access.2020.2989165	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3209634200	2021	A New Method Combining Pattern Prediction and Preference Prediction for Next Basket Recommendation	10.3390/e23111430	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3143854042	2021	A Prediction Model Of Newly Admitted Students In The Level Exam Using Data Mining	10.33977/2106-000-004-003	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3212544279	2021	An Optimized Machine Learning and Big Data Approach to Crime Detection	10.1155/2021/5291528	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3138269826	2021	Analítica académica: nuevas herramientas aplicadas a la educación	10.36260/rbr.v10i3.1225	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3118554884	2021	Characteristics of Locally Occurring High PM2.5 Concentration Episodes in a Small City in South Korea	10.3390/atmos12010086	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4213015811	2021	Comment on cp-2021-86	10.5194/cp-2021-86-rc2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3172263342	2021	Constructing the Sequential Event Graph for Event Prediction towards Cyber-Physical Systems	10.1109/cscwd49262.2021.9437885	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3169813007	2021	Coronal Conditions for the Occurrence of Type II Radio Bursts	10.3847/1538-4357/abf435	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3000225817	2021	Detecting Mixing Services via Mining Bitcoin Transaction Network With Hybrid Motifs	10.1109/tsmc.2021.3049278	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4205902150	2021	Discovering Maximal Partial Periodic Patterns in Very Large Temporal Databases	10.1109/bigdata52589.2021.9671556	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3110765128	2021	Event-Based Motion Segmentation With Spatio-Temporal Graph Cuts	10.1109/tnnls.2021.3124580	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3193609653	2021	Event‐Tree Based Sequence Mining Using LSTM Deep‐Learning Model	10.1155/2021/7887159	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3217325574	2021	Exploring Business Process Deviance with Sequential and Declarative Patterns	10.48550/arxiv.2111.12454	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4200630704	2021	Exploring Event-Driven Dynamic Context for Accident Scene Segmentation	10.1109/tits.2021.3134828	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3172874940	2021	Exploring Periodicity and Interactivity in Multi-Interest Framework for Sequential Recommendation	10.24963/ijcai.2021/197	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3208250979	2021	Finding Periodic Patterns in Multiple Sequences	10.1007/978-981-16-3964-7_6	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3169987204	2021	Identifying Covid-19 misinformation tweets and learning their spatio-temporal topic dynamics using Nonnegative Coupled Matrix Tensor Factorization	10.1007/s13278-021-00767-7	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3210935231	2021	Introduction to Data Mining	10.1007/978-981-16-3964-7_1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4246648100	2021	Measuring Events: An Investigation into the Stability of Event Segmentation Patterns Across Groups	10.31234/osf.io/2tu6c	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3165845972	2021	Memory-optimized distributed utility mining for big data	10.1016/j.jksuci.2021.04.017	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3198457793	2021	Mining Easily Understandable Models from Complex Event Logs	10.1137/1.9781611976700.28	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3183930927	2021	Mining Episode Rules from Event Sequences Under Non-overlapping Frequency	10.1007/978-3-030-79457-6_7	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3149458374	2021	Mining Partially-Ordered Episode Rules in an Event Sequence	10.1007/978-3-030-73280-6_1	reviewed	fournier2021poerm
+https://openalex.org/W3197066296	2021	Mining Partially-Ordered Episode Rules with the Head Support	10.1007/978-3-030-86534-4_26	reviewed	chen2021poermh
+https://openalex.org/W3199830960	2021	Mining Rare Recurring Events in Network Traffic using Second Order Contrast Patterns	10.1109/ijcnn52387.2021.9533918	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3161934259	2021	Mining Sequential Patterns in Uncertain Databases Using Hierarchical Index Structure	10.1007/978-3-030-75765-6_3	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3217567153	2021	Mining Temporal Association Rules with Temporal Soft Sets	10.1155/2021/7303720	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3197889602	2021	Mining high utility patterns in interval-based event sequences	10.1016/j.datak.2021.101924	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3125241635	2021	Mining serial positioning episode rules by natural exponent inertia weight based swallow swarm optimization algorithm with constraint based event sequences	10.3233/jifs-201438	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3204413783	2021	Mining weighted sequential patterns in incremental uncertain databases	10.1016/j.ins.2021.10.010	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3210621838	2021	NTP-Miner: Nonoverlapping Three-Way Sequential Pattern Mining	10.1145/3480245	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4200373901	2021	NWP-Miner: Nonoverlapping weak-gap sequential pattern mining	10.1016/j.ins.2021.12.064	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3202442632	2021	Narrative event segmentation in the cortical reservoir	10.1371/journal.pcbi.1008993	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3210187307	2021	Privacy Preservation of Periodic Frequent Patterns Using Sensitive Inverse Frequency	10.1007/978-981-16-3964-7_12	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3016984854	2021	Residual-driven Fuzzy C-Means Clustering for Image Segmentation	10.1109/jas.2020.1003420	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4206073761	2021	Sequence Prediction using Partially-Ordered Episode Rules	10.1109/icdmw53433.2021.00076	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3167944878	2021	Status Set Sequential Pattern Mining Considering Time Windows and Periodic Analysis of Patterns	10.3390/e23060738	reviewed	zhou2021sspmtw
+https://openalex.org/W4246717470	2021	Synoptic and local characteristics of severe wind episodes in the Basque Country.	10.5194/ems2021-230	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W3177232015	2021	THUE: Discovering Top-K High Utility Episodes	10.48550/arxiv.2106.14830	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3126624144	2021	TSPIN: mining top-k stable periodic patterns	10.1007/s10489-020-02181-6	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W3131550560	2021	VALTOCO® (Diazepam Nasal Spray) for the Acute Treatment of Intermittent Stereotypic Episodes of Frequent Seizure Activity	10.3390/neurolint13010007	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4213106720	2022	A Graph-Based Differentially Private Algorithm for Mining Frequent Sequential Patterns	10.3390/app12042131	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4311130481	2022	A New In Situ Test for the Assessment of the Rock-Burst Alarm Threshold During Tunnelling	10.1007/s00603-022-03152-8	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4221110890	2022	A Text Segmentation Approach for Automated Annotation of Online Customer Reviews, Based on Topic Modeling	10.3390/app12073412	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4284893678	2022	ADA: Advanced data analytics methods for abnormal frequent episodes in the baseline data of ISD	10.1016/j.net.2022.07.006	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4298003826	2022	An Efficient Algorithm for Mining Stable Periodic High-Utility Sequential Patterns	10.3390/sym14102032	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4284959938	2022	An intelligent collaboration framework of IoT applications based on event logic graph	10.1016/j.future.2022.06.017	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4210642542	2022	Classification and Mining Behavior of Data	10.1002/9781119792529.ch2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4223533788	2022	Comment on cp-2021-172	10.5194/cp-2021-172-rc1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4306943985	2022	Comment on cp-2022-78	10.5194/cp-2022-78-rc1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4297950686	2022	Contrast Pattern Mining: A Survey	10.48550/arxiv.2209.13556	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4210496617	2022	Differentially private frequent episode mining over event streams	10.1016/j.engappai.2022.104681	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4312306135	2022	Discovering High Utility Episodes in Sequences	10.1109/tai.2022.3223965	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4319586146	2022	Discovering Periodicity in Locally Repeating Patterns	10.1109/dsaa54385.2022.10032435	reviewed	krzywicki2022localperiodicity
+https://openalex.org/W4320151832	2022	Discovering Top-k Periodic-Frequent Patterns in Very Large Temporal Databases	10.1007/978-3-031-24094-2_14	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4220884307	2022	Discovering periodic cluster patterns in event sequence databases	10.1007/s10489-022-03186-z	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4280518412	2022	Efficient Discovery of Partial Periodic Patterns in Large Temporal Databases	10.3390/electronics11101523	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4213314729	2022	Error Serial Episodes Discovery from Mobile Payment Log in Distributed ETC	10.1007/978-3-030-95384-3_14	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4284697649	2022	Event‐sourced, observable software architectures: An experience report	10.1002/spe.3116	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4224305038	2022	Expanded graph embedding for joint network alignment and link prediction	10.1186/s40537-022-00595-2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4312634424	2022	MaxFEM: Mining Maximal Frequent Episodes in Complex Event Sequences	10.1007/978-3-031-20992-5_8	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4226468944	2022	Mining Frequent Serial Positioning Episode Rules with Forward and Backward Search Technique from Event Sequences	10.1093/comjnl/bxac031	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4306406090	2022	Mining relevant partial periodic pattern of multi-source time series data	10.1016/j.ins.2022.10.049	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4220945983	2022	Mining trading patterns of pyramid schemes from financial time series data	10.1016/j.future.2022.02.017	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4205212972	2022	Natural Exponent Inertia Weight based Particle Swarm Optimization for Mining Serial Episode Rules from Event Sequences	10.1080/03772063.2021.2021815	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4308222521	2022	NetNDP: Nonoverlapping (delta, gamma)-approximate pattern matching	10.3233/ida-216325	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4206197977	2022	NetNMSP: Nonoverlapping maximal sequential pattern mining	10.1007/s10489-021-02912-3	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4306642564	2022	Neural event segmentation of continuous experience in human infants	10.1073/pnas.2200257119	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4210775951	2022	OWSP-Miner: Self-adaptive One-off Weak-gap Strong Pattern Mining	10.1145/3476247	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4280540673	2022	On Exploiting Patterns For Robust FPGA-based Multi-accelerator Edge Computing Systems	10.23919/date54114.2022.9774767	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4309958299	2022	Periodic spatial patterning with a single morphogen	10.1016/j.cels.2022.11.001	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4221160180	2022	Real-Time Gaze Tracking with Event-Driven Eye Segmentation	10.1109/vr51125.2022.00059	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4320507348	2022	Research on Abnormal Detection Algorithm of Aerospace TT&C Equipment-Based on Temporal Association Rules	10.1145/3575828.3575833	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7214085107	2022	SERVERLESS COMPUTING PATTERNS FOR SCALABLE RETAIL TRANSACTION PROCESSING AN ARCHITECTURAL STUDY OF EVENT-DRIVEN, FUNCTION-AS-A-SERVICE DESIGN PATTERNS FOR HIGH-VOLUME RETAIL TRANSACTION SYSTEMS	10.5281/zenodo.22908932	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4283802426	2022	Seq2Pat: Sequence-to-Pattern Generation for Constraint-Based Sequential Pattern Mining	10.1609/aaai.v36i11.21542	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4313526627	2022	Sequential pattern detection for identifying courses of treatment and anomalous claim behaviour in medical insurance	10.1109/bibm55620.2022.9995541	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4220829781	2022	Structural Pattern and Growth Analysis of Rice Production in Odisha	10.9734/ajaees/2022/v40i530880	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4306317272	2022	Temporal Contrastive Pre-Training for Sequential Recommendation	10.1145/3511808.3557468	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4306677768	2022	The NESHIE and CP Genetics Resource (NCGR): A database of genes and variants reported in neonatal encephalopathy with suspected hypoxic ischemic encephalopathy (NESHIE) and consequential cerebral palsy (CP)	10.1016/j.ygeno.2022.110508	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4285600519	2022	TiRGN: Time-Guided Recurrent Graph Network with Local-Global Historical Patterns for Temporal Knowledge Graph Reasoning	10.24963/ijcai.2022/299	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4288474955	2022	Towards Efficient Discovery of Periodic-Frequent Patterns in Dense Temporal Databases Using Complements	10.1007/978-3-031-12426-6_16	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4213438946	2022	Treating Rhythmic and Periodic EEG Patterns in Comatose Survivors of Cardiac Arrest	10.1056/nejmoa2115998	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2329050225	2022	What holds a narrative together? The linguistic encoding of episode boundaries	10.1075/iprapip.4.1-2.02bam	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4389850330	2023	3P-ECLAT: mining partial periodic patterns in columnar temporal databases	10.1007/s10489-023-05172-5	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4386496397	2023	A fundamental approach to discover closed periodic-frequent patterns in very large temporal databases	10.1007/s10489-023-04811-1	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4389150754	2023	A survey of episode mining	10.1002/widm.1524	reviewed	ouarem2024survey
+https://openalex.org/W4380261224	2023	An advanced approach for incremental flexible periodic pattern mining on time-series data	10.1016/j.eswa.2023.120697	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4383477608	2023	Comparison of Periodic Pattern Mining Algorithms on Temporal Datasets	10.56581/ijlera.8.6.01-13	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4389284344	2023	Crime Classification Using GRU and 1CNN Techniques	10.52783/tjjpt.v44.i4.1796	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4388348995	2023	Discovering Skyline Periodic Itemset Patterns in Transaction Sequences	10.1007/978-3-031-46661-8_33	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4389895386	2023	Discovering frequent parallel episodes in complex event sequences by counting distinct occurrences	10.1007/s10489-023-05187-y	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4324334399	2023	Discovering periodic frequent travel patterns of individual metro passengers considering different time granularities and station attributes	10.1016/j.ijtst.2023.03.003	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4313492058	2023	Efficient Depth-First Search Approach for Mining Injective General Episodes	10.1145/3570991.3571012	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4387541693	2023	Efficient approach for mining high-utility patterns on incremental databases with dynamic profits	10.1016/j.knosys.2023.111060	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4320009848	2023	From basic approaches to novel challenges and applications in Sequential Pattern Mining	10.3934/aci.2023004	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4388405590	2023	Identifying Survival-Changing Sequential Patterns for Employee Attrition Analysis	10.1109/dsaa60987.2023.10302498	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4378878385	2023	Leveraging Sequence Mining for Robot Process Automation	10.1007/978-3-031-35510-3_22	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4319068695	2023	Mining Interesting Negative Sequential Patterns Based on Influence	10.1109/access.2023.3242327	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4387831907	2023	Mining Periodic-Frequent Patterns in Irregular Dense Temporal Databases Using Set Complements	10.1109/access.2023.3326419	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4385605497	2023	Mining motif periodic frequent travel patterns of individual metro passengers considering uncertain disturbances	10.1016/j.ijtst.2023.07.005	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4385993929	2023	Network Profiles for Detecting Application-Characteristic Behavior Using Linux eBPF	10.1145/3609021.3609294	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4387771787	2023	Periodic-confidence: a null-invariant measure to discover partial periodic patterns in non-uniform temporal databases	10.1007/s41060-023-00462-0	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4367311730	2023	Predictive Factors for Pediatric Craniopharyngioma Recurrence: An Extensive Narrative Review	10.3390/diagnostics13091588	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4311701054	2023	Repeating tidal disruptions in GSN 069: Long-term evolution and constraints on quasi-periodic eruptions’ models	10.1051/0004-6361/202244512	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7216698879	2023	Streamlining Cancer Diagnosis and Prognosis System using Hybrid CNN-NPR: Deep Learning Approaches		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4387789933	2023	k -PFPMiner: Top-k Periodic Frequent Patterns in Big Temporal Databases	10.1109/access.2023.3325839	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4392618191	2024	All That Is Solid Bursts into Flame: Capitalism and Fire in the Nineteenth-Century United States	10.1093/pastj/gtad019	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7217907401	2024	An Analysis On Asynchronous Periodic Pattern Detection In Multi Variate Time Series		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W2731889275	2024	Analysis of Event Sequences in Power Distribution Systems	10.24084/repqj08.438	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4390548085	2024	Breadth-First Search Approach for Mining Serial Episodes with Simultaneous Events	10.1145/3632410.3632445	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4404650820	2024	Causal Discovery from Temporal Data: An Overview and New Perspectives	10.1145/3705297	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4403600985	2024	CausalFormer: An Interpretable Transformer for Temporal Causal Discovery	10.1109/tkde.2024.3484461	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4401222340	2024	ChronoEdgeMiner: A Novel Algorithm for Extracting Frequent Temporal Graphs from Data	10.1007/978-3-031-64850-2_20	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4401827474	2024	Comment on cp-2024-54	10.5194/cp-2024-54-rc1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4403284263	2024	Comment on cp-2024-54	10.5194/cp-2024-54-ec1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4415795980	2024	CycleNet: Enhancing Time Series Forecasting through Modeling Periodic Patterns	10.52202/079017-3373	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4399171223	2024	Does Mining Fuel Bubbles? An Experimental Study on Cryptocurrency Markets	10.1287/mnsc.2022.01238	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4411624578	2024	Efficient Depth-First Search Approach for Mining Frequent Chain Episodes	10.1145/3703323.3703334	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4391097240	2024	Efficient Frequent Chronicle Mining Algorithms: Application to Sleep Disorder	10.1109/access.2024.3357139	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4407450510	2024	Extraction of Sequential Patterns Using PREFIXSPAN	10.26438/ijcse/v12i6.2129	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4396886376	2024	Gap junctions in Turing-type periodic feather pattern formation	10.1371/journal.pbio.3002636	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4401534080	2024	Incremental mining algorithms for generating and updating frequent patterns for dynamic databases against insert, update, and support changes	10.1007/s41060-024-00619-5	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4400363843	2024	Is Catalonia facing a Megadrought episode?	10.5194/ems2024-783	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4403210710	2024	Mining Periodic Patterns in an Attributed Graph Sequence	10.1109/icnc-fskd64080.2024.10702286	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4396843987	2024	Mining Temporal Networks	10.1145/3589335.3641245	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4392454462	2024	Mining frequent temporal duration-based patterns on time interval sequential database	10.1016/j.ins.2024.120421	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4392769279	2024	Mining fuzzy local periodic activity pattern for Smart home applications	10.1016/j.knosys.2024.111629	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4405611985	2024	On the discovery of seasonal gradual patterns through periodic patterns mining	10.1016/j.is.2024.102511	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7216105819	2024	Pelatihan Data Mining, Science & Perluasan Lini Bisnis, Consumer Data- Hacker, Cracker Game di Dhadhu Board Game & SMA Negeri 3, Semarang		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4394717836	2024	Real-Time Violence Detection in Surveillance Videos Using Deep Learning Approach	10.22214/ijraset.2024.59968	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4405624881	2024	Regularity-driven pattern extraction and analysis approach by the pre-pruning technique without pattern loss	10.1016/j.future.2024.107670	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4400525090	2024	Targeted Mining Precise-Positioning Episode Rules	10.1109/tetci.2024.3424492	reviewed	tamiper2024
+https://openalex.org/W4402512805	2024	Targeted Mining of Local Periodic Patterns	10.1145/3688574.3688593	reviewed	target2024lpp
+https://openalex.org/W4399731751	2024	Towards episode rules with non-overlapping frequency and targeted mining	10.1016/j.ins.2024.121028	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7155072787	2025	Analisis Pola Pelanggaran Tata Tertib siswa untuk Meminimalisir Kasus Pelanggaran dengan Algoritma FP-Growth	10.32493/jiup.v10i2.52258	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4411220102	2025	DFPM: Damped window-based flexible periodic pattern analysis on the time-decaying model	10.1016/j.future.2025.107970	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4407888495	2025	Dynamic Periodic Event Graphs for multivariate time series pattern prediction	10.7717/peerj-cs.2717	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4412568076	2025	Episode Mining in a Forensic Timeline	10.1109/siml65326.2025.11080809	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4415476610	2025	Evaluating the feasibility of episode-contingent experience sampling burst designs.	10.1037/pas0001404	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4415241205	2025	EventSSEG: Event-driven Self-Supervised Segmentation with Probabilistic Attention	10.48550/arxiv.2508.14856	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4411726623	2025	Exploiting and Extracting Workload Patterns for Efficient IoT Processing	10.1109/meco66322.2025.11049216	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4411237083	2025	Hybrid Personalization Using Declarative and Procedural Memory Modules of the Cognitive Architecture ACT-R	10.1145/3708319.3734176	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4409363713	2025	MPTSNet: Integrating Multiscale Periodic Local Patterns and Global Dependencies for Multivariate Time Series Classification	10.1609/aaai.v39i18.34155	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4411507328	2025	Mining one-off high average utility episodes for process event logs	10.1016/j.future.2025.107938	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4416034978	2025	Multimodal Emotion Recognition in Conversations: A Survey of Methods, Trends, Challenges and Prospects	10.18653/v1/2025.findings-emnlp.332	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4414265694	2025	OER-Miner: One-Off Episode Rule Mining for Process Event Logs	10.1109/tetc.2025.3607892	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W4409503895	2025	PISRuleGrowth: mining periodic intra-sequential rules common to multiple sequences	10.1007/s10115-025-02401-w	reviewed	milenkovic2025pisrulegrowth
+https://openalex.org/W4411081979	2025	Sequential pattern detection: similarities and differences across various fields	10.1007/s10618-025-01110-w	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4413949930	2025	Spatiotemporal Pattern Mining of Moving Objects: Concepts, Methods, and Challenges	10.1007/s41651-025-00236-1	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W4413800137	2025	Voluntary firm exits and inter-firm transaction networks in an ageing society	10.1007/s42973-025-00216-6	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7162419156	2026	A Novel Algorithm to Reduce the Number of Conditional Frequent Patterns in a Dataset	10.23919/indiacom70271.2026.11525616	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7140083780	2026	A pattern-growth approach for mining maximal fault-tolerant frequent itemsets	10.1038/s41598-026-44941-3	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7159770122	2026	An Optimized Apriori-Based Frequent Itemset Mining Approach Using Apache Spark for Large-Scale Datasets	10.17559/tv-20250807002887	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7239128093	2026	Analysis of Digital Money Usage Patterns in Modern Society Transaction Behavior		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7214543715	2026	Analysis of Transaction Patterns in Automotive Workshop and Accessories Store Using the FP-Growth Algorithm	10.26418/jp.v12i2.111358	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7161596606	2026	Analyzing the Spatio-Temporal Change Patterns of Dense Areas of Urban Living Facilities in Seoul, Korea: Using the Space-Time Cube Model	10.17208/jkpa.2026.04.61.2.108	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7239482515	2026	Automated Pattern Extraction in Complex Event Processing Systems		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7110615257	2026	Creative Destruction through Innovation Bursts		not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7138842721	2026	ELCNN-BiLSTM: A Hybrid Deep Learning Model for Timeliness Prediction in Cross-Border E-Commerce Logistics	10.31449/inf.v50i10.11297	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7165204966	2026	Early or late complementizer phrase (CP) acquisition? Evidence from topics and other CP diagnostics in Germanic–Romance bilinguals	10.1080/10489223.2026.2654507	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7164655806	2026	Efficient and interpretable maximal frequent fuzzy pattern mining with multi phase pruning and ternary search	10.1038/s41598-026-57896-2	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7156933878	2026	Exact Mining of Dense Patterns via Direct Evaluation of Local Interval Frequency Using a Sliding Window	10.48550/arxiv.2604.24122	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7153771907	2026	Exploiting global and local item transition patterns for sequential recommendation	10.1016/j.datak.2026.102606	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7133197862	2026	Flexibility and periodicity intended pattern mining on shifting stream windows in time-series data	10.1016/j.eswa.2026.131913	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7127199870	2026	Forensic Event Reconstruction With Process Mining	10.1109/access.2026.3660165	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7172494729	2026	From Transactional Value to the Value-Governance Frontier: Second-Order Economizing in Inter-Organizational Governance	10.2139/ssrn.7233919	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7124877333	2026	Graph Combinatorial Optimization Problems for Blockchain Transaction Network Analysis	10.3390/math14020345	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7172393691	2026	INTEGRATING HIGH-UTILITY AND PERIODIC PATTERNS WITH DEEP LEARNING FOR NEXT BASKET RECOMMENDATION	10.71091/2354-113x/377	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7147580724	2026	Integrating Local and Global Features for Wafer Defect Pattern Classification via Sequential Hybrid Architecture	10.3390/pr14071134	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7143386365	2026	Major Epidemics in World and Brazilian History: Historical Perspectives on COVID-19 and Recurring Epidemiological, Social, and Political Patterns	10.36311/jhgd.v36.18844	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7163882295	2026	Microbiology of Spontaneous Bacterial Peritonitis: First vs Recurrent Episodes and Resistance Patterns	10.1055/s-0046-1823055	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7238762896	2026	PTKOA: Interpretable Knowledge Prioritisation of Multidimensional Temporal Association Rules under Cross-Cohort and Cross-Organization Shift	10.17148/ijarcce.2026.1511177	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7223907886	2026	Periodic Segment-Wise Knowledge Distillation with Adaptive Temperature	10.4236/jcc.2026.1410005	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7160924366	2026	Scalable Maximal Frequent Episode Mining with Desbordante	10.23919/fruct70069.2026.11506559	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。
+https://openalex.org/W7225195615	2026	Technology Transaction Efficiency, Export Controls, and Shifting Trade Patterns: A General Equilibrium Perspective	10.1111/1468-0106.70037	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7221771171	2026	Temporal Information Enhanced Association Rule Discovery and Evolution Pattern Identification in Complex Pharmaceutical Transaction Data	10.71052/jdph/fhin5235	not_prioritized	タイトル段階で優先対象外。検索ノイズや周辺分野を含む。
+https://openalex.org/W7130728115	2026	UPER: Efficient Utility-driven Partially-ordered Episode Rule Mining	10.1109/tbdata.2026.3754176	context_candidate	近接語を含む候補。代表系譜を優先し詳細レビュー対象外。非同等性を確定した意味ではない。

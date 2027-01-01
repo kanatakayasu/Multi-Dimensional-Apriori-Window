@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "support_semantics": "antecedent-window-v2",
+  "seeds": [
+    202701,
+    202702,
+    202703,
+    202704,
+    202705
+  ],
+  "pilot_seed": 202699,
+  "repetitions": 3,
+  "order_seed": 20261203,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "base": {
+    "T": 100000,
+    "N": 24,
+    "W": 120,
+    "theta": 10,
+    "min_lag": 1,
+    "max_lag": 12
+  },
+  "ex2": {
+    "T": 10000,
+    "profiles": [
+      "localized",
+      "misaligned",
+      "fragmented",
+      "dense"
+    ],
+    "variants": [
+      "full",
+      "start-scan",
+      "no-interval",
+      "no-interval-no-skip"
+    ],
+    "ordinary_variants": []
+  },
+  "ex3": {
+    "scale_profiles": [
+      "localized",
+      "fragmented"
+    ],
+    "variants": [
+      "full"
+    ],
+    "axes": {
+      "T": [
+        10000,
+        30000,
+        100000,
+        300000,
+        1000000
+      ]
+    }
+  },
+  "notes": [
+    "EX-4 deferred by user. No real data and no external-method timing comparisons.",
+    "No maximum pattern size; binary presence, empty timestamps retained, antecedent-only closed window [s,s+W].",
+    "All variants retain parent-existence Apriori checks. No-interval variants omit the ordinary prepass.",
+    "Five input seeds, three new timing processes and one separate metrics process per seed; all serial, one thread.",
+    "Time includes ordinary prepass and all lag-stage mining. Read/write are excluded from mining but included in wall time.",
+    "Identical full outputs across variants, timing/metrics and repetitions are required; counter identities are checked.",
+    "Timeout and resource failures remain reported; no method-specific threshold or size-cap adjustment.",
+    "Paper scope after user review: EX-2 has four profiles (excluding shuffled) and four Lagged variants; EX-3 varies only T with N=24, W=120, theta=10 and G=[1,12] fixed.",
+    "The 26 selected conditions (520 trials) already completed in iccde-20261203-review-ex23-v1. No new run; historical N and sensitivity results remain preserved."
+  ]
+}

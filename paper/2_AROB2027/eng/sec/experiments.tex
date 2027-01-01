@@ -1,0 +1,176 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experiments}\label{sec:experiments}
+
+The reported timings were obtained on an Apple M3 Pro (18\,GB RAM)
+using Rust~1.82 release builds, with input loaded before timing.
+EX-1 measures a repeated-batch prototype; EX-2 and EX-3 measure the batch
+kernel. Peak RSS covers the whole process, including the input.
+EX-4 reports batch extraction results. These timings exclude arrival waits.
+
+%-----------------------------------------------------------------------
+\subsection{EX-1: Preliminary Repeated-Batch Timing}\label{sec:ex1}
+%-----------------------------------------------------------------------
+
+We examine the computation cost of changing the batch-call interval $\Delta$
+in a preliminary prototype. It applies the batch kernel to independent
+chunks with $W-1$ overlapping events and discards their outputs.
+It neither merges components across chunks nor ensures boundary completeness
+for the closed-window definition. Thus this experiment measures repeated
+batch-call cost, not the exact streaming procedure or output latency.
+We varied $\Delta \in \{1, 10, 100, 1{,}000, 10{,}000\}$ on a synthetic
+stream ($T = 10{,}000$, $|{\mathcal{I}}| = 20$, $W = 24$, $\theta = 10$;
+see Appendix~A for generation details).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ex1_h_vs_time.pdf}
+\caption{Repeated-batch prototype: interval $\Delta$ vs.\ processing time (log scale).}
+\label{fig:ex1}
+\end{figure}
+
+In Fig.~\ref{fig:ex1}, processing time decreases as $\Delta$ increases,
+with diminishing gains at larger intervals. This trend characterizes
+the prototype's repeated batch calls.
+
+%-----------------------------------------------------------------------
+\subsection{EX-2: Scalability}\label{sec:ex2}
+%-----------------------------------------------------------------------
+
+We verify how processing time and peak memory usage scale as stream
+length $T$ and item count $|{\mathcal{I}}|$ are varied independently.
+We set $\Delta = T$ (batch mode) and measured pure computation time on
+synthetic data ($\theta = 10$, $W = 120$), with baseline
+$T = 10^5$ and $|{\mathcal{I}}| = 24$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ex2_scalability_T.pdf}
+\caption{Scalability vs.\ $T$: Runtime and Peak RSS.}
+\label{fig:ex2t}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ex2_scalability_N.pdf}
+\caption{Scalability vs.\ $|{\mathcal{I}}|$: Runtime and Peak RSS.}
+\label{fig:ex2n}
+\end{figure}
+
+Fig.~\ref{fig:ex2t} shows runtime increasing from 636\,ms at $T=10^6$
+to 15{,}108\,ms at $T=10^7$, a super-linear increase over this range.
+Fig.~\ref{fig:ex2n} shows super-linear scaling in $|{\mathcal{I}}|$
+(1{,}272\,ms at $|{\mathcal{I}}| = 96$) due to the combinatorial growth
+of higher-order candidates.
+Peak RSS scales nearly linearly in $T$ and shows small dependence on
+$|{\mathcal{I}}|$.
+
+%-----------------------------------------------------------------------
+\subsection{EX-3: Ablation Study}\label{sec:ex3}
+%-----------------------------------------------------------------------
+
+We quantify the individual contributions of Scan Stride Skipping and
+Apriori Interval Pruning, and confirm the benefit of combining both.
+We set $\Delta = T$ and measured pure computation time on synthetic data
+($T = 100{,}000$, $|{\mathcal{I}}| = 48$, $W = 120$, $\theta = 50$,
+epoch overlap 100) for four algorithm variants.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ex3_speedup.pdf}
+\caption{Ablation: speedup ratio relative to Naive.}
+\label{fig:ex3}
+\end{figure}
+
+Fig.~\ref{fig:ex3} shows runtime and speedup ratios normalized to
+Naive (1.00$\times$).
+The Full variant (21.4\,ms) outperforms all individual configurations.
+Scan Stride Skipping is the dominant contributor,
+achieving a 12.1$\times$ speedup over Naive.
+Apriori Interval Pruning alone achieves 7.4$\times$, and combining
+both yields 15.2$\times$.
+Both techniques contribute, and their combination is fastest in this setting.
+
+%-----------------------------------------------------------------------
+\subsection{EX-4: Application to CASAS Sensor Data}\label{sec:ex4}
+%-----------------------------------------------------------------------
+
+We apply the batch algorithm to real sensor recordings to illustrate
+local co-occurrences and their possible behavioral interpretations.
+We use two series from the CASAS smart home
+dataset~\cite{casas2013} (hh113 and mv001).
+CASAS records motion and contact sensor activation streams from
+residential environments, structurally analogous to autonomous agent
+behavioral logs.
+ON activations were aggregated into sets in 15-minute time slots,
+retaining empty slots. With $W=24$, the closed window contains 25 slots
+(6\,h 15\,min of aggregated observations); its endpoint labels are 6\,h apart.
+We used batch processing with a maximum itemset size of four.
+Table~\ref{tab:casas_stats} counts patterns of sizes two to four.
+
+\begin{table}[t]
+\caption{CASAS statistics (15-minute slots, $W=24$; patterns of sizes 2--4).}
+\label{tab:casas_stats}
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+Dataset & $T$ & $|{\mathcal{I}}|$ & $\theta$ & Patterns \\\hline
+hh113 & 48{,}901 & 7 & 14 & 26 \\
+mv001 & 139{,}033 & 7 & 18 & 34 \\\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Representative patterns are listed in
+Tables~\ref{tab:casas_hh113} and~\ref{tab:casas_mv001}.
+For hh113, DiningRoom + Kitchen occurs in 45 dense intervals,
+Bathroom + Bedroom in 8, and DiningRoom + Kitchen + OutsideDoor in 7.
+For mv001, Bedroom + LivingRoom occurs in 113 intervals,
+Kitchen + LivingRoom in 66, and Bedroom + Kitchen + LivingRoom in 44.
+The tables give possible interpretations assigned from room labels;
+these were not validated against activity annotations.
+
+\begin{table}[t]
+\caption{Representative detected patterns for hh113.}
+\label{tab:casas_hh113}
+\begin{center}
+\footnotesize
+\begin{tabular}{p{3.5cm}cp{2.0cm}}
+\hline
+Sensor combination & \#Int. & Possible use \\\hline
+DiningRoom + Kitchen               & 45 & Meal prep/dining \\
+Bathroom + Bedroom                 &  8 & Rest/hygiene \\
+DiningRoom + Kitchen + OutsideDoor &  7 & Meals/entry activity \\\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[t]
+\caption{Representative detected patterns for mv001.}
+\label{tab:casas_mv001}
+\begin{center}
+\footnotesize
+\begin{tabular}{p{3.5cm}cp{2.0cm}}
+\hline
+Sensor combination & \#Int. & Possible use \\\hline
+Bedroom + LivingRoom               & 113 & Rest/leisure \\
+Kitchen + LivingRoom               &  66 & Meals/leisure \\
+Bedroom + Kitchen                  &  44 & Rest/meals \\
+Bedroom + Kitchen + LivingRoom     &  44 & Rest, meals, leisure \\\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The most frequent reported pairs differ between the datasets:
+DiningRoom + Kitchen in hh113 and Bedroom + LivingRoom in mv001.
+Bedroom + Office also appears in mv001 (23 intervals).
+These are local co-occurrences, including higher-order combinations;
+unordered slot sets do not establish movement direction, activity sequences,
+or remote work. Their utility for behavioral monitoring requires further evaluation.
+
+\textbf{Separate output-equivalence checks.}
+For the stateful streaming implementation, complete pattern/interval lists
+after EOF matched batch outputs on the EX-1 input for
+$\Delta\in\{1,10,24,100,1000,10000\}$, and on both CASAS inputs for
+$\Delta=24,96$ with itemset sizes up to four, including singletons.
+These checks validate output agreement on the tested inputs and are separate
+from the prototype timings; they do not measure real-time monitoring latency.

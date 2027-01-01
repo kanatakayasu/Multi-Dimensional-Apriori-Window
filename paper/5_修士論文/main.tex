@@ -1,0 +1,158 @@
+\documentclass[a4j,12pt]{jreport}
+\usepackage{setspace}
+\usepackage{color}
+\usepackage[dvipdfmx]{graphicx}
+
+\usepackage{float}
+% master.sty defines \year as a metadata command, shadowing TeX's year register.
+% Save the primitive so it can be restored after setting the thesis year below.
+\let\TeXyear\year
+\usepackage{master}
+\let\thesisyear\year
+\let\year\TeXyear
+
+% 追加パッケージ
+\usepackage{enumerate}
+\usepackage{ascmac}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage{here}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{dcolumn}
+\usepackage{abstract}
+\usepackage{multirow}
+\usepackage{tablefootnote}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{here}
+
+
+% 数式パッケージ
+\usepackage{amsthm}
+\newtheorem{dfn}{定義}
+\newtheorem{thm}{定理}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{varwidth}
+\usepackage{mathtools}
+\mathtoolsset{showonlyrefs=false}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+% 目次・表目次・図目次の見出しとページ番号を両方リンクにする。
+\usepackage[dvipdfmx,bookmarksnumbered=true,linktoc=all,hidelinks,pageanchor=false]{hyperref}
+\usepackage{pxjahyper}
+
+% 追加コマンド
+\renewcommand\eqref[1]{(\ref{#1})式}
+\newcommand\figref{図\ref}
+\newcommand\tabref{表\ref}
+% \newcommand\secref[1]{\ref{#1}章}
+\newcommand\secref[1]{\red{\ref{#1}}}
+% \newcommand\secref[1]{p.\pageref{#1}}
+\newcommand{\argmax}{\mathop{\rm arg~max}\limits}
+
+\thesisyear{2026年度}
+\title{多次元トランザクションデータに対する\\密集アイテムセット領域の\\厳密抽出手法の提案}
+\author{高安 奏多}
+\studentid{82518584}
+\professor{指導教員 教授 栗原聡}
+\date{2027年 3月}
+\affiliation{慶應義塾大学大学院理工学研究科\\ 開放環境科学専攻}
+
+\makeatother
+% \pagestyle{myheadings}
+
+% ヘッダー
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{第\ \thechapter\ 章 #1}{}} 
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\setlength{\headsep}{1.5cm}
+\setlength{\headheight}{16.5pt}
+\setlength{\textheight}{22.5cm}
+\input{table/thesis_main_C_summary}
+
+\begin{document}
+    %表紙
+    \maketitle
+    \newpage
+    
+    % 日本語アブスト
+    \setstretch{1.7}
+    \renewcommand{\abstractname}{\vspace{-3.5cm}\Huge{論文要旨}}
+    \begin{abstract}
+本研究では、Apriori-Windowを基盤として、多次元トランザクションデータに対する密集アイテムセット領域の厳密抽出を扱う。対象は、時刻や場所などの複数の座標軸を持ち、全データが利用可能なバッチ処理である。従来の頻出パターンマイニングはデータ全体での出現頻度を評価するため、特定の時間や場所に局所的に集中するパターンを捉えにくい。また、局所的なパターンや領域を扱う既存手法は、密集性の定義や出力形式が異なる。
+
+多次元ウィンドウ内のアイテムセット出現数が閾値以上となる開始点と、その窓が被覆する領域を抽出対象とする。空間開始点を固定した時間多重集合へ還元し、同一時刻の複数の出現を保持することで、一次元の区間計算を多次元へ適用する。さらに、部分集合の密集領域を利用するApriori Interval Pruningと、判定が変わらない開始点の評価を省略するScan Stride Skippingにより、厳密な列挙を保ちながら探索を削減する。
+
+実験Aでは、多次元の合成データ12条件・36反復すべてで、提案手法の全出力が独立正解と一致した。既存手法との比較では、パターン再現と領域再現を分けて評価し、密集性の定義と出力形式の違いを確認した。実験Bでは、入力規模・アイテム数・次元数に対する計算時間とメモリを評価した。二次元の時間軸長を1,000から100,000へ増やした系列では、平均採掘時間は0.466秒から47.090秒となった。次元間の比較には窓体積や密集度の違いが含まれる。\ThesisRealSummaryJA STCP-Minerとの比較は未評価である。これらの結果は、多次元ウィンドウ定義に沿った厳密抽出と、その計算性能および評価範囲の限界を示す。
+    \end{abstract}
+    \newpage
+    % 英語アブスト
+    \renewcommand{\abstractname}{\vspace{-3.5cm}\Huge{Thesis Abstract}}
+    \begin{abstract}
+        \setstretch{1.7}
+        \begin{center}
+            \LARGE{Exact Extraction of Dense Itemset Regions from Multidimensional Transaction Data}
+            \vspace{10mm}
+        \end{center}
+    
+
+        This thesis uses Apriori-Window for exact extraction of dense itemset regions from multidimensional transaction data in batch. Global frequency can miss localized patterns, while existing local methods use different density definitions or outputs.
+
+        We enumerate starts where multidimensional window counts for itemsets reach a threshold and the regions covered by these windows. Fixing spatial starts reduces the problem to temporal multisets, preserving simultaneous occurrences. Apriori Interval Pruning uses subset regions; Scan Stride Skipping omits unnecessary evaluations while preserving exactness.
+
+        Experiment A matched all outputs to an independent reference across 12 multidimensional synthetic cases and 36 repetitions. Separate pattern and region evaluation characterized differences in mining objectives and outputs. Experiment B measured runtime and memory across input scales, item counts, and dimensions. In two dimensions, increasing the time-axis length from 1,000 to 100,000 raised mean mining time from 0.466 to 47.090 seconds. Dimension comparisons also reflect window volume and density. \ThesisRealSummaryEN{} STCP-Miner remained unevaluated. These results support exact extraction and identify practical limits.
+
+    \end{abstract}
+    \newpage
+
+    %目次
+    \setcounter{tocdepth}{3}
+    \tableofcontents \thispagestyle{empty} \clearpage \newpage
+
+    %表目次
+    \listoftables \thispagestyle{empty} \clearpage \newpage
+
+    %図目次
+    \listoffigures \thispagestyle{empty} \clearpage \newpage
+    \newpage
+
+    % 本文：各章の詳細は sec/ 以下に記述する。
+    \input{sec/1_introduction}
+    \newpage
+    % 関連研究
+    \input{sec/2_related_work}
+    \newpage
+    % 提案手法
+    \input{sec/3_proposed_method}
+    \newpage
+    % 実験
+    \input{sec/4_experiment}
+    \newpage
+    % 結果と考察
+    \input{sec/5_result}
+    \newpage
+    % 結論
+    \input{sec/6_conclusion}
+    \newpage
+    % 謝辞
+    \input{sec/7_acknowledgments}
+    \newpage
+    \bibliographystyle{junsrt}
+    % \bibliographystyle{jplain}
+    \bibliography{master.bib}
+    \newpage
+    \input{sec/8_achievements}
+    \newpage
+    \appendix
+    \input{sec/9_appendix}
+    \newpage
+    \input{sec/10_supplementary}
+    \newpage
+\end{document}

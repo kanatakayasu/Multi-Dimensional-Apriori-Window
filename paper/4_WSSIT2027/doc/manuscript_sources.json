@@ -1,0 +1,1227 @@
+{
+  "prepared_on": "2027-01-01",
+  "run_id": "arob-20261128-streaming-v1",
+  "report": "experiments/reports/arob-20261128-streaming-v1/report.json",
+  "report_sha256": "86fd26aad4a496e40f8d8b5f0d28673eca2d31448c8174e1dd711c4097d130c7",
+  "conditions": [
+    {
+      "axis": "T",
+      "equality_group": "ex2-T1000-N24",
+      "id": "ex2-T1000",
+      "max_ms": 1.3273329999999999,
+      "mean_ms": 1.245875,
+      "mean_rss_bytes": 2703360,
+      "median_ms": 1.237875,
+      "min_ms": 1.169208,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "933b466e74bec8b6",
+        "intervals": 172,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 93,
+        "online_intervals": 0,
+        "patterns": 117,
+        "result_sha256": "0742b71277da800f7835510bf9312d4b97cbf721d5aace2ba8b531258feacbcf",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 0.0682585055762283,
+      "stdev_rss_bytes": 40132.43994575959,
+      "value": 1000,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 24,
+          "profile": "standard",
+          "seed": 42,
+          "t": 1000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "T",
+      "equality_group": "ex2-T10000-N24",
+      "id": "ex2-T10000",
+      "max_ms": 11.109459000000001,
+      "mean_ms": 10.8207,
+      "mean_rss_bytes": 4587520,
+      "median_ms": 10.776416000000001,
+      "min_ms": 10.667582999999999,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "1e9e61e9937a3b11",
+        "intervals": 1810,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 381,
+        "online_intervals": 0,
+        "patterns": 405,
+        "result_sha256": "3c5e1cf240089293b10bba44fc272f4bb6bf8da3892f64044582bacfe67d4c9b",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 0.16926456890028765,
+      "stdev_rss_bytes": 93403.17082412138,
+      "value": 10000,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 24,
+          "profile": "standard",
+          "seed": 42,
+          "t": 10000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "T",
+      "equality_group": "ex2-T100000-N24",
+      "id": "ex2-T100000",
+      "max_ms": 139.027125,
+      "mean_ms": 137.9861416,
+      "mean_rss_bytes": 16315187.2,
+      "median_ms": 138.08066699999998,
+      "min_ms": 136.718458,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "211dd808ab28c26b",
+        "intervals": 16444,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 821,
+        "online_intervals": 0,
+        "patterns": 845,
+        "result_sha256": "1de55bfac8cba59300a1c91a7396f5123436eb4c1e222a71fe47f710c5d462ea",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 0.9547013380554187,
+      "stdev_rss_bytes": 86230.28546398302,
+      "value": 100000,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 24,
+          "profile": "standard",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "T",
+      "equality_group": "ex2-T1000000-N24",
+      "id": "ex2-T1000000",
+      "max_ms": 1524.3815,
+      "mean_ms": 1502.7769498,
+      "mean_rss_bytes": 129948057.6,
+      "median_ms": 1505.180666,
+      "min_ms": 1480.532083,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "0336f10fda3af73d",
+        "intervals": 160042,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 956,
+        "online_intervals": 0,
+        "patterns": 980,
+        "result_sha256": "b2f420bf04f9fd47d9dbb50d53a0e8888341aceab56a82a8e671c8741583c67e",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 16.494220614031512,
+      "stdev_rss_bytes": 2057728.6497137565,
+      "value": 1000000,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 24,
+          "profile": "standard",
+          "seed": 42,
+          "t": 1000000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "T",
+      "equality_group": "ex2-T10000000-N24",
+      "id": "ex2-T10000000",
+      "max_ms": 21541.137292,
+      "mean_ms": 21386.8217086,
+      "mean_rss_bytes": 1204695859.2,
+      "median_ms": 21320.828334,
+      "min_ms": 21266.04025,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "506eef52ba63954e",
+        "intervals": 1609372,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 956,
+        "online_intervals": 0,
+        "patterns": 980,
+        "result_sha256": "21ba5b4182158287a40d5d07e4416876e9b409a06965fd749266a1aff85ea724",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 124.77018780985202,
+      "stdev_rss_bytes": 4918262.853707923,
+      "value": 10000000,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 24,
+          "profile": "standard",
+          "seed": 42,
+          "t": 10000000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "N",
+      "equality_group": "ex2-T100000-N12",
+      "id": "ex2-N12",
+      "max_ms": 57.830959,
+      "mean_ms": 57.1680916,
+      "mean_rss_bytes": 13326745.6,
+      "median_ms": 57.174875,
+      "min_ms": 56.514874999999996,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "53b8ba25b5a865e2",
+        "intervals": 7053,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 201,
+        "online_intervals": 0,
+        "patterns": 213,
+        "result_sha256": "73fd7a021c9edc5c8a672773094378502b5b612c09ccece967277a718259a565",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 0.5147987394174552,
+      "stdev_rss_bytes": 56280.88823748253,
+      "value": 12,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 12,
+          "profile": "standard",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "N",
+      "equality_group": "ex2-T100000-N24",
+      "id": "ex2-N24",
+      "max_ms": 138.422333,
+      "mean_ms": 136.3423416,
+      "mean_rss_bytes": 16364339.2,
+      "median_ms": 137.373625,
+      "min_ms": 133.06799999999998,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "211dd808ab28c26b",
+        "intervals": 16444,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 821,
+        "online_intervals": 0,
+        "patterns": 845,
+        "result_sha256": "1de55bfac8cba59300a1c91a7396f5123436eb4c1e222a71fe47f710c5d462ea",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 2.2348288059065813,
+      "stdev_rss_bytes": 107061.63631852448,
+      "value": 24,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 24,
+          "profile": "standard",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "N",
+      "equality_group": "ex2-T100000-N48",
+      "id": "ex2-N48",
+      "max_ms": 400.48304099999996,
+      "mean_ms": 388.9698248,
+      "mean_rss_bytes": 26034176,
+      "median_ms": 383.150208,
+      "min_ms": 379.836875,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "fca2c7ee93eaa099",
+        "intervals": 34880,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 2881,
+        "online_intervals": 0,
+        "patterns": 2929,
+        "result_sha256": "28017e4737a9a93e15953aa428b3c3a5ea461ea916d810a2b0c44767f24feef8",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 9.656145878200356,
+      "stdev_rss_bytes": 280448.90552113054,
+      "value": 48,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 48,
+          "profile": "standard",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": "N",
+      "equality_group": "ex2-T100000-N96",
+      "id": "ex2-N96",
+      "max_ms": 1215.876459,
+      "mean_ms": 1205.710317,
+      "mean_rss_bytes": 57996083.2,
+      "median_ms": 1204.839292,
+      "min_ms": 1193.0295420000002,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "de5adc5e7d12cffa",
+        "intervals": 70358,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 9061,
+        "online_intervals": 0,
+        "patterns": 9157,
+        "result_sha256": "92e9e05e0ca6593d041ce2e4ce5a476a4e730b3ef59f8e194ed6ad5eb372fe7b",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-2",
+      "stdev_ms": 9.947599459577834,
+      "stdev_rss_bytes": 350900.7604255083,
+      "value": 96,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 96,
+          "profile": "standard",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 10,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": null,
+      "equality_group": "ex3",
+      "id": "ex3-Naive",
+      "max_ms": 3206.283666,
+      "mean_ms": 3182.2266084,
+      "mean_rss_bytes": 15076556.8,
+      "median_ms": 3183.130542,
+      "min_ms": 3168.453,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "20e3f0d29351bebe",
+        "intervals": 102,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 48,
+        "online_intervals": 0,
+        "patterns": 96,
+        "result_sha256": "cfdb0410ec80b29c10d12045ff4a5faba30839d5150c6743edf5a82388fea79b",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-3",
+      "stdev_ms": 15.40057108882549,
+      "stdev_rss_bytes": 7327.147548671311,
+      "value": null,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 48,
+          "profile": "ablation",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 50,
+        "variant": "Naive",
+        "window": 120
+      }
+    },
+    {
+      "axis": null,
+      "equality_group": "ex3",
+      "id": "ex3-Stride-only",
+      "max_ms": 91.902125,
+      "mean_ms": 90.9981916,
+      "mean_rss_bytes": 14978252.8,
+      "median_ms": 91.04950000000001,
+      "min_ms": 90.02541699999999,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "20e3f0d29351bebe",
+        "intervals": 102,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 48,
+        "online_intervals": 0,
+        "patterns": 96,
+        "result_sha256": "cfdb0410ec80b29c10d12045ff4a5faba30839d5150c6743edf5a82388fea79b",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-3",
+      "stdev_ms": 0.7105083374755741,
+      "stdev_rss_bytes": 35519.665584011345,
+      "value": null,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 48,
+          "profile": "ablation",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 50,
+        "variant": "Stride-only",
+        "window": 120
+      }
+    },
+    {
+      "axis": null,
+      "equality_group": "ex3",
+      "id": "ex3-Pruning-only",
+      "max_ms": 261.54445799999996,
+      "mean_ms": 248.3155668,
+      "mean_rss_bytes": 14971699.2,
+      "median_ms": 245.15679200000002,
+      "min_ms": 243.64545900000002,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "20e3f0d29351bebe",
+        "intervals": 102,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 48,
+        "online_intervals": 0,
+        "patterns": 96,
+        "result_sha256": "cfdb0410ec80b29c10d12045ff4a5faba30839d5150c6743edf5a82388fea79b",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-3",
+      "stdev_ms": 7.547823361001991,
+      "stdev_rss_bytes": 79761.64684358015,
+      "value": null,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 48,
+          "profile": "ablation",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 50,
+        "variant": "Pruning-only",
+        "window": 120
+      }
+    },
+    {
+      "axis": null,
+      "equality_group": "ex3",
+      "id": "ex3-Full",
+      "max_ms": 24.46575,
+      "mean_ms": 23.9337666,
+      "mean_rss_bytes": 14971699.2,
+      "median_ms": 24.268833,
+      "min_ms": 23.175584,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "20e3f0d29351bebe",
+        "intervals": 102,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 48,
+        "online_intervals": 0,
+        "patterns": 96,
+        "result_sha256": "cfdb0410ec80b29c10d12045ff4a5faba30839d5150c6743edf5a82388fea79b",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-3",
+      "stdev_ms": 0.5909623177168751,
+      "stdev_rss_bytes": 40795.831002689476,
+      "value": null,
+      "worker": {
+        "delta": null,
+        "max_length": null,
+        "mode": "batch",
+        "source": {
+          "kind": "synthetic",
+          "n": 48,
+          "profile": "ablation",
+          "seed": 42,
+          "t": 100000
+        },
+        "threshold": 50,
+        "variant": "Full",
+        "window": 120
+      }
+    },
+    {
+      "axis": null,
+      "equality_group": "hh113",
+      "id": "ex4-hh113-batch",
+      "max_ms": 7.8759999999999994,
+      "mean_ms": 7.7437504,
+      "mean_rss_bytes": 5645926.4,
+      "median_ms": 7.7885,
+      "min_ms": 7.525459,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "947ed1756d46c6c3",
+        "intervals": 1069,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 26,
+        "online_intervals": 0,
+        "patterns": 33,
+        "result_sha256": "1c9ebd1bccc1c4561a5fdf8347efe05ec0aedd6fe5c3283d84453b08b521f279",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-4",
+      "stdev_ms": 0.1419305172586221,
+      "stdev_rss_bytes": 80764.97743948178,
+      "value": null,
+      "worker": {
+        "delta": null,
+        "max_length": 4,
+        "mode": "batch",
+        "source": {
+          "kind": "file",
+          "path": "dataset/casas/hh113_0.25h.txt"
+        },
+        "threshold": 14,
+        "variant": "Full",
+        "window": 24
+      }
+    },
+    {
+      "axis": null,
+      "equality_group": "mv001",
+      "id": "ex4-mv001-batch",
+      "max_ms": 21.54475,
+      "mean_ms": 21.3403916,
+      "mean_rss_bytes": 10937958.4,
+      "median_ms": 21.298958,
+      "min_ms": 21.087958,
+      "output": {
+        "eof_intervals": 0,
+        "input_fingerprint_fnv1a64": "9bc7ec891056e303",
+        "intervals": 1283,
+        "max_buffered_events": 0,
+        "max_confirmation_delay": null,
+        "max_open_components": 0,
+        "mean_confirmation_delay": null,
+        "multi_patterns": 34,
+        "online_intervals": 0,
+        "patterns": 41,
+        "result_sha256": "6fb3336ad0d088d84fa3fe0020133da37fe5226b1abbd1ab0537417125195c31",
+        "scans": 0
+      },
+      "repetitions": 5,
+      "stage": "EX-4",
+      "stdev_ms": 0.17815260648472128,
+      "stdev_rss_bytes": 307522.0498578923,
+      "value": null,
+      "worker": {
+        "delta": null,
+        "max_length": 4,
+        "mode": "batch",
+        "source": {
+          "kind": "file",
+          "path": "dataset/casas/mv001_0.25h.txt"
+        },
+        "threshold": 18,
+        "variant": "Full",
+        "window": 24
+      }
+    }
+  ],
+  "verified_trials": [
+    {
+      "condition": "ex2-T1000",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000-r4.json",
+      "sha256": "da1dfbf4717e8bfc2889be078cde3344400aa5098a02f556dbc8e5df4eea361b"
+    },
+    {
+      "condition": "ex2-T1000",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000-r3.json",
+      "sha256": "4860dcc27b21bc5391b258685fe67ef12f56ae868b2b07df2c8c36c160c4fba7"
+    },
+    {
+      "condition": "ex2-T1000",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000-r2.json",
+      "sha256": "2585739bbba8681ef3a75fadd9ecc1350509cb6feeb53fadcb8f4ee701bb9791"
+    },
+    {
+      "condition": "ex2-T1000",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000-r5.json",
+      "sha256": "e83b45c7320a6b15bcf2fdac15aa7292a04fa50506637db46bdbef6c2766757d"
+    },
+    {
+      "condition": "ex2-T1000",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000-r1.json",
+      "sha256": "167daebefbcc4b9f6efc9efb16b2009618b5263288dddd886978345d397f3b60"
+    },
+    {
+      "condition": "ex2-T10000",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000-r1.json",
+      "sha256": "b25c7a8671c8ea56d2f87a22fa95f777526105a031aa031c613223ce783b5ff5"
+    },
+    {
+      "condition": "ex2-T10000",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000-r4.json",
+      "sha256": "bd0ec41eaac035190faa4970c61eaa100dd67f582806fc8d25eefb20cceb1c4a"
+    },
+    {
+      "condition": "ex2-T10000",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000-r5.json",
+      "sha256": "715fa1a8daec7eb32959e5e35f7c46eeaa18390c966a105d6c4ce49fb0d5be7b"
+    },
+    {
+      "condition": "ex2-T10000",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000-r3.json",
+      "sha256": "caf37d0011e7b2fef5144bd88cf0718f7e162e0cb4c12ea87ff422d99d8beaa0"
+    },
+    {
+      "condition": "ex2-T10000",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000-r2.json",
+      "sha256": "ce0c5f7db5ee3f2fd3127ec7495a0b3ddf7fd99e471568f86e4b0c03980731f4"
+    },
+    {
+      "condition": "ex2-T100000",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T100000-r5.json",
+      "sha256": "94b10adc83cb1a0ca813f5fa5b40651e15e1709ff7c6d689b6294725577a017c"
+    },
+    {
+      "condition": "ex2-T100000",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T100000-r2.json",
+      "sha256": "8707b74fab22dea3a3191da875810659d6e9d1312e34392c09471fd53fef6161"
+    },
+    {
+      "condition": "ex2-T100000",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T100000-r1.json",
+      "sha256": "3333e44f6f0b683df721a301084f10812897f12f07f08ce0d9f610bcffe1be67"
+    },
+    {
+      "condition": "ex2-T100000",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T100000-r4.json",
+      "sha256": "79cd90ad036974a788c49f05fe5ff505152290ae1067678a136557eca0459ad8"
+    },
+    {
+      "condition": "ex2-T100000",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T100000-r3.json",
+      "sha256": "d5779e4eeb2e6b5698da7ae261b5504855b51750c4edaf1812e1c1d9f405f1f6"
+    },
+    {
+      "condition": "ex2-N24",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N24-r3.json",
+      "sha256": "4de2a97e7ae18d28f574ca1802d79da0f7d6f6d977d7735f8b62d8ec1973ed9e"
+    },
+    {
+      "condition": "ex2-N24",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N24-r1.json",
+      "sha256": "59153091082d512a70c8933cd365be1d97289d81789f6f121ec03a11bf91b908"
+    },
+    {
+      "condition": "ex2-N24",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N24-r2.json",
+      "sha256": "fa54192c4d1bcac668d0b68a77bb569658980e2acf05e1f8fdea19290e38c68b"
+    },
+    {
+      "condition": "ex2-N24",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N24-r4.json",
+      "sha256": "d7710ffcbc1f52b0223fa147341bf7d2685530ad9157523229e96f240fd37129"
+    },
+    {
+      "condition": "ex2-N24",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N24-r5.json",
+      "sha256": "37c7c45783cdc0254b6186d6515da1027f354f0fde25ab1cfc78b069b7a32950"
+    },
+    {
+      "condition": "ex2-T1000000",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000000-r3.json",
+      "sha256": "ad378a16f4f923e28d36c1782d33102998f10f1c3e131ae6b704185fff0d2c37"
+    },
+    {
+      "condition": "ex2-T1000000",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000000-r2.json",
+      "sha256": "78b7839f4c0f5f6cad5970b2af782455fc97205bb9b796b1f0c2a67394f27748"
+    },
+    {
+      "condition": "ex2-T1000000",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000000-r1.json",
+      "sha256": "8d7a65f57573512b326d99af121604f51ca472778debea0b0df00291eddf3253"
+    },
+    {
+      "condition": "ex2-T1000000",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000000-r5.json",
+      "sha256": "8beb24cc155228de569f4f8c8605a50790eaed9e22858cf582ea9914ee915e8e"
+    },
+    {
+      "condition": "ex2-T1000000",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T1000000-r4.json",
+      "sha256": "87c05542d1617181f2414c403a15d1bc6a633dc8e49a81ecee8aa358dc9207d3"
+    },
+    {
+      "condition": "ex2-T10000000",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000000-r2.json",
+      "sha256": "5ae067a7fe1b99859259fea6cb44fa38b7269a8d6393459d976cb7ff7b83dca1"
+    },
+    {
+      "condition": "ex2-T10000000",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000000-r1.json",
+      "sha256": "ca4cdffafe47aa3933c420c71e0ce323d3df13aee85c8f1257a066d2a5d49023"
+    },
+    {
+      "condition": "ex2-T10000000",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000000-r5.json",
+      "sha256": "bc44b04711729340fb6b65d2f9eb68efd9404527fad3f17ec352347642ce6047"
+    },
+    {
+      "condition": "ex2-T10000000",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000000-r3.json",
+      "sha256": "96c45b4e93874ed2dd2b1cbde3efeaa2e1cb5fb5029723e91114fa9616818592"
+    },
+    {
+      "condition": "ex2-T10000000",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-T10000000-r4.json",
+      "sha256": "2a76929d0d1694e8b7d7db8c97452b5239a7f88ed94d82e5becadac02b610ccd"
+    },
+    {
+      "condition": "ex2-N12",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N12-r4.json",
+      "sha256": "e5fdf65f09efb608bbba6aeede761fbdb971609b0669b833b4a36260712e69a9"
+    },
+    {
+      "condition": "ex2-N12",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N12-r2.json",
+      "sha256": "133870bd3e441bada52ae3c980cbe68de7488a8c0044f50aa3e985e6b68aeb00"
+    },
+    {
+      "condition": "ex2-N12",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N12-r5.json",
+      "sha256": "aed28c72615aff21c06e5c90870c396b4420672c7a6b72878250e430fa96b35e"
+    },
+    {
+      "condition": "ex2-N12",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N12-r3.json",
+      "sha256": "8d8cdf6e1d10467340eddd7cd9527c17f19fc5e0c2ae6077d2bbcc2b3153d0a3"
+    },
+    {
+      "condition": "ex2-N12",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N12-r1.json",
+      "sha256": "b214fbc0b5894cad7b7d5b47530a93b7170f52a57ff8572acebbdbebc6d5b065"
+    },
+    {
+      "condition": "ex2-N48",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N48-r3.json",
+      "sha256": "f4f58f0f191ccab977adf4dca876a8dde56f544c61d0e3050500c9db71492d94"
+    },
+    {
+      "condition": "ex2-N48",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N48-r2.json",
+      "sha256": "9128ede5bae7b0b93b1337d29fe7776b9ead1cada8e188b9c03357eafb2052a8"
+    },
+    {
+      "condition": "ex2-N48",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N48-r5.json",
+      "sha256": "95d5f27a116caaf8cc517b315be770862aaf59af98cdf54659210ad05389feb7"
+    },
+    {
+      "condition": "ex2-N48",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N48-r1.json",
+      "sha256": "28da695939408cfed988813744e61a46291f59d851c380598b58a6da015e1503"
+    },
+    {
+      "condition": "ex2-N48",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N48-r4.json",
+      "sha256": "5f92f311f31ef9076eea6a9604def8194eddb6b3cbaa0c18651955b485575471"
+    },
+    {
+      "condition": "ex2-N96",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N96-r4.json",
+      "sha256": "6e8fc9e11437604d306c595778e98a200b59eab18e1a612554de5164705f36d1"
+    },
+    {
+      "condition": "ex2-N96",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N96-r2.json",
+      "sha256": "d46a2dbcc91b02c9eee53eecf657998b6de57de850e071f869b15259574f141e"
+    },
+    {
+      "condition": "ex2-N96",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N96-r1.json",
+      "sha256": "110fbddd83f6fcbefb404c1d21bf7106e866fc545742fa34264bc19f798bc115"
+    },
+    {
+      "condition": "ex2-N96",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N96-r3.json",
+      "sha256": "af14c5479bcc4116017214fcf2bdab26aee7be2654df2a5e95ed2969aa4a0281"
+    },
+    {
+      "condition": "ex2-N96",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex2-N96-r5.json",
+      "sha256": "266307ec9efec0e7a96d550755260fe04d2e2eb8c1076c9f3c3c77d5343df019"
+    },
+    {
+      "condition": "ex3-Naive",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Naive-r1.json",
+      "sha256": "3d35b47ee576bad36a6f09963eb32baa9a5a885960ed380b4700ae1f5b5cae22"
+    },
+    {
+      "condition": "ex3-Naive",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Naive-r3.json",
+      "sha256": "7651492bb2f9acd8d5bc0bc04189aa022de51c8de85dbeb1692eff51a0bbbdbd"
+    },
+    {
+      "condition": "ex3-Naive",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Naive-r4.json",
+      "sha256": "f35082f77afe9fd5b48c6cbccc7a7141334815bf676028201e2a688d69692c3c"
+    },
+    {
+      "condition": "ex3-Naive",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Naive-r5.json",
+      "sha256": "d383cd9ae78a24a304579b6518888b428a86117b04eb20cd6d33457ff7538d25"
+    },
+    {
+      "condition": "ex3-Naive",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Naive-r2.json",
+      "sha256": "d4184367c67eb8cbb606b7d38330a22fc1d04f5e06718439a426c9251d068775"
+    },
+    {
+      "condition": "ex3-Stride-only",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Stride-only-r1.json",
+      "sha256": "65963a2a5ce34145999415d3699767dee2f6866a1cf69b53cb10bb1908ed8475"
+    },
+    {
+      "condition": "ex3-Stride-only",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Stride-only-r3.json",
+      "sha256": "1e720d3c783713465ef3862ee815e8a3440f2585ea6e1954147a7d07f193e111"
+    },
+    {
+      "condition": "ex3-Stride-only",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Stride-only-r2.json",
+      "sha256": "b6ad0af32115990276e8673cd87ac08e3966006671c7d2ee0206e4c2b4223c6f"
+    },
+    {
+      "condition": "ex3-Stride-only",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Stride-only-r5.json",
+      "sha256": "47a1d97106459100818c68894e24f06d1503ca7db45ecfd2aa90d9be700def0a"
+    },
+    {
+      "condition": "ex3-Stride-only",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Stride-only-r4.json",
+      "sha256": "6b7e810734e1a33a344d5e1683353c8a2b91654c985ada06cc4073cb7a3f42d1"
+    },
+    {
+      "condition": "ex3-Pruning-only",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Pruning-only-r2.json",
+      "sha256": "589a396d07b7526254d3315b7e58a88021494747ee0ce9eb80c9ef04a4c4ad49"
+    },
+    {
+      "condition": "ex3-Pruning-only",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Pruning-only-r5.json",
+      "sha256": "25ab4bac89869f5c086f90f18aa8f3e291a28c01c4de7771ccdc44f95a0fcb1e"
+    },
+    {
+      "condition": "ex3-Pruning-only",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Pruning-only-r4.json",
+      "sha256": "c126e677c0b5bbf02a36ee3800c2021a37cb1789df6433aa6b0d950880b72668"
+    },
+    {
+      "condition": "ex3-Pruning-only",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Pruning-only-r1.json",
+      "sha256": "c10ee3fd7813c1bd55e922463917b4afd97138d028ecf2d866d8ca2ba2e7e4c7"
+    },
+    {
+      "condition": "ex3-Pruning-only",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Pruning-only-r3.json",
+      "sha256": "4c6939d3b481d0955df7169abcdfb60a21860d716797380f75b305bf8685f189"
+    },
+    {
+      "condition": "ex3-Full",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Full-r1.json",
+      "sha256": "d9d5ef5276093a0fd56225f9460a06443fdeb6f6735a038bb03c655f44dcfa45"
+    },
+    {
+      "condition": "ex3-Full",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Full-r5.json",
+      "sha256": "608a94dcbe64dc370f347d1779ef3e777190ffbcdb6772fb598735845d60e875"
+    },
+    {
+      "condition": "ex3-Full",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Full-r3.json",
+      "sha256": "abe17e6d583bda7f4e565be86f7b993c6490939e4ce8ecb5bf6a38904e41bf83"
+    },
+    {
+      "condition": "ex3-Full",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Full-r4.json",
+      "sha256": "083406de52998af6a5d2c4361eee88326926e1919969a649ce00540f5d16f6b0"
+    },
+    {
+      "condition": "ex3-Full",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex3-Full-r2.json",
+      "sha256": "78d2f927d704d2d15c7044fa5cd4e2e060342f49bfaecafaed7ce5c5832b46e5"
+    },
+    {
+      "condition": "ex4-hh113-batch",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-hh113-batch-r5.json",
+      "sha256": "1bd414b8f98bed18c1f5af13b839d8d024c3b91953e937e5bd200fb5936e7b8c"
+    },
+    {
+      "condition": "ex4-hh113-batch",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-hh113-batch-r4.json",
+      "sha256": "266d3411739c858d1df3d8bad2e2aecc3ec6628cbeabc422d0cfa3e0927acbdd"
+    },
+    {
+      "condition": "ex4-hh113-batch",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-hh113-batch-r1.json",
+      "sha256": "dabf64b6978e6bc38a9f10fe7a206b841026df5bb3349ff629f9851098a120bf"
+    },
+    {
+      "condition": "ex4-hh113-batch",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-hh113-batch-r3.json",
+      "sha256": "39fe780332b73ccf66f6347d4597c5ac79aca22cd16d7906f366c6e3132eb0c8"
+    },
+    {
+      "condition": "ex4-hh113-batch",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-hh113-batch-r2.json",
+      "sha256": "5b9b50b59d98dbda58e80be8e6afc743bb1f13d6ddc9c533086fac9152c8bc7a"
+    },
+    {
+      "condition": "ex4-mv001-batch",
+      "repeat": 4,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-mv001-batch-r4.json",
+      "sha256": "2b5530aa55213b22b4368669c579f1a18f801b7aec84c617fe81904b1cf1d0d7"
+    },
+    {
+      "condition": "ex4-mv001-batch",
+      "repeat": 3,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-mv001-batch-r3.json",
+      "sha256": "463499baf0609ad37ba05a4e593f580469582abbc56aaf51ac1152d33aab45b2"
+    },
+    {
+      "condition": "ex4-mv001-batch",
+      "repeat": 1,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-mv001-batch-r1.json",
+      "sha256": "535fa0b9d74c66b49a11368d57aeadc57b09ee360eabd9c7997692664c07f818"
+    },
+    {
+      "condition": "ex4-mv001-batch",
+      "repeat": 5,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-mv001-batch-r5.json",
+      "sha256": "f2bd207bf3bd5a2439df15f271698c6cec14b5c93eeb87c808a94b71e83abdae"
+    },
+    {
+      "condition": "ex4-mv001-batch",
+      "repeat": 2,
+      "stdout": "runs/arob-20261128-streaming-v1/raw/ex4-mv001-batch-r2.json",
+      "sha256": "db66e956fe84b82de30cddba8fa755ef94f482b459d2192d469542a343d66853"
+    }
+  ],
+  "complete_output_comparisons": 64,
+  "source_sha256": {
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "apriori_window_1d/src/util.rs": "82670d85dc02ec6693f4a58c30c5f233a1754933ce1fe508312a96371052052e",
+    "apriori_window_1d/src/bin/arob_worker.rs": "278d0d69323d081e93c7739ef9baa7736a7eaaa10eaa0643876c7c1bd39b3b4e"
+  },
+  "measurement_status": "Reaggregated saved measurements; no new timings taken.",
+  "ablation_figure": {
+    "source_stage": "EX-3",
+    "variants": [
+      "Naive",
+      "Stride-only",
+      "Pruning-only",
+      "Full"
+    ],
+    "mean_ms": [
+      3182.2266084,
+      90.9981916,
+      248.3155668,
+      23.9337666
+    ],
+    "sample_sd_ms": [
+      15.40057108882549,
+      0.7105083374755741,
+      7.547823361001991,
+      0.5909623177168751
+    ],
+    "speedup_vs_naive": [
+      1.0,
+      34.970218115851,
+      12.815252178543645,
+      132.95970757899846
+    ],
+    "y_scale": "log",
+    "show_error_bars": false,
+    "show_value_labels": false,
+    "visual_reference": "paper/ICCDE2027/jpn/fig/ex2_ablation.pdf",
+    "visual_reference_sha256": "af643aacb5211ef3cedf3207a51d0a53c46de0477ca61b8547d0cfc657e56f9d"
+  },
+  "constructed_example": {
+    "postings": [
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+    ],
+    "W": 3,
+    "theta": 2,
+    "counts": [
+      2,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "dense_starts": [
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        11
+      ]
+    ],
+    "output": [
+      [
+        0,
+        6
+      ],
+      [
+        8,
+        14
+      ]
+    ],
+    "illustrated_evaluations": {
+      "dense": [
+        1,
+        4
+      ],
+      "sparse": [
+        4,
+        7
+      ]
+    },
+    "skipped_starts": {
+      "dense": [
+        2,
+        3
+      ],
+      "sparse": [
+        5,
+        6
+      ]
+    },
+    "visual_reference": "paper/ICCDE2027/jpn/fig/ordinary_stride.pdf",
+    "visual_reference_sha256": "31365ab3840e5af878a568b284b84bd2a1094887be308be80dca30f9913f9cc6",
+    "adaptation": "Redrawn repeated timelines and horizontal move arrows; Japanese explanations, WSSIT notation and occurrence sequence."
+  }
+}

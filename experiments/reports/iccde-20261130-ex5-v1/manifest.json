@@ -1,0 +1,1208 @@
+{
+  "run_id": "iccde-20261130-ex5-v1",
+  "created_at": "2026-11-30T12:32:18.826253+00:00",
+  "config": {
+    "stage": "EX-5",
+    "prepared_data": "runs/iccde-20261130-casas-v1",
+    "houses": [
+      "hh113",
+      "mv001"
+    ],
+    "segment": "evaluation",
+    "base": {
+      "window_span": 359,
+      "threshold": 12,
+      "min_lag": 1,
+      "max_lag": 30
+    },
+    "sensitivity": {
+      "window_span": [
+        119,
+        359,
+        719
+      ],
+      "threshold": [
+        6,
+        12,
+        24
+      ],
+      "lag": [
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          30
+        ],
+        [
+          0,
+          30
+        ]
+      ]
+    },
+    "repetitions": 5,
+    "order_seed": 20261130,
+    "timeout_seconds": 600,
+    "memory_limit_bytes": 8589934592,
+    "case_selection": "Base positive-lag setting; disjoint sides only for display; top three by dense-start count in each of singleton/singleton and at-least-one-multiple-item groups, ties lexicographic IDs. Keep all patterns in raw output. Plot first-ranked multi-item pair per home (fallback singleton), centered at earliest maximum-support start.",
+    "pilot_run_id": "iccde-20261130-ex5-pilot-v1",
+    "freeze_reason": "All 16 pilot trials completed in <0.024 s mining time. Retain the base and all eight prespecified settings; no settings selected by holdout output."
+  },
+  "config_path": "experiments/configs/iccde2027_ex5.json",
+  "sources": {
+    "experiments/configs/taimma2027.json": "dfa860a64ff529e38403d5a0186e1ef91ccaac76fec257fba8c060832706d83e",
+    "experiments/run/taimma_experiments.py": "16cc0bc165ade2dab453260f5f4b1449da2f65ecdd19ea69850232091f2ea5f2",
+    "experiments/thesis/runtime.py": "1146683c1fc0b3fb30eaa0ca583fe3479937e32067b4d24b462a414ec943f7d9",
+    "experiments/run/thesis_ablation.py": "fa7bc0c0af7e7fd1adbf6c273417a3a583b78315b7efcb701f2cd74d7c64c666",
+    "apriori_window_pair/Cargo.toml": "85ec81f079cf671466453d89c4783420f9579990f658c14964d734d88367b1dd",
+    "apriori_window_pair/Cargo.lock": "c86a0c8b2f8b2127537919758c70faa9d3defc8102c663ce300f663506fe8685",
+    "apriori_window_pair/src/bin/iccde_worker.rs": "1d7ee3aa8d7e64e495448fcefe295e37c6a297833a127049f44655a0fb98caa4",
+    "apriori_window_pair/src/bin/taimma_worker.rs": "7c908a332f2e820dad9cd35c77a900f47539e16f6170a30f488245b38a143573",
+    "apriori_window_pair/src/comparators.rs": "80609499baf27252a1b85bcd8e314a077f01a3dfb7e19f604d9e7d6e52572146",
+    "apriori_window_pair/src/experiment.rs": "6f5d868a3122bd85b9ffa6b3a8ae5aa66767fb80a14f180282723797c50bfd69",
+    "apriori_window_pair/src/io.rs": "2ce9c61cb00257f3913567fd25939cb8251b12d18d15e329b70519205631fc02",
+    "apriori_window_pair/src/lib.rs": "bca25c4c3da9de1af69417f09b4da66fc3d9e5adc79aae43ce9540242582b6e9",
+    "apriori_window_pair/src/main.rs": "0f5c4c47214822d32389e9edec1bdce08c01c8ac0df6b2ee61c70ab027092822",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367",
+    "apriori_window_pair/src/range.rs": "69ec4cc65b62757a36a7e1bdd25050e5f296163a79c5159a43509310d693e60b",
+    "apriori_window_pair/tests/exactness.rs": "e289bf916ac860c9377fd12d626b738d077fbea897b0adca8ee0b821ed89048a",
+    "apriori_window_pair/tests/ordinary_exactness.rs": "a964854421879d081376aff4d74e660328c8f1ee567fa1d530a13d06edbfcfcf",
+    "apriori_window_pair/tests/range_exactness.rs": "515fc49caeb3022d5cd3889205a68685fc497124c343805492870a5e05c223f8",
+    "apriori_window_1d/Cargo.toml": "2fd3b2f5011d02ebc95bfc98fda81e7e3cc41ff41758d001d319136da50fb099",
+    "apriori_window_1d/Cargo.lock": "a76c24f1257898dee142f3bc9a0f573f1c362bfa3a978d736084e69f8f64d077",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/bin/ablation.rs": "08f8db90f25c63ce7a7da54ec2b2eeecb70fb3f9f30fdb28d79178564810b468",
+    "apriori_window_1d/src/bin/ablation_worker.rs": "40df5748b7ee34924e6293cf3135453326d378ddce89521c20b9377f44b33f18",
+    "apriori_window_1d/src/bin/arob_worker.rs": "278d0d69323d081e93c7739ef9baa7736a7eaaa10eaa0643876c7c1bd39b3b4e",
+    "apriori_window_1d/src/bin/aw_stream.rs": "1b19fd54f9311585b597dc1185c748ad6fae1b9bbbd8870498c78f6ddee45602",
+    "apriori_window_1d/src/bin/scalability.rs": "0a731742f067f4d9cf0ad372311d5f43e26f612426ed03f7c32884d8be7e1b98",
+    "apriori_window_1d/src/bin/streaming_benchmark.rs": "364d942d9fab8da3db89b52b26dc982a60a272de07a4445b741160c23daf827a",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "apriori_window_1d/src/io.rs": "8ec183923b849e97f7fe56d7d06e01ccd99b0e7d101c5979f5c820f8fe999ae8",
+    "apriori_window_1d/src/lib.rs": "f595c909415b86de55222716eace20aa91404976331177fece7231ac8a1391c3",
+    "apriori_window_1d/src/main.rs": "a3eacd75d441b19926d3488089dccc252c4adb25f15781291400a2527f029c0a",
+    "apriori_window_1d/src/metrics.rs": "c2a88d091a4ee1af68504790a1eed87b1912802240fe4f326565baeed92730dd",
+    "apriori_window_1d/src/streaming.rs": "29e0e9a8703bedeb50bac850f5190d0fccffddfe4a6b1f81bc703d310fda3cc3",
+    "apriori_window_1d/src/util.rs": "82670d85dc02ec6693f4a58c30c5f233a1754933ce1fe508312a96371052052e",
+    "apriori_window_1d/tests/ablation_equivalence.rs": "271170fb0cf0c2c7ce6431fa0017cdf4a0e9c63984e22921a036d5681e11077f",
+    "apriori_window_1d/tests/pruning_metrics.rs": "98a6552f685ef8f23ef2c8bd06ce6650a2133b3115aa0664ce939a170f5201f5",
+    "apriori_window_1d/tests/streaming.rs": "a1f47ff1174d4a3b6634f673d3ff9cd0b68df175b9d3f9141bf64924ada3c0f6",
+    "apriori_window_pair/python/__init__.py": "4abfbdc1963efbac881f0dc56a789cabcdc26a3d4c61ecf73dad90b89e697abc",
+    "apriori_window_pair/python/__main__.py": "9c4ee8ecd6482778c2151a268f3251f1960ad39528302152328cfb35c4af2f7a",
+    "apriori_window_pair/python/common.py": "05c7e72aa8bb3b18d68db1bfec3b99e4eaa54297dd5466a77d76bcaef3bcc488",
+    "apriori_window_pair/python/comparators.py": "f55fbc5f27456eea7fdd86f2b9480dc1decc3d44a8c7b17559bc664f6adb5644",
+    "apriori_window_pair/python/ordinary_prototype.py": "99a7f9cae0e0c6461fd90b19c8797a5475d6e19bd5226f6ddfe5399e7add58ad",
+    "apriori_window_pair/python/prototype.py": "109ee8d7e492c4cec84272d6734977be0cdcb42bd855e4d8def8e09f5fb979c4",
+    "apriori_window_pair/python/range_prototype.py": "2940c4a13c0aa55e3643ccb8a71cd08068767e4a0fcd05c5068b4350d2b82a2d",
+    "apriori_window_pair/python/reference.py": "76ea6f7d379ba6b292590d60b2bdd03f69f67328327db6d41a49e49ad19e8436",
+    "apriori_window_pair/python/tests/test_cli.py": "41005d54c560059fd0191e88f056e1d5bb1d719cc39b4afec0b6f9d53034fb2a",
+    "apriori_window_pair/python/tests/test_comparators.py": "a3fc219f307f0606562acdda840bc4324e38e863deed9bbd57e23ac01d153022",
+    "apriori_window_pair/python/tests/test_ordinary.py": "a5bfaa9dc955f5f609a620c41e6994deec492f048b35f56631b2f0ba073bbe90",
+    "apriori_window_pair/python/tests/test_pair.py": "e4d762f52011e747c1043b58fe4012764e53aaa0e141bd9726b015dc486c7441",
+    "apriori_window_pair/python/tests/test_range.py": "bdf8bdd84b15d4a48237e0f003e7f6944baef75918fe3f2077366a2be2fa4756",
+    "apriori_window_pair/python/tests/test_variants.py": "45facff81dc85a034d023c4d58556f8935d6a9107d2ff24f2cb501b1145cd998",
+    "experiments/taimma/generate.py": "3e98f40aacf3e98f21ebeecfdfb7665adabdc8edc380145ee79edf05be311caa",
+    "experiments/taimma/runner.py": "494026daf281eca04c47242bfaeaf9178e10249e638eb8625d7619d66e9e1854",
+    "experiments/configs/iccde2027_ex5.json": "7f65a3b7d3e04a906ab3b67db27070398f3d0e63e5d43f4e9bf506cb0e6c98c4",
+    "experiments/iccde/benchmark.py": "73b3dc44339401dcb55b8497e91ef7604db157561b0f2eeba6931948ddac4d91",
+    "experiments/iccde/correctness.py": "cd131dbb951275acb3d2d3ec5d0983a726e2f4809c58cdac50bac82747bde381",
+    "experiments/iccde/casas.py": "d21b0989e92efb27ee6473c97fef024bb0945fec19e8fb5761150292cfbb3c1f",
+    "experiments/iccde/paper_assets.py": "14e6bfac21b238d7df407c17abc72e52b6e1ab514e12095ccd953d82dfdc6988",
+    "experiments/iccde/__init__.py": "a6d7fd0f77a5f136b627b03d9ce21888fc157dfd6a08bf6d68a73f20e607e2cd",
+    "experiments/iccde/common.py": "4f7f4e6c09c0bb7f57c54d137841c7e9e8211d26a63073513dfd358926f01740"
+  },
+  "binary_sha256": "5b017b57f538a656550a3444b2e883d30d168a7f00da50142d300954b788f8ec",
+  "git_head": "49a7791a32645ae0f69055c2b3aef3b1f752dc62",
+  "git_status": "?? experiments/configs/iccde2027_ex5.json\n?? experiments/configs/iccde2027_ex5_pilot.json\n?? experiments/iccde/casas.py\n?? experiments/iccde/tests/test_casas.py\n?? experiments/reports/iccde-20261130-ex5-pilot-v1/\n?? paper/ICCDE2027/doc/ex5_protocol.md",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)\nbinary: rustc\ncommit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc\ncommit-date: 2025-06-23\nhost: aarch64-apple-darwin\nrelease: 1.88.0\nLLVM version: 20.1.5",
+    "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+    "cpu": "Apple M2 Max",
+    "memory": "68719476736",
+    "cpus": 12,
+    "threads": 1,
+    "cache_policy": "No cache flush or hidden warmup. Inputs generated before randomized serial trials."
+  },
+  "data": {
+    "hh113": {
+      "house": "hh113",
+      "source": "dataset/casas/labeled_data/labeled/hh113.csv",
+      "source_sha256": "712edaa2ef121b09a67e3c441837b02e7785546d50b21b972a265ecb6ac7e630",
+      "source_rows": 2282244,
+      "messages": {
+        "ON": 1122947,
+        "OFF": 1123049,
+        "OPEN": 18116,
+        "CLOSE": 18132
+      },
+      "out_of_order_rows": 0,
+      "on_events": 1122947,
+      "source_first_on": "2011-06-15T01:31:23.155386",
+      "source_last_on": "2012-11-05T10:09:57.474134",
+      "origin": "2011-06-15T01:00:00",
+      "T": 733510,
+      "bin_minutes": 1,
+      "time_zone": "Unspecified in source; recorded local civil timestamps, no UTC/DST inference.",
+      "dictionary": {
+        "Bathroom": 1,
+        "Bedroom": 2,
+        "DiningRoom": 3,
+        "Kitchen": 4,
+        "LivingRoom": 5,
+        "OutsideDoor": 6,
+        "WorkArea": 7
+      },
+      "pilot_minutes": 10080,
+      "segments": {
+        "pilot": {
+          "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-casas-v1/hh113/pilot.txt",
+          "sha256": "06ce8c8402a21ad5678a04b2f430e015e3809da0271be43ab72a4a017b74511d",
+          "T": 10080,
+          "offset_minutes": 0,
+          "origin": "2011-06-15T01:00:00",
+          "nonempty": 3105,
+          "occurrences": 4178,
+          "mean_basket_size": 0.414484126984127,
+          "max_basket_size": 7,
+          "item_counts": {
+            "Bathroom": 910,
+            "Bedroom": 827,
+            "DiningRoom": 371,
+            "Kitchen": 953,
+            "LivingRoom": 154,
+            "OutsideDoor": 199,
+            "WorkArea": 764
+          },
+          "basket_size_histogram": [
+            6975,
+            2493,
+            312,
+            178,
+            88,
+            30,
+            3,
+            1
+          ]
+        },
+        "evaluation": {
+          "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-casas-v1/hh113/evaluation.txt",
+          "sha256": "27a35494b657e60dcadf163393073a23d2588fc2eab07150e9a1928ce16f94d1",
+          "T": 723430,
+          "offset_minutes": 10080,
+          "origin": "2011-06-22T01:00:00",
+          "nonempty": 181886,
+          "occurrences": 222440,
+          "mean_basket_size": 0.30747964557731916,
+          "max_basket_size": 7,
+          "item_counts": {
+            "Bathroom": 54396,
+            "Bedroom": 46434,
+            "DiningRoom": 14410,
+            "Kitchen": 61455,
+            "LivingRoom": 5044,
+            "OutsideDoor": 9802,
+            "WorkArea": 30899
+          },
+          "basket_size_histogram": [
+            541544,
+            155159,
+            16488,
+            7279,
+            2404,
+            485,
+            70,
+            1
+          ]
+        }
+      },
+      "legacy_15min_exact": true,
+      "legacy_15min_sha256": "5fd963c53b6c4103ea5aad5796c86646f8239c86cc0ce6b7c39892b163035a81",
+      "all_masks_sha256": "3adb5d73350fa71c0d23757357e4cd6bdfa0def2a4da7afaacb2fc36bca9feb7"
+    },
+    "mv001": {
+      "house": "mv001",
+      "source": "dataset/casas/labeled_data/labeled/mv001.csv",
+      "source_sha256": "74b1a88512b63297847a1fea1be1d3b8cd9fe6424b574e6417eeeb14e0334b2e",
+      "source_rows": 3368850,
+      "messages": {
+        "ON": 1677132,
+        "OFF": 1677353,
+        "OPEN": 7189,
+        "CLOSE": 7176
+      },
+      "out_of_order_rows": 1,
+      "on_events": 1677132,
+      "source_first_on": "2013-07-11T07:29:23.044690",
+      "source_last_on": "2017-06-28T13:03:55.682954",
+      "origin": "2013-07-11T07:00:00",
+      "T": 2085484,
+      "bin_minutes": 1,
+      "time_zone": "Unspecified in source; recorded local civil timestamps, no UTC/DST inference.",
+      "dictionary": {
+        "Bathroom": 1,
+        "Bedroom": 2,
+        "Kitchen": 3,
+        "LaundryRoom": 4,
+        "LivingRoom": 5,
+        "Office": 6,
+        "OutsideDoor": 7
+      },
+      "pilot_minutes": 10080,
+      "segments": {
+        "pilot": {
+          "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-casas-v1/mv001/pilot.txt",
+          "sha256": "285ef05d50ca2d38ea3b72c3790be9f146a3eede6b6c307a8f8772d986a1a6a2",
+          "T": 10080,
+          "offset_minutes": 0,
+          "origin": "2013-07-11T07:00:00",
+          "nonempty": 1868,
+          "occurrences": 2915,
+          "mean_basket_size": 0.28918650793650796,
+          "max_basket_size": 7,
+          "item_counts": {
+            "Bathroom": 705,
+            "Bedroom": 538,
+            "Kitchen": 274,
+            "LaundryRoom": 224,
+            "LivingRoom": 746,
+            "Office": 286,
+            "OutsideDoor": 142
+          },
+          "basket_size_histogram": [
+            8212,
+            1221,
+            387,
+            147,
+            94,
+            12,
+            6,
+            1
+          ]
+        },
+        "evaluation": {
+          "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-casas-v1/mv001/evaluation.txt",
+          "sha256": "27570117d58b780ec3b9b2540da5ade63b90ae5657923d12f4dd6840811c7034",
+          "T": 2075404,
+          "offset_minutes": 10080,
+          "origin": "2013-07-18T07:00:00",
+          "nonempty": 283248,
+          "occurrences": 473037,
+          "mean_basket_size": 0.227925261780357,
+          "max_basket_size": 7,
+          "item_counts": {
+            "Bathroom": 102980,
+            "Bedroom": 100455,
+            "Kitchen": 52039,
+            "LaundryRoom": 34452,
+            "LivingRoom": 123700,
+            "Office": 41076,
+            "OutsideDoor": 18335
+          },
+          "basket_size_histogram": [
+            1792156,
+            167645,
+            68574,
+            26405,
+            15358,
+            4088,
+            1089,
+            89
+          ]
+        }
+      },
+      "legacy_15min_exact": true,
+      "legacy_15min_sha256": "37b1d954c1aefc637c0497038432962c3956910e503dfb9f64f0702027fc35eb",
+      "all_masks_sha256": "9e31f0c5fbdc06a442e89b612f3c38dee79a8d36851c2244ac23e240a0203a02"
+    }
+  },
+  "execution_order": [
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 5,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 0
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 24,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 719,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 1
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 0,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 3
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 119,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    },
+    {
+      "house": "mv001",
+      "params": {
+        "window_span": 359,
+        "threshold": 12,
+        "min_lag": 1,
+        "max_lag": 15,
+        "max_length": null
+      },
+      "repeat": 4
+    },
+    {
+      "house": "hh113",
+      "params": {
+        "window_span": 359,
+        "threshold": 6,
+        "min_lag": 1,
+        "max_lag": 30,
+        "max_length": null
+      },
+      "repeat": 2
+    }
+  ]
+}

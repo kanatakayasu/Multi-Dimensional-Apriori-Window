@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "run_id": "iccde-20261204-ex1-four-profiles-v1",
+  "cases": 40,
+  "grid_trials": 88000,
+  "native_output_checks": 9640,
+  "cost_comparison": false,
+  "nonempty_ground_truth_cases": 40,
+  "unchanged_localized_control_records": 80,
+  "report_sha256": "03e96bcd728c51569ffe089a875076e7e0d9cb8a9b405e080a207d5f53450de4",
+  "audit_sha256": "04dd405ed88b895162117725088d7e8a0883ae0295213f1773420dd593664bfe",
+  "figure_provenance_sha256": "9083cd14a4ac71bfb4857e8daff19bc0c4becd610995c52486420b70c82ba1cd",
+  "regression_tests": {
+    "command": "python3 -m pytest experiments/iccde/tests -q",
+    "passed": 77,
+    "focused_tests_passed": 16
+  },
+  "manuscript_ex1_replaced": false,
+  "figure_visual_check": "passed",
+  "results_document_sha256": "106a45d00ac1bb6d34cd0e3b960e4afa0293256eb404e066fcb23bff4943203c"
+}

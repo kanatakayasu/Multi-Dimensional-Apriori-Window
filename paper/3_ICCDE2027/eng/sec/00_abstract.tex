@@ -1,0 +1,18 @@
+\begin{abstract}
+In retail, epidemiology, and logistics, identifying recurring event combinations and their periods of concentration helps analysts investigate changes in behavior and operations.
+We propose Lagged Apriori-Window to exactly enumerate locally frequent patterns and all their dense intervals using a threshold on sliding-window occurrence counts.
+
+Building on Apriori-Window, which extracts simultaneous itemsets and their dense intervals, we extend the target to event patterns satisfying a specified lag range.
+Qualifying antecedent times are counted once; matching consequents may lie outside the window.
+We adapt two acceleration techniques to this search.
+Apriori Interval Pruning uses dense intervals of complete antecedents obtained by ordinary Apriori-Window and those of subpatterns to restrict candidates and search ranges before lag matching.
+Scan Stride Skipping operates on qualifying antecedent occurrence lists and skips window evaluations whose results are already determined.
+
+We prove that both accelerations preserve the complete output.
+On common symbolic sequences with three synthetic occurrence profiles, our method matched direct enumeration.
+We assessed agreement with our window condition for G-LSP and SSPMTW, whose local-frequency and period definitions differ.
+Ablation across three profiles showed 12.1--17.6-fold speedups over the variant using neither technique in mean lag-stage runtime, excluding ordinary preprocessing.
+For three profiles with one million time points, mean lag-stage runtime was 4.79--7.03 seconds.
+\end{abstract}
+
+\keywords{data mining, frequent pattern mining, temporal pattern mining, Apriori}

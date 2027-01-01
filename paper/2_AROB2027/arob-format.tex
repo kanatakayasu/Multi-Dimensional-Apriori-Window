@@ -1,0 +1,33 @@
+% Shared XeLaTeX font settings for the English paper and Japanese companion.
+% AROB.cls loads the legacy Times package; fontspec supplies the actual TU fonts.
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}[Ligatures=TeX]
+\usepackage{etoolbox}
+% Use supported Computer Modern math sizes at 11pt text (author superscripts).
+\DeclareMathSizes{11}{10.95}{8}{6}
+\setlength{\emergencystretch}{1em}
+
+% FORMAT [Major] [P1]: Apply the font sizes stated in the AROB author guide.
+% Keep the official class's page dimensions, spacing, and title contents.
+\makeatletter
+\patchcmd{\@maketitle}
+  {\fontsize{15pt}{15pt} \bf}
+  {\normalfont\fontsize{12pt}{14pt}\selectfont\bfseries}
+  {}{\PackageError{arob-format}{AROB title font patch failed}{Check AROB.cls.}}
+\patchcmd{\@maketitle}
+  {\large\@author}
+  {\normalfont\fontsize{11pt}{13pt}\selectfont\@author}
+  {}{\PackageError{arob-format}{AROB author font patch failed}{Check AROB.cls.}}
+\patchcmd{\section}
+  {\large\rm\bf\MakeUppercase}
+  {\centering\normalfont\fontsize{11pt}{13pt}\selectfont\bfseries\MakeUppercase}
+  {}{\PackageError{arob-format}{AROB section font patch failed}{Check AROB.cls.}}
+\patchcmd{\subsection}
+  {\rm\bf}
+  {\normalfont\normalsize\bfseries}
+  {}{\PackageError{arob-format}{AROB subsection font patch failed}{Check AROB.cls.}}
+\makeatother
+
+% Keep references, including URLs, in the surrounding Times face.
+\AtBeginEnvironment{thebibliography}{\normalfont}
+\AtBeginDocument{\urlstyle{same}}

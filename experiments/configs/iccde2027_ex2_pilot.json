@@ -1,0 +1,17 @@
+{
+  "stage": "EX-2-pilot",
+  "base": {"N": 24, "W": 120, "theta": 10, "min_lag": 1, "max_lag": 12},
+  "profiles": ["localized", "misaligned", "fragmented", "dense"],
+  "lengths": [1000, 10000],
+  "extra_localized_lengths": [100000],
+  "methods": ["full", "window-apriori", "global-localize"],
+  "fixed_lags": [1, 6, 12],
+  "fixed_length": 10000,
+  "fixed_methods": ["full", "fixed-tag"],
+  "seeds": [202700],
+  "repetitions": 1,
+  "order_seed": 20261130,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "clock_discontinuity_seconds": 5
+}

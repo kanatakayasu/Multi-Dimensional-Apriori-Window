@@ -1,0 +1,44 @@
+{
+  "retrieved_on": "2027-01-01",
+  "landing_page": "https://www.ai-gakkai.or.jp/sig/announce/sig-style/",
+  "archive_url": "https://www.ai-gakkai.or.jp/download/jsai_sig-1_0_0.zip",
+  "archive_sha256": "4ec01673aa29a891f534636ff00231ed0ca87e40de1767b870c6dd653d82befe",
+  "extraction": "Official archive contents preserved byte for byte.",
+  "files": [
+    {
+      "path": "jsai_sig-1_0_0/fig.eps",
+      "sha256": "2f1ceff2d37537b7160a5fb9bd198a8b043fed8e5b862b2f46130437ec1aa369",
+      "bytes": 23579
+    },
+    {
+      "path": "jsai_sig-1_0_0/jsaisig.sty",
+      "sha256": "c3e42e206e9ae3ee9a73a9c54604fcab9550f3bd8a8d1c0a07e5a3f07a30e2b9",
+      "bytes": 988
+    },
+    {
+      "path": "jsai_sig-1_0_0/readme.txt",
+      "sha256": "314c3ca1dc42dde3e6fa5e3b1cd365f8e8724494dc9660768ef095808c7bdcc2",
+      "bytes": 635
+    },
+    {
+      "path": "jsai_sig-1_0_0/samplev1.pdf",
+      "sha256": "8c1de611a0bd631d5162db76205572b1e80b6518dfe7222c0c0594288ddadc38",
+      "bytes": 39784
+    },
+    {
+      "path": "jsai_sig-1_0_0/samplev1.tex",
+      "sha256": "b11e8402391cbb80e23361eeb698f6f8ee8a3ec873c583063d028782ecd2854a",
+      "bytes": 3416
+    },
+    {
+      "path": "jsai_sig-1_0_0/templatev1.dot",
+      "sha256": "40984b58499efee9700644bd8406a69e008c94ed18583cc3225809cbd52338d1",
+      "bytes": 23040
+    },
+    {
+      "path": "jsai_sig-1_0_0/templatev1.tex",
+      "sha256": "0c7d9a6aba751733b914024966a16fbd98c5bc1fd63a08db87b60f896a684b0f",
+      "bytes": 1709
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "checked_on": "2026-12-03",
+  "doi": "10.20965/jaciii.2019.p0402",
+  "publisher_request": {
+    "url": "https://www.fujipress.jp/main/wp-content/themes/Fujipress/pdf_subscribed.php",
+    "form": {
+      "xid": "JACII002300030005",
+      "doi": "10.20965/jaciii.2019.p0402"
+    },
+    "status": 200,
+    "result_url": "https://www.fujipress.jp/main/wp-content/themes/Fujipress/pdf_subscribed.php",
+    "content_type": "application/pdf"
+  },
+  "paper_sha256": "8319b51cbd3036a08c24a925748600b5305235524caf6a39407390471b63007f",
+  "definitions_checked": "6-11, sections 4.1-4.2, print pages 405-406",
+  "github_searches": [
+    {
+      "query": "\"CP-growth\"",
+      "url": "https://api.github.com/search/repositories?q=%22CP-growth%22",
+      "status": 200,
+      "total_count": 8,
+      "repositories": [
+        "neelSchool/CpGrowthJourney",
+        "MyraWang0406/cps-growth-copilot",
+        "ashwathy-dt/cpt-growth-framework",
+        "Park52/leetcode-cpp-growth",
+        "daozhanglv/cp-growth-go",
+        "TheTAB56/My-Cpp-Growth-repo",
+        "Yassin-Ali-Youssry/Forecasting-CPI-Growth-Using-ARIMA",
+        "MyraWang0406/cps-growth-copilot-V2-12-28"
+      ]
+    },
+    {
+      "query": "\"Lorpunmanee\"",
+      "url": "https://api.github.com/search/repositories?q=%22Lorpunmanee%22",
+      "status": 200,
+      "total_count": 0,
+      "repositories": []
+    },
+    {
+      "query": "\"recurring\" \"inter-transaction\"",
+      "url": "https://api.github.com/search/repositories?q=%22recurring%22+%22inter-transaction%22",
+      "status": 200,
+      "total_count": 0,
+      "repositories": []
+    },
+    {
+      "query": "\"Kamonsantiroj\"",
+      "url": "https://api.github.com/search/repositories?q=%22Kamonsantiroj%22",
+      "status": 200,
+      "total_count": 0,
+      "repositories": []
+    }
+  ],
+  "spmf_cp_growth_paths": [],
+  "conclusion": "Original CP-growth code not located in these checked sources. Definition-based results are not native algorithm measurements."
+}

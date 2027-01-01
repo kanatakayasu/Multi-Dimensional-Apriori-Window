@@ -1,0 +1,2325 @@
+{
+  "run_id": "iccde-20261130-poermh-v1",
+  "created_at": "2026-11-30T12:51:29.344728+00:00",
+  "config": {
+    "stage": "EX-2-native",
+    "base": {
+      "N": 24,
+      "W": 120,
+      "theta": 10,
+      "min_lag": 1,
+      "max_lag": 12
+    },
+    "profiles": [
+      "localized",
+      "misaligned",
+      "fragmented",
+      "dense"
+    ],
+    "lengths": [
+      1000
+    ],
+    "extra_localized_lengths": [
+      10000
+    ],
+    "methods": [
+      "full",
+      "poermh-localize"
+    ],
+    "fixed_lags": [],
+    "fixed_length": 10000,
+    "fixed_methods": [
+      "full",
+      "fixed-tag"
+    ],
+    "seeds": [
+      202701,
+      202702,
+      202703,
+      202704,
+      202705
+    ],
+    "repetitions": 3,
+    "order_seed": 20261130,
+    "timeout_seconds": 600,
+    "memory_limit_bytes": 8589934592,
+    "clock_discontinuity_seconds": 5,
+    "pilot_selection": {
+      "rule": "Use the same five EX-2 range settings regardless of pilot timing; apply the fixed 600s/8GiB limits and retain resource failures."
+    },
+    "pilot_run_id": "iccde-20261130-poermh-pilot-v1"
+  },
+  "config_path": "experiments/configs/iccde2027_poermh.json",
+  "sources": {
+    "experiments/configs/taimma2027.json": "dfa860a64ff529e38403d5a0186e1ef91ccaac76fec257fba8c060832706d83e",
+    "experiments/run/taimma_experiments.py": "16cc0bc165ade2dab453260f5f4b1449da2f65ecdd19ea69850232091f2ea5f2",
+    "experiments/thesis/runtime.py": "1146683c1fc0b3fb30eaa0ca583fe3479937e32067b4d24b462a414ec943f7d9",
+    "experiments/run/thesis_ablation.py": "fa7bc0c0af7e7fd1adbf6c273417a3a583b78315b7efcb701f2cd74d7c64c666",
+    "apriori_window_pair/Cargo.toml": "85ec81f079cf671466453d89c4783420f9579990f658c14964d734d88367b1dd",
+    "apriori_window_pair/Cargo.lock": "c86a0c8b2f8b2127537919758c70faa9d3defc8102c663ce300f663506fe8685",
+    "apriori_window_pair/src/bin/iccde_worker.rs": "1d7ee3aa8d7e64e495448fcefe295e37c6a297833a127049f44655a0fb98caa4",
+    "apriori_window_pair/src/bin/poermh_worker.rs": "71d17882823d56142fea594aa6c6b0789eb42065f12a4166f1049f8f1864a717",
+    "apriori_window_pair/src/bin/taimma_worker.rs": "7c908a332f2e820dad9cd35c77a900f47539e16f6170a30f488245b38a143573",
+    "apriori_window_pair/src/comparators.rs": "ccd3bb1f0f4e07e617bb4b44129dee68bb385d9a78797be03978ee578e719c59",
+    "apriori_window_pair/src/experiment.rs": "6f5d868a3122bd85b9ffa6b3a8ae5aa66767fb80a14f180282723797c50bfd69",
+    "apriori_window_pair/src/io.rs": "2ce9c61cb00257f3913567fd25939cb8251b12d18d15e329b70519205631fc02",
+    "apriori_window_pair/src/lib.rs": "a0023b07162837fe7ceb05f14bf214e4f3d829c752e473c564c7a3f608c06793",
+    "apriori_window_pair/src/main.rs": "0f5c4c47214822d32389e9edec1bdce08c01c8ac0df6b2ee61c70ab027092822",
+    "apriori_window_pair/src/ordinary.rs": "0db5222a7665c59ff235c4c8a887a2648482923c9bc2ac49f7418ea4660a6367",
+    "apriori_window_pair/src/range.rs": "69ec4cc65b62757a36a7e1bdd25050e5f296163a79c5159a43509310d693e60b",
+    "apriori_window_pair/tests/exactness.rs": "e289bf916ac860c9377fd12d626b738d077fbea897b0adca8ee0b821ed89048a",
+    "apriori_window_pair/tests/ordinary_exactness.rs": "a964854421879d081376aff4d74e660328c8f1ee567fa1d530a13d06edbfcfcf",
+    "apriori_window_pair/tests/range_exactness.rs": "515fc49caeb3022d5cd3889205a68685fc497124c343805492870a5e05c223f8",
+    "apriori_window_1d/Cargo.toml": "2fd3b2f5011d02ebc95bfc98fda81e7e3cc41ff41758d001d319136da50fb099",
+    "apriori_window_1d/Cargo.lock": "a76c24f1257898dee142f3bc9a0f573f1c362bfa3a978d736084e69f8f64d077",
+    "apriori_window_1d/src/apriori.rs": "8716e6fa299d8ddf111a495808c8eaecf86d3e92ade93b07b34cfca277883175",
+    "apriori_window_1d/src/bin/ablation.rs": "08f8db90f25c63ce7a7da54ec2b2eeecb70fb3f9f30fdb28d79178564810b468",
+    "apriori_window_1d/src/bin/ablation_worker.rs": "40df5748b7ee34924e6293cf3135453326d378ddce89521c20b9377f44b33f18",
+    "apriori_window_1d/src/bin/arob_worker.rs": "278d0d69323d081e93c7739ef9baa7736a7eaaa10eaa0643876c7c1bd39b3b4e",
+    "apriori_window_1d/src/bin/aw_stream.rs": "1b19fd54f9311585b597dc1185c748ad6fae1b9bbbd8870498c78f6ddee45602",
+    "apriori_window_1d/src/bin/scalability.rs": "0a731742f067f4d9cf0ad372311d5f43e26f612426ed03f7c32884d8be7e1b98",
+    "apriori_window_1d/src/bin/streaming_benchmark.rs": "364d942d9fab8da3db89b52b26dc982a60a272de07a4445b741160c23daf827a",
+    "apriori_window_1d/src/interval.rs": "9113b1acb7d0574a59967186135dc0e39e830e29f4c96894fa5962a86cc8b9d4",
+    "apriori_window_1d/src/io.rs": "8ec183923b849e97f7fe56d7d06e01ccd99b0e7d101c5979f5c820f8fe999ae8",
+    "apriori_window_1d/src/lib.rs": "f595c909415b86de55222716eace20aa91404976331177fece7231ac8a1391c3",
+    "apriori_window_1d/src/main.rs": "a3eacd75d441b19926d3488089dccc252c4adb25f15781291400a2527f029c0a",
+    "apriori_window_1d/src/metrics.rs": "c2a88d091a4ee1af68504790a1eed87b1912802240fe4f326565baeed92730dd",
+    "apriori_window_1d/src/streaming.rs": "29e0e9a8703bedeb50bac850f5190d0fccffddfe4a6b1f81bc703d310fda3cc3",
+    "apriori_window_1d/src/util.rs": "82670d85dc02ec6693f4a58c30c5f233a1754933ce1fe508312a96371052052e",
+    "apriori_window_1d/tests/ablation_equivalence.rs": "271170fb0cf0c2c7ce6431fa0017cdf4a0e9c63984e22921a036d5681e11077f",
+    "apriori_window_1d/tests/pruning_metrics.rs": "98a6552f685ef8f23ef2c8bd06ce6650a2133b3115aa0664ce939a170f5201f5",
+    "apriori_window_1d/tests/streaming.rs": "a1f47ff1174d4a3b6634f673d3ff9cd0b68df175b9d3f9141bf64924ada3c0f6",
+    "apriori_window_pair/python/__init__.py": "4abfbdc1963efbac881f0dc56a789cabcdc26a3d4c61ecf73dad90b89e697abc",
+    "apriori_window_pair/python/__main__.py": "9c4ee8ecd6482778c2151a268f3251f1960ad39528302152328cfb35c4af2f7a",
+    "apriori_window_pair/python/common.py": "05c7e72aa8bb3b18d68db1bfec3b99e4eaa54297dd5466a77d76bcaef3bcc488",
+    "apriori_window_pair/python/comparators.py": "d1aafe96cd6b070bed6a197143d27d0cb2126cb8a070e0ffb6d6792a7708bd35",
+    "apriori_window_pair/python/ordinary_prototype.py": "99a7f9cae0e0c6461fd90b19c8797a5475d6e19bd5226f6ddfe5399e7add58ad",
+    "apriori_window_pair/python/prototype.py": "109ee8d7e492c4cec84272d6734977be0cdcb42bd855e4d8def8e09f5fb979c4",
+    "apriori_window_pair/python/range_prototype.py": "2940c4a13c0aa55e3643ccb8a71cd08068767e4a0fcd05c5068b4350d2b82a2d",
+    "apriori_window_pair/python/reference.py": "76ea6f7d379ba6b292590d60b2bdd03f69f67328327db6d41a49e49ad19e8436",
+    "apriori_window_pair/python/tests/test_cli.py": "41005d54c560059fd0191e88f056e1d5bb1d719cc39b4afec0b6f9d53034fb2a",
+    "apriori_window_pair/python/tests/test_comparators.py": "a3fc219f307f0606562acdda840bc4324e38e863deed9bbd57e23ac01d153022",
+    "apriori_window_pair/python/tests/test_external_candidates.py": "4fa179e9ad8e3180ecd8fa72759f20b172b7e6ff969fd242e352ab751780aae6",
+    "apriori_window_pair/python/tests/test_ordinary.py": "a5bfaa9dc955f5f609a620c41e6994deec492f048b35f56631b2f0ba073bbe90",
+    "apriori_window_pair/python/tests/test_pair.py": "e4d762f52011e747c1043b58fe4012764e53aaa0e141bd9726b015dc486c7441",
+    "apriori_window_pair/python/tests/test_range.py": "bdf8bdd84b15d4a48237e0f003e7f6944baef75918fe3f2077366a2be2fa4756",
+    "apriori_window_pair/python/tests/test_variants.py": "45facff81dc85a034d023c4d58556f8935d6a9107d2ff24f2cb501b1145cd998",
+    "experiments/taimma/generate.py": "3e98f40aacf3e98f21ebeecfdfb7665adabdc8edc380145ee79edf05be311caa",
+    "experiments/taimma/runner.py": "494026daf281eca04c47242bfaeaf9178e10249e638eb8625d7619d66e9e1854",
+    "experiments/configs/iccde2027_poermh.json": "e26ac9ecf908a9c5da29aa4d3e6b6bc74bf54f022a3d61f585fe7ca03715a516",
+    "experiments/iccde/benchmark.py": "4c3602ecdc95840bfd27eadb2de76086a85408421cec0886bdd8edbb2be8521b",
+    "experiments/iccde/correctness.py": "cd131dbb951275acb3d2d3ec5d0983a726e2f4809c58cdac50bac82747bde381",
+    "experiments/iccde/casas.py": "d21b0989e92efb27ee6473c97fef024bb0945fec19e8fb5761150292cfbb3c1f",
+    "experiments/iccde/paper_assets.py": "f9b9d1a33dba0bb4f71ce4d29869ef463e7fee3e58504d7852c89db246aca361",
+    "experiments/iccde/poermh.py": "c6a27f4ee8a76d3813109a49e2594d9a032f8a67db876cd7fb51ba584dd1f149",
+    "experiments/iccde/__init__.py": "a6d7fd0f77a5f136b627b03d9ce21888fc157dfd6a08bf6d68a73f20e607e2cd",
+    "experiments/iccde/casas_report.py": "dcaf2f28d32d88a932720a6a455f56e5fd8cd1f7fcf82486884c2f43e83b3e59",
+    "experiments/iccde/common.py": "4f7f4e6c09c0bb7f57c54d137841c7e9e8211d26a63073513dfd358926f01740"
+  },
+  "binary_sha256": "5b017b57f538a656550a3444b2e883d30d168a7f00da50142d300954b788f8ec",
+  "git_head": "49a7791a32645ae0f69055c2b3aef3b1f752dc62",
+  "git_status": "M apriori_window_pair/python/comparators.py\n M apriori_window_pair/src/comparators.rs\n M apriori_window_pair/src/lib.rs\n M experiments/iccde/benchmark.py\n M experiments/iccde/paper_assets.py\n M experiments/iccde/report.py\n M experiments/registry/experiments.csv\n M paper/ICCDE2027/doc/experiment_assets.json\n M paper/ICCDE2027/eng/sec/05_experiments.tex\n M paper/ICCDE2027/jpn/sec/05_experiments.tex\n M paper/ICCDE2027/research/refs.bib\n?? apriori_window_pair/python/tests/test_external_candidates.py\n?? apriori_window_pair/src/bin/poermh_worker.rs\n?? experiments/configs/iccde2027_ex5.json\n?? experiments/configs/iccde2027_ex5_pilot.json\n?? experiments/configs/iccde2027_poermh.json\n?? experiments/configs/iccde2027_poermh_pilot.json\n?? experiments/iccde/casas.py\n?? experiments/iccde/casas_report.py\n?? experiments/iccde/java/\n?? experiments/iccde/poermh.py\n?? experiments/iccde/tests/test_casas.py\n?? experiments/reports/iccde-20261130-ex5-pilot-v1/\n?? experiments/reports/iccde-20261130-ex5-v1/\n?? experiments/reports/iccde-20261130-poermh-check-v1/\n?? experiments/reports/iccde-20261130-poermh-check-v2/\n?? experiments/reports/iccde-20261130-poermh-pilot-v1/\n?? paper/ICCDE2027/doc/ex5_protocol.md\n?? paper/ICCDE2027/doc/ex5_results.md\n?? paper/ICCDE2027/doc/poermh_protocol.md\n?? paper/ICCDE2027/eng/fig/ex5_hh113.pdf\n?? paper/ICCDE2027/eng/fig/ex5_mv001.pdf\n?? paper/ICCDE2027/tables/ex5_rows.tex",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)\nbinary: rustc\ncommit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc\ncommit-date: 2025-06-23\nhost: aarch64-apple-darwin\nrelease: 1.88.0\nLLVM version: 20.1.5",
+    "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+    "cpu": "Apple M2 Max",
+    "memory": "68719476736",
+    "cpus": 12,
+    "threads": 1,
+    "cache_policy": "No cache flush or hidden warmup. Inputs generated before randomized serial trials."
+  },
+  "java": {
+    "native_archive_sha256": "bbfcd5a5c4312614b1a08012af55b321b9ce93c0c2b457d0e21da501171ee2d4",
+    "native_sources": {
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/tools/MemoryLogger.java": "37d9f810d860663f644635120645461af29433b2f699a8a1da6c2fc3ab429114",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.java": "4e4aa27a5c7a7a9e5196d94ae9da2fd9ebf53e0bcb4659e1a11ccf55c9ce7838",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/EventSetAppear.java": "3485d2457ff1e9bddfa29185384588b07a02cfb8290164ef224cbce995f398c6",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/RuleInterval.java": "4f12cfdbf10748b86bfbac53545c47cb894e3690ab017014ec791d6fd67d91c8",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/POERRule.java": "4d4cfe4957581787fca6b584f207998df1c84e16a9695c86f8f29bc0eafd13b2",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/Interval.java": "b75c6a136ae3d3ea1a5382a60f75a9bae64a4ab9ef69dc06c78789b5a286d814",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/POERParas.java": "b9daca033f632d844e63d44e642e41dedc3d852f7245f3a64d5b4665b28fbab8",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/poerm/POERRuleOccur.java": "534869ce1fb7c7730d23ec58de569df503c6cc8aec20538b41ac7ce3b3a877aa",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/general/AbstractEpisode.java": "7142f01f24670222ae519c2cce6a2e05600482c7fa6970ea89415b3d86e1a7e7",
+      "runs/iccde-poermh-source-20261130/source/ca/pfv/spmf/algorithms/episodes/emma/EpisodeEMMA.java": "ad9609c9485acac1165128cb4126db65854e957de598298a0ab88ec578f2f056"
+    },
+    "adapter_sha256": "592a147ca7ddb7ae11a4cf9609266b843946b6b3d944709f1eac8d18b29831e8",
+    "java": "/opt/homebrew/Cellar/openjdk/23.0.2/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "java_binary_sha256": "5fdedc15c72fe0fd11424a3523cc33a0ff7a1b3da95df542fec1f273c583e0da",
+    "java_version": "openjdk version \"23.0.2\" 2025-01-21\nOpenJDK Runtime Environment Homebrew (build 23.0.2)\nOpenJDK 64-Bit Server VM Homebrew (build 23.0.2, mixed mode, sharing)\n",
+    "java_options": [
+      "-Xms32m",
+      "-Xmx7g",
+      "-XX:+UseSerialGC",
+      "-XX:ActiveProcessorCount=1"
+    ],
+    "classes": {
+      "PoermhBridge.class": "3e8aad5f06bf95a2efe2466b11939a6f6bac1f5562e1651f2d5c20e7055bf8b9",
+      "ca/pfv/spmf/tools/MemoryLogger.class": "97d96c8b69bcb090003b1e149dc64941ec178d3ca96c22ba0f0e9ed3d7c58675",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator2.class": "53be1d1ee8483841bcf24231d25f298c18a78eebceffa5421dcb3affbb7f30f5",
+      "ca/pfv/spmf/algorithms/episodes/poerm/EventSetAppear.class": "74ef1ca7301f3de8fa62fdc56cc08f6414176da9e6b47a079be21f20886a9b12",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator.class": "40f5ba1f73ccc3d63a58f1a87aeff202472d8c5dd804a66c0f058406e2186fd7",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency.class": "8dc9ff332241dfb3380e55a9d7bd13d18660840573722221a93487a94f9f9259",
+      "ca/pfv/spmf/algorithms/episodes/poerm/RuleInterval.class": "cfcd06cc31a45e8bd472c28286684992d4d9e6fedb22f4844dbbab04a8a53e28",
+      "ca/pfv/spmf/algorithms/episodes/poerm/AlgoPOERMHeadFrequency$myComparator4.class": "936b846f98a31b737dd4c46b13007f036a4b21efea6ab88e201a40dbf082b2a0",
+      "ca/pfv/spmf/algorithms/episodes/poerm/POERRule.class": "6430c8934ac17c3b4b1f4c2e8f6fc2865f459a7f0775908500ca9c763bba431b",
+      "ca/pfv/spmf/algorithms/episodes/poerm/Interval.class": "0e3b3b204801c3695fe0227b757c7c2768b3267ed4a1979ffae3625dff6f6c43",
+      "ca/pfv/spmf/algorithms/episodes/poerm/POERParas.class": "f784cb8b88628dea1c528d355efcb56bebfc98e0f7ce522c232bce155d8dec7c",
+      "ca/pfv/spmf/algorithms/episodes/poerm/POERRuleOccur.class": "01c96d9843e933eb91b5d79b023feaf26ca552fef5da39c1b484fead50936089",
+      "ca/pfv/spmf/algorithms/episodes/general/AbstractEpisode.class": "0efaf06e0f7d222b19ec6ed713ad7670a3a5dd19fd2d51039707948206add157",
+      "ca/pfv/spmf/algorithms/episodes/emma/EpisodeEMMA.class": "ee4f55b8a8539dc53d74c1fa82bfffd5ed69e1590bb0dfc792c1621973be1556"
+    },
+    "native_changes": "None. The adapter suppresses native debug stdout, transforms input, and exports candidates."
+  },
+  "java_path": "/opt/homebrew/opt/openjdk/bin/java",
+  "native_completeness_run": "iccde-20261130-poermh-check-v2",
+  "poermh_worker_sha256": "46bd7dca7cd41a4bc00c2ffa36e8325cfa5134914f975261aadad4894112318a",
+  "full_binary_source_archive": "runs/iccde-20261130-ex2-v1/source",
+  "native_timing": "Pipeline includes JVM startup, input conversion/native reread, native candidates, transfer, and Rust localization. Compare worker_wall_seconds including I/O for both workers; mining_seconds has unequal I/O boundaries.",
+  "native_memory": "Store sampled aggregate RSS and sum of parent/Java kernel peaks as a conservative upper bound; the sum is not simultaneous peak RSS.",
+  "conditions": [
+    {
+      "id": "localized-1000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false
+    },
+    {
+      "id": "localized-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "localized",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false
+    },
+    {
+      "id": "misaligned-1000-1-12-full",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false
+    },
+    {
+      "id": "misaligned-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "misaligned",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false
+    },
+    {
+      "id": "fragmented-1000-1-12-full",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false
+    },
+    {
+      "id": "fragmented-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "fragmented",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false
+    },
+    {
+      "id": "dense-1000-1-12-full",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false
+    },
+    {
+      "id": "dense-1000-1-12-poermh-localize",
+      "source": {
+        "profile": "dense",
+        "T": 1000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false
+    },
+    {
+      "id": "localized-10000-1-12-full",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "full",
+      "auxiliary": false
+    },
+    {
+      "id": "localized-10000-1-12-poermh-localize",
+      "source": {
+        "profile": "localized",
+        "T": 10000,
+        "N": 24
+      },
+      "params": {
+        "window_span": 120,
+        "threshold": 10,
+        "min_lag": 1,
+        "max_lag": 12,
+        "max_length": null
+      },
+      "method": "poermh-localize",
+      "auxiliary": false
+    }
+  ],
+  "inputs": {
+    "9029279586e42291d8fb": {
+      "profile": "localized",
+      "T": 1000,
+      "N": 24,
+      "seed": 202701,
+      "occurrences": 2142,
+      "nonempty": 830,
+      "mean_basket_size": 2.142,
+      "max_basket_size": 7,
+      "item_counts": [
+        47,
+        35,
+        41,
+        49,
+        37,
+        194,
+        187,
+        186,
+        232,
+        222,
+        213,
+        225,
+        38,
+        39,
+        33,
+        42,
+        37,
+        33,
+        41,
+        39,
+        46,
+        36,
+        49,
+        41
+      ],
+      "basket_size_histogram": [
+        170,
+        218,
+        235,
+        175,
+        117,
+        53,
+        28,
+        4
+      ],
+      "sha256": "cc6e09832319072ba42a88199446de3f163bca8861ae7305fa26edee41935f57",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/9029279586e42291d8fb.txt"
+    },
+    "cac601a8510e002376a9": {
+      "profile": "localized",
+      "T": 1000,
+      "N": 24,
+      "seed": 202702,
+      "occurrences": 1560,
+      "nonempty": 768,
+      "mean_basket_size": 1.56,
+      "max_basket_size": 8,
+      "item_counts": [
+        74,
+        81,
+        38,
+        48,
+        46,
+        198,
+        189,
+        186,
+        56,
+        45,
+        52,
+        39,
+        44,
+        43,
+        37,
+        42,
+        43,
+        37,
+        35,
+        44,
+        38,
+        49,
+        39,
+        57
+      ],
+      "basket_size_histogram": [
+        232,
+        306,
+        246,
+        135,
+        55,
+        22,
+        2,
+        1,
+        1
+      ],
+      "sha256": "2630b031a9ffa87ea1ea784f20f7370d08a9fcfa60bf3aa89477a123795ae581",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/cac601a8510e002376a9.txt"
+    },
+    "c0d419faa847dd354713": {
+      "profile": "localized",
+      "T": 1000,
+      "N": 24,
+      "seed": 202703,
+      "occurrences": 1801,
+      "nonempty": 775,
+      "mean_basket_size": 1.801,
+      "max_basket_size": 7,
+      "item_counts": [
+        34,
+        48,
+        45,
+        37,
+        53,
+        53,
+        61,
+        47,
+        235,
+        236,
+        211,
+        222,
+        43,
+        39,
+        47,
+        41,
+        54,
+        43,
+        51,
+        39,
+        40,
+        51,
+        39,
+        32
+      ],
+      "basket_size_histogram": [
+        225,
+        231,
+        250,
+        166,
+        83,
+        32,
+        11,
+        2
+      ],
+      "sha256": "21f5e42f959ff726e943b569f9c2ae81cc5c884e6852fa6292e5d06a0fa2c09e",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/c0d419faa847dd354713.txt"
+    },
+    "58258dee91f7c8332ea0": {
+      "profile": "localized",
+      "T": 1000,
+      "N": 24,
+      "seed": 202704,
+      "occurrences": 1783,
+      "nonempty": 774,
+      "mean_basket_size": 1.783,
+      "max_basket_size": 8,
+      "item_counts": [
+        66,
+        59,
+        79,
+        82,
+        75,
+        40,
+        27,
+        36,
+        208,
+        213,
+        201,
+        192,
+        35,
+        33,
+        51,
+        36,
+        38,
+        46,
+        51,
+        53,
+        43,
+        46,
+        44,
+        29
+      ],
+      "basket_size_histogram": [
+        226,
+        259,
+        221,
+        163,
+        82,
+        35,
+        9,
+        4,
+        1
+      ],
+      "sha256": "365ffb15565349b6579efc069405375821267795c70e4e67d917dd3ea78e1e63",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/58258dee91f7c8332ea0.txt"
+    },
+    "1307573ed10525b0bf59": {
+      "profile": "localized",
+      "T": 1000,
+      "N": 24,
+      "seed": 202705,
+      "occurrences": 1417,
+      "nonempty": 728,
+      "mean_basket_size": 1.417,
+      "max_basket_size": 6,
+      "item_counts": [
+        30,
+        34,
+        202,
+        179,
+        180,
+        35,
+        43,
+        43,
+        40,
+        32,
+        55,
+        48,
+        31,
+        35,
+        54,
+        39,
+        46,
+        42,
+        46,
+        42,
+        43,
+        39,
+        37,
+        42
+      ],
+      "basket_size_histogram": [
+        272,
+        315,
+        226,
+        120,
+        48,
+        16,
+        3
+      ],
+      "sha256": "f580287785139ac2833b760021aa40db102f4c3f4a7eb32fb759db530f37b5fd",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/1307573ed10525b0bf59.txt"
+    },
+    "36bb41ea6552b5134834": {
+      "profile": "misaligned",
+      "T": 1000,
+      "N": 24,
+      "seed": 202701,
+      "occurrences": 1215,
+      "nonempty": 723,
+      "mean_basket_size": 1.215,
+      "max_basket_size": 7,
+      "item_counts": [
+        0,
+        185,
+        168,
+        49,
+        37,
+        39,
+        46,
+        44,
+        41,
+        35,
+        43,
+        54,
+        38,
+        39,
+        33,
+        42,
+        37,
+        33,
+        41,
+        39,
+        46,
+        36,
+        49,
+        41
+      ],
+      "basket_size_histogram": [
+        277,
+        386,
+        220,
+        90,
+        19,
+        6,
+        1,
+        1
+      ],
+      "sha256": "e1a0279f98a132355c6f35508b8066f936831ff87854af4fce21e2e909471a1f",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/36bb41ea6552b5134834.txt"
+    },
+    "dfcb0a6b67e777039448": {
+      "profile": "misaligned",
+      "T": 1000,
+      "N": 24,
+      "seed": 202702,
+      "occurrences": 1202,
+      "nonempty": 697,
+      "mean_basket_size": 1.202,
+      "max_basket_size": 5,
+      "item_counts": [
+        101,
+        0,
+        92,
+        48,
+        46,
+        74,
+        73,
+        68,
+        56,
+        45,
+        52,
+        39,
+        44,
+        43,
+        37,
+        42,
+        43,
+        37,
+        35,
+        44,
+        38,
+        49,
+        39,
+        57
+      ],
+      "basket_size_histogram": [
+        303,
+        371,
+        204,
+        77,
+        33,
+        12
+      ],
+      "sha256": "e2da3606896b686fe56d22a806ad992cb2116cc1d5cbeed813d8b76ac0360759",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/dfcb0a6b67e777039448.txt"
+    },
+    "71bb2a2a519b9e8f95a3": {
+      "profile": "misaligned",
+      "T": 1000,
+      "N": 24,
+      "seed": 202703,
+      "occurrences": 1214,
+      "nonempty": 656,
+      "mean_basket_size": 1.214,
+      "max_basket_size": 6,
+      "item_counts": [
+        163,
+        163,
+        0,
+        37,
+        53,
+        36,
+        46,
+        32,
+        40,
+        45,
+        34,
+        46,
+        43,
+        39,
+        47,
+        41,
+        54,
+        43,
+        51,
+        39,
+        40,
+        51,
+        39,
+        32
+      ],
+      "basket_size_histogram": [
+        344,
+        316,
+        188,
+        102,
+        38,
+        8,
+        4
+      ],
+      "sha256": "6868348993543692bd9d69fa3685eb75f5f30654b57f65d6cb962e86013c5a32",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/71bb2a2a519b9e8f95a3.txt"
+    },
+    "f0453250a14e5aae8986": {
+      "profile": "misaligned",
+      "T": 1000,
+      "N": 24,
+      "seed": 202704,
+      "occurrences": 1353,
+      "nonempty": 737,
+      "mean_basket_size": 1.353,
+      "max_basket_size": 7,
+      "item_counts": [
+        0,
+        161,
+        145,
+        51,
+        45,
+        63,
+        44,
+        54,
+        70,
+        72,
+        76,
+        67,
+        35,
+        33,
+        51,
+        36,
+        38,
+        46,
+        51,
+        53,
+        43,
+        46,
+        44,
+        29
+      ],
+      "basket_size_histogram": [
+        263,
+        362,
+        209,
+        112,
+        37,
+        14,
+        2,
+        1
+      ],
+      "sha256": "b62c25d636c37c4874b5b507fa82eb4eccdb3e2c43dabe94adaa16301db48d5f",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/f0453250a14e5aae8986.txt"
+    },
+    "025ad5400fee3b03d5a1": {
+      "profile": "misaligned",
+      "T": 1000,
+      "N": 24,
+      "seed": 202705,
+      "occurrences": 1819,
+      "nonempty": 796,
+      "mean_basket_size": 1.819,
+      "max_basket_size": 7,
+      "item_counts": [
+        0,
+        205,
+        184,
+        32,
+        49,
+        35,
+        43,
+        43,
+        188,
+        182,
+        184,
+        178,
+        31,
+        35,
+        54,
+        39,
+        46,
+        42,
+        46,
+        42,
+        43,
+        39,
+        37,
+        42
+      ],
+      "basket_size_histogram": [
+        204,
+        276,
+        221,
+        165,
+        83,
+        34,
+        15,
+        2
+      ],
+      "sha256": "e4447548d13145dd03b6cc67d7d4d567472bca44cac67fe4e7b27328701eeeaa",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/025ad5400fee3b03d5a1.txt"
+    },
+    "c622d35e7e82466cbe20": {
+      "profile": "fragmented",
+      "T": 1000,
+      "N": 24,
+      "seed": 202701,
+      "occurrences": 1446,
+      "nonempty": 737,
+      "mean_basket_size": 1.446,
+      "max_basket_size": 7,
+      "item_counts": [
+        81,
+        64,
+        84,
+        91,
+        75,
+        80,
+        84,
+        81,
+        84,
+        75,
+        81,
+        92,
+        38,
+        39,
+        33,
+        42,
+        37,
+        33,
+        41,
+        39,
+        46,
+        36,
+        49,
+        41
+      ],
+      "basket_size_histogram": [
+        263,
+        327,
+        228,
+        105,
+        49,
+        19,
+        6,
+        3
+      ],
+      "sha256": "7dbb67d3f4e098749985f67f578e615e2f9c5a3b991537ee95493b9ae413489a",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/c622d35e7e82466cbe20.txt"
+    },
+    "a41413c26fba5c863ea9": {
+      "profile": "fragmented",
+      "T": 1000,
+      "N": 24,
+      "seed": 202702,
+      "occurrences": 1488,
+      "nonempty": 737,
+      "mean_basket_size": 1.488,
+      "max_basket_size": 7,
+      "item_counts": [
+        82,
+        87,
+        73,
+        82,
+        79,
+        85,
+        83,
+        80,
+        93,
+        82,
+        82,
+        72,
+        44,
+        43,
+        37,
+        42,
+        43,
+        37,
+        35,
+        44,
+        38,
+        49,
+        39,
+        57
+      ],
+      "basket_size_histogram": [
+        263,
+        298,
+        234,
+        126,
+        55,
+        21,
+        2,
+        1
+      ],
+      "sha256": "1ea59c8d0ed7f010294eb02946eb07c5094d4a3fd5b737630a5d1885d63de4f6",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/a41413c26fba5c863ea9.txt"
+    },
+    "f48104ec211e63b21ed0": {
+      "profile": "fragmented",
+      "T": 1000,
+      "N": 24,
+      "seed": 202703,
+      "occurrences": 1459,
+      "nonempty": 715,
+      "mean_basket_size": 1.459,
+      "max_basket_size": 7,
+      "item_counts": [
+        67,
+        77,
+        85,
+        80,
+        89,
+        79,
+        84,
+        70,
+        78,
+        81,
+        70,
+        80,
+        43,
+        39,
+        47,
+        41,
+        54,
+        43,
+        51,
+        39,
+        40,
+        51,
+        39,
+        32
+      ],
+      "basket_size_histogram": [
+        285,
+        313,
+        201,
+        113,
+        51,
+        23,
+        12,
+        2
+      ],
+      "sha256": "c6879e6ee12ca979cc6dc0b9c4461f05e37bddbe47ce893ba6f9dce50b9281bc",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/f48104ec211e63b21ed0.txt"
+    },
+    "82011fec46f2c8836df1": {
+      "profile": "fragmented",
+      "T": 1000,
+      "N": 24,
+      "seed": 202704,
+      "occurrences": 1509,
+      "nonempty": 750,
+      "mean_basket_size": 1.509,
+      "max_basket_size": 7,
+      "item_counts": [
+        92,
+        87,
+        90,
+        89,
+        82,
+        76,
+        59,
+        70,
+        91,
+        93,
+        92,
+        83,
+        35,
+        33,
+        51,
+        36,
+        38,
+        46,
+        51,
+        53,
+        43,
+        46,
+        44,
+        29
+      ],
+      "basket_size_histogram": [
+        250,
+        314,
+        229,
+        125,
+        56,
+        20,
+        4,
+        2
+      ],
+      "sha256": "ffebf0d80213d21061bd275cdb7520a4d16208ff36cc86ebd7775a4d558fcf74",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/82011fec46f2c8836df1.txt"
+    },
+    "8943417463e75cc3359c": {
+      "profile": "fragmented",
+      "T": 1000,
+      "N": 24,
+      "seed": 202705,
+      "occurrences": 1405,
+      "nonempty": 728,
+      "mean_basket_size": 1.405,
+      "max_basket_size": 7,
+      "item_counts": [
+        64,
+        68,
+        86,
+        68,
+        83,
+        76,
+        81,
+        83,
+        74,
+        66,
+        83,
+        77,
+        31,
+        35,
+        54,
+        39,
+        46,
+        42,
+        46,
+        42,
+        43,
+        39,
+        37,
+        42
+      ],
+      "basket_size_histogram": [
+        272,
+        325,
+        224,
+        107,
+        53,
+        16,
+        2,
+        1
+      ],
+      "sha256": "f2a01ce80c21a89db467b31a1b6030bcc459f0abf94605bb352ee91be76d9d6b",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/8943417463e75cc3359c.txt"
+    },
+    "8dc25e8913f387d4c594": {
+      "profile": "dense",
+      "T": 1000,
+      "N": 24,
+      "seed": 202701,
+      "occurrences": 3164,
+      "nonempty": 937,
+      "mean_basket_size": 3.164,
+      "max_basket_size": 9,
+      "item_counts": [
+        239,
+        210,
+        247,
+        251,
+        220,
+        217,
+        208,
+        206,
+        232,
+        222,
+        213,
+        225,
+        38,
+        39,
+        33,
+        42,
+        37,
+        33,
+        41,
+        39,
+        46,
+        36,
+        49,
+        41
+      ],
+      "basket_size_histogram": [
+        63,
+        133,
+        199,
+        197,
+        172,
+        126,
+        62,
+        36,
+        8,
+        4
+      ],
+      "sha256": "a887c464cb03fccab65d6d94c4677ead052ddac25053e7b16f8acc52cb8bf060",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/8dc25e8913f387d4c594.txt"
+    },
+    "187f55619ea3e10ecd02": {
+      "profile": "dense",
+      "T": 1000,
+      "N": 24,
+      "seed": 202702,
+      "occurrences": 3282,
+      "nonempty": 934,
+      "mean_basket_size": 3.282,
+      "max_basket_size": 10,
+      "item_counts": [
+        249,
+        244,
+        229,
+        238,
+        215,
+        228,
+        213,
+        210,
+        252,
+        247,
+        228,
+        221,
+        44,
+        43,
+        37,
+        42,
+        43,
+        37,
+        35,
+        44,
+        38,
+        49,
+        39,
+        57
+      ],
+      "basket_size_histogram": [
+        66,
+        116,
+        190,
+        199,
+        180,
+        116,
+        73,
+        41,
+        10,
+        6,
+        3
+      ],
+      "sha256": "93c7449f33a4ec0fe62ca23ea75f1c028acdba9af5147b00fc2d833f67d24177",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/187f55619ea3e10ecd02.txt"
+    },
+    "95fab2db5dec835f59a9": {
+      "profile": "dense",
+      "T": 1000,
+      "N": 24,
+      "seed": 202703,
+      "occurrences": 3146,
+      "nonempty": 926,
+      "mean_basket_size": 3.146,
+      "max_basket_size": 10,
+      "item_counts": [
+        221,
+        220,
+        212,
+        207,
+        203,
+        221,
+        220,
+        207,
+        238,
+        239,
+        214,
+        225,
+        43,
+        39,
+        47,
+        41,
+        54,
+        43,
+        51,
+        39,
+        40,
+        51,
+        39,
+        32
+      ],
+      "basket_size_histogram": [
+        74,
+        132,
+        197,
+        199,
+        152,
+        125,
+        74,
+        36,
+        6,
+        4,
+        1
+      ],
+      "sha256": "0cf93add1541664a117f11bdf47f56bab6de966737683c8c1e0ecd4cc9dadc9c",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/95fab2db5dec835f59a9.txt"
+    },
+    "acf5a83f8a5afcf04d6c": {
+      "profile": "dense",
+      "T": 1000,
+      "N": 24,
+      "seed": 202704,
+      "occurrences": 3169,
+      "nonempty": 943,
+      "mean_basket_size": 3.169,
+      "max_basket_size": 9,
+      "item_counts": [
+        219,
+        197,
+        253,
+        261,
+        234,
+        224,
+        198,
+        206,
+        224,
+        228,
+        214,
+        206,
+        35,
+        33,
+        51,
+        36,
+        38,
+        46,
+        51,
+        53,
+        43,
+        46,
+        44,
+        29
+      ],
+      "basket_size_histogram": [
+        57,
+        152,
+        187,
+        201,
+        182,
+        100,
+        65,
+        34,
+        14,
+        8
+      ],
+      "sha256": "cea8350517929257d8046de0727ebea4270001545a19b3540dda39a93aaf51aa",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/acf5a83f8a5afcf04d6c.txt"
+    },
+    "1aa331b75d7e1cd44331": {
+      "profile": "dense",
+      "T": 1000,
+      "N": 24,
+      "seed": 202705,
+      "occurrences": 3169,
+      "nonempty": 930,
+      "mean_basket_size": 3.169,
+      "max_basket_size": 9,
+      "item_counts": [
+        228,
+        205,
+        244,
+        220,
+        220,
+        227,
+        212,
+        214,
+        232,
+        221,
+        227,
+        223,
+        31,
+        35,
+        54,
+        39,
+        46,
+        42,
+        46,
+        42,
+        43,
+        39,
+        37,
+        42
+      ],
+      "basket_size_histogram": [
+        70,
+        133,
+        182,
+        223,
+        168,
+        97,
+        68,
+        36,
+        21,
+        2
+      ],
+      "sha256": "b90b70772eb381a813c9c3029e6ecb5384aaf3be7d96917d8138281b7e524ecd",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/1aa331b75d7e1cd44331.txt"
+    },
+    "39f48099e167f6e7fd77": {
+      "profile": "localized",
+      "T": 10000,
+      "N": 24,
+      "seed": 202701,
+      "occurrences": 14772,
+      "nonempty": 7407,
+      "mean_basket_size": 1.4772,
+      "max_basket_size": 9,
+      "item_counts": [
+        709,
+        677,
+        867,
+        867,
+        832,
+        826,
+        776,
+        786,
+        873,
+        821,
+        846,
+        836,
+        423,
+        444,
+        428,
+        429,
+        402,
+        423,
+        386,
+        417,
+        434,
+        395,
+        464,
+        411
+      ],
+      "basket_size_histogram": [
+        2593,
+        3227,
+        2182,
+        1202,
+        521,
+        182,
+        76,
+        14,
+        0,
+        3
+      ],
+      "sha256": "f58d45756d9abe20348af1e27c8fea95995ee8aa232f0aedda4e58cbe1d9fe96",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/39f48099e167f6e7fd77.txt"
+    },
+    "0c43f387ce6c1ef98593": {
+      "profile": "localized",
+      "T": 10000,
+      "N": 24,
+      "seed": 202702,
+      "occurrences": 14932,
+      "nonempty": 7478,
+      "mean_basket_size": 1.4932,
+      "max_basket_size": 8,
+      "item_counts": [
+        688,
+        669,
+        854,
+        895,
+        791,
+        839,
+        768,
+        773,
+        905,
+        905,
+        848,
+        857,
+        443,
+        414,
+        390,
+        429,
+        413,
+        431,
+        466,
+        426,
+        441,
+        428,
+        449,
+        410
+      ],
+      "basket_size_histogram": [
+        2522,
+        3140,
+        2302,
+        1272,
+        520,
+        184,
+        50,
+        8,
+        2
+      ],
+      "sha256": "d64decef742099cd990ffa8823630aeb9be1b4e477289fce7568a5a55f8674b9",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/0c43f387ce6c1ef98593.txt"
+    },
+    "81cf6836ef675006fc93": {
+      "profile": "localized",
+      "T": 10000,
+      "N": 24,
+      "seed": 202703,
+      "occurrences": 15363,
+      "nonempty": 7343,
+      "mean_basket_size": 1.5363,
+      "max_basket_size": 10,
+      "item_counts": [
+        862,
+        840,
+        892,
+        879,
+        852,
+        838,
+        811,
+        808,
+        828,
+        866,
+        829,
+        832,
+        426,
+        430,
+        433,
+        438,
+        450,
+        433,
+        445,
+        446,
+        433,
+        434,
+        421,
+        437
+      ],
+      "basket_size_histogram": [
+        2657,
+        3029,
+        2160,
+        1205,
+        553,
+        249,
+        102,
+        34,
+        9,
+        0,
+        2
+      ],
+      "sha256": "5b2639b492173cfad82e11715bb1e87def76590a59c09c988fc93fe36dadc6c8",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/81cf6836ef675006fc93.txt"
+    },
+    "8fdf82f7346c5d010fbd": {
+      "profile": "localized",
+      "T": 10000,
+      "N": 24,
+      "seed": 202704,
+      "occurrences": 13833,
+      "nonempty": 7235,
+      "mean_basket_size": 1.3833,
+      "max_basket_size": 8,
+      "item_counts": [
+        923,
+        840,
+        636,
+        690,
+        655,
+        660,
+        604,
+        623,
+        826,
+        832,
+        791,
+        778,
+        358,
+        395,
+        426,
+        395,
+        433,
+        422,
+        412,
+        430,
+        460,
+        412,
+        428,
+        404
+      ],
+      "basket_size_histogram": [
+        2765,
+        3311,
+        2164,
+        1125,
+        428,
+        149,
+        45,
+        12,
+        1
+      ],
+      "sha256": "39b2fb9124667ca9aa2031523b5e1430c733ac96fa6cd36b4f9fbf85d899b6ff",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/8fdf82f7346c5d010fbd.txt"
+    },
+    "735c58a00c035d875003": {
+      "profile": "localized",
+      "T": 10000,
+      "N": 24,
+      "seed": 202705,
+      "occurrences": 13564,
+      "nonempty": 7155,
+      "mean_basket_size": 1.3564,
+      "max_basket_size": 7,
+      "item_counts": [
+        633,
+        621,
+        861,
+        853,
+        825,
+        672,
+        596,
+        628,
+        750,
+        741,
+        737,
+        728,
+        393,
+        380,
+        435,
+        408,
+        440,
+        452,
+        384,
+        401,
+        416,
+        371,
+        399,
+        440
+      ],
+      "basket_size_histogram": [
+        2845,
+        3248,
+        2219,
+        1075,
+        454,
+        123,
+        30,
+        6
+      ],
+      "sha256": "71de69dfe26a9abb4c15cd077b4304ca73bec03ece7f5c1bfe7800ba77a6891c",
+      "path": "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261130-poermh-v1/inputs/735c58a00c035d875003.txt"
+    }
+  },
+  "execution_order": [
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202702,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "dense-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-10000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-10000-1-12-full",
+      "seed": 202704,
+      "repeat": 2
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "dense-1000-1-12-full",
+      "seed": 202703,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202701,
+      "repeat": 0
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202702,
+      "repeat": 1
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-poermh-localize",
+      "seed": 202703,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202701,
+      "repeat": 1
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "fragmented-1000-1-12-poermh-localize",
+      "seed": 202704,
+      "repeat": 1
+    },
+    {
+      "condition": "localized-1000-1-12-full",
+      "seed": 202705,
+      "repeat": 2
+    },
+    {
+      "condition": "misaligned-1000-1-12-full",
+      "seed": 202702,
+      "repeat": 2
+    }
+  ]
+}

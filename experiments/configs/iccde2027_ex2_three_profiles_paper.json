@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "support_semantics": "antecedent-window-v2",
+  "seeds": [
+    202701,
+    202702,
+    202703,
+    202704,
+    202705
+  ],
+  "pilot_seed": 202699,
+  "repetitions": 3,
+  "order_seed": 20261203,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "base": {
+    "T": 100000,
+    "N": 24,
+    "W": 120,
+    "theta": 10,
+    "min_lag": 1,
+    "max_lag": 12
+  },
+  "ex2": {
+    "T": 10000,
+    "profiles": [
+      "localized",
+      "fragmented",
+      "misaligned"
+    ],
+    "variants": [
+      "full",
+      "start-scan",
+      "no-interval",
+      "no-interval-no-skip"
+    ],
+    "ordinary_variants": []
+  },
+  "ex3": {
+    "scale_profiles": [],
+    "variants": [
+      "full"
+    ],
+    "axes": {
+      "T": [
+        10000,
+        30000,
+        100000,
+        300000,
+        1000000
+      ]
+    }
+  },
+  "notes": [
+    "Publication scope authorized on 2026-12-05: EX-2 only, Localized/Fragmented/Misaligned; Dense is omitted from all three paper experiments.",
+    "Select 12 completed conditions and 240 trials from iccde-20261203-review-ex23-v1; this is a reporting selection, not a new experiment.",
+    "Keep four Lagged variants, five input seeds, three timing repetitions plus one metrics trial per seed. No new timing; frozen source data remain unchanged.",
+    "Figures use paired lag-stage runtime (mining_seconds - prepass_seconds). Error bars are sample SD across five seed means.",
+    "EX-3 uses a separate report and selection config: iccde2027_ex3_three_profiles_paper.json."
+  ]
+}

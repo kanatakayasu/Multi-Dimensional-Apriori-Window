@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "support_semantics": "antecedent-window-v2",
+  "seeds": [202701, 202702, 202703, 202704, 202705],
+  "pilot_seed": 202699,
+  "repetitions": 3,
+  "order_seed": 20261203,
+  "timeout_seconds": 600,
+  "memory_limit_bytes": 8589934592,
+  "threads": 1,
+  "base": {
+    "T": 100000,
+    "N": 24,
+    "W": 120,
+    "theta": 10,
+    "min_lag": 1,
+    "max_lag": 12
+  },
+  "ex2": {
+    "T": 10000,
+    "profiles": [],
+    "variants": [],
+    "ordinary_variants": []
+  },
+  "ex3": {
+    "scale_profiles": ["localized", "fragmented", "misaligned", "dense"],
+    "variants": ["full"],
+    "axes": {"T": [10000, 30000, 100000, 300000, 1000000]}
+  },
+  "notes": [
+    "EX-3 only: four profiles authorized on 2026-12-04. EX-1/EX-2 are not rerun.",
+    "All four profiles are measured in this new run. Previous inputs, binaries, outputs and reports remain preserved.",
+    "Generator and mining algorithms are unchanged from iccde-20261203-review-ex23-v1.",
+    "No maximum pattern size; binary presence, empty timestamps retained, antecedent-only closed window [s,s+W].",
+    "Five input seeds, three independent timing processes and one separate metrics process per seed; randomized serial order, one thread.",
+    "Store total mining and ordinary prepass times; paper runtime is their paired difference, excluding file I/O. Peak RSS covers the whole process.",
+    "Require exact full-output equality across repetitions and timing/metrics builds; audit counter identities and frozen provenance.",
+    "Timeout and resource failures remain reported; do not change thresholds, lag ranges or pattern-size limits after observing results.",
+    "20 conditions, 100 inputs, 300 timing trials and 100 metrics trials. No item-count or window/threshold/lag sensitivity axes."
+  ]
+}

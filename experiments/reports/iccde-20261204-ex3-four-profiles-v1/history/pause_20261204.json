@@ -1,0 +1,62 @@
+{
+  "run_id": "iccde-20261204-ex3-four-profiles-v1",
+  "paused_at_utc": "2026-12-04T14:50:16.723344+00:00",
+  "status": "paused_by_user",
+  "reason": "ユーザー指示：時間がかかっているため一旦停止し、途中結果を保存して別の作業へ移る。明示的な再開指示まで実験は再開しない。",
+  "expected_records": 400,
+  "completed_records": 130,
+  "remaining_records": 270,
+  "trial_statuses": {
+    "ok": 130
+  },
+  "completed_by_profile": {
+    "fragmented": 37,
+    "localized": 32,
+    "misaligned": 31,
+    "dense": 30
+  },
+  "completed_by_mode": {
+    "timing": 89,
+    "metrics": 41
+  },
+  "interrupted_unrecorded_trials": [
+    {
+      "job": {
+        "condition": "ex-3-47b16583b2a7d0803172",
+        "seed": 202701,
+        "mode": "timing",
+        "repeat": 2
+      },
+      "source": {
+        "T": 1000000,
+        "N": 24,
+        "profile": "dense"
+      },
+      "path": "runs/iccde-20261204-ex3-four-profiles-v1/trials/ae276303fb075d22e9fd",
+      "files": [
+        {
+          "name": "stdout.txt",
+          "bytes": 0
+        },
+        {
+          "name": "config.json",
+          "bytes": 335
+        },
+        {
+          "name": "stderr.txt",
+          "bytes": 0
+        },
+        {
+          "name": "resource.txt",
+          "bytes": 0
+        }
+      ]
+    }
+  ],
+  "records_sha256": "a3126b1928731ee08db2d923a1586c08a4c9a470f12720702d9a4ab065b9541f",
+  "live_run_processes": [],
+  "resume_command": "caffeinate -i python3 -u -m experiments.iccde.v2 --config experiments/configs/iccde2027_ex3_four_profiles.json --run-id iccde-20261204-ex3-four-profiles-v1 --resume",
+  "resume_policy": "既存完了レコードを再利用。未記録の中断試行は再開時に別名で保存され、再計測される。凍結した設定・ソース・バイナリが一致する場合のみ再開可能。",
+  "paper_status": "EX-3の4配置結果は未掲載。日本語EX-3本文と図は既存2配置のまま。英語・Wordも変更していない。",
+  "audit_status": "各完了試行では既存のオンライン出力照合・カウンタ検査を実施。保存後の全アーカイブ再監査は未実施。"
+}

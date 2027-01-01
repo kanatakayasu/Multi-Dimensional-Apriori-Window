@@ -1,0 +1,142 @@
+[
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_mv001.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_mv001.pdf",
+    "sha256": "2fb26708ebb211a8d23ea9d527a3becc4cf85b59e3b332c6167045192bbc394d"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_measurement_source.json",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_measurement_source.json",
+    "sha256": "b87cbb871c40b26b87f38440a58c3ff5adaef37e4a697d8eccd89c71c6f62d45"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_mv001.png",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_mv001.png",
+    "sha256": "0cd13e9b37a3c612c76993659554e12546f16b47782e38a6e2d139f6471e7106"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_output.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_output.pdf",
+    "sha256": "649d7ce98ccf0c235c9a53c730b68c7fae6567bf22418d2a9993bfa7b0a02a6f"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex5_mv001.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex5_mv001.pdf",
+    "sha256": "a3db340d2fb8f33cf4b932fb4108e08ce2adb394dd686bcd82f2d80f3bdfb379"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_memory.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_memory.pdf",
+    "sha256": "ec62bf453c1e7014219fad01490498b8db1fb66f1f0bc963a177d834135547f7"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/example_data.json",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/example_data.json",
+    "sha256": "a9323586a0bac6abb7c475419243ca2757d719f8ab5c3e3a3273242ef3848aa5"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/pruning_sweep.png",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/pruning_sweep.png",
+    "sha256": "5f3bf04782ae20036ec5ad9e2aceec3baf5fbb90b5ba672d16b0c5c0c2469c2a"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_time.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_time.pdf",
+    "sha256": "dd55c54018ff291e17b8d96c0e72bae94e88c79e9ee131e23ef5046363d73daf"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/pruning_sweep.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/pruning_sweep.pdf",
+    "sha256": "2a42542d95d0dbe6f6c8f0cfed03be058e2dd440ced3376b508773bb79cca1ce"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex5_hh113.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex5_hh113.pdf",
+    "sha256": "67a41ecf6e655ff8091f6149d5461930eab88512e35e4df689429ff8f4b6dd2f"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/pair_support.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/pair_support.pdf",
+    "sha256": "7f277c4de94d03e3fc364e0def436f7dbf75effde3f5ca3e9ccc89b191fd7204"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/pair_support.png",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/pair_support.png",
+    "sha256": "c01572b6c01b7d64eebc7868505f2ebcbef7d1781eeb67d1bf4bc4b9e23a278f"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_hh113.png",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_hh113.png",
+    "sha256": "c642f2d361f8364b9f95ba5cf4594b1a58467357c5583497e92a1fa71d26ca75"
+  },
+  {
+    "old": "paper/ICCDE2027/eng/fig/ex4_hh113.pdf",
+    "new": "paper/ICCDE2027/archive/assets/eng/fig/ex4_hh113.pdf",
+    "sha256": "0836bdad7f5939a1e77ee5ad8da9dbc1dbde38dc946d7263b60bd666fa296fc8"
+  },
+  {
+    "old": "paper/ICCDE2027/jpn/fig/ex4_mv001.pdf",
+    "new": "paper/ICCDE2027/archive/assets/jpn/fig/ex4_mv001.pdf",
+    "sha256": "4701004cb7ca30a3948e1edf48c59dd9c377c00e240e284eedce395920dcb548"
+  },
+  {
+    "old": "paper/ICCDE2027/jpn/fig/ex4_measurement_source.json",
+    "new": "paper/ICCDE2027/archive/assets/jpn/fig/ex4_measurement_source.json",
+    "sha256": "dac30adf28a2afeb90dbe57b2c5e4e4e4997369baaef153adc03370ff2a56b70"
+  },
+  {
+    "old": "paper/ICCDE2027/jpn/fig/ex4_mv001.png",
+    "new": "paper/ICCDE2027/archive/assets/jpn/fig/ex4_mv001.png",
+    "sha256": "6adfce3c16720f78ff1b6d0cc4cd7ec4cb23e1c9e3156156136bcce46031934f"
+  },
+  {
+    "old": "paper/ICCDE2027/jpn/fig/ex4_hh113.png",
+    "new": "paper/ICCDE2027/archive/assets/jpn/fig/ex4_hh113.png",
+    "sha256": "0cd60a6e0992d03d0d96c9ce38e45178951e61bba6a4a70c28d4ba96ecba7d27"
+  },
+  {
+    "old": "paper/ICCDE2027/jpn/fig/ex4_hh113.pdf",
+    "new": "paper/ICCDE2027/archive/assets/jpn/fig/ex4_hh113.pdf",
+    "sha256": "f3e5dc9923ec9ede5e7da1a12d83f3991a89cb7e18fad45c2f28d6e47623a840"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/ex2_fixed_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/ex2_fixed_rows.tex",
+    "sha256": "810a7069dce278f62a96d4ab3b48158694cae69c45b342c7e5eff35485b73e9e"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/ex2_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/ex2_rows.tex",
+    "sha256": "685ddf028d36e6c2329213b699850102ed28c1fb2c49a843660d6bb5f6cfbc6d"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/ex3_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/ex3_rows.tex",
+    "sha256": "768034a90cbab429236b6d5460f91ea7daadc45130031fb81ef46ad0b11b7df7"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/ex5_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/ex5_rows.tex",
+    "sha256": "0b0e6bd12597ac676a68e3867ec187ad68c097e08c1b5609114368829645b8d5"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/ex4_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/ex4_rows.tex",
+    "sha256": "03f09ba10f51286fa73796e0e1cd14e84eb3a84f7469a3c72ab9203abe99eea8"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/ex2_memory_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/ex2_memory_rows.tex",
+    "sha256": "a093b0dfea554949f9bcce2b9bb81c428cb24457a689d892fb9035f112af443e"
+  },
+  {
+    "old": "paper/ICCDE2027/tables/poermh_rows.tex",
+    "new": "paper/ICCDE2027/archive/assets/tables/poermh_rows.tex",
+    "sha256": "280518fd411af4e991ca2b40b60991ec2d0b8646d0a561ae0a3c4e42dcaf1615"
+  },
+  {
+    "old": "paper/ICCDE2027/jpn/table/ex1_cost.tex",
+    "new": "paper/ICCDE2027/archive/assets/jpn/table/ex1_cost.tex",
+    "sha256": "d82e5b871cc01c66bc46581afb21d5ceb89b9a84b2e59136f2aa71c24e266c7a"
+  }
+]

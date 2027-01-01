@@ -1,0 +1,113 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendices
+
+\section{Synthetic Data Generation}
+
+Synthetic streams are generated with epoch-structured item occurrence patterns.
+
+\textbf{Epoch structure.}
+Each of the $|{\mathcal{I}}|$ items $i = 0, 1, \ldots, |{\mathcal{I}}|{-}1$
+is assigned a dense epoch within the stream.
+For EX-1 and EX-2, the epoch width is
+\[
+  L_{\mathrm{ep}} = \left\lfloor \frac{T}{|{\mathcal{I}}|} \right\rfloor \times 3,
+\]
+with step width $\mathrm{step} = L_{\mathrm{ep}} - 2$ so that epochs of
+adjacent items overlap by two timesteps.
+For EX-3, $L_{\mathrm{ep}}=\lfloor T/|{\mathcal{I}}|\rfloor+100$
+and $\mathrm{step}=\lfloor T/|{\mathcal{I}}|\rfloor$, giving 100-step overlap.
+Item $i$ starts its epoch at $s_i = (i \times \mathrm{step}) \bmod T$,
+giving the epoch interval $[s_i,\; s_i + L_{\mathrm{ep}})$
+(with wraparound at boundary).
+
+\textbf{Firing probability.}
+At each timestep $t$, item $i$ appears in the stream with probability
+\[
+  p_i(t) =
+  \begin{cases}
+    0.8  & t \text{ is within item } i\text{'s epoch} \\
+    0.05 & \text{otherwise}
+  \end{cases}
+\]
+Each item is sampled independently, using random seed 42.
+
+%-----------------------------------------------------------------------
+\section{Validity of Scan Stride Skipping}
+
+\begin{lemma}[Validity of Dense Phase]\label{lem:stride_dense}
+In window $[l, l+W]$ let $c = \mathrm{sup}(X, l, W) \geq \theta$,
+and set $l_{\mathrm{dense}} = \mathit{occ}(X)[i_{\mathrm{start}} + c - \theta]$.
+Then for every $l' \in [l,\, l_{\mathrm{dense}}]$,
+$\mathrm{sup}(X, l', W) \geq \theta$.
+\end{lemma}
+
+\begin{proof}
+Let the occurrences in $[l, l+W]$ be
+$\mathit{occ}(X)[i_{\mathrm{start}}], \ldots, \mathit{occ}(X)[i_{\mathrm{start}}+c-1]$.
+For $l' \leq l_{\mathrm{dense}} = \mathit{occ}(X)[i_{\mathrm{start}}+c-\theta]$,
+the $\theta$ occurrences
+$\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta], \ldots, \mathit{occ}(X)[i_{\mathrm{start}}+c-1]$
+all lie in $[l', l'+W]$:
+lower bound $\mathit{occ}(X)[i_{\mathrm{start}}+c-\theta] \geq l'$ (by assumption);
+upper bound $\mathit{occ}(X)[i_{\mathrm{start}}+c-1] \leq l+W \leq l'+W$ (since $l \leq l'$).
+Hence $\mathrm{sup}(X, l', W) \geq \theta$.
+\end{proof}
+
+\begin{lemma}[Non-Dense Phase]\label{lem:stride_sparse}
+In window $[l, l+W]$ let $c = \mathrm{sup}(X, l, W) < \theta$.
+If the indexed occurrence exists, let
+\[
+  l_{\mathrm{new}} = \mathit{occ}(X)[i_{\mathrm{end}} + (\theta-c) - 1] - W.
+\]
+Then for every $l' \in (l,\, l_{\mathrm{new}})$,
+$\mathrm{sup}(X, l', W) < \theta$.
+\end{lemma}
+
+\begin{proof}
+Partition the occurrences in $[l', l'+W]$ into two parts.
+(i)~In $[l', l+W] \subseteq [l, l+W]$: at most $c$ occurrences.
+(ii)~In $(l+W, l'+W]$: since $l' < l_{\mathrm{new}}$ we have
+$l'+W < \mathit{occ}(X)[i_{\mathrm{end}}+(\theta-c)-1]$,
+so this part contains occurrences
+$\mathit{occ}(X)[i_{\mathrm{end}}], \ldots, \mathit{occ}(X)[i_{\mathrm{end}}+(\theta-c)-2]$,
+at most $\theta-c-1$.
+Total $\leq c + (\theta-c-1) = \theta - 1 < \theta$.
+\end{proof}
+
+%-----------------------------------------------------------------------
+\section{Validity of Apriori Interval Pruning}
+
+\begin{lemma}[Candidate Range Restriction]\label{lem:apriori}
+For an itemset $X$ of size $k$, if some $(k{-}1)$-subset $Y \subsetneq X$
+satisfies $\mathrm{sup}(Y, l, W) < \theta$ in window $[l, l+W]$,
+then $\mathrm{sup}(X, l, W) < \theta$.
+\end{lemma}
+
+\begin{proof}
+If $X \subseteq I_t$ then $Y \subset X \subseteq I_t$, so
+$\{t \in \mathit{occ}(X) : l \leq t \leq l+W\} \subseteq
+ \{t \in \mathit{occ}(Y) : l \leq t \leq l+W\}$.
+Hence $\mathrm{sup}(X, l, W) \leq \mathrm{sup}(Y, l, W) < \theta$.
+\end{proof}
+
+By Lemma~\ref{lem:apriori}, any $l$ not in the intersection
+$R_X = \bigcap_{Y \subsetneq X,\, |Y|=k-1} {\mathcal{T}}_\theta(Y)$
+cannot yield a dense window for $X$, so scanning $R_X$ alone suffices.
+
+
+%-----------------------------------------------------------------------
+\section{Confirmed Output Guarantee}
+
+\begin{lemma}[Finality of a Closed Component]\label{lem:confirmed}
+With ordered, immutable input, a dense start-point component $[a,b]$ is
+final once start $b+1$ is fully observed and non-dense.
+For $l_e=b+W$, this is observable when $l_e+1\leq s$.
+\end{lemma}
+\begin{proof}
+All windows starting at or before $b+1$ end at or before $s$, so future
+events cannot change their support. The non-dense start $b+1$ prevents
+extension to the right; the component's left boundary is already fixed.
+Thus $[a,b]$ remains maximal. Processing successive start ranges and
+retaining unfinished components emits each finite component exactly once.
+At explicit EOF, empty future events also fix the remaining windows.
+\end{proof}

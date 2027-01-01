@@ -1,0 +1,558 @@
+{
+  "run_id": "iccde-20261203-v2-ex1-structures-v1",
+  "status": "completed-with-cp-native-unavailable",
+  "cases": [
+    {
+      "name": "concentrated",
+      "params": {
+        "window_span": 2,
+        "threshold": 2,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "proposed_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "min_lag": 1,
+        "max_lag": 1,
+        "dense_start_ranges": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "native_poermh_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "antecedent_heads": 2,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "e93c10f5295dffeef33168aea116303dd058b5077ef65e4f03fbc6a39dcc4959",
+      "native_rule_count": 1,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 1,
+          "antecedent_times": [
+            0,
+            2
+          ],
+          "periodic_intervals": [
+            {
+              "interval": [
+                0,
+                2
+              ],
+              "periodic_support": 2
+            }
+          ]
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/concentrated/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/concentrated/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "dispersed",
+      "params": {
+        "window_span": 2,
+        "threshold": 2,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "proposed_target": null,
+      "native_poermh_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "antecedent_heads": 2,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "e93c10f5295dffeef33168aea116303dd058b5077ef65e4f03fbc6a39dcc4959",
+      "native_rule_count": 1,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 1,
+          "antecedent_times": [
+            0,
+            6
+          ],
+          "periodic_intervals": []
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/dispersed/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/dispersed/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "two-bursts",
+      "params": {
+        "window_span": 2,
+        "threshold": 2,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "proposed_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "min_lag": 1,
+        "max_lag": 1,
+        "dense_start_ranges": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      },
+      "native_poermh_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "antecedent_heads": 4,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "d16f38dcea432e185c914c9bc8e8da9ef3cdf3378297f0662386bbc9c1ee4ce6",
+      "native_rule_count": 1,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 1,
+          "antecedent_times": [
+            0,
+            2,
+            8,
+            10
+          ],
+          "periodic_intervals": [
+            {
+              "interval": [
+                0,
+                2
+              ],
+              "periodic_support": 2
+            },
+            {
+              "interval": [
+                8,
+                10
+              ],
+              "periodic_support": 2
+            }
+          ]
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/two-bursts/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/two-bursts/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "shared-consequent",
+      "params": {
+        "window_span": 2,
+        "threshold": 3,
+        "min_lag": 1,
+        "max_lag": 3,
+        "max_length": null
+      },
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "proposed_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "min_lag": 1,
+        "max_lag": 3,
+        "dense_start_ranges": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "native_poermh_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "antecedent_heads": 3,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "f07204556e797a996f953d8c3442bc1047760db1a940b05d07805c8be440e555",
+      "native_rule_count": 1,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 1,
+          "antecedent_times": [
+            2
+          ],
+          "periodic_intervals": []
+        },
+        {
+          "lag": 2,
+          "antecedent_times": [
+            1
+          ],
+          "periodic_intervals": []
+        },
+        {
+          "lag": 3,
+          "antecedent_times": [
+            0
+          ],
+          "periodic_intervals": []
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/shared-consequent/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/shared-consequent/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "4"
+      ]
+    },
+    {
+      "name": "lag-exceeds-window",
+      "params": {
+        "window_span": 1,
+        "threshold": 2,
+        "min_lag": 3,
+        "max_lag": 4,
+        "max_length": null
+      },
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "proposed_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "min_lag": 3,
+        "max_lag": 4,
+        "dense_start_ranges": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "native_poermh_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "antecedent_heads": 2,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "e93c10f5295dffeef33168aea116303dd058b5077ef65e4f03fbc6a39dcc4959",
+      "native_rule_count": 1,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 3,
+          "antecedent_times": [
+            1
+          ],
+          "periodic_intervals": []
+        },
+        {
+          "lag": 4,
+          "antecedent_times": [
+            0
+          ],
+          "periodic_intervals": []
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/lag-exceeds-window/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/lag-exceeds-window/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "5"
+      ]
+    },
+    {
+      "name": "simultaneous-sides",
+      "params": {
+        "window_span": 2,
+        "threshold": 2,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "left": [
+        1,
+        3
+      ],
+      "right": [
+        2,
+        4
+      ],
+      "proposed_target": {
+        "left": [
+          1,
+          3
+        ],
+        "right": [
+          2,
+          4
+        ],
+        "min_lag": 1,
+        "max_lag": 1,
+        "dense_start_ranges": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "native_poermh_target": {
+        "left": [
+          1,
+          3
+        ],
+        "right": [
+          2,
+          4
+        ],
+        "antecedent_heads": 2,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "eedc5a47b07a503199b1838af7d9546e22050ee3d62800f8bdb80a039978ada4",
+      "native_rule_count": 9,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 1,
+          "antecedent_times": [
+            0,
+            2
+          ],
+          "periodic_intervals": [
+            {
+              "interval": [
+                0,
+                2
+              ],
+              "periodic_support": 2
+            }
+          ]
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/simultaneous-sides/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/simultaneous-sides/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "periodic-but-not-dense",
+      "params": {
+        "window_span": 2,
+        "threshold": 3,
+        "min_lag": 1,
+        "max_lag": 1,
+        "max_length": null
+      },
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "proposed_target": null,
+      "native_poermh_target": {
+        "left": [
+          1
+        ],
+        "right": [
+          2
+        ],
+        "antecedent_heads": 4,
+        "confidence": 1.0
+      },
+      "native_output_sha256": "d16f38dcea432e185c914c9bc8e8da9ef3cdf3378297f0662386bbc9c1ee4ce6",
+      "native_rule_count": 1,
+      "interval_jaccard": null,
+      "cp_definition_check": [
+        {
+          "lag": 1,
+          "antecedent_times": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "periodic_intervals": [
+            {
+              "interval": [
+                0,
+                6
+              ],
+              "periodic_support": 4
+            }
+          ]
+        }
+      ],
+      "command": [
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "-XX:ActiveProcessorCount=1",
+        "-cp",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/classes",
+        "PoermhNative",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/periodic-but-not-dense/native-input.txt",
+        "/Users/kanata/Documents/GitHub/apriori-window-C/runs/iccde-20261203-v2-ex1-structures-v1/periodic-but-not-dense/native-output.txt",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    }
+  ]
+}

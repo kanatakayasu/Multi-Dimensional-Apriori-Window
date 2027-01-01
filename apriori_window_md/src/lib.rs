@@ -2,4 +2,6 @@
 
 pub mod grid_nd;
 pub mod md_apriori;
+pub mod streaming;
 pub mod util;
+pub mod window;

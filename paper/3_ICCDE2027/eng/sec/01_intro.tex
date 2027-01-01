@@ -1,0 +1,15 @@
+\section{Introduction}
+\label{sec:intro}
+Event logs contain combinations that recur within particular periods but remain infrequent over the entire sequence.
+Narrowing investigations of changes in activities or systems requires identifying both these combinations and the periods in which their occurrences are concentrated.
+Apriori-Window~\cite{aprioriwindow} exactly enumerates itemsets and dense intervals using a threshold on the number of occurrences within a window.
+Apriori Interval Pruning, which uses dense intervals, and Scan Stride Skipping, which adjusts the scan stride, reduce candidate counts and window evaluations while preserving the output.
+
+Besides simultaneous co-occurrence, relationships involving time lags are also of interest.
+Examples include the purchase of one product combination followed by another in retail, or a combination of operations followed by a delay in logistics.
+These relationships also require identifying locally recurring combinations and the periods in which they are concentrated.
+A naive search must check the lag constraint for each event combination and evaluate support in many windows.
+The challenge is to reduce candidate counts and window evaluations without losing any target pattern or dense interval.
+
+We propose Lagged Apriori-Window, extending a framework that includes ordinary Apriori-Window to exactly enumerate event patterns with time lags and all their dense intervals.
+We extend Apriori Interval Pruning to this search and broaden the applicability of Scan Stride Skipping, reducing candidate counts and window evaluations while preserving the output.
