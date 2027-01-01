@@ -1,0 +1,146 @@
+\section{提案手法}\label{sec:method}
+\subsection{処理の概要}
+Apriori-Windowは、集合サイズを増やしながら候補を生成し、各候補の密集区間を求める。
+各アイテムの出現時刻列を昇順で保持する。
+候補$X$の出現時刻列$P_X=(t_0,\ldots,t_{m-1})$は、
+$X$に含まれる各アイテムの出現時刻列の共通部分から得られる。
+入力時に同一時刻内の重複を除くため、$t_0<\cdots<t_{m-1}$である。
+窓内出現数は$P_X$上の二分探索で求める。
+
+サイズ$k$の密集集合から、共通の接頭部を持つ集合を結合してサイズ$k+1$の候補を作る。
+その候補のすべてのサイズ$k$部分集合が密集でなければ候補を除く。
+この通常のApriori型の絞込みに加え、探索する開始点の範囲と
+実際に窓を評価する回数を、以下の2機構で削減する。
+
+\begin{algorithm}[t]
+\caption{Apriori-Windowのバッチ処理}
+\label{alg:aw}
+\begin{algorithmic}[1]
+\Require 系列$\mathcal{E}$、窓幅$W$、閾値$\theta$、上限$S$
+\Ensure 密集集合$X$とその出力区間
+\State 各アイテムの出現時刻列を構築する
+\State $C_1\gets\{\{i\}\mid i\in\mathcal{I}\}$
+\For{$k=1,\ldots,S$}
+  \State $F_k\gets\emptyset$
+  \ForAll{$X\in C_k$}
+    \State $A_X\gets[0,T-1]\cap\mathbb{Z}$
+    \If{$k>1$}
+      \State $A_X\gets\bigcap_{Y\subset X,\,|Y|=k-1}D_Y$
+    \EndIf
+    \If{$A_X=\emptyset$}
+      \State \textbf{continue}
+    \EndIf
+    \State $P_X\gets$各アイテムの出現時刻列の共通部分
+    \State $D_X\gets$走査省略を用いて$A_X$内で判定
+    \If{$D_X\ne\emptyset$}
+      \State $X$を$F_k$に加え、式\eqref{eq:coverage}の区間を出力
+    \EndIf
+  \EndFor
+  \If{$F_k=\emptyset$}
+    \State \textbf{break}
+  \EndIf
+  \State $C_{k+1}\gets F_k$の結合と部分集合検査による候補
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Scan Stride Skipping}
+開始点$l$において、$P_X$の最初の$t_i\geq l$の添字を$p$、
+最初の$t_i>l+W$の添字を$q$とする。該当する時刻がなければ添字を$m$とする。
+窓内出現数は$c=q-p$である。以下では添字を0から数える。
+
+\paragraph{非密集窓からの移動}
+$c<\theta$の場合、少なくとも$d=\theta-c$個の新しい出現が窓に入らなければ
+密集にはならない。$q+d-1<m$であれば、次の評価開始点を
+\begin{equation}
+ l' = \max\{l+1,\ t_{q+d-1}-W\}
+ \label{eq:skip-sparse}
+\end{equation}
+とする。$q+d-1\geq m$なら、現在位置以降に必要な出現数が残っていないため、
+走査を終了できる。
+式\eqref{eq:skip-sparse}の移動先で密集になるとは限らない。
+移動中に左端から出現が抜けることもあるので、移動先で出現数を再評価する。
+
+\paragraph{密集窓からの移動}
+$c\geq\theta$の場合、現在の窓に含まれる出現のうち、
+先頭から$c-\theta$個が抜けても閾値を維持する。
+\begin{equation}
+ r=t_{p+c-\theta}
+ \label{eq:skip-dense}
+\end{equation}
+とおくと、開始点$l,l+1,\ldots,r$はすべて密集である。
+この範囲を密集開始点として記録し、次に$r+1$を評価する。
+探索範囲の右端を$b$に限定している場合は$r$を$\min(r,b)$で切り詰める。
+隣接する密集開始点の範囲をまとめ、非密集窓に達した時点で成分を閉じる。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/stride_skipping.pdf}
+\caption{Scan Stride Skippingの窓移動。$W=3$、$\theta=2$。
+枠は評価する窓、点は$X$の出現、$c$は窓内出現数。
+(a) 開始点2,3は密集と保証できるため評価を省略し、4で再評価する。
+(b) 開始点5,6は非密集と保証できるため、次の出現10が入る開始点7へ進む。
+移動先で密集になるとは限らず、出現数を再評価する。}
+\label{fig:stride}
+\end{figure*}
+
+図\ref{fig:stride}(a)では$l=1$で$c=3$、$r=3$となり、次は4を評価する。
+(b)では$l=4$で$c=1$なので、出現10が入る$l=7$へ進む。
+そこでの$c$も1なので再評価し、$l=8$で密集となる。
+
+\subsection{Apriori Interval Pruning}
+\begin{proposition}[開始点ごとの反単調性]
+$Y\subseteq X$なら、すべての$l$について$c_X(l)\leq c_Y(l)$であり、
+$D_X\subseteq D_Y$である。
+\end{proposition}
+\begin{proof}
+$X\subseteq E_t$なら$Y\subseteq E_t$である。
+式\eqref{eq:count}の各項について指示関数の不等式が成り立つため、
+和を取っても不等式が保たれる。
+したがって$c_X(l)\geq\theta$である開始点は$D_Y$にも属する。
+\end{proof}
+
+サイズ$k\geq2$の候補$X$について、探索する開始点を
+\begin{equation}
+ A_X=\bigcap_{\substack{Y\subset X\\|Y|=k-1}}D_Y
+ \label{eq:pruning}
+\end{equation}
+に限定する。$D_Y$は直前の階層で得られており、連続成分の区間リストで保持できる。
+$A_X=\emptyset$なら$X$の出現時刻列を求める前に候補を除外する。
+空でなければ、共通部分をなす各区間の中だけでScan Stride Skippingを行う。
+
+交差させるのは開始点区間であり、出力区間$[a,e]$から$[a,e-W]$へ戻して用いる。
+出力区間の重なりだけでは、同じ開始点での密集性は保証されない。
+$A_X$内でも部分集合の出現が同時刻にそろうとは限らず、$X$の出現数を必ず評価する。
+
+\subsection{正しさと計算量}
+\begin{proposition}[窓走査の省略の正当性]
+式\eqref{eq:skip-sparse}で省略した開始点は非密集であり、
+式\eqref{eq:skip-dense}で記録した開始点は密集である。
+\end{proposition}
+\begin{proof}
+非密集の場合、$t_{q+d-1}-W$より小さい開始点では窓の右端が$t_{q+d-1}$に達しない。
+新しく入る出現は高々$d-1$個なので、出現数は高々$c+d-1=\theta-1$である。
+左端からの脱落はこの上界を増やさない。
+密集の場合、開始点が$r$以下なら、現在の窓の出現のうち少なくとも$\theta$個が
+左端以降に残る。右端は右へ移動するため、それらは引き続き窓内にある。
+\end{proof}
+
+\begin{theorem}[列挙の完全性]
+アルゴリズム\ref{alg:aw}は、対象サイズのすべての密集アイテムセットと、
+式\eqref{eq:coverage}で定義した全密集区間を列挙する。
+\end{theorem}
+\begin{proof}
+サイズ1の全候補を処理し、走査省略の正当性によってその$D_X$を正しく求める。
+サイズ$k-1$まで正しく列挙できたと仮定する。
+密集なサイズ$k$集合のすべての直前部分集合は密集なので、候補生成と部分集合検査を通過する。
+さらに$D_X\subseteq A_X$より、探索範囲の限定で必要な開始点を失わない。
+その範囲内の走査も正しいため$D_X$が得られ、連続成分から全出力区間を構成できる。
+サイズについての帰納法で結論を得る。
+\end{proof}
+
+候補$X$の出現数を$m_X$、評価窓数を$s_X$とすると、二分探索による窓評価の時間は
+\mbox{$O(s_X\log(m_X+1))$} である。
+別途、出現時刻列・候補区間の共通部分と候補生成のコストを要する。
+密集集合数は$N$に対して指数的になりうるため、全入力での多項式時間は保証されない。
+多数の区間を返す入力では、結果保持・出力の負荷も大きい。

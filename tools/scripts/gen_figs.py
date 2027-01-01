@@ -16,6 +16,7 @@ Use --iccde-stride for the ordinary stride and lagged postings illustrations.
 Use --iccde-ex23-report for EX-2/EX-3 measurement figures (Japanese by default).
 Use --iccde-ex1-report for audited EX-1 F1/Jaccard and cost assets (Japanese by default).
 Use --iccde-ex4-report to render audited CASAS case figures (Japanese by default).
+Use --wssit-report to audit saved batch trials and prepare Japanese WSSIT assets.
 """
 
 from __future__ import annotations
@@ -230,6 +231,8 @@ def main():
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--wssit-report", type=Path,
+                        help="Audit completed batch measurements and generate Japanese WSSIT figures/tables")
     parser.add_argument("--iccde-stride", action="store_true",
                         help="Generate ordinary stride and lagged postings illustrations in Japanese assets only")
     parser.add_argument("--iccde-ordinary-en", action="store_true",
@@ -257,6 +260,16 @@ def main():
     parser.add_argument("--language", choices=("jpn", "eng"),
                         help="Language for ICCDE measurement figures (default: jpn)")
     args = parser.parse_args()
+    if args.wssit_report:
+        if any((args.iccde_ex1_report, args.iccde_ex23_report, args.iccde_ex4_report,
+                args.iccde_ex23_config, args.iccde_ex1_lag_range, args.iccde_ex1_profiles,
+                args.iccde_stride, args.iccde_antecedent, args.iccde_ordinary_en,
+                args.iccde_ordinary_jpn, args.arob_report, args.arob_labels, args.language)):
+            parser.error("--wssit-report must be used without other figure modes")
+        from wssit_figs import generate
+
+        generate(args.wssit_report, args.output_dir or root / "paper/4_WSSIT2027/jpn/fig")
+        return
     if args.iccde_ex23_config and not args.iccde_ex23_report:
         parser.error("--iccde-ex23-config requires --iccde-ex23-report")
     if args.iccde_ex1_lag_range and not args.iccde_ex1_report:

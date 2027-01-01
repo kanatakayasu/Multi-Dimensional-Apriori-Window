@@ -1,0 +1,18 @@
+Patterns concentrated within limited periods may be overlooked when frequency
+is evaluated over an entire event sequence. This paper presents an exact method
+for extracting dense itemsets and their intervals using occurrence counts
+within fixed-width windows. The scope is batch processing of a one-dimensional
+sequence whose observations are sets of items. Dense intervals are obtained
+from maximal consecutive components of qualifying window starts.
+Building on Apriori-Window, we describe Scan Stride Skipping, which reduces
+window evaluations, and Apriori Interval Pruning, which restricts the search
+using the dense-start intervals of immediate subsets. We establish that these
+operations preserve the complete output under the stated definition.
+We reanalyze saved measurements from five independent processes per condition.
+In the ablation condition, all four variants return the same 96 itemsets and
+102 intervals. The combined variant takes $23.93\pm0.59$ ms and achieves a
+133.0-fold speedup over naive window scanning, measured as a ratio of mean
+runtimes. Additional measurements examine sequence length, item count, and
+two CASAS sensor sequences. The reported speedups are specific to the tested
+inputs and environment; output size and parameter sensitivity remain relevant
+to practical use.
