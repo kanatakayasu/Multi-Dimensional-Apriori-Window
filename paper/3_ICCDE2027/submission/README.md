@@ -2,15 +2,16 @@
 
 | ファイル | 用途 |
 |---|---|
-| [Lagged Apriori.docx](<Lagged Apriori.docx>) | ユーザーがMicrosoft Wordで保存した原稿 |
-| [Lagged Apriori.pdf](<Lagged Apriori.pdf>) | 上記をWordから出力した提出用PDF。10ページ、1,099,816 bytes |
-| [iccde2027_full_paper.docx](iccde2027_full_paper.docx) | 英語TeXから公式Wordテンプレートへ変換した編集可能な生成稿 |
-| [iccde2027_full_paper.pdf](iccde2027_full_paper.pdf) | LibreOfficeによる生成稿の確認用PDF。11ページ。提出用PDFと区別する |
+| [Lagged Apriori.docx](<Lagged Apriori.docx>) | 2026-12-31の査読修正を同期した現行Word原稿 |
+| [Lagged Apriori.pdf](<Lagged Apriori.pdf>) | 上記をMicrosoft Wordから出力した現行提出用PDF。10ページ、1,102,295 bytes |
+| [iccde2027_full_paper.docx](iccde2027_full_paper.docx) | 2026-12-05の英語TeXから生成した旧Word原稿。今回の査読修正は未反映 |
+| [iccde2027_full_paper.pdf](iccde2027_full_paper.pdf) | 2026-12-05のLibreOffice確認用PDF。11ページ。今回の査読修正は未反映 |
 
-いずれも2026-12-05の3配置への変更を反映する。Word側で保存された文書と自動生成稿は同一バイト列ではないため、両方を保存する。
-[ユーザー出力PDFの検証](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/user_word_pdf_20261205_checks.json)／[Word変換記録](../doc/word_build.md)。
+現行ファイルは、ユーザーがMicrosoft Wordで保存した原稿を基に、採用した査読修正1・2・4を同期したもの。
+全10ページを確認済み。[今回の同期・検証記録](../doc/word_sync_20261231.md)。
+旧生成稿と[2026-12-05の検証記録](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/user_word_pdf_20261205_checks.json)、[初回Word変換記録](../doc/word_build.md)は履歴として保存する。
 
 提出用PDFのSHA-256:
-`ae98f4ce8237b977b978ecbe6c7a6c737be928edac3e5038cf29052200b7fb46`
+`9abb77fb0865da440bafaa44de1e492dce92e3724668dfb590c99896d01c5ed5`
 
-2026-12-05のリポジトリ整理ではWord・PDFを再生成せず、4ファイルの内容をそのまま保持した。
+更新前のWord・PDFは `runs/iccde-word-final-20261231/before/submission/` に保存した。

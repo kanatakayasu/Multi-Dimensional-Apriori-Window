@@ -1,7 +1,7 @@
 # ICCDE 2027 — Lagged Apriori-Window
 
 日本語を内容の正本とし、英語・Wordはそれぞれ明示指示時に同期する。
-2026-12-05現在、3配置への変更を日英TeXとWordに反映済み。日英TeXは10ページ。
+2026-12-31現在、採用した査読修正1・2・4を日英TeXとWordに反映済み。日英TeX・Word出力PDFはいずれも10ページ。
 
 ## 原稿と提出ファイル
 
@@ -9,12 +9,12 @@
 |---|---|
 | 日本語TeX | [jpn/main.tex](jpn/main.tex)・[PDF](jpn/out/main.pdf) |
 | 英語TeX | [eng/main.tex](eng/main.tex)・[PDF](eng/out/main.pdf) |
-| ユーザーがWordで保存した原稿 | [Lagged Apriori.docx](<submission/Lagged Apriori.docx>) |
-| ユーザーがWordから出力した提出用PDF | [Lagged Apriori.pdf](<submission/Lagged Apriori.pdf>)（10ページ、約1.10 MB） |
-| 自動生成したWord・確認PDF | [submission/README.md](submission/README.md) |
+| 査読修正を同期したWord原稿 | [Lagged Apriori.docx](<submission/Lagged Apriori.docx>) |
+| Microsoft Wordから出力した提出用PDF | [Lagged Apriori.pdf](<submission/Lagged Apriori.pdf>)（10ページ、約1.10 MB） |
+| 2026-12-05の旧生成稿・確認PDFとの区別 | [submission/README.md](submission/README.md) |
 
-提出PDFの全ページ・書式・内容の確認は [検証記録](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/user_word_pdf_20261205_checks.json)。
-自動生成したLibreOfficeの確認PDF（11ページ）と提出用PDFを区別する。
+現行提出PDFの全ページ・書式・内容の確認は [同期・検証記録](doc/word_sync_20261231.md)。
+2026-12-05に自動生成したLibreOfficeの確認PDF（11ページ）には今回の査読修正を反映していない。
 ファイルを準備・検証した記録であり、会議への提出完了を表すものではない。
 
 ## ビルドと構成
@@ -44,8 +44,9 @@
 ## 掲載中の実験
 
 3配置は局所集中（Localized）、短期反復（Fragmented）、集中期間の不一致（Misaligned）。
-全域頻出を含む元測定の全記録は保持する。EX-1は精度のみを比較し、他手法との計算コスト比較は掲載しない。
-EX-2・3の時間は通常Apriori-Window前処理を除くラグ段階である。
+全域頻出を含む元測定の全記録は保持する。EX-1は本稿の定義に対する出力の一致を比較し、他手法との計算コスト比較は掲載しない。
+EX-1には複数アイテムを含む全8,160条件の正確性検証を追記した。
+EX-2・3の時間図は通常Apriori-Window前処理を除くラグ段階である。EX-2本文には前処理込みの採掘時間と入力・結果出力まで含む時間の速度比も追記した。EX-3の総処理時間表は追加しない。
 
 | 実験 | 元run | 掲載範囲 |
 |---|---|---|
@@ -64,6 +65,7 @@ EX-4実データは [結果](doc/ex4_results.md)を保存し、本文には掲�
 - [編集方針](AGENTS.md)
 - [投稿要件・日程・公式出典](doc/submission_requirements.md)
 - [Word生成・確認手順](doc/word_build.md)
+- [査読修正のWord同期・PDF検証](doc/word_sync_20261231.md)
 - [実験設計](doc/experiment_design.md)
 - [前件のみを窓内とする定義への改訂](doc/antecedent_window_revision.md)
 - [整理前のREADMEと改訂履歴](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/history/readme-before-cleanup-20261205.md)
