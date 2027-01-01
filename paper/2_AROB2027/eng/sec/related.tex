@@ -9,54 +9,40 @@ ECLAT~\cite{zaki1997new} offers a vertical data format alternative.
 Comprehensive surveys of FIM are given in~\cite{fournier2017survey,luna2019fim,fournierviger2022survey}.
 Periodic-frequent pattern mining (PFPM)~\cite{tanbeer2009pfpm} and
 multiple minimum support frameworks addressing the rare item
-problem~\cite{liu1999multiple} extend FIM with periodicity and
-item-specific support criteria, respectively, while retaining global evaluation.
-These global support criteria do not identify all periods in which
-an itemset exceeds a local sliding-window frequency threshold.
+problem~\cite{liu1999multiple} extend FIM to rare or periodic occurrences using global evaluation.
+These formulations evaluate global support rather than enumerate
+the local dense intervals defined below.
 
 \subsection{Dense Interval Mining}
 
-Several methods discover itemsets together with periods of local frequency
-or periodic behavior.
-LPFIM~\cite{mahanta2005lpfim} segments occurrences using a gap threshold,
-then retains intervals satisfying local relative support and minimum duration.
-LPPM~\cite{fournierviger2021lppm} uses cumulative spillover to tolerate
-occasional gaps beyond the expected period and extracts local periodic intervals.
-RP-growth~\cite{kiran2015recurring} mines recurring patterns using
-periodic-support, periodic-interval, and recurrence criteria.
-These methods define intervals using gap and periodicity conditions that
-differ from occurrence counts within fixed-width observation windows.
-
-GLFMiner~\cite{yin2014glfminer} discovers global and local frequent patterns
-with their temporal intervals.
-SIM~\cite{saleh2011sim} extracts solid itemsets, which represent coherent,
-compact behavior over specific periods.
-Both studies address temporal locality in itemset mining.
-Comparing their output with dense intervals requires distinguishing their
-support and interval criteria from the fixed-window definition used here.
+Methods that associate patterns with local intervals use several criteria.
+LPFIM~\cite{mahanta2005lpfim} combines local relative support with occurrence-gap
+and duration constraints. LPPM~\cite{fournierviger2021lppm} uses cumulative
+spillover to tolerate deviations from local periodicity, while
+RPM~\cite{kiran2015recurring} groups periodic occurrences into recurring intervals.
+GLFMiner~\cite{yin2014glfminer} mines variable-length intervals using relative
+support and a minimum-length constraint. SIM~\cite{saleh2011sim} extracts
+solid itemsets with their periods of frequency, potentially several per itemset.
+These interval definitions differ from maximal components of start points
+satisfying a fixed-width sliding-window count threshold.
 
 \subsection{Stream Mining}
 
 Sliding-window-based stream mining has been studied in
 incremental FIM~\cite{lee2001sliding,leung2006dstree},
 where windows limit the temporal scope of support computation.
-These methods track support in the active window; our output instead
-records maximal runs of threshold-satisfying window starts over time.
+However, these methods still report global support within the window
+and do not enumerate all dense sub-intervals.
 Burst detection~\cite{kleinberg2003bursty,yang2021burstsketch} identifies
 frequency spikes of individual items in streams but does not enumerate
 itemset co-occurrence intervals.
 
 \subsection{Positioning}
 
-Our task is to enumerate all maximal contiguous ranges of window starts
-for which an itemset's occurrence count reaches a threshold $\theta$
-within a window of span $W$.
-This directly specifies local density without an additional occurrence-gap
-threshold; $W$ and $\theta$ remain explicit parameters of the mining task.
-Streaming Apriori-Window combines this exact interval enumeration with
-incremental processing, confirmed interval output, and an explicit scan
-interval $\Delta$.
-Scan Stride Skipping and Apriori Interval Pruning reduce the search while
-preserving the output under the specified density definition.
-This positioning distinguishes the support criterion, the required interval
-output, and the streaming update mechanism when comparing related methods.
+Our approach directly evaluates occurrence counts within a fixed-width
+sliding window and enumerates the resulting maximal dense intervals.
+It requires no occurrence-gap threshold, but its results still depend on
+$W$ and $\theta$. Building on Apriori-Window~\cite{takayasu2025arxiv},
+we retain unfinished components across scans and formalize when their
+outputs become final. This streaming extension preserves the underlying
+sliding-window density definition.

@@ -2,12 +2,11 @@
 % コンパイル:
 %   xelatex main.tex && xelatex main.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% !TEX program = xelatex
 \documentclass[10pt,twocolumn]{AROB}
+\input{../arob-format}
 \usepackage{amssymb}
 \usepackage{amsmath}
-\usepackage{fontspec}
-\setmainfont{Times New Roman}
-\setmonofont{Courier New}
 \usepackage{multirow}
 \usepackage{url}
 \usepackage{xcolor}
@@ -18,7 +17,7 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{xeCJK}
-\setCJKmainfont[AutoFakeBold=2.5]{Hiragino Mincho ProN}
+\setCJKmainfont[AutoFakeBold=2.5,ItalicFont={Hiragino Mincho ProN}]{Hiragino Mincho ProN}
 \setCJKsansfont{Hiragino Sans}
 \setCJKmonofont{Hiragino Sans}
 
@@ -35,16 +34,18 @@ ${}^{2}$Kansai University, Osaka, Japan\\
 }
 
 \abstract{%
-自律AIシステムやロボットエージェントが生成するセンサイベントストリームでは、局所共起パターンが監視に役立つ可能性がある。
-本稿は固定窓幅と出現数閾値のもとで厳密列挙するApriori-Windowを基盤として、Streaming Apriori-Windowを提案する。
-出力は密集する窓開始点の最大連続範囲を表す。Scan Stride SkippingとApriori Interval Pruningは、出力を維持しながら不要な評価を削減する。
-時刻順かつ完全な到着のもとで、実装は境界入力と未完了成分を保持し、直後の非密集窓が観測されれば区間を出力する。
-スキャン間隔 $\Delta$ は新たに観測可能となった窓の評価頻度を制御し、明示的な終端通知で尾部を確定する。
-26条件を各5回、独立プロセスで測定し、生結果と実行環境を保存した。
-合成ストリームと二つのCASASデータセットで、逐次出力とバッチ出力が完全に一致した。
-アブレーションの入力ではFullがNaiveに対して133.0倍高速だった。
-$\Delta=24$、窓幅24のCASAS実行では、保持入力は最大48行、終了確認後のスケジューリング待ちは最大23スロットだった。
-この待ちは計算・待ち行列時間を含まない。事例は部屋ラベルの共起を示すものであり、行動順序や活動認識には別途検証が必要である。%
+自律AIシステムおよびロボットエージェントが生成するセンサイベントストリームの共起パターンは、
+行動の規則性を捉える手掛かりとなる。パターンが全体で頻出するかだけでなく、いつ密集して共起するかを
+理解することは、リアルタイム監視・異常検知・適応制御に重要である。
+局所パターンマイニングの既存手法は、ギャップ・周期性・区間サポートに異なる基準を用いる。
+本稿では、スキャン間隔 $\Delta$ をパラメータとする Streaming Apriori-Window を提案する。
+提案手法は、スライディングウィンドウ内のアイテムセット出現数が閾値を満たす最大区間を特定する。
+入力が時刻順に到着して変更されないとき、密集開始点成分が閉じれば区間を確定でき、将来のイベントで
+出力が無効化されない。Scan Stride Skipping と Apriori Interval Pruning により計算コストを削減する。
+予備的な反復バッチ計時（EX-1）、バッチのスケーラビリティ評価（EX-2）、
+両高速化技術のアブレーション（EX-3）、CASASセンサデータのバッチ共起抽出（EX-4）を報告する。
+これらとは別に、ストリーミングとバッチの完全な出力を比較する。
+CASASの共起には行動上の解釈が可能だが、行動認識と実時間の監視遅延の評価は今後の課題である。%
 }
 
 \keywords{%
@@ -78,6 +79,8 @@ Part of the text in this paper was generated with assistance from Anthropic's la
 
 %-----------------------------------------------------------------------
 
+\input{sec/appendix}
+
 \begin{thebibliography}{99}
 
 \bibitem{takayasu2025arxiv}
@@ -87,15 +90,15 @@ T. Takahashi, K. Takayasu, S. Suga, and S. Kurihara,
 
 \bibitem{agrawal1994fast}
 R. Agrawal and R. Srikant,
-``Fast algorithms for mining association rules,''
+``Fast algorithms for mining association rules in large databases,''
 in \textit{Proceedings of the 20th International Conference on Very Large Data Bases (VLDB'94)},
 pp.~487--499, 1994.
 
 \bibitem{zaki1997new}
 M. J. Zaki, S. Parthasarathy, M. Ogihara, and W. Li,
 ``New algorithms for fast discovery of association rules,''
-in \textit{Proceedings of the 3rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD'97)},
-pp.~283--296, 1997.
+in \textit{Proceedings of the 3rd International Conference on Knowledge Discovery and Data Mining (KDD'97)},
+pp.~283--286, 1997.
 
 \bibitem{han2000mining}
 J. Han, J. Pei, and Y. Yin,
@@ -112,7 +115,8 @@ DOI: \url{https://doi.org/10.1002/widm.1207}.
 \bibitem{mahanta2005lpfim}
 A. K. Mahanta, F. A. Mazarbhuiya, and H. K. Baruah,
 ``Finding locally and periodically frequent sets and periodic association rules,''
-{\it Proc. PReMI}, pp.~576--582, 2005.
+in \textit{Pattern Recognition and Machine Intelligence: First International Conference (PReMI 2005)},
+Lecture Notes in Computer Science, vol.~3776, pp.~576--582, Springer, 2005.
 DOI: \url{https://doi.org/10.1007/11590316_91}.
 
 \bibitem{fournierviger2021lppm}
@@ -124,8 +128,8 @@ DOI: \url{https://doi.org/10.1016/j.ins.2020.09.044}.
 \bibitem{kiran2015recurring}
 R. U. Kiran, H. Shang, M. Toyoda, and M. Kitsuregawa,
 ``Discovering recurring patterns in time series,''
-{\it Proc. EDBT}, pp.~97--108, 2015.
-DOI: \url{https://doi.org/10.5441/002/edbt.2015.10}.
+in \textit{Proceedings of the 18th International Conference on Extending Database Technology (EDBT 2015)},
+pp.~97--108, 2015.
 
 \bibitem{yin2014glfminer}
 K.-C. Yin, Y.-L. Hsieh, D.-L. Yang, and M.-C. Hung,
@@ -159,7 +163,7 @@ J. M. Luna, P. Fournier-Viger, and S. Ventura,
 DOI: \url{https://doi.org/10.1002/widm.1329}.
 
 \bibitem{fournierviger2022survey}
-P. Fournier-Viger, W. Gan, Y. Wu, M. Nouioua, W. Song, T. Truong, and H. D. Van,
+P. Fournier-Viger, W. Gan, Y. Wu, M. Nouioua, W. Song, T. Truong, and H. Duong,
 ``Pattern mining: Current challenges and opportunities,''
 in \textit{Database Systems for Advanced Applications: DASFAA 2022 International Workshops},
 Lecture Notes in Computer Science, vol.~13248, pp.~34--49, Springer, 2022.
@@ -201,7 +205,5 @@ Anthropic,
 ``Claude,'' Anthropic, \url{https://www.anthropic.com/claude} (accessed 2026-10-28).
 
 \end{thebibliography}
-
-\input{sec/appendix}
 
 \end{document}

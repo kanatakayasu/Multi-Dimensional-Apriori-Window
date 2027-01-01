@@ -3,17 +3,15 @@
 
 \subsection{Event Stream}
 
-Let $\mathcal{I}$ be a finite set of $N$ items.
+Let ${\mathcal{I}}$ be a finite set of items.
 An \textbf{event stream} is a sequence of events
-$I_0, I_1, I_2, \ldots$, where each $I_t \subseteq \mathcal{I}$,
+$I_0, I_1, I_2, \ldots$, where each $I_t \subseteq {\mathcal{I}}$,
 and each event is assigned a discrete timestamp $t \in \mathbb{Z}_{\geq 0}$.
 Like sensor observations or agent logs, events are generated
 continuously over time with no predetermined end,
 making the stream's termination unknown in advance.
-Each $I_t$ is a set: repeated observations of an item at the same
-timestamp count once, and $I_t$ may be empty.
-We assume ordered, complete arrival: at time $s$, all events with
-timestamps at most $s$ have arrived and will not be revised.
+We assume complete event sets arrive in timestamp order, including empty
+slots, and previously received sets are never modified.
 
 \subsection{Dense Interval}
 
@@ -21,7 +19,7 @@ We fix a window width $W \in \mathbb{Z}_{>0}$ and a density threshold $\theta \i
 
 \begin{definition}[Interval Support]
 Let $\mathit{occ}(X) = \{t : X \subseteq I_t\}$ be the occurrence list of
-nonempty pattern $X \subseteq \mathcal{I}$.
+pattern $X \subseteq {\mathcal{I}}$.
 The \textbf{interval support} of $X$ with left endpoint $l$ is
 \[
   \mathrm{sup}(X, l, W) = |\{t \in \mathit{occ}(X) : l \leq t \leq l + W\}|.
@@ -29,32 +27,27 @@ The \textbf{interval support} of $X$ with left endpoint $l$ is
 The window $[l,\, l{+}W]$ contains $W{+}1$ discrete timesteps.
 \end{definition}
 
-\begin{definition}[Dense Starts]
+\begin{definition}[Dense Starts and Intervals]
 For support threshold $\theta$, the \textbf{dense start point set} of $X$ is
 \[
-  \mathcal{T}_\theta(X) = \{l \in \mathbb{Z}_{\geq 0} : \mathrm{sup}(X, l, W) \geq \theta\}.
+  {\mathcal{T}}_\theta(X) = \{l \in \mathbb{Z}_{\geq 0} : \mathrm{sup}(X, l, W) \geq \theta\}.
 \]
-For each maximal contiguous component $[a,\, b] \subseteq \mathcal{T}_\theta(X)$,
+For each maximal contiguous component $[a,\, b] \subseteq {\mathcal{T}}_\theta(X)$,
 we call $[a,\, b{+}W]$ a \textbf{dense interval} of $X$.
 We write $\mathrm{DI}(X)$ for the set of all dense intervals of $X$.
-Maximality is defined in start-point space: distinct components may
-produce overlapping covered intervals, which are not merged.
-In batch evaluation of a completed stream of length $T$, we set
-$I_t=\emptyset$ for $t\geq T$; covered endpoints may exceed $T-1$.
 \end{definition}
 
 \subsection{Streaming Dense Interval Mining}
 
-Scans are scheduled every $\Delta\in\mathbb{Z}_{>0}$ timesteps.
-At scan time $s$, windows with $l+W\leq s$ are fully observed.
-For a maximal dense start-point component $[a,b]$, the covered interval
-$[a,e]$, where $e=b+W$, can be confirmed after the following start
-$b+1$ is observed to be non-dense, requiring $e+1\leq s$.
-The goal is to emit every such completed component exactly once.
-An ongoing component must remain pending until its end is established.
+The system scans after every $\Delta \in \mathbb{Z}_{>0}$ received events.
+With zero-based timestamps, scan positions are $s=m\Delta-1$ for
+$m=1,2,\ldots$. At position $s$, windows with $l+W\leq s$ are fully observed.
+The goal is to emit each finite dense interval $(X,[l_s,l_e])$ exactly once,
+at the first scan with $l_e+1\leq s$, when the next start point is known
+to be non-dense. Unfinished components remain pending.
 
-$\Delta$ is a scan interval, measured in the same units as $W$;
-it is not necessarily measured in seconds.
-After the closing window is available, periodic scheduling adds at most
-$\Delta-1$ timesteps of waiting, excluding computation and queuing time.
-This does not bound the duration of an ongoing dense component.
+The scan interval $\Delta$ bounds the scheduling wait after closure can
+be observed by $\Delta-1$ event steps, excluding computation time.
+It does not bound the time from a component's start until its closure.
+For finite input of length $T$, an explicit end-of-stream notification
+defines $I_t=\emptyset$ for $t\geq T$ and permits remaining outputs to be flushed.

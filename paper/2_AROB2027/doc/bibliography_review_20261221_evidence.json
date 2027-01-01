@@ -1,0 +1,1644 @@
+{
+  "reviewed_at": "2026-12-21T01:46:20.537597+09:00",
+  "scope": "Bibliographic entries and citation keys only; all prose, abstracts, figures, numerical results and formatting settings preserved",
+  "backup": "runs/arob-bibliography-20261221/before/paper/AROB2027",
+  "diff": "runs/arob-bibliography-20261221/reference_only.diff",
+  "references": [
+    {
+      "number": 1,
+      "key": "takayasu2025arxiv",
+      "source": "https://arxiv.org/abs/2604.24122",
+      "verification": "Official arXiv title, all four authors in order, 2026 publication date and abstract"
+    },
+    {
+      "number": 2,
+      "key": "agrawal1994fast",
+      "source": "LPPM 2021 reference [2] and GLFMiner 2014 reference [1]",
+      "verification": "Bibliographic corroboration only; VLDB original PDF access blocked. LPPM used for correct Srikant spelling."
+    },
+    {
+      "number": 3,
+      "key": "zaki1997new",
+      "source": "https://cdn.aaai.org/KDD/1997/KDD97-060.pdf",
+      "verification": "Original PDF title, all authors, publisher, printed page numbers 283–286 and vertical database layout"
+    },
+    {
+      "number": 4,
+      "key": "han2000mining",
+      "doi": "10.1145/335191.335372",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 5,
+      "key": "fournier2017survey",
+      "doi": "10.1002/widm.1207",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 6,
+      "key": "mahanta2005lpfim",
+      "doi": "10.1007/11590316_91",
+      "verification": "Crossref publisher-deposited bibliographic metadata",
+      "full_text_checked": true
+    },
+    {
+      "number": 7,
+      "key": "fournierviger2021lppm",
+      "doi": "10.1016/j.ins.2020.09.044",
+      "verification": "Crossref publisher-deposited bibliographic metadata",
+      "full_text_checked": true
+    },
+    {
+      "number": 8,
+      "key": "kiran2015recurring",
+      "source": "https://doi.org/10.5441/002/edbt.2015.10",
+      "verification": "DataCite metadata and original conference PDF definitions and RP-growth"
+    },
+    {
+      "number": 9,
+      "key": "yin2014glfminer",
+      "doi": "10.12785/amis/080446",
+      "verification": "Crossref publisher-deposited bibliographic metadata",
+      "full_text_checked": true
+    },
+    {
+      "number": 10,
+      "key": "saleh2011sim",
+      "doi": "10.1007/s10115-010-0361-5",
+      "verification": "Crossref publisher-deposited bibliographic metadata",
+      "full_text_checked": true
+    },
+    {
+      "number": 11,
+      "key": "lee2001sliding",
+      "doi": "10.1145/502585.502630",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 12,
+      "key": "leung2006dstree",
+      "doi": "10.1109/ICDM.2006.62",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 13,
+      "key": "luna2019fim",
+      "doi": "10.1002/widm.1329",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 14,
+      "key": "fournierviger2022survey",
+      "doi": "10.1007/978-3-031-11217-1_3",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 15,
+      "key": "liu1999multiple",
+      "doi": "10.1145/312129.312274",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 16,
+      "key": "tanbeer2009pfpm",
+      "doi": "10.1007/978-3-642-01307-2_24",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 17,
+      "key": "kleinberg2003bursty",
+      "doi": "10.1023/A:1024940629314",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 18,
+      "key": "yang2021burstsketch",
+      "doi": "10.1145/3448016.3452775",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 19,
+      "key": "casas2013",
+      "doi": "10.1109/MC.2012.328",
+      "verification": "Crossref publisher-deposited bibliographic metadata"
+    },
+    {
+      "number": 20,
+      "key": "claude2025",
+      "source": "https://www.anthropic.com/claude",
+      "verification": "Official redirect to https://claude.com/product/overview; original access date retained"
+    }
+  ],
+  "doi_metadata": [
+    {
+      "key": "han2000mining",
+      "source": "https://api.crossref.org/works/10.1145/335191.335372",
+      "DOI": "10.1145/335191.335372",
+      "title": [
+        "Mining frequent patterns without candidate generation"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Jiawei",
+          "family": "Han",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "School of Computing Science, Simon Fraser University"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jian",
+          "family": "Pei",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Computing Science, Simon Fraser University"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yiwen",
+          "family": "Yin",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Computing Science, Simon Fraser University"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "ACM SIGMOD Record"
+      ],
+      "volume": "29",
+      "issue": "2",
+      "page": "1-12",
+      "published-print": {
+        "date-parts": [
+          [
+            2000,
+            6
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2000,
+            5,
+            16
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/han2000mining-crossref.json",
+      "sha256": "ead57535101cfba3155c632fb07f01f2e5797294eb8ebe07e790739716a72cc2"
+    },
+    {
+      "key": "fournier2017survey",
+      "source": "https://api.crossref.org/works/10.1002/widm.1207",
+      "DOI": "10.1002/widm.1207",
+      "title": [
+        "A survey of itemset mining"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Philippe",
+          "family": "Fournier‐Viger",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "School of Natural Science and Humanities Harbin Institute of Technology, Shenzhen Graduate School Shenzhen China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jerry Chun‐Wei",
+          "family": "Lin",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Computer Science and Technology Harbin Institute of Technology, Shenzhen Graduate School Shenzhen China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Bay",
+          "family": "Vo",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Faculty of Information Technology Ho Chi Minh City University of Technology Ho Chi Minh City Vietnam"
+            },
+            {
+              "name": "College of Electronics and Information Engineering Sejong University Seoul Republic of Korea"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Tin Truong",
+          "family": "Chi",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Mathematics and Informatics University of DaLat DaLat Vietnam"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Ji",
+          "family": "Zhang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Faculty of Health, Engineering and Sciences University of Southern Queensland Toowoomba Australia"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Hoai Bac",
+          "family": "Le",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Faculty of Information Technology Ho Chi Minh City University of Science Ho Chi Minh City Vietnam"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "WIREs Data Mining and Knowledge Discovery"
+      ],
+      "volume": "7",
+      "issue": "4",
+      "article-number": "e1207",
+      "published-print": {
+        "date-parts": [
+          [
+            2017,
+            7
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2017,
+            4,
+            21
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/fournier2017survey-crossref.json",
+      "sha256": "e0a26551656ca9a7a7dd496656b71ac0eda2c03b567417576ef977e80910f500"
+    },
+    {
+      "key": "yin2014glfminer",
+      "source": "https://api.crossref.org/works/10.12785/amis/080446",
+      "DOI": "10.12785/amis/080446",
+      "title": [
+        "Association Rule Mining Considering Local Frequent Patterns with Temporal Intervals"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Kuo-Cheng",
+          "family": "Yin",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Yu-Lung",
+          "family": "Hsieh",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Don-Lin",
+          "family": "Yang",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ming-Chuan",
+          "family": "Hung",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Applied Mathematics &amp; Information Sciences"
+      ],
+      "volume": "8",
+      "issue": "4",
+      "page": "1879-1890",
+      "published-print": {
+        "date-parts": [
+          [
+            2014,
+            7,
+            1
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/yin2014glfminer-crossref.json",
+      "sha256": "59947cbda32bd2ea5a60e4f59a161f70a448570a0be82c5241e121db6765d198"
+    },
+    {
+      "key": "saleh2011sim",
+      "source": "https://api.crossref.org/works/10.1007/s10115-010-0361-5",
+      "DOI": "10.1007/s10115-010-0361-5",
+      "title": [
+        "Discovering frequent behaviors: time is an essential element of the context"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Bashar",
+          "family": "Saleh",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Florent",
+          "family": "Masseglia",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Knowledge and Information Systems"
+      ],
+      "volume": "28",
+      "issue": "2",
+      "page": "311-331",
+      "published-print": {
+        "date-parts": [
+          [
+            2011,
+            8
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2010,
+            11,
+            20
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/saleh2011sim-crossref.json",
+      "sha256": "f188278e7fc1b0989ce2d273efbafe84032308152a31a0aabe5ef8bb407f103b"
+    },
+    {
+      "key": "kiran2017partial",
+      "source": "https://api.crossref.org/works/10.1016/j.jss.2016.11.035",
+      "DOI": "10.1016/j.jss.2016.11.035",
+      "title": [
+        "Discovering partial periodic-frequent patterns in a transactional database"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "R. Uday",
+          "family": "Kiran",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "J.N.",
+          "family": "Venkatesh",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Masashi",
+          "family": "Toyoda",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Masaru",
+          "family": "Kitsuregawa",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "P. Krishna",
+          "family": "Reddy",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Journal of Systems and Software"
+      ],
+      "volume": "125",
+      "page": "170-182",
+      "published-print": {
+        "date-parts": [
+          [
+            2017,
+            3
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/kiran2017partial-crossref.json",
+      "sha256": "ce8d20a72b9a6191c0f3a2d530ae8934db28e1d504666659813109bfc3925e46"
+    },
+    {
+      "key": "fournierviger2021lppm",
+      "source": "https://api.crossref.org/works/10.1016/j.ins.2020.09.044",
+      "DOI": "10.1016/j.ins.2020.09.044",
+      "title": [
+        "Mining local periodic patterns in a discrete sequence"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-7680-9899",
+          "authenticated-orcid": false,
+          "given": "Philippe",
+          "family": "Fournier-Viger",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Peng",
+          "family": "Yang",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Rage Uday",
+          "family": "Kiran",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-4216-6378",
+          "authenticated-orcid": false,
+          "given": "Sebastian",
+          "family": "Ventura",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "José María",
+          "family": "Luna",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Information Sciences"
+      ],
+      "volume": "544",
+      "page": "519-548",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            1
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/fournierviger2021lppm-crossref.json",
+      "sha256": "5c170fe88c90b7428b2cf69f543e776748207bfe5284da513f827264aff6c7f8"
+    },
+    {
+      "key": "mahanta2005lpfim",
+      "source": "https://api.crossref.org/works/10.1007/11590316_91",
+      "DOI": "10.1007/11590316_91",
+      "title": [
+        "Finding Locally and Periodically Frequent Sets and Periodic Association Rules"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "A. Kakoti",
+          "family": "Mahanta",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "F. A.",
+          "family": "Mazarbhuiya",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "H. K.",
+          "family": "Baruah",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Lecture Notes in Computer Science",
+        "Pattern Recognition and Machine Intelligence"
+      ],
+      "page": "576-582",
+      "published-print": {
+        "date-parts": [
+          [
+            2005
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/mahanta2005lpfim-crossref.json",
+      "sha256": "bd66728de322d9051d421b05ba31f0618f0e5cb18e307edacc69828da0753e44"
+    },
+    {
+      "key": "lee2001sliding",
+      "source": "https://api.crossref.org/works/10.1145/502585.502630",
+      "DOI": "10.1145/502585.502630",
+      "title": [
+        "Sliding-window filtering"
+      ],
+      "subtitle": [
+        "an efficient algorithm for incremental mining"
+      ],
+      "author": [
+        {
+          "given": "Chang-Hung",
+          "family": "Lee",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "National Taiwan University, Taipei, Taiwan, ROC"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Cheng-Ru",
+          "family": "Lin",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "National Taiwan University, Taipei, Taiwan, ROC"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ming-Syan",
+          "family": "Chen",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "National Taiwan University, Taipei, Taiwan, ROC"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Proceedings of the tenth international conference on Information and knowledge management"
+      ],
+      "page": "263-270",
+      "published-print": {
+        "date-parts": [
+          [
+            2001,
+            10,
+            5
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2001,
+            10,
+            5
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/lee2001sliding-crossref.json",
+      "sha256": "ef944400a2ace06454d7ca8685294c1a9f53e3ba271da94db3d0f5a1d726e1de"
+    },
+    {
+      "key": "leung2006dstree",
+      "source": "https://api.crossref.org/works/10.1109/ICDM.2006.62",
+      "DOI": "10.1109/icdm.2006.62",
+      "title": [
+        "DSTree: A Tree Structure for the Mining of Frequent Sets from Data Streams"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Carson",
+          "family": "Leung",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Quamrul",
+          "family": "Khan",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Sixth International Conference on Data Mining (ICDM'06)"
+      ],
+      "page": "928-932",
+      "published-print": {
+        "date-parts": [
+          [
+            2006,
+            12
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/leung2006dstree-crossref.json",
+      "sha256": "c99067f79896ace84efc8e8a9f669d3fceb202134811c75ca5f83754d85acda4"
+    },
+    {
+      "key": "luna2019fim",
+      "source": "https://api.crossref.org/works/10.1002/widm.1329",
+      "DOI": "10.1002/widm.1329",
+      "title": [
+        "Frequent itemset mining: A 25 years review"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0003-3537-2931",
+          "authenticated-orcid": false,
+          "given": "José María",
+          "family": "Luna",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Computer Science and Numerical Analysis University of Cordoba  Córdoba Spain"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-7680-9899",
+          "authenticated-orcid": false,
+          "given": "Philippe",
+          "family": "Fournier‐Viger",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Humanities and Social Sciences Harbin Institute of Technology (Shenzhen)  Shenzhen Guangdong China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-4216-6378",
+          "authenticated-orcid": false,
+          "given": "Sebastián",
+          "family": "Ventura",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Computer Science and Numerical Analysis University of Cordoba  Córdoba Spain"
+            },
+            {
+              "name": "Faculty of Computing and Information Technology King Abdulaziz University  Jeddah Saudi Arabia"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "WIREs Data Mining and Knowledge Discovery"
+      ],
+      "volume": "9",
+      "issue": "6",
+      "article-number": "e1329",
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            11
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2019,
+            7,
+            16
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/luna2019fim-crossref.json",
+      "sha256": "b6d66b7b24e156ed5b240f8a9bfd7e529670eb60c7a118535b86fcd7b41c7274"
+    },
+    {
+      "key": "fournierviger2022survey",
+      "source": "https://api.crossref.org/works/10.1007/978-3-031-11217-1_3",
+      "DOI": "10.1007/978-3-031-11217-1_3",
+      "title": [
+        "Pattern Mining: Current Challenges and Opportunities"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Philippe",
+          "family": "Fournier-Viger",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Wensheng",
+          "family": "Gan",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Youxi",
+          "family": "Wu",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Mourad",
+          "family": "Nouioua",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Wei",
+          "family": "Song",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Tin",
+          "family": "Truong",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Hai",
+          "family": "Duong",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Lecture Notes in Computer Science",
+        "Database Systems for Advanced Applications. DASFAA 2022 International Workshops"
+      ],
+      "page": "34-49",
+      "published-print": {
+        "date-parts": [
+          [
+            2022
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2022,
+            7,
+            16
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/fournierviger2022survey-crossref.json",
+      "sha256": "6e6093c412276874b0bbf18d30659f954104d89a080cf96ad7347226edd3cdd8"
+    },
+    {
+      "key": "liu1999multiple",
+      "source": "https://api.crossref.org/works/10.1145/312129.312274",
+      "DOI": "10.1145/312129.312274",
+      "title": [
+        "Mining association rules with multiple minimum supports"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Bing",
+          "family": "Liu",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "School of Computing, National University of Singapore, Lower Kent Ridge Road, Singapore 119260"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Wynne",
+          "family": "Hsu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Computing, National University of Singapore, Lower Kent Ridge Road, Singapore 119260"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yiming",
+          "family": "Ma",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Computing, National University of Singapore, Lower Kent Ridge Road, Singapore 119260"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Proceedings of the fifth ACM SIGKDD international conference on Knowledge discovery and data mining"
+      ],
+      "page": "337-341",
+      "published-print": {
+        "date-parts": [
+          [
+            1999,
+            8
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            1999,
+            8
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/liu1999multiple-crossref.json",
+      "sha256": "9617b5824993b0c94174baaae7347dcaed4536444402d9e9282528872fc137db"
+    },
+    {
+      "key": "tanbeer2009pfpm",
+      "source": "https://api.crossref.org/works/10.1007/978-3-642-01307-2_24",
+      "DOI": "10.1007/978-3-642-01307-2_24",
+      "title": [
+        "Discovering Periodic-Frequent Patterns in Transactional Databases"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Syed Khairuzzaman",
+          "family": "Tanbeer",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Chowdhury Farhan",
+          "family": "Ahmed",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Byeong-Soo",
+          "family": "Jeong",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Young-Koo",
+          "family": "Lee",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Lecture Notes in Computer Science",
+        "Advances in Knowledge Discovery and Data Mining"
+      ],
+      "page": "242-253",
+      "published-print": {
+        "date-parts": [
+          [
+            2009
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/tanbeer2009pfpm-crossref.json",
+      "sha256": "cb947bc40b078e14004d398e686b6ed5df83e0cd7ea03ce88473e853d2c45523"
+    },
+    {
+      "key": "kleinberg2003bursty",
+      "source": "https://api.crossref.org/works/10.1023/A:1024940629314",
+      "DOI": "10.1023/a:1024940629314",
+      "title": [
+        "Bursty and Hierarchical Structure in Streams"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Jon",
+          "family": "Kleinberg",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Data Mining and Knowledge Discovery"
+      ],
+      "volume": "7",
+      "issue": "4",
+      "page": "373-397",
+      "published-print": {
+        "date-parts": [
+          [
+            2003,
+            10
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/kleinberg2003bursty-crossref.json",
+      "sha256": "3cfbea6507b2884ae5bfbaebda9f81a08a5c78643945877fbaea39f23962a52c"
+    },
+    {
+      "key": "yang2021burstsketch",
+      "source": "https://api.crossref.org/works/10.1145/3448016.3452775",
+      "DOI": "10.1145/3448016.3452775",
+      "title": [
+        "BurstSketch"
+      ],
+      "subtitle": [
+        "Finding Bursts in Data Streams"
+      ],
+      "author": [
+        {
+          "given": "Zheng",
+          "family": "Zhong",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Peking University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Shen",
+          "family": "Yan",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Peking University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Zikun",
+          "family": "Li",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Peking University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Decheng",
+          "family": "Tan",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Peking University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Tong",
+          "family": "Yang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Peking University &amp; Pengcheng Laboratory, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Bin",
+          "family": "Cui",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Peking University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Proceedings of the 2021 International Conference on Management of Data"
+      ],
+      "page": "2375-2383",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            6,
+            9
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2021,
+            6,
+            18
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/yang2021burstsketch-crossref.json",
+      "sha256": "8945a574a7e866cfb998e1bae0a6210d01752e39a26d27b79082b01559d38805"
+    },
+    {
+      "key": "casas2013",
+      "source": "https://api.crossref.org/works/10.1109/MC.2012.328",
+      "DOI": "10.1109/mc.2012.328",
+      "title": [
+        "CASAS: A Smart Home in a Box"
+      ],
+      "subtitle": [],
+      "author": [
+        {
+          "given": "Diane J.",
+          "family": "Cook",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Aaron S.",
+          "family": "Crandall",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Brian L.",
+          "family": "Thomas",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Narayanan C.",
+          "family": "Krishnan",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Computer"
+      ],
+      "volume": "46",
+      "issue": "7",
+      "page": "62-69",
+      "published-print": {
+        "date-parts": [
+          [
+            2013,
+            7
+          ]
+        ]
+      },
+      "file": "runs/arob-bibliography-20261221/sources/casas2013-crossref.json",
+      "sha256": "a03fd663c35dd910107bc90f83799e0419a5c8195a0206fe1c39203f130067cc"
+    }
+  ],
+  "downloaded_primary_sources": [
+    {
+      "file": "runs/arob-bibliography-20261221/sources/arxiv.html",
+      "url": "https://arxiv.org/abs/2604.24122",
+      "sha256": "5bb9c1ba3a46054f1340438c4718d2d762f7585c5fa7123d60cf7dc9d86b2c82"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/eclat.pdf",
+      "url": "https://cdn.aaai.org/KDD/1997/KDD97-060.pdf",
+      "sha256": "efad71db5aad2eaa7624d027d44ffc9984b4839bcdfa6c0c5857fc2dc3b62358"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/lpfim.pdf",
+      "url": "https://link.springer.com/content/pdf/10.1007/11590316_91.pdf",
+      "sha256": "cdd4e7c3911987594b6d31bfdec9dda53ed319ed79ed2b07ec88ffc017c5fa6e"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/lppm.pdf",
+      "url": "https://philippe-fournier-viger.com/2020_LOCAL_PERIODIC_PATTERNS.pdf",
+      "sha256": "b33b23a25769a7a1bae7dbbbb091faab403961c11f816518dfd65c7923956a5d"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/recurring.pdf",
+      "url": "https://openproceedings.org/2015/conf/edbt/paper-23.pdf",
+      "sha256": "4a8282ef2cc946c16a8efae5869551049f229e77c48d8fe57213faa358dd4c81"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/recurring-datacite.json",
+      "url": "https://api.datacite.org/dois/10.5441/002/edbt.2015.10",
+      "sha256": "e5074f41294cfa819f4ba5d5ad580054961df08e472cfe5ad116fb933e257e8c"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/glfminer.html",
+      "url": "https://www.naturalspublishing.com/Article.asp?ArtcID=5693",
+      "sha256": "1e17522f48406831a9b2c6b0f7b223d83637b1ad02e8fca680bf753bdde0e64c"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/glfminer.pdf",
+      "url": "https://www.naturalspublishing.com/files/published/4d87259l6x9wvn.pdf",
+      "sha256": "32a97adc0e154ea9bd5c86ce4861faf7d8d724ed143317338393fd89f3814b04"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/sim.html",
+      "url": "https://link.springer.com/article/10.1007/s10115-010-0361-5",
+      "sha256": "3745cb9f4e0d200cb05f146d83b46980d03e6c0ac385a1c6156ea2bf1eb6509d"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/sim-author.pdf",
+      "url": "https://inria.hal.science/hal-00640213/document",
+      "sha256": "07a0d9c6213f685bcef7c72e3783173f18a2335c997e65ae063cf62b5daa2729"
+    },
+    {
+      "file": "runs/arob-bibliography-20261221/sources/claude.html",
+      "url": "https://www.anthropic.com/claude",
+      "sha256": "ca60955b652d51265e171b4645856ea5134168bce81c049ad1e8d2c9706cefe8"
+    }
+  ],
+  "validation": {
+    "eng": {
+      "pages": 6,
+      "undefined_citations_or_references": 0,
+      "unique_references": 20,
+      "all_references_cited": true,
+      "bibliography_numbers": {
+        "takayasu2025arxiv": "1",
+        "agrawal1994fast": "2",
+        "zaki1997new": "3",
+        "han2000mining": "4",
+        "fournier2017survey": "5",
+        "mahanta2005lpfim": "6",
+        "fournierviger2021lppm": "7",
+        "kiran2015recurring": "8",
+        "yin2014glfminer": "9",
+        "saleh2011sim": "10",
+        "lee2001sliding": "11",
+        "leung2006dstree": "12",
+        "luna2019fim": "13",
+        "fournierviger2022survey": "14",
+        "liu1999multiple": "15",
+        "tanbeer2009pfpm": "16",
+        "kleinberg2003bursty": "17",
+        "yang2021burstsketch": "18",
+        "casas2013": "19",
+        "claude2025": "20"
+      },
+      "prose_outside_bibliography_and_citation_keys_unchanged": true,
+      "overfull_warnings_unchanged": 3
+    },
+    "jpn": {
+      "pages": 7,
+      "undefined_citations_or_references": 0,
+      "unique_references": 20,
+      "all_references_cited": true,
+      "bibliography_numbers": {
+        "takayasu2025arxiv": "1",
+        "agrawal1994fast": "2",
+        "zaki1997new": "3",
+        "han2000mining": "4",
+        "fournier2017survey": "5",
+        "mahanta2005lpfim": "6",
+        "fournierviger2021lppm": "7",
+        "kiran2015recurring": "8",
+        "yin2014glfminer": "9",
+        "saleh2011sim": "10",
+        "lee2001sliding": "11",
+        "leung2006dstree": "12",
+        "luna2019fim": "13",
+        "fournierviger2022survey": "14",
+        "liu1999multiple": "15",
+        "tanbeer2009pfpm": "16",
+        "kleinberg2003bursty": "17",
+        "yang2021burstsketch": "18",
+        "casas2013": "19",
+        "claude2025": "20"
+      },
+      "prose_outside_bibliography_and_citation_keys_unchanged": true,
+      "overfull_warnings_unchanged": 1
+    },
+    "changed_existing_files": [
+      "paper/AROB2027/eng/main.pdf",
+      "paper/AROB2027/eng/main.tex",
+      "paper/AROB2027/jpn/main.pdf",
+      "paper/AROB2027/jpn/main.tex",
+      "paper/AROB2027/jpn/out/main.pdf",
+      "paper/AROB2027/jpn/sec/related.tex",
+      "paper/AROB2027/eng/out/main.pdf",
+      "paper/AROB2027/eng/sec/related.tex"
+    ],
+    "original_submission_pdf_unchanged": true,
+    "all_figures_and_experiment_sources_unchanged": true,
+    "first_four_pages": [
+      {
+        "page": 1,
+        "different_pixels_100dpi": 0
+      },
+      {
+        "page": 2,
+        "different_pixels_100dpi": 0
+      },
+      {
+        "page": 3,
+        "different_pixels_100dpi": 0
+      },
+      {
+        "page": 4,
+        "different_pixels_100dpi": 0
+      }
+    ],
+    "first_four_pages_layout_text_exact": true,
+    "font_types_and_embedding_unchanged": true
+  },
+  "pending_prose_issues_not_modified": [
+    "GLFMiner fixed-granularity limitation is unsupported by original definitions",
+    "SIM single-optimal-interval claim contradicts extraction of sets of solid itemsets and periods",
+    "LPFIM also uses local relative support and duration; differing objectives must not be conflated with approximate algorithms",
+    "Universal absence of streaming support is not established by bibliographic verification"
+  ],
+  "limitations": [
+    "Apriori 1994 original PDF and authoritative bibliographic record could not be retrieved; corroborated with two independently published reference lists",
+    "SWF and DSTree metadata checked; detailed full-text update semantics not newly verified",
+    "This audit does not establish correctness of all paper claims or submission readiness"
+  ],
+  "after_file_sha256": {
+    "paper/AROB2027/eng/main.pdf": "5c83af10d816c3e58e90886e87e2c0a8c4e571211576733193605f7bdf537499",
+    "paper/AROB2027/eng/main.tex": "e9843d5071c599fc47f66ef2c05bc18e6b65edd88141142b50d00bac1e6c7cad",
+    "paper/AROB2027/eng/out/main.pdf": "5c83af10d816c3e58e90886e87e2c0a8c4e571211576733193605f7bdf537499",
+    "paper/AROB2027/eng/sec/related.tex": "922bebee2d7c7900c62076d932a70045c21a1e35ca3a93e11e0a8aab38f730a8",
+    "paper/AROB2027/jpn/main.pdf": "755665d8818d5ea8e4597869dc89d61a7b16b5ded6d43047afe880a9f82e8045",
+    "paper/AROB2027/jpn/main.tex": "dd5bdf0bac9d5106e43443538a78b55d20ea0b3902cb1352b414a84b7ad46025",
+    "paper/AROB2027/jpn/out/main.pdf": "755665d8818d5ea8e4597869dc89d61a7b16b5ded6d43047afe880a9f82e8045",
+    "paper/AROB2027/jpn/sec/related.tex": "5812410cf2cffce9a633556cdbcd8e0aff3fcc57027eddb47bdf8d81c3abbbaf"
+  }
+}

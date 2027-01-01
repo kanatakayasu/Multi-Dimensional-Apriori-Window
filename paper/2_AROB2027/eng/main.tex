@@ -1,13 +1,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% !TEX program = xelatex
 \documentclass[10pt,twocolumn]{AROB}
+\input{../arob-format}
 \usepackage{amssymb}
 \usepackage{amsmath}
-\usepackage{fontspec}
-\setmainfont{Times New Roman}
-\setmonofont{Courier New}
+\usepackage{multirow}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \graphicspath{{../jpn/fig/}}
@@ -27,28 +28,24 @@ ${}^{2}$Kansai University, Osaka, Japan\\
 }
 
 \abstract{%
-Autonomous AI systems and robotic agents generate sensor event streams
-whose local co-occurrence patterns can support monitoring.
-We propose Streaming Apriori-Window, building on Apriori-Window's exact
-enumeration under a fixed window span and an occurrence-count threshold.
-The output represents maximal contiguous ranges of dense window starts.
-Scan Stride Skipping and Apriori Interval Pruning reduce unnecessary
-evaluation while preserving these results.
-For ordered, complete arrival, the stateful implementation retains
-boundary input and unfinished components, emitting an interval once
-its following non-dense window is observed.
-A scan interval $\Delta$ controls how often newly observable windows
-are evaluated; an explicit end-of-stream notification finalizes the tail.
-We evaluate 26 conditions with five independent process measurements
-per condition, saving raw results and execution metadata.
-Streaming and batch outputs agree exactly on synthetic streams and
-two CASAS smart home datasets.
-Full achieves a 133.0-fold speedup over Naive on the ablation workload.
-With $\Delta=24$ and window span 24, both CASAS runs retain at most
-48 input rows and have a maximum post-closure scheduling delay of
-23 slots. This delay excludes computation and queuing time.
-The case study illustrates room-label co-occurrence; behavioral order
-and activity recognition require separate validation.%
+Autonomous AI systems and robotic agents generate streams of sensor events
+whose co-occurrence patterns reveal behavioral regularities. Understanding
+when these patterns densely co-occur, not merely whether they exist globally,
+is essential for real-time monitoring, anomaly detection, and adaptive
+control. Local pattern mining methods use different gap, periodicity, and
+interval-support criteria. We propose Streaming Apriori-Window, a dense
+interval mining algorithm for event streams parameterized by a scan interval
+$\Delta$. The algorithm identifies maximal intervals whose sliding windows
+meet an itemset occurrence threshold. For ordered, immutable input,
+intervals are confirmed once their dense start-point components close;
+future events cannot invalidate these outputs. Two speedup techniques,
+Scan Stride Skipping and Apriori Interval Pruning, reduce processing cost.
+We report a preliminary repeated-batch timing study (EX-1), a batch
+scalability study (EX-2), an ablation study (EX-3) examining both techniques,
+and batch extraction of local co-occurrences from CASAS smart home sensor
+data (EX-4). Separate checks compare complete streaming and batch outputs.
+The CASAS patterns admit possible behavioral interpretations, while activity
+recognition and real-time monitoring latency remain to be evaluated.%
 }
 
 \keywords{%
@@ -83,6 +80,8 @@ Part of the text in this paper was generated with assistance from Anthropic's la
 %-----------------------------------------------------------------------
 %%%%%%%%%%%%%%%%% BIBLIOGRAPHY IN THE LaTeX file !!!!! %%%%%%%%%%%%%%%%%%%%%%
 
+\input{sec/appendix}
+
 \begin{thebibliography}{99}
 
 \bibitem{takayasu2025arxiv}
@@ -92,13 +91,13 @@ T. Takahashi, K. Takayasu, S. Suga, and S. Kurihara,
 
 \bibitem{agrawal1994fast}
 R. Agrawal and R. Srikant,
-``Fast algorithms for mining association rules,''
+``Fast algorithms for mining association rules in large databases,''
 {\it Proc. VLDB}, pp.~487--499, 1994.
 
 \bibitem{zaki1997new}
 M. J. Zaki, S. Parthasarathy, M. Ogihara, and W. Li,
 ``New algorithms for fast discovery of association rules,''
-{\it Proc. KDD}, pp.~283--296, 1997.
+{\it Proc. KDD}, pp.~283--286, 1997.
 
 \bibitem{han2000mining}
 J. Han, J. Pei, and Y. Yin,
@@ -116,7 +115,7 @@ A. K. Mahanta, F. A. Mazarbhuiya, and H. K. Baruah,
 {\it Proc. PReMI}, pp.~576--582, 2005.
 
 \bibitem{fournierviger2021lppm}
-P. Fournier-Viger, P. Yang, R. U. Kiran, S. Ventura, and J. M. Luna,
+P. Fournier-Viger {\it et al.},
 ``Mining local periodic patterns in a discrete sequence,''
 {\it Information Sciences}, vol.~544, pp.~519--548, 2021.
 
@@ -186,7 +185,5 @@ Anthropic,
 ``Claude,'' Anthropic, \url{https://www.anthropic.com/claude} (accessed 2026-10-28).
 
 \end{thebibliography}
-
-\input{sec/appendix}
 
 \end{document}

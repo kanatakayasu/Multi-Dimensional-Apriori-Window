@@ -1,16 +1,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-Streaming Apriori-Window combines exact dense-pattern enumeration with
-stateful interval confirmation under ordered, complete arrival.
-The implementation retains boundary input and unfinished components,
-emits each completed interval once, and agrees exactly with batch
-enumeration in the synthetic and CASAS comparisons.
-On the ablation workload, Full is 133.0$\times$ faster than Naive,
-with identical output. The scan-interval study demonstrates a tradeoff
-between computation cost and scheduling delay after closure.
-These results do not establish an optimal $\Delta$ for all workloads.
+We proposed Streaming Apriori-Window, extending Apriori-Window with
+a scan interval $\Delta$ and persistent interval state.
+With ordered, immutable input, closed dense start-point components yield
+outputs unaffected by future events.
+The batch ablation shows that Scan Stride Skipping and Apriori Interval
+Pruning reduce processing cost, and CASAS extraction yields interpretable
+local co-occurrences. Separate checks confirm streaming/batch output
+equivalence on the tested inputs. The preliminary EX-1 timings do not
+measure the stateful streaming implementation or real-time output latency.
 
-Future work includes evaluating wall-clock latency under live arrival
-and sustained load, validating co-occurrence interpretations against
-activity annotations, and applying the method to physical robotic systems.
+Future work includes evaluating monitoring latency and activity labels,
+applying the framework to physical robotic logs, and adapting the scan
+interval to stream characteristics.

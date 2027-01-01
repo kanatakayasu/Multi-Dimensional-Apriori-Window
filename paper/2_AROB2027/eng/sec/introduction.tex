@@ -14,23 +14,20 @@ The approach also has broad applicability across domains such as retail and epid
 
 We propose \textit{Streaming Apriori-Window}, a dense interval mining
 algorithm for event streams parameterized by a scan interval $\Delta$.
-The algorithm enumerates maximal contiguous ranges of window starts
-at which an itemset meets an occurrence-count threshold.
-Two speedup techniques, Scan Stride Skipping and Apriori Interval
-Pruning, are incorporated to achieve practical processing speed.
-We previously introduced Apriori-Window in our preliminary study~\cite{takayasu2025arxiv}.
-In this paper, we extend the method to a streaming framework with formal output guarantees,
-proven speedup techniques, and experiments on computation cost and sensor co-occurrence.
+The algorithm enumerates maximal dense intervals defined by itemset
+occurrence counts within a fixed-width sliding window.
+Two speedup techniques --- Scan Stride Skipping and Apriori Interval Pruning --- are incorporated to achieve practical processing speed.
+Our preliminary study~\cite{takayasu2025arxiv} introduced Apriori-Window
+with Scan Stride Skipping and Apriori Interval Pruning.
+This paper extends it with a streaming formulation, persistent interval
+state, and a confirmed output guarantee.
 
 The main contributions of this paper are as follows:
 \begin{itemize}
-  \item We formalize the streaming dense interval mining problem with
-        an explicit scan interval parameter $\Delta$ that controls the tradeoff
-        between output latency and processing cost.
-  \item Under complete, ordered arrival, we prove that a dense component
-        is final after its following non-dense window is observed.
-  \item We evaluate the algorithm on synthetic and real-world CASAS
-        smart home sensor data, measuring computation cost and
-        verifying exact streaming/batch output agreement, and illustrating
-        local co-occurrence. Behavioral recognition is not evaluated.
+  \item We formalize streaming dense interval mining with a scan interval
+        $\Delta$ controlling scan frequency and the wait after interval closure.
+  \item We prove that closed dense start-point components yield outputs
+        unaffected by future events under ordered, immutable input.
+  \item We evaluate batch processing and local co-occurrence extraction on
+        synthetic and CASAS data, and separately check streaming output equivalence.
 \end{itemize}

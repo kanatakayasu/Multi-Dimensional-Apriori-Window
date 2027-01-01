@@ -1,162 +1,160 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{実験}\label{sec:experiments}
 
-Apple M2 Max（64\,GiB RAM）、Rust~1.88.0のreleaseビルド、Rayon 1スレッドで、
-26条件を各5回、独立プロセスで計130回測定した。
-試行順は記録したseedでシャッフルし、合成入力のseedは42とした。
-計時前にスレッドプールを初期化し、マイニングのウォームアップは行わない。
-数値は平均 $\pm$ 標本標準偏差を示す。
-入力読込・生成、fingerprint計算、ソート、JSON出力は計時から除外し、逐次処理の入力取り込みと結果収集は含める。
-Peak RSSはプリロード済み入力と収集結果を含むworker全体の値である。
-設定、ソースのスナップショット、ハッシュ、生出力、各試行値を再現用資料に保存した。
+掲載計時は Apple M3 Pro（18\,GB RAM）、Rust~1.82リリースビルドで、入力を事前に読み込んで実施した。
+EX-1は反復バッチのプロトタイプ、EX-2とEX-3はバッチ走査処理の計時である。
+Peak RSSは入力を含むプロセス全体を対象とする。EX-4はバッチ抽出の結果を示す。
+これらの計時はイベントの到着待ちを含まない。
 
 %-----------------------------------------------------------------------
-\subsection{EX-1: スキャン間隔の感度分析}\label{sec:ex1}
+\subsection{EX-1: 予備的な反復バッチ計時}\label{sec:ex1}
 %-----------------------------------------------------------------------
 
-合成ストリーム（$T=10{,}000$、$N=20$、$W=24$、$\theta=10$、生成法は付録A）で、
-$\Delta\in\{1,10,24,100,1{,}000,10{,}000\}$ を変化させる。
-実装は境界の $W$ 行と未完了成分を保持し、確定区間を出力してEOFで残りを確定する。
-全6設定で、単一アイテムを含む80パターン・289区間がバッチ結果と完全に一致した。
-286区間はEOFなしで終了し、3区間の確定はEOFに依存した。
+予備的なプロトタイプでバッチ呼出し間隔 $\Delta$ による計算コストの変化を調べる。
+この処理は $W-1$ 件が重複する独立チャンクにバッチ走査を適用し、出力を破棄する。
+チャンク間の成分結合や閉区間窓の境界での完全性を保証しないため、
+厳密なストリーミング手順や出力遅延ではなく、反復バッチ呼出しのコストを測る。
+合成ストリーム（$T = 10{,}000$、$|{\mathcal{I}}| = 20$、$W = 24$、$\theta = 10$、
+生成方法は付録Aを参照）に対して $\Delta \in \{1, 10, 100, 1{,}000, 10{,}000\}$ を変化させた。
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex1_h_vs_time.pdf}
-\caption{スキャン間隔 $\Delta$ vs. 実行時間（平均 $\pm$ SD、破線はバッチ平均）。}
+\caption{反復バッチのプロトタイプ：間隔 $\Delta$ vs. 処理時間（対数軸）.}
 \label{fig:ex1}
 \end{figure}
 
-実行時間は $\Delta=1$ の$369.04\pm15.20$\,msから
-$\Delta=24$ の$20.21\pm0.58$\,msへ低下し、
-大きい二つの間隔では約4.5\,msで横ばいとなる。
-バッチ実行は$3.86\pm0.11$\,msだった。
-$\Delta=24$ では保持入力は最大48行、終了確認後のスケジューリング待ちは最大23時刻だった。
-全設定で待ちは $\Delta-1$ 以下だった。
-この値は計算・待ち行列時間を含まず、実時間の遅延を測定したものではない。
+図\ref{fig:ex1}では $\Delta$ の増加に伴い処理時間が減少するが、大きな間隔では改善幅が小さくなる。
+これはプロトタイプの反復バッチ呼出しにおける傾向である。
 
 %-----------------------------------------------------------------------
 \subsection{EX-2: スケーラビリティ}\label{sec:ex2}
 %-----------------------------------------------------------------------
 
-EX-2では $W=120$、$\theta=10$、基準設定 $T=10^5$、$N=24$ とし、
-$T$ と $N$ を独立に変化させてバッチ実行時間とプロセスPeak RSSを測定する。
+ストリーム長 $T$ およびアイテム数 $|{\mathcal{I}}|$ を独立に変化させ、
+処理時間とピークメモリ使用量がどのようにスケールするかを検証する。
+$\Delta = T$（バッチ処理）として実行し純計算時間のみを計測した。
+合成データ（$\theta = 10$、$W = 120$）に対して $T$・$|{\mathcal{I}}|$ を独立に変化させた。
+基準設定は $T = 10^{5}$、$|{\mathcal{I}}| = 24$ とし、各軸の変化時は他のパラメータを固定した。
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex2_scalability_T.pdf}
-\caption{スケーラビリティ vs. $T$：実行時間とプロセスPeak RSS（平均 $\pm$ SD）。}
+\caption{スケーラビリティ vs. $T$：Runtime および Peak RSS.}
 \label{fig:ex2t}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex2_scalability_N.pdf}
-\caption{スケーラビリティ vs. $N$：実行時間とプロセスPeak RSS（平均 $\pm$ SD）。}
+\caption{スケーラビリティ vs. $|{\mathcal{I}}|$：Runtime および Peak RSS.}
 \label{fig:ex2n}
 \end{figure}
 
-実行時間は $T=10^6$ で$1,502.8\pm16.5$\,ms、
-$T=10^7$ で$21,386.8\pm124.8$\,msとなり、
-入力10倍に対して14.2倍だった。
-最大規模では1,609,372区間を出力し、平均プロセスPeak RSSは
-1,148.9\,MiBだった。
-$N=96$ の実行時間は$1,205.7\pm9.9$\,msとなった。
-これらは測定した入力に対する結果であり、線形スケーリングを保証したり、
-候補数と出力サイズの影響を分離したりするものではない。
+図\ref{fig:ex2t}では、処理時間は $T=10^{6}$ の636\,msから $T=10^{7}$ の15{,}108\,msへ増加し、
+この範囲では超線形の増加を示した。
+図\ref{fig:ex2n}より、$|{\mathcal{I}}|$ に対しては超線形スケールを示す（$|{\mathcal{I}}|=96$ で 1{,}272\,ms）が、
+これは $|{\mathcal{I}}|$ 増加により Apriori の高次候補が組み合わせ的に増加するためである。
+Peak RSS は $T$ に対してほぼ線形に増加し、$|{\mathcal{I}}|$ への依存は小さい。
 
 %-----------------------------------------------------------------------
 \subsection{EX-3: アブレーション実験}\label{sec:ex3}
 %-----------------------------------------------------------------------
 
-EX-3では合成データ（$T=100{,}000$、$N=48$、$W=120$、$\theta=50$、
-エポック重複幅100タイムステップ）に対して4構成のバッチ実行時間を比較する。
-全構成が通常のApriori候補生成と部分集合検査を用いる。
-Naiveは単位幅走査、Stride-onlyはScan Stride Skipping、
-Pruning-onlyはApriori Interval Pruningを追加し、Fullは両者を併用する。
+Scan Stride Skipping と Apriori Interval Pruning のそれぞれの寄与を定量化し、
+両技術を組み合わせることの効果を確認する。
+$\Delta = T$（バッチ処理）として実行し純計算時間のみを計測した。
+合成データ（$T = 100{,}000$、$|{\mathcal{I}}| = 48$、$W = 120$、$\theta = 50$、
+エポック重複幅 100）に対して下記の4構成の処理時間を計測した。
 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig/ex3_speedup.pdf}
-\caption{アブレーション実行時間（平均 $\pm$ SD）。注記はNaive比の速度倍率。}
+\caption{アブレーション：Naive を基準とした高速化倍率.}
 \label{fig:ex3}
 \end{figure}
 
-全4構成で96パターン・102区間が一致した。
-Naiveは$3,182.23\pm15.40$\,ms、Stride-onlyは
-$91.00\pm0.71$\,ms、Pruning-onlyは
-$248.32\pm7.55$\,ms、Fullは
-$23.93\pm0.59$\,msだった。
-Naive比の速度倍率は、それぞれ35.0倍、12.8倍、133.0倍となる。
-この設定では両技術が寄与し、Fullが最速だった。
-反復は固定した一つの合成入力に対する計時変動を評価している。
+図\ref{fig:ex3}に処理時間および Naive を 1.00 とした高速化倍率を示す。
+Full（21.4\,ms）はすべての個別構成を上回る。
+Scan Stride Skipping が主要な寄与因子であり、
+Naive 比 12.1$\times$ の高速化をもたらす。
+Apriori Interval Pruning は単独では 7.4$\times$ の高速化をもたらし、
+Scan Stride Skipping と組み合わせることで 15.2$\times$ の高速化を実現する。
+両技術が寄与し、この設定では組合せが最も高速だった。
 
 %-----------------------------------------------------------------------
 \subsection{EX-4: CASAS センサデータへの適用}\label{sec:ex4}
 %-----------------------------------------------------------------------
 
-CASASスマートホームデータセット~\cite{casas2013}のhh113・mv001を用い、
-部屋ラベルの局所共起を調べる。センサ発火を7種類の部屋ラベルに対応づけ、15分スロットに集約する。
-アイテムセットの出現には、全ラベルが同じスロットに存在することを要求し、
-広い窓のどこかに各ラベルがあればよいという定義ではない。
-$W=24$ は端点間では6時間だが、閉区間窓は25スロットを含むため、元の集約データの6時間15分を覆う。
-最大パターン長4で、バッチ処理と $\Delta=24,96$ の逐次処理を比較する。
-表\ref{tab:casas_stats}はサイズ2〜4のパターン数であり、単一アイテムを含まない。
-単一アイテムを含めると、hh113は33パターン・1,069区間、mv001は41パターン・1,283区間であり、
-バッチと両逐次設定の出力が完全に一致した。全区間がEOFの仮定なしに確定した。
-$\Delta=24$ の実行時間は、それぞれ$34.67\pm6.40$\,msと
-$74.91\pm1.08$\,msで、バッチでは
-$7.74\pm0.14$\,msと$21.34\pm0.18$\,msだった。
-両データとも保持入力は最大48行、終了確認後のスケジューリング待ちは最大23スロットだった。
-$\Delta=96$ では実行時間が$15.73\pm0.41$\,msと
-$35.84\pm0.93$\,ms、保持入力は最大120行となった。
-この行数は一時的なマイニング構造や計測プログラムの収集結果を含まない。
+実センサ記録にバッチ処理を適用し、局所共起とその行動上の解釈の可能性を例示する。
+CASAS スマートホームデータセット~\cite{casas2013} の2系列（hh113・mv001）を使用した。
+CASAS は住居内のモーション・接触センサの発火ストリームを記録したものであり、
+自律エージェントの行動ログと構造的に類似する。
 
+ON発火を15分スロット内の集合に集約し、空スロットも保持した。
+$W=24$ の閉区間窓は25スロット分（6時間15分）の観測を含み、両端の時刻ラベルの差は6時間である。
+最大アイテムセットサイズ4のバッチ処理を用いた。
+表\ref{tab:casas_stats}のパターン数はサイズ2〜4の集計である。
 
 \begin{table}[t]
-\caption{CASAS統計（15分スロット、$W=24$、サイズ2〜4）。}
+\caption{CASAS統計（15分スロット、$W=24$、サイズ2〜4のパターン）.}
 \label{tab:casas_stats}
-\centering
+\begin{center}
 \begin{tabular}{ccccc}
 \hline
-データ & $T$ & $N$ & $\theta$ & 検出数 \\\hline
+データセット & $T$ & $|{\mathcal{I}}|$ & $\theta$ & パターン数 \\\hline
 hh113 & 48{,}901 & 7 & 14 & 26 \\
 mv001 & 139{,}033 & 7 & 18 & 34 \\\hline
 \end{tabular}
+\end{center}
 \end{table}
 
-表\ref{tab:casas_hh113}・表\ref{tab:casas_mv001}に代表的なパターンと密集区間数を示す。
-hh113のDiningRoom + Kitchenは45区間、mv001のBedroom + LivingRoomは113区間である。
-これは最大密集開始点成分の数であり、出現回数や活動回数ではない。
-3ラベルのパターンはペアを超える同時共起を表す。
-順序を伴う活動や反復する活動として解釈するには、活動アノテーションと時間的な検証が必要である。
+代表的な検出パターンを表\ref{tab:casas_hh113}・表\ref{tab:casas_mv001}に示す。
+hh113ではDiningRoom + Kitchenが45区間、Bathroom + Bedroomが8区間、
+DiningRoom + Kitchen + OutsideDoorが7区間に現れた。
+mv001ではBedroom + LivingRoomが113区間、Kitchen + LivingRoomが66区間、
+Bedroom + Kitchen + LivingRoomが44区間に現れた。
+表の行動上の解釈は部屋ラベルから付与した可能性であり、活動アノテーションとの照合は行っていない。
 
 \begin{table}[t]
-\caption{hh113の代表的な検出パターン。}
+\caption{hh113における代表的な検出パターン}
 \label{tab:casas_hh113}
-\centering
+\begin{center}
 \footnotesize
-\begin{tabular}{lc}
+\begin{tabular}{p{3.5cm}cp{2.0cm}}
 \hline
-部屋ラベルの組合せ & 区間数 \\\hline
-DiningRoom + Kitchen & 45 \\
-Bathroom + Bedroom & 8 \\
-DiningRoom + Kitchen + OutsideDoor & 7 \\\hline
+センサ組合せ & 区間数 & 解釈の例 \\\hline
+DiningRoom + Kitchen              & 45 & 食事準備・食事行動 \\
+Bathroom + Bedroom                &  8 & 休息・身支度 \\
+DiningRoom + Kitchen + OutsideDoor &  7 & 食事・出入り \\\hline
 \end{tabular}
+\end{center}
 \end{table}
 
 \begin{table}[t]
-\caption{mv001の代表的な検出パターン。}
+\caption{mv001における代表的な検出パターン}
 \label{tab:casas_mv001}
-\centering
+\begin{center}
 \footnotesize
-\begin{tabular}{lc}
+\begin{tabular}{p{3.5cm}cp{2.0cm}}
 \hline
-部屋ラベルの組合せ & 区間数 \\\hline
-Bedroom + LivingRoom & 113 \\
-Kitchen + LivingRoom & 66 \\
-Bedroom + Kitchen & 44 \\
-Bedroom + Kitchen + LivingRoom & 44 \\\hline
+センサ組合せ & 区間数 & 解釈の例 \\\hline
+Bedroom + LivingRoom          & 113 & 休息・余暇 \\
+Kitchen + LivingRoom          &  66 & 食事・余暇 \\
+Bedroom + Kitchen             &  44 & 休息・食事 \\
+Bedroom + Kitchen + LivingRoom &  44 & 休息・食事・余暇 \\\hline
 \end{tabular}
+\end{center}
 \end{table}
+
+最多の報告ペアはhh113のDiningRoom + Kitchenとmv001のBedroom + LivingRoomで異なった。
+mv001にはBedroom + Officeも23区間あった。これらは多アイテムの組合せを含む局所共起であり、
+順序のないスロット集合から移動方向・行動系列・在宅勤務を確定することはできない。
+行動監視への有用性は今後評価する必要がある。
+
+\textbf{別途の出力一致確認.}
+状態を保持するストリーミング実装について、EOF後の完全なパターン・区間リストが、
+EX-1の入力では $\Delta\in\{1,10,24,100,1000,10000\}$、
+両CASAS入力では $\Delta=24,96$（単一アイテムを含むサイズ4以下）でバッチ結果と一致した。
+これは対象入力の出力一致を検証するもので、プロトタイプの計時とは別であり、実時間の監視遅延を測定していない。
