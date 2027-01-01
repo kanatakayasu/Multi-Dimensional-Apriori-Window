@@ -6,7 +6,6 @@ from datetime import datetime, timezone
 import gzip
 import hashlib
 import json
-from pathlib import Path
 import shutil
 
 from experiments.taimma.report import aggregate, csv_file, fmt, mean

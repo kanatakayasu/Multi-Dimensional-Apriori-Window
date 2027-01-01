@@ -100,8 +100,6 @@ DATASETS = {
 
 # EX-1-1 グリッドサーチパラメータ
 COLOC_TAU_GRID = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
-STCP_TAU_GRID = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
-STCP_WINDOW_GRID = [4, 8, 13, 26, 54]
 MZOOM_TOP_K = 100
 MZOOM_DENSITY_MEASURES = ["geo", "ari", "susp"]
 DCUBE_POLICY_GRID = ["density"]
@@ -115,7 +113,6 @@ CATCHCORE_ETAS_GRID = [10.0]
 ST_EPS1_GRID = [1, 2, 3]
 ST_EPS2_GRID = [1, 2, 4, 8]
 ST_MINPTS_GRID = [2, 3, 5]
-LISA_WEIGHT_TYPES = ["queen", "rook", "knn3", "knn5"]
 
 # EX-1-1 ST-DBSCAN/LISA ベストパラメータ（Chicago EX-1-2 結果から固定）
 STDBSCAN_FIXED_EPS1 = 3
@@ -293,16 +290,6 @@ def compute_gt_dense_cells_3d(
     return dense_starts(occ_cells, [Wt - 1, Wx - 1, Wy - 1], theta)
 
 
-def compute_gt_dense_cells_4d(
-    occ_cells: list[tuple],
-    dim_sizes: list[int],
-    window: list[int],
-    theta: int,
-) -> set[tuple]:
-    """Exact 4D dense starts; window arguments are bin counts."""
-    return dense_starts(occ_cells, [b - 1 for b in window], theta)
-
-
 def compute_gt_dense_cells_for_pattern(
     pattern: tuple[int, ...],
     item_cells_map: dict[int, set[tuple]],
@@ -316,42 +303,6 @@ def compute_gt_dense_cells_for_pattern(
     return dense_starts(occ_list, [b - 1 for b in window], theta)
 
 
-def build_exact_gt_regions(
-    patterns: list[tuple[int, ...]],
-    item_cells_map: dict[int, set[tuple]],
-    n_dims: int,
-    dim_sizes: list[int],
-    window: list[int],
-    theta: int,
-) -> tuple[dict[tuple, set], int, float]:
-    occ_cache: dict[tuple[int, ...], set[tuple]] = {}
-    gt_regions: dict[tuple, set] = {}
-    total_cells = 0
-    t0 = time.perf_counter()
-    n_patterns = len(patterns)
-
-    for idx, pattern in enumerate(patterns, 1):
-        gt_cells = compute_gt_dense_cells_for_pattern(
-            pattern,
-            item_cells_map,
-            n_dims,
-            dim_sizes,
-            window,
-            theta,
-            occ_cache=occ_cache,
-        )
-        gt_regions[pattern] = gt_cells
-        total_cells += len(gt_cells)
-        if idx % 500 == 0 or idx == n_patterns:
-            elapsed = time.perf_counter() - t0
-            print(
-                f"    exact GT progress: {idx}/{n_patterns} "
-                f"({elapsed:.1f}s, total_cells={total_cells})"
-            )
-
-    return gt_regions, total_cells, time.perf_counter() - t0
-
-
 # ===========================================================================
 # 評価指標
 # ===========================================================================
@@ -363,16 +314,6 @@ def f1_score(pred: set, gt: set) -> dict:
 def jaccard(a: set, b: set) -> float:
     u = len(a | b)
     return len(a & b) / u if u > 0 else 0.0
-
-
-def mean_jaccard(pred_regions: dict[tuple, set], gt_regions: dict[tuple, set]) -> float:
-    if not gt_regions:
-        return 0.0
-    total = 0.0
-    for p, gt_cells in gt_regions.items():
-        pred_cells = pred_regions.get(p, set())
-        total += jaccard(pred_cells, gt_cells)
-    return round(total / len(gt_regions), 4)
 
 
 # ===========================================================================
@@ -423,48 +364,6 @@ def grid_search_colocation(cell_items, gt_set: set, min_pattern_size: int = 1) -
     return {'method': 'Colocation', 'elapsed_s': time.perf_counter() - start, 'best': best}
 
 
-def _grid_search_same_cell_pi_legacy(
-    cell_items: dict,
-    gt_set: set,
-    min_pattern_size: int = 1,
-) -> dict:
-    t0 = time.perf_counter()
-    item_cells_map = build_item_cells_map(cell_items)
-    singleton_items = sorted(item_cells_map)
-    occ_cache: dict[tuple[int, ...], set[tuple]] = {}
-    score_cache: dict[tuple[int, ...], float] = {}
-
-    def pi_score(pattern: tuple[int, ...]) -> float:
-        if pattern in score_cache:
-            return score_cache[pattern]
-        occ = intersect_item_cells(pattern, item_cells_map, occ_cache)
-        if not occ:
-            score = 0.0
-        else:
-            score = min(len(occ) / len(item_cells_map[item]) for item in pattern)
-        score_cache[pattern] = score
-        return score
-
-    best = {"f1": -1.0}
-    for tau in COLOC_TAU_GRID:
-        pred_all = mine_patterns_by_score(
-            singleton_items,
-            pi_score,
-            tau,
-        )
-        pred = {
-            pattern
-            for pattern in pred_all
-            if len(pattern) >= min_pattern_size
-        }
-        ev = f1_score(pred, gt_set)
-        if ev["f1"] > best["f1"]:
-            best = {"tau": tau, **ev}
-
-    elapsed = time.perf_counter() - t0
-    return {"method": "Legacy same-cell PI approximation", "elapsed_s": round(elapsed, 3), "best": best}
-
-
 # ---------------------------------------------------------------------------
 # STCP-Miner
 # ---------------------------------------------------------------------------
@@ -474,165 +373,9 @@ def grid_search_stcp(cell_items, gt_set, T, min_pattern_size=1):
     return {'method': 'STCP-Miner', 'status': 'unavailable', 'reason': STCP_UNAVAILABLE}
 
 
-def _grid_search_unweighted_slice_pi_legacy(
-    cell_items: dict,
-    gt_set: set,
-    T: int,
-    min_pattern_size: int = 1,
-) -> dict:
-    t0 = time.perf_counter()
-    all_singletons = sorted({
-        int(item)
-        for items in cell_items.values()
-        for item in items
-    })
-    best = {"f1": -1.0}
-
-    for Wt in STCP_WINDOW_GRID:
-        n_slices = max(1, T // Wt)
-        slice_item_maps: list[dict[int, set[tuple]]] = []
-        for s in range(n_slices):
-            tlo, thi = s * Wt, min((s + 1) * Wt, T)
-            item_slice: dict[int, set] = defaultdict(set)
-            for cell, items in cell_items.items():
-                if tlo <= cell[0] < thi:
-                    for i in items:
-                        item_slice[i].add(cell)
-            slice_item_maps.append({item: set(cells) for item, cells in item_slice.items()})
-        occ_caches = [dict() for _ in range(n_slices)]
-        score_cache: dict[tuple[int, ...], float] = {}
-
-        def stcp_score(pattern: tuple[int, ...]) -> float:
-            if pattern in score_cache:
-                return score_cache[pattern]
-            best_pi = 0.0
-            for item_slice, occ_cache in zip(slice_item_maps, occ_caches):
-                if any(item not in item_slice for item in pattern):
-                    continue
-                occ = intersect_item_cells(pattern, item_slice, occ_cache)
-                if not occ:
-                    continue
-                pi = min(len(occ) / len(item_slice[item]) for item in pattern)
-                if pi > best_pi:
-                    best_pi = pi
-            score_cache[pattern] = best_pi
-            return best_pi
-
-        for tau in STCP_TAU_GRID:
-            pred_all = mine_patterns_by_score(
-                all_singletons,
-                stcp_score,
-                tau,
-                )
-            pred = {
-                pattern
-                for pattern in pred_all
-                if len(pattern) >= min_pattern_size
-            }
-            ev = f1_score(pred, gt_set)
-            if ev["f1"] > best["f1"]:
-                best = {"tau": tau, "window_t": Wt, **ev}
-
-    elapsed = time.perf_counter() - t0
-    return {"method": "Legacy unweighted slice-PI approximation", "elapsed_s": round(elapsed, 3), "best": best}
-
-
 # ---------------------------------------------------------------------------
 # MZoom (dD対応)
 # ---------------------------------------------------------------------------
-
-def mzoom_greedy_nd(entries: list[tuple], n_dims: int, top_k: int = MZOOM_TOP_K) -> list[dict]:
-    """
-    M-Zoom greedy for (d spatial dims + 1 item dim) tensor.
-    entries: tuples of length (n_dims + 1), last element is item_id.
-    """
-    if len(entries) < 3:
-        return []
-
-    total_dims = n_dims + 1  # spatial dims + item dim
-    remaining = list(entries)
-    blocks = []
-
-    for _ in range(top_k):
-        if len(remaining) < 3:
-            break
-
-        dim_counts: list[dict] = [{} for _ in range(total_dims)]
-        for e in remaining:
-            for d in range(total_dims):
-                v = e[d]
-                dim_counts[d][v] = dim_counts[d].get(v, 0) + 1
-
-        cur_sets: list[set] = [set(dc.keys()) for dc in dim_counts]
-        cur_counts: list[dict] = [{k: v for k, v in dc.items()} for dc in dim_counts]
-        cur_mass = len(remaining)
-
-        def density(mass: int) -> float:
-            sizes = [len(s) for s in cur_sets]
-            vol = math.prod(sizes)
-            return mass / (vol ** (1.0 / total_dims)) if vol > 0 else 0.0
-
-        best_d = density(cur_mass)
-        best_sets_snap = [frozenset(s) for s in cur_sets]
-
-        total_steps = sum(max(0, len(s) - 1) for s in cur_sets)
-        for step in range(total_steps):
-            best_remove = None
-            best_remove_density = -1.0
-            for d in range(total_dims):
-                if len(cur_sets[d]) <= 1:
-                    continue
-                min_val = min(cur_counts[d], key=lambda k: cur_counts[d][k])
-                new_mass = cur_mass - cur_counts[d][min_val]
-                new_sizes = [len(cur_sets[dd]) - (1 if dd == d else 0) for dd in range(total_dims)]
-                vol = math.prod(new_sizes)
-                new_d = new_mass / (vol ** (1.0 / total_dims)) if vol > 0 else 0.0
-                if new_d > best_remove_density:
-                    best_remove_density = new_d
-                    best_remove = (d, min_val, cur_counts[d][min_val])
-
-            if best_remove is None:
-                break
-            d, min_val, removed = best_remove
-            cur_mass -= removed
-            cur_sets[d].discard(min_val)
-            del cur_counts[d][min_val]
-
-            if cur_mass < 3:
-                break
-
-            cur_d = density(cur_mass)
-            if cur_d > best_d:
-                best_d = cur_d
-                best_sets_snap = [frozenset(s) for s in cur_sets]
-
-        c_set = set(best_sets_snap[-1])  # last dim = item dim
-        block = {
-            "spatial_sets": [set(best_sets_snap[d]) for d in range(n_dims)],
-            "c_set": c_set,
-            "pattern": tuple(sorted(c_set)),
-            "density": best_d,
-            "n_entries": cur_mass,
-        }
-        blocks.append(block)
-
-        remaining = [
-            e for e in remaining
-            if not (all(e[d] in best_sets_snap[d] for d in range(n_dims))
-                    and e[n_dims] in best_sets_snap[n_dims])
-        ]
-
-    return blocks
-
-
-def collect_mzoom_blocks_nd(cell_items: dict[tuple, frozenset],
-                             n_dims: int, top_k: int = MZOOM_TOP_K) -> list[dict]:
-    entries = [
-        tuple(list(cell) + [c])
-        for cell, items in cell_items.items()
-        for c in items
-    ]
-    return mzoom_greedy_nd(entries, n_dims=n_dims, top_k=top_k)
 
 
 def grid_search_mzoom_f1(blocks: list[dict], gt_set: set) -> dict:
@@ -650,8 +393,6 @@ def grid_search_mzoom_f1(blocks: list[dict], gt_set: set) -> dict:
     return best
 
 
-
-
 def compute_position_strides(dim_sizes: list[int]) -> list[int]:
     strides = [1] * len(dim_sizes)
     for idx in range(len(dim_sizes) - 2, -1, -1):
@@ -667,13 +408,6 @@ def positions_to_bitset(positions: set[tuple], strides: list[int]) -> int:
             idx += coord * stride
         bits |= 1 << idx
     return bits
-
-
-def block_to_window_positions_3d(b: dict, n_dims: int = 3) -> set[tuple]:
-    """MZoom ブロックから窓スタート位置集合を返す（全空間次元の直積）。"""
-    from itertools import product as iproduct
-    spatial = [b["spatial_sets"][d] for d in range(n_dims)]
-    return set(iproduct(*spatial))
 
 
 def block_to_window_bitset(b: dict, strides: list[int], n_dims: int = 3) -> int:
@@ -856,70 +590,6 @@ def occ_to_window_positions(
     return pred
 
 
-
-
-def grid_search_stdbscan(
-    occ_cells: list[tuple],
-    gt_cells: set[tuple],
-    window: list[int],
-) -> dict:
-    occ_sample = occ_cells
-
-    if len(occ_sample) < 2:
-        return {"mean_jaccard": 0.0, "note": "too few cells"}
-
-    arr = np.array(occ_sample, dtype=np.float32)
-    t_arr = arr[:, 0]
-    xy_arr = arr[:, 1:]
-    dt_mat = np.abs(t_arr[:, None] - t_arr[None, :])
-    dxy_mat = np.sqrt(((xy_arr[:, None, :] - xy_arr[None, :, :]) ** 2).sum(axis=2))
-
-    best = {"mean_jaccard": -1.0}
-    for eps1 in ST_EPS1_GRID:
-        for eps2 in ST_EPS2_GRID:
-            adj = (dt_mat <= eps2) & (dxy_mat <= eps1)
-            np.fill_diagonal(adj, False)
-            neighbor_counts = adj.sum(axis=1)
-
-            for min_pts in ST_MINPTS_GRID:
-                core = (neighbor_counts + 1) >= min_pts
-                labels = np.full(len(occ_sample), -1, dtype=np.int32)
-                cluster_id = 0
-
-                for i in range(len(occ_sample)):
-                    if labels[i] != -1 or not core[i]:
-                        continue
-                    q = [i]
-                    labels[i] = cluster_id
-                    while q:
-                        cur = q.pop()
-                        for nb in np.where(adj[cur])[0]:
-                            if labels[nb] == -1:
-                                labels[nb] = cluster_id
-                                if core[nb]:
-                                    q.append(int(nb))
-                    cluster_id += 1
-
-                if cluster_id == 0:
-                    continue
-
-                clusters_local = defaultdict(list)
-                for i, lbl in enumerate(labels):
-                    if lbl >= 0:
-                        clusters_local[lbl].append(tuple(int(v) for v in occ_sample[i]))
-                clusters_list = list(clusters_local.values())
-
-                pred = occ_to_window_positions(clusters_list, window, [])
-                mj_val = jaccard(pred, gt_cells)
-                if mj_val > best["mean_jaccard"]:
-                    best = {
-                        "eps1": eps1, "eps2": eps2, "min_pts": min_pts,
-                        "mean_jaccard": round(mj_val, 4),
-                        "n_pred": len(pred),
-                    }
-    return best
-
-
 def run_stdbscan_fixed(
     occ_cells: list[tuple],
     window: list[int],
@@ -934,76 +604,6 @@ def run_stdbscan_fixed(
 # ---------------------------------------------------------------------------
 # LISA
 # ---------------------------------------------------------------------------
-
-def run_lisa_one_pattern(
-    occ_cells: list[tuple],
-    gt_cells: set[tuple],
-    spatial_sizes: list[int],
-    weight_type: str = "queen",
-) -> dict:
-    """
-    LISA を 1 パターンに適用（空間 2 次元に投影）。
-    """
-    try:
-        import esda
-        import libpysal.weights as w_module
-    except ImportError:
-        return {"mean_jaccard": 0.0, "note": "esda not installed"}
-
-    # 空間2次元 (dim 1, dim 2) に投影
-    X_size = spatial_sizes[1] if len(spatial_sizes) > 1 else 1
-    Y_size = spatial_sizes[2] if len(spatial_sizes) > 2 else 1
-
-    density_map = np.zeros((X_size, Y_size), dtype=float)
-    for cell in occ_cells:
-        x = int(cell[1]) if len(cell) > 1 else 0
-        y = int(cell[2]) if len(cell) > 2 else 0
-        if 0 <= x < X_size and 0 <= y < Y_size:
-            density_map[x, y] += 1
-
-    nonzero = np.argwhere(density_map > 0)
-    if len(nonzero) < 4:
-        return {"mean_jaccard": 0.0, "note": "too few points"}
-
-    values = np.array([density_map[r[0], r[1]] for r in nonzero])
-
-    try:
-        k = 3 if weight_type in ("queen", "rook", "knn3") else 5
-        k = min(k, len(nonzero) - 1)
-        if k < 1:
-            return {"mean_jaccard": 0.0, "note": "too few points"}
-        W = w_module.KNN.from_array(nonzero, k=k)
-        W.transform = "r"
-    except Exception:
-        return {"mean_jaccard": 0.0, "note": "weights error"}
-
-    try:
-        moran = esda.Moran_Local(values, W, transformation="r", permutations=19)
-        sig_hh = (moran.q == 1) & (moran.p_sim < 0.05)
-        pred_xy = {(int(nonzero[i][0]), int(nonzero[i][1])) for i in range(len(nonzero)) if sig_hh[i]}
-    except Exception:
-        return {"mean_jaccard": 0.0, "note": "moran error"}
-
-    gt_xy = {(cell[1], cell[2]) for cell in gt_cells if len(cell) > 2}
-    mj_val = jaccard(pred_xy, gt_xy)
-    return {
-        "mean_jaccard": round(mj_val, 4),
-        "n_pred": len(pred_xy),
-    }
-
-
-def grid_search_lisa(
-    occ_cells: list[tuple],
-    gt_cells: set[tuple],
-    spatial_sizes: list[int],
-) -> dict:
-    best = {"mean_jaccard": -1.0}
-    for wt in LISA_WEIGHT_TYPES:
-        result = run_lisa_one_pattern(occ_cells, gt_cells, spatial_sizes, weight_type=wt)
-        mj = result.get("mean_jaccard", 0.0)
-        if mj > best["mean_jaccard"]:
-            best = {"weight_type": wt, **result}
-    return best
 
 
 def run_lisa_fixed(

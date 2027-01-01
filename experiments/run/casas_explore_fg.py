@@ -4,7 +4,7 @@ CASAS Fine-Grain Exploration: W ≤ 6h, resolutions 15min / 30min / 1h
 Output: experiments/run/results/casas_fg_exploration.md
 """
 
-import subprocess, json, csv, os, io, tempfile, re
+import subprocess, json, csv, tempfile, re
 from datetime import datetime, timedelta
 from collections import Counter
 from pathlib import Path

@@ -1,13 +1,11 @@
 """Standalone review results for ICCDE EX-1/2/3; never update manuscript assets."""
 import argparse
 import base64
-from collections import defaultdict
 import csv
 from datetime import datetime, timezone
 from fractions import Fraction
 import json
 import html
-from pathlib import Path
 import shutil
 import statistics
 
@@ -158,7 +156,6 @@ def plot_f1(folder,rows,cfg):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    import numpy as np
     labels=[];values=[]
     for p in cfg['profiles']:
         for g in cfg['lag_ranges']:

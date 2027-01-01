@@ -119,17 +119,6 @@ def stcp_max_pi(txns, W_t):
         max_pi[frozenset([i,j])] = best
     return max_pi
 
-def lisa_method(occurrences):
-    count_x = np.zeros(S)
-    for (t, x) in occurrences: count_x[x] += 1
-    z = count_x - count_x.mean(); s2 = np.var(z)
-    if s2 == 0: return set()
-    local_I = np.zeros(S)
-    for x in range(S):
-        nb = [i for i in [x-1, x+1] if 0 <= i < S]
-        if nb: local_I[x] = z[x] * (sum(z[i] for i in nb)/len(nb)) / s2
-    hh = [x for x in range(S) if z[x] > 0 and local_I[x] > 0]
-    return {(t, x) for x in hh for t in range(T)}
 
 def mzoom_k(occurrences, k=1):
     def cdns(P, t0,t1,x0,x1):

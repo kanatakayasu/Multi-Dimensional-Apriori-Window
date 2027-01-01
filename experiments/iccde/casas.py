@@ -4,7 +4,6 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 import csv
 import fcntl
-import gzip
 import json
 from pathlib import Path
 import random

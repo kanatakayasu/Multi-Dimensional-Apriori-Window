@@ -74,7 +74,6 @@ def plots(folder, rows):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.ticker import NullLocator
-    import numpy as np
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
     main = [r for r in rows if r['stage'] == 'EX-3' and r['ordinary_variant'] == 'full']
     variants = ['no-interval', 'left-only', 'parent-only', 'full', 'start-scan']

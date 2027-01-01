@@ -9,8 +9,6 @@ Output: experiments/run/results/casas_exploration.md
 import subprocess
 import json
 import csv
-import os
-import io
 import tempfile
 import re
 from datetime import datetime, timedelta
