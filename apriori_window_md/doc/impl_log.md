@@ -1,5 +1,14 @@
 # Implementation log
 
+## 2027-01-01 — Shared Apriori candidates
+
+- Reuse 1D candidate generation and subset pruning through the existing dependency.
+  Keep `md_apriori::generate_candidates` sorted and unique, and retain both public import paths.
+- Move the MD crate's direct itertools dependency to dev-dependencies; it remains used by the independent test oracle.
+- Verify duplicate parents, signed item IDs, deterministic ordering and missing-subset pruning.
+- Full repository verification: Rust 109 passed (MD 32), Python 516 passed.
+  Frozen measurements and manuscript files remain unchanged; no research mining was rerun.
+
 ## 2026-12-05 — Shared utility implementation
 
 - Replace duplicate sorted-list, interval-intersection and bound helpers in `src/util.rs`

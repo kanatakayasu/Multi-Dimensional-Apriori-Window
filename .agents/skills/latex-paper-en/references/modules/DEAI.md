@@ -91,4 +91,4 @@ python scripts/deai_check.py main.tex --analyze
 # Output: AI trace density score per section + Target sections for improvement
 ```
 
-Reference: [DEAI_GUIDE.md](../references/DEAI_GUIDE.md)
+Reference: [DEAI_GUIDE.md](../DEAI_GUIDE.md)

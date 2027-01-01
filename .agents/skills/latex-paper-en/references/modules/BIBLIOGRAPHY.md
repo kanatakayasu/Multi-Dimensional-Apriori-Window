@@ -15,4 +15,4 @@ python scripts/verify_bib.py references.bib --tex main.tex --json
 Checks: required fields, duplicate keys, missing citations, unused entries.
 Key output fields: `missing_in_bib`, `unused_in_tex`.
 
-See also: [CITATION_VERIFICATION.md](../references/CITATION_VERIFICATION.md) for API-based verification.
+See also: [CITATION_VERIFICATION.md](../CITATION_VERIFICATION.md) for API-based verification.

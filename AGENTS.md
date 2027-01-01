@@ -11,7 +11,9 @@ Apply the user’s latest instructions and any more specific `AGENTS.md`.
 - `apriori_window_md/`: multidimensional batch and streaming APIs; depends on 1D.
 - `apriori_window_pair/`: fixed-lag and lag-range itemset pairs; depends on 1D.
 - Prototype and independent references live in the MD and Pair `python/` folders.
-- MD’s public `util` API re-exports the 1D implementation; preserve existing APIs.
+- MD’s public `util` API and candidate pruning re-export the 1D implementation.
+  Candidate generation also uses the 1D join and preserves MD's sorted output.
+  Preserve these public APIs.
 - Paper windows use the closed span W. MD `--window-span` accepts W;
   the existing `--window` accepts B=W+1 bins. Do not interchange them.
 - Streaming retains boundary rows and unfinished components and requires explicit EOF.
@@ -26,7 +28,8 @@ Apply the user’s latest instructions and any more specific `AGENTS.md`.
 
 ## Work and Git conventions
 
-- Work on `dev_takayasu`; PRs target `main`.
+- Use `main` as the maintained base. For a PR, create a short-lived branch from
+  `main` and target `main`; delete it after integration. Do not recreate `dev_takayasu`.
 - One commit per intent; separate prototype, port, tests and documentation.
 - Make changes within the requested scope; preserve unrelated working-tree edits.
 - Never commit API keys or credentials.
@@ -47,11 +50,11 @@ make test
 ```
 
 `make test-rust` runs all three crates. `make test-python` runs the MD, thesis,
-Pair, ICCDE and TAIMMA suites. Tests do not run research benchmarks.
+Pair, ICCDE, TAIMMA and preprocessing suites. Tests do not run research benchmarks.
 Use targeted tests while editing and the required full checks before pushing.
 
-Test baseline, measured 2027-01-01: **Rust 108 passed** (1D 20, MD 31, Pair 57,
-including doc tests); **Python 508 passed**, with two existing `esda` deprecation
+Test baseline, measured 2027-01-01: **Rust 109 passed** (1D 20, MD 32, Pair 57,
+including doc tests); **Python 516 passed**, with two existing `esda` deprecation
 warnings. macOS RSS tests require access to sysctl; the final Python suite was
 verified outside the filesystem sandbox. Do not mistake a denied measurement
 for an algorithm failure.

@@ -14,7 +14,7 @@ Identify domain for terminology:
 |------|---------|--------|
 | 注意力机制 | attention mechanism | DL |
 ```
-Reference: [TERMINOLOGY.md](../references/TERMINOLOGY.md)
+Reference: [TERMINOLOGY.md](../TERMINOLOGY.md)
 If a term is ambiguous or domain-specific, pause and ask for confirmation before translating.
 
 **Step 3: Translation with Notes**
@@ -30,7 +30,7 @@ python scripts/translate_academic.py input_zh.txt --domain industrial-control --
 ```
 
 **Step 4: Chinglish Check**
-Reference: [TRANSLATION_GUIDE.md](../references/TRANSLATION_GUIDE.md)
+Reference: [TRANSLATION_GUIDE.md](../TRANSLATION_GUIDE.md)
 
 Common fixes:
 - "more and more" → "increasingly"
