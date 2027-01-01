@@ -6,7 +6,7 @@
 
 ## 1. 比較の基準となる現行仕様
 
-問題定義の正本は `paper/ICCDE2027/jpn/sec/03_problem_definition.tex`、実装設計は
+問題定義の正本は `paper/3_ICCDE2027/jpn/sec/03_problem_definition.tex`、実装設計は
 `apriori_window_pair/doc/design.md`。
 
 パターン `P=X→Y` は二つの空でない**同時アイテム集合**からなる。

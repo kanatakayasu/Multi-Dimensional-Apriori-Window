@@ -166,7 +166,7 @@ def latex(profiles: list[dict]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report-dir", type=Path, default=ROOT / "experiments/reports")
-    parser.add_argument("--table", type=Path, default=ROOT / "paper/高安奏多/table/dataset_metadata.tex")
+    parser.add_argument("--table", type=Path, default=ROOT / "paper/5_修士論文/table/dataset_metadata.tex")
     args = parser.parse_args()
     profiles = [profile_dataset(*spec) for spec in DATASETS]
     args.report_dir.mkdir(parents=True, exist_ok=True)

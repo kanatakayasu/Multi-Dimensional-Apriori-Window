@@ -1,7 +1,7 @@
 # ICCDE EX-1：比較コードの準備状況
 
 **2026-12-04：比較対象をSSPMTW・G-LSPへ変更。実験はユーザー指示で中断中。**
-[最新設計](../../paper/ICCDE2027/doc/ex1_local_protocol.md)に計数・区間生成・出力対応の解釈を明記した。
+[最新設計](../../paper/3_ICCDE2027/doc/ex1_local_protocol.md)に計数・区間生成・出力対応の解釈を明記した。
 `local_references.py` は探索的な定義参照で、TW-Apriori/LP-treeの著者実装ではない。
 `local_f1.py` の実行は明示的な再開指示まで行わない。以下は旧6手法の取得・実行履歴。
 
@@ -39,7 +39,7 @@ CP-growthの最適化やFITIのFILT/FIT-tableを実装したとは主張せず�
   - IEEE TKDE 15(1), 43–56, 2003の原論文であることを本文で確認。
 
 原コードの取得情報・文献の根拠は
-[調査記録](../../paper/ICCDE2027/research/ex1_baseline_sources.json)にも記録する。
+[調査記録](../../paper/3_ICCDE2027/research/ex1_baseline_sources.json)にも記録する。
 最新のSPMFを無条件に置き換えて使用しない。
 
 ## 公開Java実装の呼び出し
@@ -102,7 +102,7 @@ python3 -m pytest experiments/iccde/tests/test_cpgrowth_reference.py \
 2026-12-03：17 passed。パターンの選択に我々のGTを用いず、独立な全列挙と照合した。
 比較範囲はユーザー指示により、複数アイテム・範囲ラグ・自己遷移を含む本稿の正解集合を全手法で共通に使う方針に確定した。
 出力の `(X,Y)` への対応、F1採点、パラメータ探索を `f1_grid.py` に接続済み。
-[EX-1プロトコル](../../paper/ICCDE2027/doc/ex1_protocol.md)の対応規則を用いる。
+[EX-1プロトコル](../../paper/3_ICCDE2027/doc/ex1_protocol.md)の対応規則を用いる。
 `java/NativeGrid.java` は既存入口を設定ごとに呼び、新しいアルゴリズムインスタンスを作る。
 4公開手法それぞれ2設定で、独立JVM起動とのパターン集合の一致を確認した。
 CP-growth・FITI参照版では全出力からの閾値選択を再利用する。各設定を再列挙する結果との同値性を検証済み。

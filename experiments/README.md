@@ -1,7 +1,7 @@
 # 実験と記録の構成
 
 実験番号は論文ごとに異なる。現在のICCDE掲載条件は
-[3配置の再現手順](../paper/ICCDE2027/doc/three_profiles_20261205.md)を参照する。
+[3配置の再現手順](../paper/3_ICCDE2027/doc/three_profiles_20261205.md)を参照する。
 
 | 場所 | 役割 |
 |---|---|
@@ -60,11 +60,11 @@ ICCDEの図・Wordの操作は [tools/README.md](../tools/README.md)。
 
 | 利用先 | 保存run・資料 | 掲載範囲の確認先 |
 |---|---|---|
-| AROB | [arob-20261128-streaming-v1](reports/arob-20261128-streaming-v1/summary.md) | [AROBの再現手順](../paper/AROB2027/README.md#reproducibility) |
-| ICCDE EX-1 | [iccde-20261204-ex1-four-profiles-v1](reports/iccde-20261204-ex1-four-profiles-v1/summary.md) | [3配置の選択と図生成](../paper/ICCDE2027/doc/three_profiles_20261205.md) |
+| AROB | [arob-20261128-streaming-v1](reports/arob-20261128-streaming-v1/summary.md) | [AROBの再現手順](../paper/2_AROB2027/README.md#reproducibility) |
+| ICCDE EX-1 | [iccde-20261204-ex1-four-profiles-v1](reports/iccde-20261204-ex1-four-profiles-v1/summary.md) | [3配置の選択と図生成](../paper/3_ICCDE2027/doc/three_profiles_20261205.md) |
 | ICCDE EX-2 | [iccde-20261203-review-ex23-v1](reports/iccde-20261203-review-ex23-v1/summary.md) | 同上、EX-2の部分を使用 |
 | ICCDE EX-3 | [iccde-20261204-ex3-four-profiles-v1](reports/iccde-20261204-ex3-four-profiles-v1/summary.md) | 同上、保存4配置から掲載3配置を選択 |
-| 多次元修論 | [thesis-20261120-real-32g](reports/thesis-20261120-real-32g/report.md) | [原稿と実験番号の対応](../paper/高安奏多/README.md) |
+| 多次元修論 | [thesis-20261120-real-32g](reports/thesis-20261120-real-32g/report.md) | [原稿と実験番号の対応](../paper/5_修士論文/README.md) |
 | 修論データ統計 | [thesis_metadata.md](reports/thesis_metadata.md) | [前処理](#多次元データの前処理) |
 | STCP比較の適用可否 | [stcp-source-audit-20261125](reports/stcp-source-audit-20261125/report.md) | 原著・公開実装・未実行条件の区別 |
 
@@ -96,7 +96,7 @@ CASASのパラメータ探索メモは [run/results/](run/results) にある。
 
 `*_three_profiles_paper.json` は保存結果からの選択用であり、runの凍結済み実行設定を置換しない。
 ICCDE EX-1の3配置・ラグ範囲の選択は図生成CLIの引数で行う。
-[具体的なコマンド](../paper/ICCDE2027/doc/three_profiles_20261205.md)を参照する。
+[具体的なコマンド](../paper/3_ICCDE2027/doc/three_profiles_20261205.md)を参照する。
 
 `iccde2027_review_*`、`v2_*`、`poermh*`、`*_local*`、`*_reimplementation*`、
 `*_pilot*`、`taimma2027.json` などは各runの設計・比較・監査用。

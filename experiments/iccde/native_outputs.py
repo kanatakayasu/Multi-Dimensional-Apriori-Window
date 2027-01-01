@@ -48,7 +48,7 @@ def run(run_id):
     classes = folder / 'classes'
     classes.mkdir()
     wrapper = ROOT / 'experiments/iccde/java/PoermhNative.java'
-    expected = json.loads((ROOT / 'paper/ICCDE2027/research/poermh_source.json').read_text())
+    expected = json.loads((ROOT / 'paper/3_ICCDE2027/research/poermh_source.json').read_text())
     assert digest(SOURCE / 'spmf.zip') == expected['archive_sha256']
     subprocess.run([JAVA.with_name('javac'), '-d', classes, '-sourcepath', SOURCE / 'source', wrapper], check=True)
     native_sources = {}

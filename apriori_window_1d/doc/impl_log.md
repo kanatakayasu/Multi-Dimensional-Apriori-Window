@@ -22,4 +22,4 @@
   scans, EOF flags, and pre-EOF CLI output.
 
 Measurement results are recorded under run `arob-20261128-streaming-v1` and linked
-from `paper/AROB2027/README.md`.
+from `paper/2_AROB2027/README.md`.

@@ -60,7 +60,7 @@
     1,
     6
   ],
-  "protocol": "paper/ICCDE2027/doc/ex1_glsp_common.md",
+  "protocol": "paper/3_ICCDE2027/doc/ex1_glsp_common.md",
   "status": "common_atomic_input_with_separate_native_and_count_floor_conditions",
   "scope": "Common atomic symbols for both methods. Native G-LSP and separately labelled minimum-native-occurrence adaptation. Same timestamps; independently regenerated common-task GT. No original runtime claim."
 }

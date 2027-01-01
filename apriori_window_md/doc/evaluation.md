@@ -132,7 +132,7 @@ python3 -m experiments.thesis.report --run-dir runs/thesis-new
 ```
 
 バイナリ3本の準備、依存関係、各出力の説明は
-[修論README](../../paper/高安奏多/README.md)を参照する。
+[修論README](../../paper/5_修士論文/README.md)を参照する。
 初回の新規実験は `runs/thesis-20261119-fresh/` に記録済み。
 ステージ終了と全試行成功は別であり、集約は `records.json` の各終了状態を使う。
 

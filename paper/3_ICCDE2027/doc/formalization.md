@@ -121,7 +121,7 @@ q≥mなら、現在以降の全出現でもθに達しない。
 
 ### AROBとの対応
 
-`paper/AROB2027/jpn/sec/algorithm.tex` の `eq:stride_dense`・`eq:stride_sparse` と、
+`paper/2_AROB2027/jpn/sec/algorithm.tex` の `eq:stride_dense`・`eq:stride_sparse` と、
 `sec/appendix.tex` の付録Bの両補題・証明を照合した。
 
 | AROB | 今回の記号 |

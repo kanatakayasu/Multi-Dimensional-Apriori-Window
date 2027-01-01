@@ -165,7 +165,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path,
                         default=ROOT / "experiments/reports/thesis-20261120-real-32g/report.json")
-    parser.add_argument("--paper-dir", type=Path, default=ROOT / "paper/高安奏多")
+    parser.add_argument("--paper-dir", type=Path, default=ROOT / "paper/5_修士論文")
     args = parser.parse_args()
     result = build(args.report, args.paper_dir)
     print(json.dumps({"main_accuracy_cases": len(result["main_accuracy_cases"]),

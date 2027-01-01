@@ -72,7 +72,7 @@
   ],
   "ssp_min_time_coverage": 0,
   "worker_binary": "runs/iccde-v2-build/timing/release/iccde_worker",
-  "protocol": "paper/ICCDE2027/doc/ex1_reimplementation.md",
+  "protocol": "paper/3_ICCDE2027/doc/ex1_reimplementation.md",
   "scope": "Same 40 inputs and ground truth. Paper candidate-window procedures in Python, with declared repairs and separate counting interpretations. No runtime comparison; no claim of author-code identity.",
   "source_input_run": "iccde-20261204-local-ex1-reference-v2"
 }

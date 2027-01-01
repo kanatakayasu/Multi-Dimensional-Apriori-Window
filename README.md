@@ -26,10 +26,10 @@ make test  # Rust 3クレートと全Pythonテスト。研究実験は実行し�
 
 ## 原稿・実験
 
-- [修士論文](paper/高安奏多/README.md)：多次元バッチ処理。
-- [ICCDE 2027](paper/ICCDE2027/README.md)：Lagged Apriori-Windowと提出ファイル。
-- [AROB 2027](paper/AROB2027/README.md)：Streaming Apriori-Windowと再現手順。
-- [DSAA](paper/DSAA/eng/main.tex)：多次元領域の厳密列挙。[発表資料](paper/DSAA/Presentation/)。
+- [修士論文](paper/5_修士論文/README.md)：多次元バッチ処理。
+- [ICCDE 2027](paper/3_ICCDE2027/README.md)：Lagged Apriori-Windowと提出ファイル。
+- [AROB 2027](paper/2_AROB2027/README.md)：Streaming Apriori-Windowと再現手順。
+- [DSAA](paper/1_DSAA2026/eng/main.tex)：多次元領域の厳密列挙。[発表資料](paper/1_DSAA2026/Presentation/)。
 - [実験ガイド](experiments/README.md)：実行入口、保存run、設定、前処理。
 - [図・Word生成ツール](tools/README.md)。
 

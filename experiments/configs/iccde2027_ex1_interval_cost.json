@@ -17,5 +17,5 @@
   "memory_limit_bytes": 8589934592,
   "worker_binary": "runs/iccde-ex1-local-build/timing/release/iccde_local_worker",
   "counter_binary": "runs/iccde-ex1-local-build/counting/release/iccde_local_worker",
-  "protocol": "paper/ICCDE2027/doc/ex1_heatmap_cost_design.md"
+  "protocol": "paper/3_ICCDE2027/doc/ex1_heatmap_cost_design.md"
 }

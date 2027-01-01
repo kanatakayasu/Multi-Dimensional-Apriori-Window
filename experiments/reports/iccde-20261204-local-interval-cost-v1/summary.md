@@ -20,7 +20,7 @@ Adding a count floor of 6 to G-LSP raises F1 to 0.980000, with Jaccard 0.643187.
 Disabling confidence at otherwise fixed primary G-LSP settings lowers F1 to 0.552554 and leaves
 GT-pattern Jaccard unchanged. Differences must not be attributed to confidence alone or to incorrect baseline outputs.
 
-See [full interpretation, sensitivities and reproduction](../../../paper/ICCDE2027/doc/ex1_interval_results.md),
+See [full interpretation, sensitivities and reproduction](../../../paper/3_ICCDE2027/doc/ex1_interval_results.md),
 [report](report.json), [audit](audit.json), [manifest](manifest.json),
 [timings](timings.jsonl), and [separate counter run](counters.json).
 Frozen raw inputs, evidence, grids, outputs, sources and binaries remain in

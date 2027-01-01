@@ -25,7 +25,7 @@ JAVA_OPTIONS = ['-Xms32m', '-Xmx7g', '-XX:+UseSerialGC', '-XX:ActiveProcessorCou
 
 
 def build_java():
-    expected = json.loads((ROOT / 'paper/ICCDE2027/research/poermh_source.json').read_text())
+    expected = json.loads((ROOT / 'paper/3_ICCDE2027/research/poermh_source.json').read_text())
     assert digest(SOURCE / 'spmf.zip') == expected['archive_sha256']
     with zipfile.ZipFile(SOURCE / 'spmf.zip') as archive:
         for name in archive.namelist():

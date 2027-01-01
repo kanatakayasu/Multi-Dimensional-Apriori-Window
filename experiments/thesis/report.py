@@ -665,7 +665,7 @@ def main():
                         help='Build the manuscript after generation and check references and overfull boxes.')
     parser.add_argument("--metadata", type=Path)
     parser.add_argument("--report-dir", type=Path)
-    parser.add_argument("--paper-dir", type=Path, default=ROOT / "paper/高安奏多")
+    parser.add_argument("--paper-dir", type=Path, default=ROOT / "paper/5_修士論文")
     parser.add_argument("--top-patterns", type=int, default=5)
     parser.add_argument("--no-figures", action="store_true")
     parser.add_argument("--registry", type=Path, default=ROOT / "experiments/registry/experiments.csv")

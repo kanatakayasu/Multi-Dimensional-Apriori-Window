@@ -271,7 +271,7 @@ def main():
         from iccde_ex1_figs import generate
 
         language = args.language or "jpn"
-        generate(args.iccde_ex1_report, args.output_dir or root / "paper/ICCDE2027" / language / "fig",
+        generate(args.iccde_ex1_report, args.output_dir or root / "paper/3_ICCDE2027" / language / "fig",
                  lag_range=args.iccde_ex1_lag_range, profiles=args.iccde_ex1_profiles, language=language)
         return
     if args.language and not (args.iccde_ex23_report or args.iccde_ex4_report):
@@ -283,7 +283,7 @@ def main():
         from iccde_ex4_figs import export
 
         language = args.language or "jpn"
-        export(args.iccde_ex4_report, args.output_dir or root / "paper/ICCDE2027/archive/assets" / language / "fig",
+        export(args.iccde_ex4_report, args.output_dir or root / "paper/3_ICCDE2027/archive/assets" / language / "fig",
                language=language)
         return
     if args.iccde_ex23_report:
@@ -293,7 +293,7 @@ def main():
         from iccde_ex23_figs import generate
 
         language = args.language or "jpn"
-        generate(args.iccde_ex23_report, args.output_dir or root / "paper/ICCDE2027" / language / "fig",
+        generate(args.iccde_ex23_report, args.output_dir or root / "paper/3_ICCDE2027" / language / "fig",
                  args.iccde_ex23_config or root / "experiments/configs/iccde2027_ex23_paper.json",
                  language=language)
         return
@@ -304,13 +304,13 @@ def main():
     if args.arob_report:
         if args.arob_labels:
             parser.error("choose either --arob-report or --arob-labels")
-        arob_measurement_figures(args.arob_report, root / "paper/AROB2027/jpn/fig")
+        arob_measurement_figures(args.arob_report, root / "paper/2_AROB2027/jpn/fig")
         return
     if args.arob_labels:
-        correct_arob_labels(root / "paper/AROB2027/jpn/fig")
+        correct_arob_labels(root / "paper/2_AROB2027/jpn/fig")
         return
     language = "jpn" if args.iccde_stride or args.iccde_antecedent or args.iccde_ordinary_jpn else "eng"
-    asset_root = root / "paper/ICCDE2027"
+    asset_root = root / "paper/3_ICCDE2027"
     if not (args.iccde_ordinary_en or args.iccde_ordinary_jpn):
         asset_root /= "archive/assets"
     output = args.output_dir or asset_root / language / "fig"
@@ -475,7 +475,7 @@ def iccde_stride_figures(output, language="jpn", ordinary_only=False):
     return {
         "semantics": "antecedent-window-v2",
         "example_kind": "constructed illustrations; not experiments",
-        "visual_reference": "paper/AROB2027/jpn/fig/scan_stride.tex (ordinary figure)",
+        "visual_reference": "paper/2_AROB2027/jpn/fig/scan_stride.tex (ordinary figure)",
         "ordinary_example": {
             "W": width, "theta": threshold, "postings": times,
             "support": support, "dense_start_ranges": dense_starts,

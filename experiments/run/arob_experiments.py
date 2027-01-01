@@ -26,7 +26,7 @@ BIN         = os.path.join(ROOT, "apriori_window_1d", "target", "release")
 STREAMING   = os.path.join(BIN, "streaming_benchmark")
 SCALABILITY = os.path.join(BIN, "scalability")
 ABLATION    = os.path.join(BIN, "ablation")
-FIG_DIR     = os.path.join(ROOT, "paper", "AROB2027", "jpn", "fig")
+FIG_DIR     = os.path.join(ROOT, "paper", "2_AROB2027", "jpn", "fig")
 
 os.makedirs(FIG_DIR, exist_ok=True)
 

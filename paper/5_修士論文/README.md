@@ -27,7 +27,7 @@ Apriori-Windowを基盤とした、多次元トランザクションデータに
 ## ビルド
 
 ```sh
-cd paper/高安奏多
+cd paper/5_修士論文
 latexmk -interaction=nonstopmode -halt-on-error main.tex
 ```
 

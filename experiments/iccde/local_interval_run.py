@@ -359,7 +359,7 @@ def run(config_path,run_id,resume):
         manifest['counter_sha256']=digest(folder/'counter-worker')
         manifest.update(cases=[],native_output_checks=0,author_code_verified=False,lp_tree_reproduced=False)
         manifest['additional_sources']={}
-        for path in [ROOT/cfg['protocol'],ROOT/'paper/ICCDE2027/doc/ex1_native_cost_implementation.md',
+        for path in [ROOT/cfg['protocol'],ROOT/'paper/3_ICCDE2027/doc/ex1_native_cost_implementation.md',
                      ROOT/'experiments/iccde/tests/test_local_interval_eval.py',
                      ROOT/'runs'/cfg['source_common_run']/'manifest.json']:
             rel=str(path.relative_to(ROOT)); dest=folder/'source'/rel

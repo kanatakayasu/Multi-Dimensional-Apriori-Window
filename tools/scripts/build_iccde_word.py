@@ -1,7 +1,7 @@
 """Convert the English editing source into the official ICCDE Word template.
 
 Dependencies: pandoc (or pypandoc_binary), python-docx, PyMuPDF, lxml.
-Run latexmk in paper/ICCDE2027/eng first: its aux file supplies exact labels.
+Run latexmk in paper/3_ICCDE2027/eng first: its aux file supplies exact labels.
 The generated DOCX uses editable OMML equations and native Word tables.
 """
 from copy import deepcopy
@@ -24,7 +24,7 @@ from lxml import etree
 import pymupdf
 
 ROOT = Path(__file__).resolve().parents[2]
-PAPER = ROOT / 'paper/ICCDE2027'
+PAPER = ROOT / 'paper/3_ICCDE2027'
 ENG = PAPER / 'eng'
 BUILD = ROOT / 'runs/iccde-word-build'
 TARGET = PAPER / 'submission'

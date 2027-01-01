@@ -23,7 +23,7 @@ def write_rows(path, command, lines):
 
 
 def generate(output=None):
-    paper = ROOT / 'paper/ICCDE2027'
+    paper = ROOT / 'paper/3_ICCDE2027'
     assets = Path(output) if output is not None else paper / 'archive/assets'
     tables = assets / 'tables'
     tables.mkdir(parents=True, exist_ok=True)

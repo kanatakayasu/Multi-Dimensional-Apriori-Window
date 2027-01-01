@@ -71,7 +71,7 @@ DOCX・PDFで2箇所の集合差記号を照合し、PDFの数式エラー表示
 FONTCONFIG_FILE=/tmp/iccde-fonts.conf /tmp/iccde-lo/LibreOffice.app/Contents/MacOS/soffice \
   -env:UserInstallation=file:///tmp/iccde-lo-profile-three-profiles-20261205 \
   --headless --convert-to pdf --outdir runs/iccde-word-sync-three-profiles-20261205 \
-  paper/ICCDE2027/submission/iccde2027_full_paper.docx
+  paper/3_ICCDE2027/submission/iccde2027_full_paper.docx
 ```
 
 全11ページを目視確認し、本文・数式・図・キャプションの欠落や切れがないことを確認した。

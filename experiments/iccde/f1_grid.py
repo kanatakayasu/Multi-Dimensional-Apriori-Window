@@ -255,7 +255,7 @@ def run(config_path, run_id):
     classpath = prepare_java(folder)
     for name in ('SpmfNative.java', 'NativeGrid.java'):
         shutil.copy2(ROOT/'experiments/iccde/java'/name, folder/name)
-    shutil.copy2(ROOT/'paper/ICCDE2027/research/ex1_baseline_sources.json', folder/'baseline_sources.json')
+    shutil.copy2(ROOT/'paper/3_ICCDE2027/research/ex1_baseline_sources.json', folder/'baseline_sources.json')
     manifest['java_artifacts'] = {str(p.relative_to(folder)): digest(p)
         for p in folder.rglob('*') if p.suffix in ('.class', '.jar', '.java')}
     manifest['grid_policy'] = 'Maximum F1 per case/method, ties retain declared first grid order; no held-out inference.'

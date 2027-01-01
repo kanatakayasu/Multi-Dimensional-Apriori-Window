@@ -22,16 +22,16 @@ python3 tools/scripts/gen_figs.py --iccde-ordinary-jpn --output-dir runs/figure-
 ```
 
 現在の3配置の測定図を生成するコマンドは
-[掲載範囲と再現手順](../paper/ICCDE2027/doc/three_profiles_20261205.md)にまとめている。
+[掲載範囲と再現手順](../paper/3_ICCDE2027/doc/three_profiles_20261205.md)にまとめている。
 `--output-dir` で一時出力先を指定できる。EX-2のみ・EX-3のみの選択では他方の図を変更せず、
 出典をそれぞれ `ex2_measurement_source.json`、`ex3_measurement_source.json` に保存する。
 
 モード未指定の旧説明図と、`--iccde-stride`・`--iccde-antecedent`・`--iccde-ex4-report` の既定出力先は
-`paper/ICCDE2027/archive/assets/` 配下。現行図フォルダに旧図を混在させない。
+`paper/3_ICCDE2027/archive/assets/` 配下。現行図フォルダに旧図を混在させない。
 
 ## Word
 
 依存関係、変換コマンド、LibreOfficeの確認手順は
-[word_build.md](../paper/ICCDE2027/doc/word_build.md)を参照する。
+[word_build.md](../paper/3_ICCDE2027/doc/word_build.md)を参照する。
 Microsoft WordとLibreOfficeでは改ページが異なるため、生成稿の確認PDFと、ユーザーがWordから出力した提出用PDFを区別する。
-[提出ファイル一覧](../paper/ICCDE2027/submission/README.md)。
+[提出ファイル一覧](../paper/3_ICCDE2027/submission/README.md)。

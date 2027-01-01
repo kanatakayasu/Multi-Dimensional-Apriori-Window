@@ -2,7 +2,7 @@
 """
 EX-2 Extended: scalability bar charts (runtime + peak memory, dual y-axis)
 Default output: experiments/figures/generated/ex2_extended/fig_ex2_scalability.pdf
-Use --publish to copy the figure into paper/DSAA/eng/fig/.
+Use --publish to copy the figure into paper/1_DSAA2026/eng/fig/.
 """
 
 import argparse
@@ -200,7 +200,7 @@ def main():
     path = generate(args.results, args.output_dir)
     if args.publish:
         import shutil
-        destination = REPO_ROOT / 'paper/DSAA/eng/fig' / path.name
+        destination = REPO_ROOT / 'paper/1_DSAA2026/eng/fig' / path.name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, destination)
     print(path)

@@ -22,8 +22,8 @@
 リポジトリルートから実行する。
 
 ```sh
-(cd paper/ICCDE2027/jpn && latexmk main.tex)
-(cd paper/ICCDE2027/eng && latexmk main.tex)
+(cd paper/3_ICCDE2027/jpn && latexmk main.tex)
+(cd paper/3_ICCDE2027/eng && latexmk main.tex)
 ```
 
 英語はpdfLaTeX、日本語はXeLaTeX・xeCJKを使用する。macOSのHiraginoフォントが必要。
@@ -38,7 +38,7 @@
 - `archive/`: 旧稿・旧定義・未掲載図表。[旧図表の移動対応表](archive/assets/moves.json)。
 - `template/`: 会議配布WordとCTAN配布ACM LaTeX資料。[取得元](sources.json)。
 
-旧詳細稿は `(cd paper/ICCDE2027/eng && latexmk expanded.tex)`（日本語は `jpn`）でビルドする。
+旧詳細稿は `(cd paper/3_ICCDE2027/eng && latexmk expanded.tex)`（日本語は `jpn`）でビルドする。
 保存済みセクション本文を保ち、ドライバで `archive/assets/` の旧図表を参照する。
 
 ## 掲載中の実験

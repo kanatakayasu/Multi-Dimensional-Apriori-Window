@@ -37,7 +37,7 @@
 
 ```sh
 python3 -m experiments.thesis.manuscript
-cd paper/高安奏多
+cd paper/5_修士論文
 latexmk -interaction=nonstopmode -halt-on-error main.tex
 ```
 

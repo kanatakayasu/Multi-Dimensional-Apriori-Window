@@ -15,6 +15,6 @@ The localized control exactly reproduces the old single-burst inputs and all 80 
 
 ![F1 and temporal coverage Jaccard](fig/ex1_heatmap.png)
 
-[Japanese results and interpretation](../../../paper/ICCDE2027/doc/ex1_four_profiles_results.md)
+[Japanese results and interpretation](../../../paper/3_ICCDE2027/doc/ex1_four_profiles_results.md)
 | [Report](report.json) | [Audit](audit.json) | [Manifest](manifest.json).
 Raw inputs, evidence, grids, selected outputs and frozen sources/binary are under `runs/iccde-20261204-ex1-four-profiles-v1/`.

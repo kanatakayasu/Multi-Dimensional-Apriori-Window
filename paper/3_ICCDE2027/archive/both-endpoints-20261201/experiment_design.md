@@ -352,5 +352,5 @@ EX-5、POERMH比較、9〜10ページの公式Word Full Paper化を順に実施�
 参照した資料：
 [現行の位置づけ](../research/positioning_range.md)、
 [実装仕様](../../../apriori_window_pair/doc/design.md)、
-[AROBの実験](../../AROB2027/eng/sec/experiments.tex)、
-[DSAAの実験](../../DSAA/eng/sec/05_experiments.tex)。
+[AROBの実験](../../2_AROB2027/eng/sec/experiments.tex)、
+[DSAAの実験](../../1_DSAA2026/eng/sec/05_experiments.tex)。

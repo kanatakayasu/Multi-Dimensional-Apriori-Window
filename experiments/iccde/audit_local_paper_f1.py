@@ -129,7 +129,7 @@ def audit(run_id):
               'Low G-LSP F1 includes this representation difference; it is not evidence of runtime inferiority.',
               'The earlier all-interval definition reference remains a separate result.',
               'EX-1 numerical results have not been inserted into the manuscript.', '',
-              'Protocol: `paper/ICCDE2027/doc/ex1_reimplementation.md`.', '']
+              'Protocol: `paper/3_ICCDE2027/doc/ex1_reimplementation.md`.', '']
     (target / 'summary.md').write_text('\n'.join(lines))
     registry = ROOT / 'experiments/registry/experiments.csv'
     with registry.open(newline='') as f:

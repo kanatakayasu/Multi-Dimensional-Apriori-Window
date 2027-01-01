@@ -17,7 +17,7 @@
 - Python 429テスト、Rust Pair 54（metrics有効）・1D 20・MD 28テスト、strict Clippy通過。
   非推奨警告2件は従来のPython依存ライブラリ由来。
 - 実験範囲はEX-1〜3。EX-4・CASASはユーザー指示で保留。
-  [実行結果・状態](../../paper/ICCDE2027/doc/v2_execution.md)を正本とする。
+  [実行結果・状態](../../paper/3_ICCDE2027/doc/v2_execution.md)を正本とする。
 
 ## 2026-12-01 — 前件のみの窓内計数とラグ出現位置列へのScan Stride Skipping
 
@@ -57,7 +57,7 @@
 - `iccde_worker --check`で全構成をJSONLストリームで検証し，EX-2は新しい
   workerプロセスで計時する。入力・バイナリ・ソースを凍結し，全出力を照合・保存する。
 - EX-1は49,318条件，871,276ペア出力比較，163,900ラグ0比較で不一致0。
-  EX-2の設定・予備測定からの選定は[確定プロトコル](../../paper/ICCDE2027/doc/ex12_protocol.md)。
+  EX-2の設定・予備測定からの選定は[確定プロトコル](../../paper/3_ICCDE2027/doc/ex12_protocol.md)。
 - 検証：Pair Rust 48件（通常／all-featuresとも；単体6・固定16・通常3・範囲20・doc-test 3），
   Pair Python 104件，ICCDE設備5件，既存TAIMMA設備8件，既存MD・修論Python 291件。
   Python合計408件通過。既存の依存ライブラリ警告2件のみ。
@@ -270,7 +270,7 @@ all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchang
 - Python: MD・修論・Pair・TAIMMA/ICCDE実験の全454件が合格。新しいrelease workerを`/tmp`へビルドして使用。
   外部依存esdaのDeprecationWarning 2件のみ。既存の凍結バイナリは上書きしていない。
 - 日英PDFは日本語10ページ・英語11ページ。未定義参照・欠字・はみ出しなし。
-  記録は`paper/ICCDE2027/doc/bilingual_sync_20261203_checks.json`を参照。
+  記録は`paper/3_ICCDE2027/doc/bilingual_sync_20261203_checks.json`を参照。
 
 ## 2026-12-03 — EX-4を現行定義で再実行
 
@@ -280,7 +280,7 @@ all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchang
 - 予備18試行、本測定18条件×5回＝90試行が全完了。18条件の完全出力反復一致、
   条件ごと1例の18曲線と選定12例の順逆24曲線を独立計数と照合した。
 - `iccde-20261203-ex4-v2`に保存し、台帳へ登録。日本語EX-4とFig. 5、アブストへ反映。
-  英語・Wordは変更なし。結果は`paper/ICCDE2027/doc/ex4_results.md`。
+  英語・Wordは変更なし。結果は`paper/3_ICCDE2027/doc/ex4_results.md`。
 
 ## 2026-12-04 — ICCDE日英同期とコミット前検証
 
@@ -290,7 +290,7 @@ all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchang
 - Python 449件、Rust all-featuresの1D 21件・MD 29件・Pair 54件が合格。
   MD内の子プロセスによる1件の再実行は重複計上しない。Pythonの外部依存esdaによる警告2件のみ。
 - 日本語11ページ・英語13ページ。日英とも未定義参照・欠字・はみ出しなし、19引用が同順序で対応する。
-  最新の同期基準は`paper/ICCDE2027/doc/bilingual_sync_20261204_checks.json`。
+  最新の同期基準は`paper/3_ICCDE2027/doc/bilingual_sync_20261204_checks.json`。
 
 ## 2026-12-04 — EX-1のF1・時間被覆Jaccard・共通Rust実装の計時
 
@@ -298,7 +298,7 @@ all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchang
   既存のFull採掘本体は変更していない。G-LSPの単記号検索は出現位置列・累積数を使い、
   汎用LP-treeや著者実装の再現とは区別する。SSPMTWは初期窓の前方拡張と区間限定を保持する。
 - 独立Pythonの全期間出力・整数計数・F1/Jaccard選択、共通Rust実行器、凍結・監査を追加。
-  仕様は`paper/ICCDE2027/doc/ex1_native_cost_implementation.md`、結果は`doc/ex1_interval_results.md`。
+  仕様は`paper/3_ICCDE2027/doc/ex1_native_cost_implementation.md`、結果は`doc/ex1_interval_results.md`。
 - `iccde-20261204-local-interval-cost-v1`で40入力・88,000設定・600計時試行が完了。
   各計時プロセスはK=884回を平均し、索引・出力を毎回再構築する。前処理込みで計時する。
   入力・設定・ソース・バイナリ・整数計数・全出力・全グリッド・時間/CPU/RSS・計数を保存した。
@@ -325,7 +325,7 @@ all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchang
   正確性の定理を参照し、既存手法の定義に対する誤りとは区別する。
 - 採掘コード・測定記録・コスト表の生成物は保持。英語・Wordも変更していない。
   日本語コンパイルは12ページで完了し、未定義参照・欠字・はみ出しはない。
-  `paper/ICCDE2027/doc/ex1_accuracy_only_checks.json`に掲載範囲・保存ファイルの照合を記録した。
+  `paper/3_ICCDE2027/doc/ex1_accuracy_only_checks.json`に掲載範囲・保存ファイルの照合を記録した。
 
 ## 2026-12-04 — EX-1の出現配置だけを変更した追加実験
 
@@ -351,4 +351,4 @@ all-feature Clippy pass. Full's search and the original EX-1--4 runs are unchang
 - Rustは1D 20件・MD 28件・Pair 57件、PythonはMD・修論・Pair・ICCDEの486件が成功。
   Pythonの外部依存esdaによる非推奨警告2件以外に失敗なし。日英のコンパイルも成功した。
 - 4配置EX-3は完了済み130試行から再開して継続中。Git作業で測定用ソース・凍結バイナリを変更していない。
-  `paper/ICCDE2027/doc/git_checks_20261205.json`に今回の確認結果を保存した。
+  `paper/3_ICCDE2027/doc/git_checks_20261205.json`に今回の確認結果を保存した。

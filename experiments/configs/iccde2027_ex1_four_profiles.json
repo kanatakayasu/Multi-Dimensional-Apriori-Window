@@ -23,6 +23,6 @@
   "ssp_modes": ["nonoverlap", "head", "tail"],
   "measure_costs": false,
   "worker_binary": "runs/iccde-ex1-local-build/timing/release/iccde_local_worker",
-  "protocol": "paper/ICCDE2027/doc/ex1_four_profiles_design.md",
+  "protocol": "paper/3_ICCDE2027/doc/ex1_four_profiles_design.md",
   "scope": "Change planted schedules only, retaining the previous small EX-1 input/evaluation parameters. Common atomic encoding for all three methods; no cost comparison."
 }

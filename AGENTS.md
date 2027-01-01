@@ -72,13 +72,13 @@ for an algorithm failure.
 
 ## Manuscript scope
 
-- ICCDE’s local `paper/ICCDE2027/AGENTS.md` governs editing and synchronization.
+- ICCDE’s local `paper/3_ICCDE2027/AGENTS.md` governs editing and synchronization.
   Japanese is the source of content; English and Word each require explicit
   synchronization instructions. Use the paper README for current submission files.
 - ICCDE’s old EX-1–5/POERMH runs use the former both-times-in-window definition.
   Do not report them as measurements of the current antecedent-window definition.
   Keep excluded Dense-profile and EX-4 measurements as evidence.
-- The thesis in `paper/高安奏多/` covers multidimensional **batch** mining.
+- The thesis in `paper/5_修士論文/` covers multidimensional **batch** mining.
   Main A/B/C use archived A2/B/E; archived A1/C are 1D appendices. Archived D
   streaming remains implemented but is outside the thesis. Do not impose a
   maximum pattern length. Distinguish completed real-data conditions from timeouts,
@@ -123,11 +123,11 @@ for an algorithm failure.
 - Uses `/write-paper` skill
 
 ### Consistency Checker (AROB 2027)
-Verifies that `paper/AROB2027/` is internally consistent and aligned with the implementation.
+Verifies that `paper/2_AROB2027/` is internally consistent and aligned with the implementation.
 Run this agent before any submission or major revision.
 
 **1. Proper noun consistency**
-Check every occurrence in `paper/AROB2027/**/*.tex` and `paper/AROB2027/doc/abstract_draft.md`:
+Check every occurrence in `paper/2_AROB2027/**/*.tex` and `paper/2_AROB2027/doc/abstract_draft.md`:
 
 | Must use | Must NOT use |
 |----------|-------------|

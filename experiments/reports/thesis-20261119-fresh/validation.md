@@ -34,7 +34,7 @@ latexmk -interaction=nonstopmode -halt-on-error main.tex
 - 結果表7ファイル，結果図5ファイルを生成。各表ファイルは複数の表を含み得る。
 - 図表の配置・注記を修正した前後で，設定，A〜Eの集計値，状態件数，入力ハッシュが変わっていないことを比較確認した。
 - `report.json` の全 `source_sha256` と `artifacts` を実ファイルに照合した。
-- [原稿PDF](../../../paper/高安奏多/out/main.pdf) は84ページ。未解決の引用・相互参照，overfull boxはない。
+- [原稿PDF](../../../paper/5_修士論文/out/main.pdf) は84ページ。未解決の引用・相互参照，overfull boxはない。
 - 和英要旨，結果図A〜E，結果表，採用パラメータ表をPDFから描画して確認した。結果図は対応する実験の節内へ配置した。
 - 文書クラスに対するcaptionの既定設定警告と，研究業績の欧文行にunderfull box 1件が残る。ビルドエラーではなく，文字欠落やはみ出しはない。
 - `git -c core.whitespace=cr-at-eol diff --check` は成功。既存のCRLFファイルを一括変換していない。

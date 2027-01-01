@@ -1,5 +1,5 @@
 //! Common-language EX-1 worker for Full and declared atomic baseline reconstructions.
-//! See paper/ICCDE2027/doc/ex1_heatmap_cost_design.md. No ground truth is accepted.
+//! See paper/3_ICCDE2027/doc/ex1_heatmap_cost_design.md. No ground truth is accepted.
 use std::collections::{BTreeMap, BTreeSet};
 use std::error::Error;
 use std::fs::File;

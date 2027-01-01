@@ -3,7 +3,7 @@
 These are NOT implementations of TW-Apriori or the LP-tree algorithm. SSPMTW
 uses all block-aligned intervals, relaxing its unspecified merge order. G-LSP
 uses Section 1's interval definition for one-symbol sides, with exact basket
-records as symbols. See paper/ICCDE2027/doc/ex1_local_protocol.md before use.
+records as symbols. See paper/3_ICCDE2027/doc/ex1_local_protocol.md before use.
 No proposed ground truth, W, theta, or proposed window test enters mining.
 """
 from __future__ import annotations

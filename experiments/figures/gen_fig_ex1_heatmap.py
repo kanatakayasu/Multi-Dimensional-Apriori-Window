@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / 'experiments/figures/generated/ex1'
-PAPER_FIGS = [ROOT / 'paper/DSAA' / lang / 'fig' for lang in ('jpn', 'eng')]
+PAPER_FIGS = [ROOT / 'paper/1_DSAA2026' / lang / 'fig' for lang in ('jpn', 'eng')]
 
 # --- EX-1 データ (3-seed average, p_embed=0.25) ---
 shapes = ["Shape A", "Shape B", "Shape C", "Shape D"]

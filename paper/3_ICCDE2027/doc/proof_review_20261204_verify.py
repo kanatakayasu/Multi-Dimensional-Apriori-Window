@@ -1,7 +1,7 @@
 """Finite counterexample search accompanying the mathematical proof review.
 
 Run from the repository root:
-    python3 paper/ICCDE2027/doc/proof_review_20261204_verify.py
+    python3 paper/3_ICCDE2027/doc/proof_review_20261204_verify.py
 
 This is not a formal proof or a performance experiment. It checks the printed
 stride equations and the existing Python algorithms against direct definitions.
@@ -77,9 +77,9 @@ def check_records(rows, expected, W, directed):
 
 def main():
     sources = [
-        'paper/ICCDE2027/jpn/sec/03_problem_definition.tex',
-        'paper/ICCDE2027/jpn/sec/04_proposed_method.tex',
-        'paper/ICCDE2027/jpn/main.tex', 'paper/ICCDE2027/doc/formalization.md',
+        'paper/3_ICCDE2027/jpn/sec/03_problem_definition.tex',
+        'paper/3_ICCDE2027/jpn/sec/04_proposed_method.tex',
+        'paper/3_ICCDE2027/jpn/main.tex', 'paper/3_ICCDE2027/doc/formalization.md',
         'apriori_window_pair/python/range_prototype.py',
         'apriori_window_pair/python/ordinary_prototype.py',
         'apriori_window_pair/python/common.py', 'apriori_window_1d/src/apriori.rs',
