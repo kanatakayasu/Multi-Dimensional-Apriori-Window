@@ -18,7 +18,7 @@ import numpy as np
 from experiments.iccde.common import ROOT, publish_metadata
 from experiments.iccde.casas import settings
 from experiments.taimma.runner import key
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def components(values, threshold):

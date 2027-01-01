@@ -13,7 +13,8 @@ import random
 import shutil
 import subprocess
 
-from experiments.thesis.runtime import digest, execute, write_json
+from experiments.common import digest, write_json
+from experiments.thesis.runtime import execute
 from experiments.taimma.generate import generate, write_input
 
 ROOT = Path(__file__).resolve().parents[2]

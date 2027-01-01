@@ -15,7 +15,8 @@ import signal
 import sys
 
 from experiments.run.taimma_experiments import cancel_trial
-from experiments.thesis.runtime import digest, execute, write_json
+from experiments.common import digest, write_json
+from experiments.thesis.runtime import execute
 from experiments.taimma.runner import ROOT, archive_exact, key
 
 

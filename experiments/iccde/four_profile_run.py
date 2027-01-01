@@ -18,7 +18,7 @@ from experiments.iccde.four_profile_inputs import generate_case
 from experiments.iccde.glsp_common_f1 import atomic_encode, direct_atomic_ground_truth
 from experiments.iccde.local_interval_run import PRIMARY, all_results, evaluate_cases
 from experiments.iccde.local_paper_methods import glsp_procedure_evidence
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def now():

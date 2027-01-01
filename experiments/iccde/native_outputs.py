@@ -12,7 +12,7 @@ import zipfile
 from apriori_window_pair.python.common import RangeParameters
 from apriori_window_pair.python.reference import mine as reference
 from experiments.iccde.common import ROOT, publish_metadata
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 SOURCE = ROOT / 'runs/iccde-poermh-source-20261130'
 JAVA = Path('/opt/homebrew/opt/openjdk/bin/java')

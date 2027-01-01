@@ -12,7 +12,8 @@ from experiments.iccde.common import ROOT, freeze, publish_metadata
 from experiments.run.taimma_experiments import cancel_trial
 from experiments.taimma.generate import generate, write_input
 from experiments.taimma.runner import archive_exact, key
-from experiments.thesis.runtime import digest, execute, write_json
+from experiments.common import digest, write_json
+from experiments.thesis.runtime import execute
 
 
 def conditions(cfg):
@@ -115,7 +116,7 @@ def run(config_path, run_id, resume=False):
             if 'OutOfMemoryError' in measurement.get('error_tail', ''):
                 measurement['status'] = 'memory_limit'
             if measurement['status'] == 'ok' and row['method'] == 'poermh-localize':
-                from experiments.run.thesis_ablation import peak_rss_bytes
+                from experiments.common import peak_rss_bytes
                 native_peak = peak_rss_bytes(output.with_suffix('.java-resource.txt').read_text(), 'darwin')
                 measurement.update(native_peak_rss_bytes=native_peak,
                     pipeline_peak_rss_upper_bound_bytes=native_peak + measurement['peak_rss_bytes'],

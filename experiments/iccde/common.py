@@ -8,7 +8,7 @@ import platform
 import shutil
 
 from experiments.taimma.runner import ROOT, command, source_paths
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def freeze(run_id, config, config_path):

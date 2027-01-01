@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 
 from experiments.iccde.common import ROOT
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def timing(row, precision=3):

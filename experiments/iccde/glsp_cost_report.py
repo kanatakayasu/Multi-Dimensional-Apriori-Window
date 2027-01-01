@@ -6,7 +6,7 @@ from pathlib import Path
 import statistics
 
 from experiments.iccde.common import ROOT
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def summarize(run_id):

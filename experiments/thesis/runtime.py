@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 
 # Re-export for callers of the original runtime API.
-from experiments.common import digest, write_json
+from experiments.common import digest, peak_rss_bytes, write_json
 
 
 def process_tree_rss(pid):
@@ -72,7 +72,6 @@ def execute(command, folder, timeout, memory_bytes, threads=1):
                   sampled_peak_tree_rss_bytes=peak or None, command=command,
                   started_at=started_at, timeout_seconds=timeout, memory_limit_bytes=memory_bytes)
     if (folder / 'resource.txt').exists():
-        from experiments.run.thesis_ablation import peak_rss_bytes
         try:
             result['peak_rss_bytes'] = peak_rss_bytes((folder / 'resource.txt').read_text(), sys.platform)
         except (TypeError, IndexError, ValueError):

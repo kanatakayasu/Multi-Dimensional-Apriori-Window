@@ -11,7 +11,7 @@ import shutil
 
 from experiments.taimma.report import aggregate, csv_file, fmt, mean
 from experiments.taimma.runner import ROOT, key
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 LABELS = {'full': 'Full', 'start-scan': 'No-skip', 'no-interval': 'No-interval',
           'no-interval-no-skip': 'No-interval + No-skip', 'left-only': 'Left-only', 'parent-only': 'Parent-only'}

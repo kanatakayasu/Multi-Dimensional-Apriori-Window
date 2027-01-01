@@ -29,7 +29,7 @@ from experiments.iccde.local_f1 import aggregate
 from experiments.iccde.local_paper_methods import (
     glsp_procedure_evidence, select_frontiers, threshold_frontiers,
 )
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def atomic_encode(baskets):

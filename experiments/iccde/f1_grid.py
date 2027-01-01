@@ -24,7 +24,7 @@ from apriori_window_pair.python.common import RangeParameters, make_record, sort
 from experiments.iccde.common import ROOT, freeze
 from experiments.iccde.cpgrowth_reference import mine as cp_mine
 from experiments.iccde.fiti_reference import mine as fiti_mine
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 JAVA = Path('/opt/homebrew/opt/openjdk/bin/java')
 PREPARED = ROOT / 'runs/iccde-baseline-review-20261203'

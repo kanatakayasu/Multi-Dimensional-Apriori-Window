@@ -18,7 +18,7 @@ from apriori_window_pair.python.comparators import mine as comparator
 from apriori_window_pair.python.range_prototype import mine as proposed
 from apriori_window_pair.python.reference import mine as reference
 from experiments.iccde.common import ROOT, freeze, publish_metadata
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def cases(cfg):

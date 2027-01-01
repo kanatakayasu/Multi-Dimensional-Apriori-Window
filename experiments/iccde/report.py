@@ -11,7 +11,7 @@ import statistics
 from experiments.iccde.common import ROOT, publish_metadata
 from experiments.taimma.report import csv_file, describe
 from experiments.taimma.runner import key
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def aggregate(manifest, records):

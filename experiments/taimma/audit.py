@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 from experiments.taimma.runner import ROOT, key as job_key
 
 

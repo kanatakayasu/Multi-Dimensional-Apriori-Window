@@ -8,10 +8,15 @@ import argparse
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
+
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+# Re-export the existing CLI helper while keeping measurement parsing shared.
+from experiments.common import peak_rss_bytes
 
 VARIANTS = ('Naive', 'Stride-only', 'Pruning-only', 'Full')
 
@@ -35,14 +40,6 @@ def synthetic(length, items, seed):
                 basket.append(i)
         result.append(basket)
     return result
-
-
-def peak_rss_bytes(report, platform):
-    if platform == 'darwin':
-        return int(re.search(r'(\d+)\s+maximum resident set size', report)[1])
-    if platform.startswith('linux'):
-        return 1024 * int(re.search(r'Maximum resident set size \(kbytes\):\s*(\d+)', report)[1])
-    raise RuntimeError('peak RSS measurement requires macOS or Linux')
 
 
 def worker(binary, variant, source, window, threshold, rss_path=None):

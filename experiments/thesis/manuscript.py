@@ -11,7 +11,9 @@ import json
 from pathlib import Path
 
 from experiments.common import digest
-from experiments.thesis.report import DISPLAY_METHODS, ROOT, latex_tables, number
+from experiments.thesis.report_tables import DISPLAY_METHODS, latex_tables, number
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def accuracy_view(report, multidimensional):

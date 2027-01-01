@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 
 from experiments.thesis.config import CONFIG
 from experiments.thesis import generate
-from experiments.thesis.runtime import digest, execute, write_json
+from experiments.common import digest, write_json
+from experiments.thesis.runtime import execute
 
 ROOT = Path(__file__).resolve().parents[2]
 MD = ROOT / 'apriori_window_md/target/release/thesis_worker'

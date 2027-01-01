@@ -17,7 +17,7 @@ from apriori_window_pair.python.common import RangeParameters
 from experiments.iccde.common import ROOT, freeze, publish_metadata
 from experiments.iccde.f1_grid import direct_ground_truth, encode, generate_case, pattern_set, score, store_gzip
 from experiments.iccde.local_references import glsp_frontiers, select, ssp_frontiers
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def grid(case, cfg, baskets, bounds, family, mode):

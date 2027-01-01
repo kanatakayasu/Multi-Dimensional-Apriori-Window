@@ -16,7 +16,8 @@ import numpy as np
 from experiments.iccde.common import ROOT, freeze, publish_metadata
 from experiments.run.taimma_experiments import cancel_trial
 from experiments.taimma.runner import archive_exact, key
-from experiments.thesis.runtime import digest, execute, write_json
+from experiments.common import digest, write_json
+from experiments.thesis.runtime import execute
 
 
 def prepare_house(path, folder, pilot_minutes=10080):

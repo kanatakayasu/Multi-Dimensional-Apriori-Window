@@ -9,7 +9,7 @@ from experiments.iccde.local_interval_eval import (
     coverage, encode_coverage, integer_evidence, metrics, period_mask, selection_key,
 )
 from experiments.iccde.local_interval_run import PRIMARY, expected_output
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def load_gzip(path):

@@ -11,7 +11,7 @@ import statistics
 
 from experiments.iccde.common import ROOT
 from experiments.iccde.f1_grid import pattern_set, score
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def evidence_points(path, family):

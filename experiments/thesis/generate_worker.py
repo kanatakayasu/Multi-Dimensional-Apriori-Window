@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 from experiments.thesis import generate
-from experiments.thesis.runtime import digest, write_json
+from experiments.common import digest, write_json
 
 
 def main():
