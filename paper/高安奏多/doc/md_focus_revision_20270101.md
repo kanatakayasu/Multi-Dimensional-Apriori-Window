@@ -64,4 +64,4 @@ latexmk -interaction=nonstopmode -halt-on-error main.tex
 
 移動条件に複数アイテムの正解がないこと、次元間比較に窓体積・密集度の交絡があること、NYPDとNYC 311が未完了であること、STCP-Minerが未評価であることは本文と結論に残した。多次元の速度向上率を一次元の128.2倍から推定していない。
 
-変更前の原稿とPDFは上記作業ディレクトリの `before/` と `before-main.pdf` に保存した。以前のREADMEと検討事項は [doc/history](history/) に保存し、現行の編集方針と区別した。`doc/repository_understanding.md` は変更していない。
+変更前の原稿とPDFは上記作業ディレクトリの `before/` と `before-main.pdf` に保存した。以前のREADMEと検討事項は [Git履歴](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/tree/8d28567/paper/%E9%AB%98%E5%AE%89%E5%A5%8F%E5%A4%9A/doc/history) に保存し、現行の編集方針と区別した。`doc/repository_understanding.md` は変更していない。

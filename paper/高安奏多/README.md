@@ -47,7 +47,8 @@ python3 -m experiments.thesis.manuscript
 - 本文Cの表・要旨・結果文は保存Eの数値から生成し、論文中の呼称を実験Cに揃えます。
 - 実験B、一次元アブレーション、実データ領域の図は、元の図を同一バイト列のまま使用します。
 - 出典run、対象条件、元レポートと生成物のSHA-256は [md_manuscript_sources.json](doc/md_manuscript_sources.json) に保存します。
-- 新しい表は `table/thesis_main_*.tex` と `table/thesis_supplement_*.tex`。旧 `thesis_results_*` は保存記録として保持します。
+- 現行の表は `table/thesis_main_*.tex` と `table/thesis_supplement_*.tex`、および実験Bの `table/thesis_results_B.tex` です。
+- 未掲載となった旧図表の重複コピーは整理しました。原本は [保存runの表](../../experiments/reports/thesis-20261120-real-32g/tables/) と [保存runの図](../../experiments/reports/thesis-20261120-real-32g/figures/) に保持しています。
 
 異なる保存レポートを使う場合は `--report` で明示します。実データの採用runと未完了状態もそのレポートに従い、別runの成功値で失敗を補いません。
 
@@ -60,6 +61,6 @@ python3 -m experiments.thesis.manuscript
 
 ## 保存した履歴
 
-[変更前のREADME](doc/history/readme-before-md-focus-20270101.md) と [以前の検討事項](doc/history/discussion-before-md-focus-20270101.md) は当時の実験A〜Eと判断の記録です。旧題目・旧構成を現在の編集指示として扱いません。
+[変更前のREADME](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/8d28567/paper/%E9%AB%98%E5%AE%89%E5%A5%8F%E5%A4%9A/doc/history/readme-before-md-focus-20270101.md) と [以前の検討事項](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/8d28567/paper/%E9%AB%98%E5%AE%89%E5%A5%8F%E5%A4%9A/doc/history/discussion-before-md-focus-20270101.md) は当時の実験A〜Eと判断の記録です。旧題目・旧構成を現在の編集指示として扱いません。
 
 実験を再実行する手順は本文の付録に記載しています。今回の構成変更では再実験を行っていません。

@@ -1,5 +1,7 @@
 # EX-4：現行定義のCASAS実データ評価
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 2026-12-03。ユーザーの実行・原稿作成指示により実施。
 支持度は`antecedent-window-v2`。日本語のみ更新し、英語・Wordは更新しない。
 
@@ -101,7 +103,7 @@ Fig. 5は順方向・逆方向・同時共起の支持度と順方向の密集�
 全系列の支持度集計・順方向の全密集区間・代表割合を保存済みレポートと照合するが、採掘実験は再実行しない。
 測定レポート内の元図と本ファイルの詳細結果・検証履歴は保持する。
 日本語PDFは12から11ページとなった。英語・Wordへの同期は行っていない。
-[今回の検証記録](ex4_simplification_checks.json)を参照。
+[今回の検証記録](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex4_simplification_checks.json)を参照。
 
 ## 2026-12-04：英語同期
 
@@ -109,4 +111,4 @@ Fig. 5は順方向・逆方向・同時共起の支持度と順方向の密集�
 `gen_figs.py --iccde-ex4-report`に`--language eng`を追加すると、同じ凍結入力と選択例から英語図を生成する。
 日英ともFig. 2〜4は元サイズの80%（本文幅64%・32%・32%）とする。
 測定レポート・日本語本文・Word成果物は同期作業で変更しない。
-最新の確認は[日英同期記録](bilingual_sync_20261204_checks.json)。以後は再び日本語先行・Word保留とする。
+最新の確認は[日英同期記録](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/bilingual_sync_20261204_checks.json)。以後は再び日本語先行・Word保留とする。

@@ -1,15 +1,17 @@
 # ICCDE Word同期・確認記録
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 2026-12-05の「次はWordに反映」という指示に基づき、3配置へ統一した最新の英語TeX全体を公式Wordテンプレートへ同期した。
 
 **追加確認：ユーザーがMicrosoft Wordから出力した [Lagged Apriori.pdf](<../submission/Lagged Apriori.pdf>) は10ページ・1,099,816 bytes。**
 3配置の最新版であること、本文191箇所、図5点、番号付き7式、疑似コード2本、参考文献8件を照合し、全10ページを目視確認した。
 用紙・余白・フォント埋込み・図と数式の表示に問題を認めなかった。PDF自体は編集していない。
-[ユーザー出力PDFの検証](user_word_pdf_20261205_checks.json)を参照。下記11ページはLibreOfficeでの確認用出力の結果である。
+[ユーザー出力PDFの検証](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/user_word_pdf_20261205_checks.json)を参照。下記11ページはLibreOfficeでの確認用出力の結果である。
 
 - [Word原稿](../submission/iccde2027_full_paper.docx)
 - [確認用PDF](../submission/iccde2027_full_paper.pdf)
-- [現行のハッシュ・検証結果](word_build_checks.json)
+- [現行のハッシュ・検証結果](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/word_build_checks.json)
 - 英語TeXは10ページ。公式Wordテンプレートで変換し、LibreOfficeで出力した確認PDFは**11ページ**。
   Word約0.32 MB、PDF約0.70 MB。4 MB以下だが、確認PDFは公開上限10ページを超える。
   今回は内容の同期であり、ページ合わせのための本文削除・フォント縮小・余白変更は行っていない。
@@ -39,7 +41,7 @@
 ## 変換方法
 
 既存環境 `/tmp/iccde-word-env` のPandoc、python-docx、PyMuPDF、lxmlを用いる。
-新規環境が必要な場合の依存関係は `word_build_checks.json` に記録している。
+新規環境が必要な場合の依存関係は [word_build_checks.json](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/word_build_checks.json) に記録している。
 英語フォルダで `latexmk main.tex` を実行し、auxの参照番号を最新にした後、リポジトリルートで実行する。
 
 ```sh

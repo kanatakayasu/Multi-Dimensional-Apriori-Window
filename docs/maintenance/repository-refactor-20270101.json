@@ -1,0 +1,864 @@
+{
+  "rust_passed": 108,
+  "python_passed": 508,
+  "protected_files": 490,
+  "protected_files_unchanged": true,
+  "thesis_pdf_pages": 80,
+  "thesis_text_identical": true,
+  "thesis_compile_issues": [],
+  "rendering": {
+    "table_count": 9,
+    "all_tables_identical": true,
+    "figure_count": 5,
+    "all_figures_byte_identical": true,
+    "figure_hashes": {
+      "thesis_results_A.pdf": "156f64863ba21a5b3de8bddb170dd27c3a02037f5e47b8352f6aca97a6c08c3e",
+      "thesis_results_B.pdf": "2defc01f1666fd09eb452908f94298804ceb10fe3dd312b983d7d97ada58255c",
+      "thesis_results_C.pdf": "7d3a68cdab03925750c588ade226318c517f6aaa30233b0c916e136563b6978e",
+      "thesis_results_D.pdf": "3d874752152c87d106d4142255348fc8a90a8b500eea78cd53ec6c3db5061e08",
+      "thesis_results_E.pdf": "956aaa44a4a5be7a2a35539fae9d917bad3c475a74f302b1aad3004dee8a123c"
+    },
+    "real_data_projection": "two-component fixture"
+  },
+  "deleted_files": [
+    {
+      "path": "paper/高安奏多/table/thesis_results_A.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_A.tex",
+      "sha256": "e8b7bb1afc17b8b47b4a36dbf17b9398b9bac5d08bb0bad6cf860a7c55bf3ec0",
+      "bytes": 9457
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_A_params.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_A_params.tex",
+      "sha256": "02259aaac74db4270fc67889f09f7a1d0dc20233f73bfe0b9cfd9d40355ee187",
+      "bytes": 5934
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_C.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_C.tex",
+      "sha256": "314bd10ec8612b2f664ea7c987a811a7cf3a5241246f39da0729f48a961bfcd8",
+      "bytes": 1064
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_D.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_D.tex",
+      "sha256": "17ea0a703adb2c7d42fe4fd9c0297532fd84012822a96a3214a6d9477d4fbb1e",
+      "bytes": 2978
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_E.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_E.tex",
+      "sha256": "0ca5a41a89ea9bf73ece3120269d608bb636172611259b99a9b23c1b2994911b",
+      "bytes": 970
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_E_patterns.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_E_patterns.tex",
+      "sha256": "dd06257dd1592974ec7a3f8dc10d9100f1f5d790023d72c56996894575586cc3",
+      "bytes": 1400
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_E_summary.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_E_summary.tex",
+      "sha256": "0218ebcaad8af49d2391b7dea7482cb0fbfd2829552d09c140199fae750dcce4",
+      "bytes": 552
+    },
+    {
+      "path": "paper/高安奏多/table/thesis_results_E_text.tex",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/tables/thesis_results_E_text.tex",
+      "sha256": "57015071cb71ff96fa525c29d1b61309bb40f1296f23d36910ce1aafc4b8ddff",
+      "bytes": 2146
+    },
+    {
+      "path": "paper/高安奏多/images/thesis_results_A.pdf",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/figures/thesis_results_A.pdf",
+      "sha256": "156f64863ba21a5b3de8bddb170dd27c3a02037f5e47b8352f6aca97a6c08c3e",
+      "bytes": 20421
+    },
+    {
+      "path": "paper/高安奏多/images/thesis_results_D.pdf",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "experiments/reports/thesis-20261120-real-32g/figures/thesis_results_D.pdf",
+      "sha256": "3d874752152c87d106d4142255348fc8a90a8b500eea78cd53ec6c3db5061e08",
+      "bytes": 24469
+    },
+    {
+      "path": "paper/高安奏多/images/duplicate_aware_scan.pdf",
+      "reason": "Unused duplicate of preserved source",
+      "preserved_source": "paper/DSAA/eng/fig/fig3_t_stride.pdf",
+      "sha256": "b9a632b45119f80ac8e02eef8a0dadeb5b7e237d15ed8049ba54a0135d4dd539",
+      "bytes": 72731
+    },
+    {
+      "path": "paper/高安奏多/library.tex",
+      "reason": "Unused file containing only commented template macros",
+      "sha256": "247713bf28cfd1f559329731b129598c043d6f2355c71cdf4236a6c47bbac7e0",
+      "bytes": 946
+    },
+    {
+      "path": "paper/DSAA/jpn/out/main.dvi",
+      "reason": "Tracked LaTeX intermediate build output",
+      "sha256": "82f79131964731bfbb139cc972681ddd65fd272364fdb82f50ca643736117743",
+      "bytes": 10848
+    }
+  ],
+  "cache_cleanup": [
+    {
+      "path": "paper/AROB2027/eng/.DS_Store",
+      "files": 1,
+      "bytes": 6148
+    },
+    {
+      "path": "paper/ICCDE2027/.DS_Store",
+      "files": 1,
+      "bytes": 6148
+    },
+    {
+      "path": "paper/ICCDE2027/eng/out/.DS_Store",
+      "files": 1,
+      "bytes": 6148
+    },
+    {
+      "path": "tools/scripts/__pycache__",
+      "files": 7,
+      "bytes": 153910
+    },
+    {
+      "path": "apriori_window_md/python/tests/__pycache__",
+      "files": 8,
+      "bytes": 133681
+    },
+    {
+      "path": "apriori_window_md/python/__pycache__",
+      "files": 5,
+      "bytes": 38159
+    },
+    {
+      "path": "apriori_window_md/target/release/incremental",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "path": "apriori_window_md/target/debug/incremental",
+      "files": 2169,
+      "bytes": 255362496
+    },
+    {
+      "path": ".pytest_cache",
+      "files": 5,
+      "bytes": 57381
+    },
+    {
+      "path": "experiments/taimma/tests/__pycache__",
+      "files": 3,
+      "bytes": 43296
+    },
+    {
+      "path": "experiments/taimma/__pycache__",
+      "files": 5,
+      "bytes": 72092
+    },
+    {
+      "path": "experiments/__pycache__",
+      "files": 1,
+      "bytes": 3533
+    },
+    {
+      "path": "experiments/figures/__pycache__",
+      "files": 2,
+      "bytes": 11351
+    },
+    {
+      "path": "experiments/iccde/tests/__pycache__",
+      "files": 13,
+      "bytes": 266877
+    },
+    {
+      "path": "experiments/iccde/__pycache__",
+      "files": 22,
+      "bytes": 356085
+    },
+    {
+      "path": "experiments/thesis/tests/__pycache__",
+      "files": 9,
+      "bytes": 297969
+    },
+    {
+      "path": "experiments/thesis/__pycache__",
+      "files": 13,
+      "bytes": 235104
+    },
+    {
+      "path": "experiments/run/__pycache__",
+      "files": 7,
+      "bytes": 151269
+    },
+    {
+      "path": "apriori_window_1d/target/metrics/release/incremental",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "path": "apriori_window_1d/target/metrics/debug/incremental",
+      "files": 243,
+      "bytes": 23978701
+    },
+    {
+      "path": "apriori_window_1d/target/test-counted/debug/incremental",
+      "files": 245,
+      "bytes": 26815449
+    },
+    {
+      "path": "apriori_window_1d/target/release/incremental",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "path": "apriori_window_1d/target/test-timed/debug/incremental",
+      "files": 245,
+      "bytes": 26785263
+    },
+    {
+      "path": "apriori_window_1d/target/debug/incremental",
+      "files": 2181,
+      "bytes": 180826147
+    },
+    {
+      "path": "apriori_window_pair/python/tests/__pycache__",
+      "files": 8,
+      "bytes": 180248
+    },
+    {
+      "path": "apriori_window_pair/python/__pycache__",
+      "files": 8,
+      "bytes": 46227
+    },
+    {
+      "path": "apriori_window_pair/target/debug/incremental",
+      "files": 4064,
+      "bytes": 404404897
+    }
+  ],
+  "moved_functions": {
+    "number": "report_tables.py",
+    "mean_sd": "report_tables.py",
+    "counts": "report_tables.py",
+    "short_params": "report_tables.py",
+    "tex": "report_tables.py",
+    "longtable": "report_tables.py",
+    "real_result_text": "report_tables.py",
+    "latex_tables": "report_tables.py",
+    "project_rows": "report_figures.py",
+    "make_figures": "report_figures.py"
+  },
+  "shared_imports": [
+    "experiments/taimma/runner.py",
+    "experiments/taimma/audit.py",
+    "experiments/taimma/remeasure.py",
+    "experiments/iccde/benchmark.py",
+    "experiments/iccde/local_interval_audit.py",
+    "experiments/iccde/audit_local_paper_f1.py",
+    "experiments/iccde/correctness.py",
+    "experiments/iccde/casas.py",
+    "experiments/iccde/paper_assets.py",
+    "experiments/iccde/poermh.py",
+    "experiments/iccde/glsp_common_f1.py",
+    "experiments/iccde/local_interval_run.py",
+    "experiments/iccde/local_paper_f1.py",
+    "experiments/iccde/casas_report.py",
+    "experiments/iccde/local_f1.py",
+    "experiments/iccde/native_outputs.py",
+    "experiments/iccde/common.py",
+    "experiments/iccde/v2_report.py",
+    "experiments/iccde/glsp_cost_report.py",
+    "experiments/iccde/four_profile_run.py",
+    "experiments/iccde/report.py",
+    "experiments/iccde/f1_grid.py",
+    "experiments/thesis/run.py",
+    "experiments/thesis/generate_worker.py"
+  ],
+  "raw_logs": "runs/repository-refactor-20270101/",
+  "deleted_documents": [
+    {
+      "path": "paper/ICCDE2027/doc/frontmatter_draft.md",
+      "sha256": "7445b5e985ec6c03e3369714dd91cfff2b8df6ba7f114e17acb92f0f258b5bff",
+      "bytes": 4902,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/introduction_draft.md",
+      "sha256": "776a8b0b1c3a9723c7fd50954d88a8f82fb041264a0756fec0d2036330bc710f",
+      "bytes": 9135,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/related_work_draft.md",
+      "sha256": "53e400573956869084da60afccfe1e860cafe2f44966e01bc609ab20d8836cbe",
+      "bytes": 8088,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/migration.md",
+      "sha256": "859d1667bbb708d4fb630e04e635167f87ad2f1a3e85a5902fe5bcb22dba87b3",
+      "bytes": 6214,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/migration_checks.json",
+      "sha256": "1fcddafddf373ed9d6a6af09fd589038ffcefabf220f7d5030509e1631126890",
+      "bytes": 2553,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/terminology_review_jpn.md",
+      "sha256": "51c9527a107e707193fd20e16820457cca65c5118a4ffd9c0fd081df30d7cb0e",
+      "bytes": 52589,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/related_work_expansion_jpn.md",
+      "sha256": "e1d0a60ad3b5664a91d697667ce3a0fc884a9889a14d9bc7d1d76901f3844228",
+      "bytes": 23393,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/novelty_reassessment_jpn.md",
+      "sha256": "ca9d0195db5e18595df63eea75195b6d3c447640f43e1b77ab2d65154eaa62a5",
+      "bytes": 14038,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/final_content_review.md",
+      "sha256": "0b553a95134c71d2fe3152e56fc16eea0d396b0d7f31fa98c224bdfbf99580ae",
+      "bytes": 6222,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/full_review_20261204.md",
+      "sha256": "aa1e281f02faf136ead7bf6773885e87df4f81700a67caf4430b02a4018d8b26",
+      "bytes": 28635,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/full_review_20261204_checks.json",
+      "sha256": "cccdd550da0d5d8b377ba78b7629eeda09b86e07f838a6e965ebf1b15b5765d8",
+      "bytes": 8271,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/full_review_20261204_comments.tex",
+      "sha256": "4214a72eaa7bb9bdaad8aed08e5a8dcb173327d674896f45db77c82127d43314",
+      "bytes": 4770,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/full_review_20261205.md",
+      "sha256": "28aa9380d79ba3c55e757fdf0550d33ce313d1701684ee1febbced5855b8e04a",
+      "bytes": 8541,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex1_accuracy_only_checks.json",
+      "sha256": "906b29eb6edbfbfd9f8402cdb60e6d7923197aca46c6aae99d4d1852a48cbf8d",
+      "bytes": 1291,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex1_four_profiles_paper_checks.json",
+      "sha256": "672be3401c8b3967727fa25f4e1f1738e6ec4eb5b33d760ea227c950e9c380ad",
+      "bytes": 13465,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex1_interval_paper_checks.json",
+      "sha256": "771c199184f138e1e5099a773132094d54975ae71de193829c2de56d7af709e2",
+      "bytes": 2315,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex1_range_only_paper_checks.json",
+      "sha256": "1448a506da44ffa2aec9d6457b004f6542ca3cfd7d7147fac67fd06b1add85c8",
+      "bytes": 4163,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex23_paper_checks.json",
+      "sha256": "0e81beeb0136fd3ce8390264eb226d628bd8859d8c05338bc942bd623f2c3c06",
+      "bytes": 6051,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex23_length_only_checks.json",
+      "sha256": "dc778cd1e5ef7d8eab47ef344ab6da4ba7ca74508b64ab3bf8f73b935833dee8",
+      "bytes": 4829,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex23_figure_revision_checks.json",
+      "sha256": "bd7075c42158341d4bbec30266675048fdbd1976aed9703765b503efc716a5fa",
+      "bytes": 2767,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex4_paper_checks.json",
+      "sha256": "52ad1d7ec0530cc6f01b4ca0116eec9f8032ce41546b4e9ac6f292ea3db149f2",
+      "bytes": 7257,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/ex4_simplification_checks.json",
+      "sha256": "4ec8d709da05fd8fe1fcb37cd7fd65560ea232ed0141e78abde1aec00fd0bafd",
+      "bytes": 2626,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/experiment_build_checks.json",
+      "sha256": "055e5b5836d9b64b5c405695951bf1031812281cbeb9c34bd033099aee353088",
+      "bytes": 6023,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/git_checks_20261205.json",
+      "sha256": "ebb9fcdc452242ee7182e2960e72e7b67cb0782d3b026cda9af6ee41da9e7105",
+      "bytes": 2301,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/jpn_revision_checks.json",
+      "sha256": "95d5e0beac74c66f569c2db0923e3c68f20788a19ba2b96031affa4cc30a8c7b",
+      "bytes": 10588,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/lag_stage_timing_20261204_checks.json",
+      "sha256": "7623e0cfb5eb94b95c8566a0ad99b316f8a57d93437a90c5b4a511df71929bd1",
+      "bytes": 8054,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/local_comparison_revision_checks.json",
+      "sha256": "c5bd276755280d19015e185cf392586428e67288e6028ebe427589d01d6613a7",
+      "bytes": 2166,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/profile_names_sync_20261205_checks.json",
+      "sha256": "db6afc5f58e0401ff8bc6d82b7b08ac3dd0e7b51ddde66ec5e21a25d0e297cd2",
+      "bytes": 2051,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/user_word_pdf_20261205_checks.json",
+      "sha256": "929fa93f4660118b773d3599501703c5af0d8d55f5e1197af61e7c137e0ac9e3",
+      "bytes": 7030,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/word_build_checks.json",
+      "sha256": "e0c0b0835febbe2c017043b3d2bee9f83c6c445cd26ad78f486aa775fce8c1c9",
+      "bytes": 9376,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_20261204_checks.json",
+      "sha256": "1aa81006ca49ab31dda74159018c395e0e9109aa5e2d213bdb86fa3afa668dc5",
+      "bytes": 10785,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_20261204_proofs_results_checks.json",
+      "sha256": "54a8108b68f3759f0fcec744bc480db62c6f15e7eada8d7b29ccc154b154a573",
+      "bytes": 21480,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_checks.json",
+      "sha256": "8cb07f54d0667d905b71eef5d9b68599e5a1489329159e63c12951e7fd5f67a7",
+      "bytes": 12377,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_compaction_20261204_checks.json",
+      "sha256": "432933cd4f48ab6f75afa3133c321bcf86f465518977fd9f2498b72271f493b5",
+      "bytes": 18455,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_20261204_compression_checks.json",
+      "sha256": "a4c872965e603364a1d34de157100869235d3b96d59b67dba0081837150c87aa",
+      "bytes": 17337,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_20261204_clarity_checks.json",
+      "sha256": "dd547f77c4b990750a7e6e422e845117314ea07598a41667a178652cc4a46ae9",
+      "bytes": 5181,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_compression_20261205_checks.json",
+      "sha256": "e1a97575dd9952a4f77f3701d211a7eef9743d238f0d72d75502976b9ac40c91",
+      "bytes": 5077,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_20261203_checks.json",
+      "sha256": "865e742b07806b190b574a863671e2f8b39e34577f2ceec360b7f02518bcd1d7",
+      "bytes": 20794,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/bilingual_sync_20261204_range_only_checks.json",
+      "sha256": "ef754d2ff64059dffd526ceca188f0275539fad8d6e873ebed6926a0a8ffddc7",
+      "bytes": 7501,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/history/editorial-notes-before-cleanup-20261205.md",
+      "sha256": "f5f6efdaec4842b8d9ccaac35e67ff1c61c6182ec87c1752883d11a617c593a2",
+      "bytes": 26437,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/ICCDE2027/doc/history/readme-before-cleanup-20261205.md",
+      "sha256": "43d336b3c6e60e26026b8a0a796533b786eada7c3649dc74b6a10bc9fd6ddda4",
+      "bytes": 37646,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/RESEARCH_POSITIONING.md",
+      "sha256": "f57bd8bf423b3fd4c9206e976fdf0f83afdebd423272e03558cc3d6613531c31",
+      "bytes": 10783,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/DATASET_CHICAGO_CRIME.md",
+      "sha256": "33999ec6ec04d0c9f8c8c7915d1dec3ec61fc37d997572f89c262d0df36db896",
+      "bytes": 4615,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/DATASET_NYC_311.md",
+      "sha256": "5dc1b8b00d5fe72bf3147091092ec4ef028ae34abca8467dea2c19c7a0ff87e2",
+      "bytes": 6397,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/ALGORITHM_COMPARISON.md",
+      "sha256": "e4f9af722faa339299ee02baba3e86774d768def061d63c61146f20628b015a5",
+      "bytes": 5190,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/gap_analysis.md",
+      "sha256": "038d70a0935b885d478c752a5908a73ff65ec6bfe5b087deb2f656e27084b6c2",
+      "bytes": 4235,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/COMPARISON_METHODS.md",
+      "sha256": "91038ca46f77b389e396648cb4804145297e45729f968e1478cea09edb0689e4",
+      "bytes": 7415,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/EXPERIMENT_RESTRUCTURING_EMBEDDED_PATTERNS.md",
+      "sha256": "226071c27c0823f95435558b43e1c3eb163a9204b120fd894fd182a7bcb682a6",
+      "bytes": 9501,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/literature_review.md",
+      "sha256": "197faed55d78bb1364ba3ac3b36a1986c9c371372ca54c010ca38c7292735e55",
+      "bytes": 6200,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/related_work_survey.md",
+      "sha256": "2c77509a53c6094cf278c00a5ce3d7fe66e3881a6ba7a018d9cedba57d135dd9",
+      "bytes": 26475,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/DATASET_USGS_EARTHQUAKE.md",
+      "sha256": "2ca8589881a5dc9fa7b9cac6cda49556ae678d8fe0cc2436a81a59ba6ef983d8",
+      "bytes": 6180,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/research/DATASET_NYPD_CRIME.md",
+      "sha256": "7d03a05db88885d6ffdd0e839d230df98c8b140836496b4d1eb5cde0b632ca9d",
+      "bytes": 4110,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/高安奏多/doc/history/discussion-before-md-focus-20270101.md",
+      "sha256": "b9ccfae6fda54a0b9acd0d89420a025aaee78c9ea69a3583a5f5f91160fb654e",
+      "bytes": 19066,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "8d28567",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/高安奏多/doc/history/readme-before-md-focus-20270101.md",
+      "sha256": "00749429b26bb81f5acd75c6d22d297081db85c07dc5364894f7bbc9391f573d",
+      "bytes": 12137,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "8d28567",
+      "matches_git_version": true
+    },
+    {
+      "path": "paper/AROB2027/doc/research_plan.md",
+      "sha256": "100f8d17fb1415b4aff96b3960f53aa75b8f5ab9e261292e6f2341df47e925a8",
+      "bytes": 8012,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": "c04f7fd",
+      "matches_git_version": false
+    },
+    {
+      "path": "paper/AROB2027/doc/full_review_20261221.md",
+      "sha256": "478fe37f0e8f1f14f27996d0687de8edc9c4eca943bda99ee06459294c6c4cb1",
+      "bytes": 19019,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": null
+    },
+    {
+      "path": "paper/AROB2027/doc/minimal_revision_20261221.md",
+      "sha256": "ac234fc195509bf33007c7da323a2afad3591d6a81d2e5f3c8417349ca6f479d",
+      "bytes": 5621,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": null
+    },
+    {
+      "path": "paper/AROB2027/doc/restoration_20261221.md",
+      "sha256": "b250b498cb1adbb3a3c5f94c71b38388b91a549ecfe10a3a8e6d05e73c393e54",
+      "bytes": 2881,
+      "reason": "Superseded draft, intermediate manuscript check, or obsolete planning note",
+      "git_version": null
+    }
+  ],
+  "deleted_experiment_artifacts": [
+    {
+      "path": "experiments/archive/dsaa-ex2-draft/fill_ex2_paper.py",
+      "reason": "Obsolete DSAA draft automation; no live callers and target manuscript no longer exists",
+      "bytes": 16645,
+      "sha256": "b6092c33aa9d91f98240e27954b27852c1592df1588c817c1d69d99ed9065989",
+      "git_version": "c04f7fd"
+    },
+    {
+      "path": "experiments/archive/dsaa-ex2-draft/run_ex2_all.sh",
+      "reason": "Obsolete DSAA draft automation; no live callers and target manuscript no longer exists",
+      "bytes": 1634,
+      "sha256": "fdb48a956ac2ede4e1d3ef9f8363bd0d041a1816e071a38e66fd6163c301ba78",
+      "git_version": "c04f7fd"
+    },
+    {
+      "path": "experiments/archive/dsaa-ex2-draft/README.md",
+      "reason": "Obsolete DSAA draft automation; no live callers and target manuscript no longer exists",
+      "bytes": 738,
+      "sha256": "8386e98455908e4066f859041eeee3f86401b8f7da401f9bcd2bff228549a5cc",
+      "git_version": "c04f7fd"
+    },
+    {
+      "path": "experiments/figures/fig_ex2_scalability.pdf",
+      "reason": "Unused generated preview; generator writes to gitignored generated/; manuscript figures retained",
+      "bytes": 22531,
+      "sha256": "bd9a6b9e56dd5ad432a8bb31b45dfbd7816bf2d06535a531339d276088efefe7",
+      "git_version": "c04f7fd"
+    },
+    {
+      "path": "experiments/figures/fig_ex1_heatmap.png",
+      "reason": "Unused generated preview; generator writes to gitignored generated/; manuscript figures retained",
+      "bytes": 145215,
+      "sha256": "34bba8674dcb50250189569a5c3af643f205ae46f583d2e5a08289948fc0aa1f",
+      "git_version": "c04f7fd"
+    },
+    {
+      "path": "experiments/figures/fig_ex2_scalability.png",
+      "reason": "Unused generated preview; generator writes to gitignored generated/; manuscript figures retained",
+      "bytes": 93652,
+      "sha256": "af445ab207ed5aba85a6bc1aca47c1ab51607c1816628d926333161656b423d0",
+      "git_version": "c04f7fd"
+    },
+    {
+      "path": "experiments/figures/fig_ex1_heatmap.pdf",
+      "reason": "Unused generated preview; generator writes to gitignored generated/; manuscript figures retained",
+      "bytes": 30937,
+      "sha256": "8f244ba4cbc6d919bcaddb2f53354a3008d6e40b1aeaac3c844d2361807edbd7",
+      "git_version": "c04f7fd",
+      "preserved_source": "paper/DSAA/eng/fig/fig_ex1_heatmap.pdf"
+    },
+    {
+      "path": "experiments/results/ex2_extended/fig_ex2_scalability.pdf",
+      "reason": "Byte-identical duplicate of paper/DSAA/eng/fig/fig_ex2_scalability.pdf",
+      "bytes": 264024,
+      "sha256": "69d0142a4fc6fbe5141566419575d61b641a0b765ef80c6b6750e37f0854a9d6",
+      "git_version": "c04f7fd",
+      "preserved_source": "paper/DSAA/eng/fig/fig_ex2_scalability.pdf"
+    }
+  ],
+  "document_moves": [
+    {
+      "from": "paper/reproducibility_appendix/arob2027.md",
+      "to": "paper/AROB2027/README.md",
+      "sha256_before": "e640285647548637810e8885dba1a72c756ff5acd1335f6b662f74dc5ea55124",
+      "kind": "consolidated"
+    },
+    {
+      "from": "paper/reproducibility_appendix/wssit2027.md",
+      "to": "paper/WSSIT2027/README.md",
+      "sha256_before": "ee4a825a231a5bb35247504843b73e1f3cc19223d852f2709340783da20bd012",
+      "kind": "consolidated"
+    },
+    {
+      "from": "paper/research/refs.bib",
+      "to": "paper/DSAA/research/refs.bib",
+      "kind": "byte-identical relocation",
+      "sha256": "57d371ff077474913743e79926ae1e4a99326f914561ef5a24730b46213103df"
+    }
+  ],
+  "final_verification": {
+    "verified_unchanged_groups": {
+      "rust_implementation": 34,
+      "measurements_inputs_configs": 375,
+      "manuscripts_and_assets": 164
+    },
+    "changed": [],
+    "excluded_parallel_work": [
+      "paper/TAIMMA2027/",
+      "paper/WSSIT2027/"
+    ],
+    "reading_memo_unchanged": true,
+    "bibliography_move_byte_identical": true,
+    "dsaa_citation_keys_resolved": 27,
+    "dsaa_jpn_compile": "success, 11 pages; font substitutions and two Overfull warnings remain",
+    "links": {
+      "count": 304,
+      "errors": []
+    },
+    "git_history_link_targets": 18,
+    "git_history_link_errors": [],
+    "plot_entrypoint_tests_after_cleanup": 3
+  },
+  "document_consolidation": {
+    "canonical_development_guide": "AGENTS.md",
+    "claude_import": "@AGENTS.md",
+    "root_readme_lines": 41,
+    "claude_lines": 6,
+    "new_index_only_readmes_retained": 0,
+    "experiment_guide": "experiments/README.md"
+  }
+}

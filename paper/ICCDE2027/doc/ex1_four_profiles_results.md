@@ -1,10 +1,12 @@
 # EX-1：4種類の出現配置の結果
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 2026-12-04。run: `iccde-20261204-ex1-four-profiles-v1`。
 ユーザー確認に従い、従来EX-1の条件を維持して、植込み配置だけを変更した。
 40入力・88,000設定の評価と監査が完了。計算コスト比較は実施していない。
 追加指示により、日本語論文のEX-1本文・ヒートマップを本runへ差し替え、アブスト・結論も整合させた。
-[反映・検証記録](ex1_four_profiles_paper_checks.json)を参照。英語TeX・Wordは同期していない。
+[反映・検証記録](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex1_four_profiles_paper_checks.json)を参照。英語TeX・Wordは同期していない。
 EX-2・EX-3の本文・図は維持し、差し替えに伴う実験の再実行は行っていない。
 
 その後の掲載範囲変更：日本語本文・図は$G=[1,3]$の20入力だけを用いる。

@@ -4,10 +4,10 @@
 今回、通常版のScan Stride Skippingに補題・証明を追加し、4.2末尾を列挙の正確性の定理・証明へ改訂した。
 証明レビュー後、AprioriJoinの結合規則と候補生成の完全性、非密集時の更新式で用いる整数性を明記した。
 同日の英語同期指示により、証明改訂と補足を英語TeXへ反映した。Wordには未反映。
-日英の確認記録は [証明・実験結果の同期](bilingual_sync_20261204_proofs_results_checks.json) を参照。
+日英の確認記録は [証明・実験結果の同期](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/bilingual_sync_20261204_proofs_results_checks.json) を参照。
 その後の短縮指示で、日英とも独立した証明を2補題・1定理に整理した。
 還元等式は定義からの説明として本文へ統合し、他の証明は論証の段階を保って重複を圧縮した。
-以下の詳細な定式化・証明は補足資料として保持する。最新確認は [短縮・段落整理](bilingual_compaction_20261204_checks.json) を参照。
+以下の詳細な定式化・証明は補足資料として保持する。最新確認は [短縮・段落整理](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/bilingual_compaction_20261204_checks.json) を参照。
 実装仕様の詳細は `apriori_window_pair/doc/design.md`。
 
 ## 原稿での証明の構成

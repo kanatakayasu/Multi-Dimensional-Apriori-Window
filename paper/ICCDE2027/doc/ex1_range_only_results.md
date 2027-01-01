@@ -1,5 +1,7 @@
 # EX-1：ラグ範囲[1,3]の掲載結果
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 2026-12-04。ユーザー指示により固定ラグ[1,1]を本文・図から外し、範囲ラグの4配置を横並びヒートマップに整理した。
 `iccde-20261204-ex1-four-profiles-v1`の既存結果から[1,3]の20入力を選び、すべての掲載平均を再集計した。
 配置・seed・グリッド・設定選択規約は変えていない。実験は再実行しておらず、全40入力の結果・旧図・監査は保持する。
@@ -45,4 +47,4 @@ python3 tools/scripts/gen_figs.py --iccde-ex1-report experiments/reports/iccde-2
 `jpn/fig/ex1_measurement_source.json`に元report・auditのハッシュ、選択ラグ、20入力の平均、図のハッシュを保存する。
 ラグ選択を省けば、全40入力の縦並び図を再生成できる。保存済みのrunへ上書きせず、必要なら別の`--output-dir`を指定する。
 
-[原稿検証](ex1_range_only_paper_checks.json) ／ [全40入力の結果](ex1_four_profiles_results.md)。
+[原稿検証](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex1_range_only_paper_checks.json) ／ [全40入力の結果](ex1_four_profiles_results.md)。

@@ -1,5 +1,7 @@
 # EX-1：共通記号列でのF1・時間被覆Jaccard・計算コスト
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 2026-12-04。ユーザーの実行・原稿反映指示に基づき、
 `iccde-20261204-local-interval-cost-v1` を完了した。
 日本語TeX、ヒートマップ、コスト表、アブスト、結論へ初回反映した。
@@ -145,5 +147,5 @@ python3 tools/scripts/gen_figs.py --iccde-ex1-report experiments/reports/iccde-2
 
 図表は監査済みのレポートとそのSHA-256が一致する場合のみ生成する。
 測定元と生成物のハッシュは `jpn/fig/ex1_measurement_source.json`、
-初回反映の検証は `doc/ex1_interval_paper_checks.json`、
-コスト比較取り下げ後の検証は `doc/ex1_accuracy_only_checks.json` に記録する。
+初回反映の検証は [doc/ex1_interval_paper_checks.json](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex1_interval_paper_checks.json)、
+コスト比較取り下げ後の検証は [doc/ex1_accuracy_only_checks.json](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex1_accuracy_only_checks.json) に記録する。

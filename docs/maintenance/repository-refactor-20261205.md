@@ -14,7 +14,7 @@
 - DSAAの3つの描画スクリプトを関数とCLIに分離。旧パスを修正し、読み込み時の書き込みを解消。
   生成先を指定でき、原稿へのコピーは `--publish` で明示する。
 - 現行DSAAの表構成と合わない2つの旧自動更新処理を
-  [experiments/archive/dsaa-ex2-draft](../../experiments/archive/dsaa-ex2-draft/README.md)へ移動。
+  [experiments/archive/dsaa-ex2-draft](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/experiments/archive/dsaa-ex2-draft/README.md)へ移動。
 - ICCDEの未掲載図表28ファイルを [archive/assets](../../paper/ICCDE2027/archive/assets/README.md)へ移動。
   内容のSHA-256と旧・新パスを保存。旧稿のドライバと再生成先を更新。
 - ICCDEの長いREADME・編集指示を現行状態と履歴に分離。旧内容と投稿要件の出典は保持。

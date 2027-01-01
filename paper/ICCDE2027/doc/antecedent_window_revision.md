@@ -1,10 +1,12 @@
 # 前件だけを窓内で数える定義への改訂
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 **追記（2026-12-02）：** この定義と累積した日本語修正を英語TeXへ反映済み。
 新しい同期基準は`cae36ac`。日英とも実験・結論を一時除外し、Fig. 2を削除した。
 以後は再び日本語先行とし、Wordは最終段階の別指示まで更新しない。
 以下のページ数・確認内容・保留事項は定義変更時点の履歴である。
-最新の確認は[bilingual_sync_20261203_checks.json](bilingual_sync_20261203_checks.json)を参照。
+最新の確認は[bilingual_sync_20261203_checks.json](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/bilingual_sync_20261203_checks.json)を参照。
 2026-12-03時点では日英ともEX-2・EX-3を掲載済み。本文で使わない旧説明図と元値JSONは整理時に削除した。
 以下の生成コマンド・図資源の記述も当時の履歴であり、現行資源はREADMEを参照する。
 

@@ -13,7 +13,7 @@
 | ユーザーがWordから出力した提出用PDF | [Lagged Apriori.pdf](<submission/Lagged Apriori.pdf>)（10ページ、約1.10 MB） |
 | 自動生成したWord・確認PDF | [submission/README.md](submission/README.md) |
 
-提出PDFの全ページ・書式・内容の確認は [検証記録](doc/user_word_pdf_20261205_checks.json)。
+提出PDFの全ページ・書式・内容の確認は [検証記録](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/user_word_pdf_20261205_checks.json)。
 自動生成したLibreOfficeの確認PDF（11ページ）と提出用PDFを区別する。
 ファイルを準備・検証した記録であり、会議への提出完了を表すものではない。
 
@@ -60,10 +60,15 @@ EX-4実データは [結果](doc/ex4_results.md)を保存し、本文には掲�
 
 ## 関連文書
 
+- [定義・証明](doc/formalization.md)・[証明監査と検証](doc/proof_review_20261204.md)
 - [編集方針](AGENTS.md)
 - [投稿要件・日程・公式出典](doc/submission_requirements.md)
 - [Word生成・確認手順](doc/word_build.md)
 - [実験設計](doc/experiment_design.md)
 - [前件のみを窓内とする定義への改訂](doc/antecedent_window_revision.md)
-- [整理前のREADMEと改訂履歴](doc/history/readme-before-cleanup-20261205.md)
-- [旧投稿先TAIMMAの保存稿](../TAIMMA2027/README.md)
+- [整理前のREADMEと改訂履歴](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/history/readme-before-cleanup-20261205.md)
+- [旧投稿先TAIMMAの保存稿（Git履歴）](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/TAIMMA2027/README.md)
+
+`doc/` の実験設計・結果・監査には実施時点の方針を残す。過去の「保留」「未同期」は
+現在の指示として扱わない。反映済みの初稿・途中の文章同期チェック・重複したREADME履歴は整理し、
+必要な旧記録へのリンクはGitの保存版へ向けている。

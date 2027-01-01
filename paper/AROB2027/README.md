@@ -1,4 +1,9 @@
-# AROB 2027 reproducibility
+# AROB 2027 — Streaming Apriori-Window
+
+原稿は `eng/`・`jpn/`、要旨・書誌・書式の確認記録は `doc/` に置く。
+以下の再現手順は旧 `paper/reproducibility_appendix/arob2027.md` から集約した。
+
+## Reproducibility
 
 Run: `arob-20261128-streaming-v1`.
 [Measured results](../../experiments/reports/arob-20261128-streaming-v1/summary.md)

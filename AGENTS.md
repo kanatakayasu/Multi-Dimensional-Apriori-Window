@@ -1,31 +1,116 @@
 # AGENTS.md — apriori_window
 
-This file defines agent roles for AI-assisted development of the apriori_window project.
-Compatible with Claude Code, Cursor, Copilot, and other AI coding assistants.
+This is the canonical development guide for all coding assistants. `CLAUDE.md`
+imports this file. The root README is the user-facing entry point; detailed
+experiment and manuscript instructions live beside the relevant work.
+Apply the user’s latest instructions and any more specific `AGENTS.md`.
+
+## Architecture and invariants
+
+- `apriori_window_1d/`: ordinary Apriori-Window and stateful event-stream mining.
+- `apriori_window_md/`: multidimensional batch and streaming APIs; depends on 1D.
+- `apriori_window_pair/`: fixed-lag and lag-range itemset pairs; depends on 1D.
+- Prototype and independent references live in the MD and Pair `python/` folders.
+- MD’s public `util` API re-exports the 1D implementation; preserve existing APIs.
+- Paper windows use the closed span W. MD `--window-span` accepts W;
+  the existing `--window` accepts B=W+1 bins. Do not interchange them.
+- Streaming retains boundary rows and unfinished components and requires explicit EOF.
+  See each crate’s `doc/streaming.md` for API semantics.
+- Pair support counts each qualifying antecedent once. Only the antecedent must
+  be inside the observation window; a consequent may be outside it within the
+  specified lag range, including lags greater than W. Ordinary AW preprocessing
+  prunes the left side; ordinary density of the right side is not required.
+- Pair `--min-lag` and `--max-lag` must be provided together, without `--lag`.
+  `--lag 0` / range `0..0` returns distinct ordinary itemsets; `0..k` for k>0
+  returns directed pairs. See `apriori_window_pair/doc/design.md` and `impl_log.md`.
+
+## Work and Git conventions
+
+- Work on `dev_takayasu`; PRs target `main`.
+- One commit per intent; separate prototype, port, tests and documentation.
+- Make changes within the requested scope; preserve unrelated working-tree edits.
+- Never commit API keys or credentials.
+- Development rules and the test baseline belong here, not in duplicate README
+  or CLAUDE sections. Keep folder READMEs only where they provide useful local instructions.
+
+## Build and tests
+
+Run from the repository root. Rust 1.88.0 was used for the recorded baseline.
+
+```sh
+cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked
+cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
+cargo build --manifest-path apriori_window_pair/Cargo.toml --release --locked
+make test-rust
+make test-python
+make test
+```
+
+`make test-rust` runs all three crates. `make test-python` runs the MD, thesis,
+Pair, ICCDE and TAIMMA suites. Tests do not run research benchmarks.
+Use targeted tests while editing and the required full checks before pushing.
+
+Test baseline, measured 2027-01-01: **Rust 108 passed** (1D 20, MD 31, Pair 57,
+including doc tests); **Python 508 passed**, with two existing `esda` deprecation
+warnings. macOS RSS tests require access to sysctl; the final Python suite was
+verified outside the filesystem sandbox. Do not mistake a denied measurement
+for an algorithm failure.
+
+## Experiments and evidence
+
+- Use `experiments/README.md` for run IDs, selected configurations and preprocessing.
+- `experiments/common.py` owns hashing, JSON output, statistics and RSS parsing.
+  New callers import it directly; preserve the older `thesis.runtime` exports.
+- Thesis `report.py` aggregates runs and updates the registry; `report_tables.py`
+  and `report_figures.py` render outputs. Preserve imports from `report.py`.
+- `experiments.thesis.manuscript` selects archived measurements for the current thesis.
+- Include shared modules in source snapshots for new runs. Do not rewrite frozen
+  inputs, source snapshots, binaries, measured results or historical hashes.
+- Store raw logs in gitignored `runs/`, retained reports in `experiments/reports/`,
+  and run status in `experiments/registry/experiments.csv`.
+- Retain `experiments/taimma/`: current ICCDE code imports its generation and measurement utilities.
+
+## Manuscript scope
+
+- ICCDE’s local `paper/ICCDE2027/AGENTS.md` governs editing and synchronization.
+  Japanese is the source of content; English and Word each require explicit
+  synchronization instructions. Use the paper README for current submission files.
+- ICCDE’s old EX-1–5/POERMH runs use the former both-times-in-window definition.
+  Do not report them as measurements of the current antecedent-window definition.
+  Keep excluded Dense-profile and EX-4 measurements as evidence.
+- The thesis in `paper/高安奏多/` covers multidimensional **batch** mining.
+  Main A/B/C use archived A2/B/E; archived A1/C are 1D appendices. Archived D
+  streaming remains implemented but is outside the thesis. Do not impose a
+  maximum pattern length. Distinguish completed real-data conditions from timeouts,
+  disclose dimensional-comparison confounders, and attribute the 128.2× result to 1D.
+- Thesis reproduction: `python3 -m experiments.thesis.manuscript`.
+  Consult the thesis README and `apriori_window_md/doc/evaluation.md`.
+- AROB concerns 1D streaming; DSAA concerns multidimensional batch mining.
+  Reproduction instructions are in the paper README or experiment guide.
 
 ## Roles
 
 ### Architect
 - System design and algorithm planning
 - Task decomposition into modules
-- Design decision documentation (docs/decisions/)
+- Documents design decisions in the relevant crate’s `doc/`
 - Ensures Phase1/Phase2 design constraints are maintained
 
 ### Researcher
 - Literature review and baseline evaluation
-- Maintains `baselines/methods/*.md` and `baselines/research/`
+- Maintains paper-specific `research/` and comparative-method records in `doc/`
 - Documents comparative method properties and limitations
-- Identifies gaps in `benchmarks/` definitions
+- Identifies gaps in experiment definitions under `experiments/`
 
 ### Coder
 - Implements features following Python → Rust workflow
 - Python prototypes and independent references in `apriori_window_md/python/`
-- Rust implementations in `apriori_window_1d/src/` and `apriori_window_md/src/`
-- Must not break the Python and Rust tests (see CLAUDE.md §2)
+- Rust implementations in the three crates’ `src/` directories
+- Must not break the Python and Rust tests (see Build and tests)
 - Uses `/impl-feature` skill for structured implementation
 
 ### Experimenter
-- Runs benchmarks defined in `benchmarks/suites/`
+- Runs the documented pipelines in `experiments/`
 - Uses configs in `experiments/configs/`
 - Records results in `experiments/registry/experiments.csv`
 - Outputs to `runs/` (gitignored) and aggregates to `experiments/reports/`
@@ -34,7 +119,7 @@ Compatible with Claude Code, Cursor, Copilot, and other AI coding assistants.
 ### Writer
 - Drafts and revises paper in `paper/`
 - Generates figures via `tools/scripts/gen_figs.py`
-- Maintains `paper/reproducibility_appendix/`
+- Maintains reproducibility instructions in each paper’s `README.md`
 - Uses `/write-paper` skill
 
 ### Consistency Checker (AROB 2027)
@@ -90,10 +175,3 @@ See `.agents/skills/` for available skills:
 - `/debug-test` — Debug failing tests
 - `/write-paper` — Paper writing and revision
 - `/git-workflow` — Commit and PR workflow
-
-## Conventions
-
-- Work on `dev_takayasu` branch; PRs target `main`
-- Python tests: `python3 -m pytest apriori_window_md/python/tests/ experiments/thesis/tests/`
-- Rust tests: `cargo test --manifest-path apriori_window_1d/Cargo.toml` and `cargo test --manifest-path apriori_window_md/Cargo.toml`
-- 1 commit per intent (prototype / port / test / doc separate)

@@ -1,145 +1,40 @@
 # Apriori-Window
 
-Exact mining of dense itemset intervals using a sliding window — in one dimension (time series) and multiple dimensions (spatio-temporal).
+スライディングウィンドウ内の出現頻度に基づき、密集アイテムセットとその区間・領域を厳密に列挙する。
 
-[Apriori-Window Pair](apriori_window_pair/README.md) adds fixed-lag and lag-range
-relations between two itemsets, such as `{A,C} → B`. Each start counts once,
-requiring only the antecedent time inside the observation window. The consequent
-may occur outside it, within the specified lag range. Both modes first run
-ordinary Apriori-Window, then prune by dense windows of the left itemset and
-smaller directed patterns. Lag matching filters antecedent posting lists, then
-applies Scan Stride Skipping. At lag 0, the CLI returns distinct ordinary co-occurring itemsets.
+| 実装 | 対象 | 詳細 |
+|---|---|---|
+| `apriori_window_1d/` | 1次元のバッチ・ストリーミング | [ストリーミングAPI](apriori_window_1d/doc/streaming.md) |
+| `apriori_window_md/` | 多次元のバッチ・ストリーミング | [評価規約](apriori_window_md/doc/evaluation.md) |
+| `apriori_window_pair/` | 固定ラグ・範囲ラグを持つ集合ペア | [使い方](apriori_window_pair/README.md) |
 
----
+## ビルドと実行
 
-## Papers
+リポジトリルートで実行する。検証環境はRust 1.88.0。
 
-### ICCDE 2027 — Lagged Apriori-Window
-
-[Manuscripts and submission files](paper/ICCDE2027/README.md).
-The current Japanese, English and Word drafts use three synthetic occurrence
-profiles for exactness comparison, ablation and sequence-length scalability.
-[Published selections and figure reproduction](paper/ICCDE2027/doc/three_profiles_20261205.md)
-identify the audited source runs; all four profiles remain in the measurements.
-
-
-### Master's thesis — batch and multidimensional streaming
-
-[Thesis source and reproduction guide](paper/高安奏多/README.md).
-Batch is the default setting; experiment D evaluates temporally ordered streaming
-under the same exact density definition. Experiments A–E use fresh inputs and runs,
-independent ground truth, uncapped pattern lengths, and separate best parameter
-settings for pattern F1 and covered-region Jaccard.
-
-The [streaming API](apriori_window_md/doc/streaming.md) uses inclusive watermarks
-and retains open components across scans. `--window-span` accepts the thesis's
-closed span W; the existing `--window` accepts W+1 bins.
-
-```bash
-cargo build --manifest-path apriori_window_md/Cargo.toml --release --bin md_stream
-apriori_window_md/target/release/md_stream \
-  --input experiments/data/<input.tsv> --window-span 4,3,3 \
-  --threshold 3 --scan-interval 10
-```
-
-### DSAA 2026 — Multi-Dimensional Apriori-Window
-
-> "Multi-Dimensional Apriori-Window: Exact Mining of Dense Itemset Regions over Arbitrary Dimensions"
-
-Given spatio-temporal transaction data, finds every itemset and every spatio-temporal window in which it occurs densely — simultaneously and exactly.
-
-**Crate**: `apriori_window_md/`
-
-```bash
-cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
-apriori_window_md/target/release/md_pipeline run \
-  --input experiments/data/<input.tsv> \
-  --n-dims 3 --window 24,4,4 --threshold 15
-```
-
-Reproducing experiments:
-
-```bash
-python3 experiments/run/run_ex1_v2.py        # EX-1: exactness verification
-python3 experiments/run/run_ex2_extended.py  # EX-2: scalability
-python3 experiments/figures/gen_fig_ex1_heatmap.py
-```
-
----
-
-### AROB 2027 — Streaming Apriori-Window
-
-> "Streaming Apriori-Window: Mining Dense Patterns from Streaming Data for Autonomous Agent Monitoring"
-
-Exact stateful event-stream mining with scan interval Δ. The miner retains W boundary rows and unfinished components, emitting each completed dense interval once. See the [streaming API and JSONL CLI](apriori_window_1d/doc/streaming.md) and [AROB reproducibility instructions](paper/reproducibility_appendix/arob2027.md).
-
-**Crate**: `apriori_window_1d/`
-
-```bash
-cargo run --manifest-path apriori_window_1d/Cargo.toml --release --locked --bin streaming_benchmark -- \
-  dataset/casas/hh113_1h.txt 24 10 4
-```
-
----
-
-## Repository layout
-
-```
-apriori_window_1d/   1D streaming algorithm (AROB 2027)
-apriori_window_md/   Multi-dimensional batch and streaming algorithms
-apriori_window_pair/ Fixed-lag and lag-range itemset pairs (Rust, Python, oracle)
-dataset/             Datasets (casas/, chicago_crime/, nyc_311/, ...)
-experiments/         ICCDE, AROB, DSAA and thesis pipelines; frozen reports
-tools/               Figure generation and Word conversion
-paper/               Manuscripts, submission files and research notes
-paper/DSAA/Presentation/  DSAA 2026 slides
-runs/                Raw outputs, source snapshots and previews (gitignored)
-```
-
----
-
-## Build
-
-Verified with [Rust](https://rustup.rs/) 1.88.0. The thesis experiment guide lists
-the Python, Java and TeX dependencies used for evaluation and document builds.
-
-```bash
-# 1D
+```sh
 cargo build --manifest-path apriori_window_1d/Cargo.toml --release --locked
-
-# Multi-dimensional
 cargo build --manifest-path apriori_window_md/Cargo.toml --release --locked
-```
 
-For the pair miner, from the repository root:
-
-```bash
-cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
-  --input apriori_window_pair/examples/baskets.txt --window-span 3 --threshold 2
-
-# Combine occurrences whose lag is anywhere in the inclusive range 1..3.
+# ラグが1〜3の範囲にある集合ペアを列挙する
 cargo run --release --locked --manifest-path apriori_window_pair/Cargo.toml -- \
   --input apriori_window_pair/examples/lag_range.txt \
   --window-span 6 --threshold 2 --min-lag 1 --max-lag 3
+
+make test  # Rust 3クレートと全Pythonテスト。研究実験は実行しない
 ```
 
----
+## 原稿・実験
 
-## Tests and maintenance
+- [修士論文](paper/高安奏多/README.md)：多次元バッチ処理。
+- [ICCDE 2027](paper/ICCDE2027/README.md)：Lagged Apriori-Windowと提出ファイル。
+- [AROB 2027](paper/AROB2027/README.md)：Streaming Apriori-Windowと再現手順。
+- [DSAA](paper/DSAA/eng/main.tex)：多次元領域の厳密列挙。[発表資料](paper/DSAA/Presentation/)。
+- [実験ガイド](experiments/README.md)：実行入口、保存run、設定、前処理。
+- [図・Word生成ツール](tools/README.md)。
 
-From the repository root:
-
-```sh
-make test          # Three Rust crates and all project Python test suites
-make test-rust
-make test-python
-```
-
-The [experiment index](experiments/README.md) distinguishes current entry points,
-archived pipelines and frozen measurements. The [tool index](tools/README.md)
-covers figure generation and Word conversion. Tests do not run research benchmarks.
-Historical results, datasets and submission files are retained; disposable caches
-and local builds are ignored by Git.
+開発ルール・検証基準は [AGENTS.md](AGENTS.md) に集約する。
+整理内容と削除・移動の記録は [保守記録](docs/maintenance/repository-refactor-20270101.md) を参照する。
 
 ## License
 

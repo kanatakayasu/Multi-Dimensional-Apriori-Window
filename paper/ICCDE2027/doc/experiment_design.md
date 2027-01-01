@@ -1,5 +1,7 @@
 # ICCDE 2027：現行定義の実験再設計
 
+> 実施時点の記録。現在の掲載範囲・同期状態は [原稿案内](../README.md) を参照する。
+
 最新状態：2026-12-05のユーザー指示により、EX-1・EX-2・EX-3の掲載範囲を
 局所集中・短期反復・集中期間の不一致の3配置へ統一した。日本語を確認後、英語TeXへ同期済み。
 EX-1はラグ範囲[1,3]の15入力、EX-2は12条件・240試行、EX-3は15条件・300試行を掲載する。
@@ -15,7 +17,7 @@ EX-1はラグ範囲[1,3]の15入力、EX-2は12条件・240試行、EX-3は15条
 
 最新の掲載範囲変更（2026-12-04）：ユーザー指示により、日本語EX-1は$G=[1,3]$の20入力に絞る。
 F1・Jaccardを横並びの3手法×4配置で示し、本文の平均・補助解析も同じ入力集合で再集計した。
-[掲載値](ex1_range_only_results.md)と[検証](ex1_range_only_paper_checks.json)を参照。
+[掲載値](ex1_range_only_results.md)と[検証](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex1_range_only_paper_checks.json)を参照。
 生成方法はEX-1節へ移し、EX-2では変更条件、EX-3ではEX-2に対する系列長の変更を記す。
 以下の40入力の設計・実行記録は保持し、[1,1]を削除したり実験を再実行したりはしない。
 
@@ -28,7 +30,7 @@ F1・時間被覆Jaccardは掲載を維持し、EX-2・EX-3は変更しない。
 [追加設計](ex1_four_profiles_design.md)と[監査済み結果](ex1_four_profiles_results.md)を参照。
 追加runは `iccde-20261204-ex1-four-profiles-v1`。40入力・88,000設定を完了し、
 追加指示により日本語のEX-1本文・ヒートマップを差し替え、アブスト・結論も整合させた。
-コスト比較は実施していない。[掲載の検証](ex1_four_profiles_paper_checks.json)を参照。
+コスト比較は実施していない。[掲載の検証](https://github.com/kanatakayasu/Multi-Dimensional-Apriori-Window/blob/c04f7fd/paper/ICCDE2027/doc/ex1_four_profiles_paper_checks.json)を参照。
 EX-1の現行設計は[4配置の設計](ex1_four_profiles_design.md)とし、
 評価規約は[従来の詳細設計](ex1_heatmap_cost_design.md)から継承する。
 旧run `iccde-20261204-local-interval-cost-v1`の40入力・88,000設定・600計時試行と
