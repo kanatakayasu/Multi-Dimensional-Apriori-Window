@@ -54,13 +54,13 @@ except ModuleNotFoundError:
 # ---------------------------------------------------------------------------
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-BIN = REPO_ROOT / "apriori_window_md" / "target" / "release" / "md_pipeline"
+BIN = REPO_ROOT / "apriori_window" / "target" / "release" / "md_pipeline"
 DATA_DIR = REPO_ROOT / "experiments" / "data"
 OUT_DIR = REPO_ROOT / "experiments" / "results" / "ex1_v2"
 # Import-safe: output directories and binary checks belong to main().
 sys.path.insert(0, str(REPO_ROOT))
-from apriori_window_md.python.exact_reference import dense_starts, iter_exact_starts, read_tsv_events
-from apriori_window_md.python.evaluation import pattern_scores
+from apriori_window.python.multidim.exact_reference import dense_starts, iter_exact_starts, read_tsv_events
+from apriori_window.python.multidim.evaluation import pattern_scores
 from experiments.thesis.baselines_md import STCP_UNAVAILABLE, run as run_md_baseline
 
 # ---------------------------------------------------------------------------
@@ -1211,7 +1211,7 @@ def run_ex1_dataset(ds_name: str, run_ex12: bool = True) -> dict:
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if not BIN.exists():
-        sys.exit(f"Error: binary not found: {BIN}\nRun: cargo build --release --manifest-path apriori_window_md/Cargo.toml")
+        sys.exit(f"Error: binary not found: {BIN}\nRun: cargo build --release --manifest-path apriori_window/Cargo.toml")
     print("=" * 70)
     print("EX-1 v2: 比較実験（全4データセット）")
     print("=" * 70)

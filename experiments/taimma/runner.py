@@ -71,11 +71,11 @@ def source_paths():
              ROOT / 'experiments/run/taimma_experiments.py',
              ROOT / 'experiments/thesis/runtime.py', ROOT / 'experiments/common.py',
              ROOT / 'experiments/run/thesis_ablation.py']
-    for name in ['apriori_window_pair', 'apriori_window_1d']:
+    for name in ['apriori_window']:
         paths += [ROOT / name / 'Cargo.toml', ROOT / name / 'Cargo.lock']
         paths += sorted((ROOT / name / 'src').rglob('*.rs'))
         paths += sorted((ROOT / name / 'tests').rglob('*.rs'))
-    paths += sorted((ROOT / 'apriori_window_pair/python').rglob('*.py'))
+    paths += sorted((ROOT / 'apriori_window/python/lagged').rglob('*.py'))
     # Reporting can be edited during measurement; the mining/generation/runner
     # sources are frozen and checked before a resumed run.
     paths += [ROOT / 'experiments/taimma' / name for name in ('generate.py', 'runner.py')]

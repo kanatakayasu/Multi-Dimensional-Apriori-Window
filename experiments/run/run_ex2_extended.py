@@ -26,7 +26,7 @@ import numpy as np
 # ---------------------------------------------------------------------------
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent.parent
-BIN = REPO_ROOT / "apriori_window_md" / "target" / "release" / "md_pipeline"
+BIN = REPO_ROOT / "apriori_window" / "target" / "release" / "md_pipeline"
 OUT_DIR = REPO_ROOT / "experiments" / "results" / "ex2_extended"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -251,7 +251,7 @@ def main():
     if not BIN.exists():
         sys.exit(
             f"Error: binary not found: {BIN}\n"
-            "Run: cd apriori_window_md && cargo build --release --bin md_pipeline"
+            "Run: cd apriori_window && cargo build --release --bin md_pipeline"
         )
 
     print("=" * 70)

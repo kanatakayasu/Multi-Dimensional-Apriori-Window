@@ -10,7 +10,7 @@ from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from math import isfinite
 
-from apriori_window_md.python.exact_reference import iter_supported_patterns
+from apriori_window.python.multidim.exact_reference import iter_supported_patterns
 
 
 def _normalize_events(events):

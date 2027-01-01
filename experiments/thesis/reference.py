@@ -1,8 +1,8 @@
 """Independent exact GT: global TID support plus forward box sums on integer grids."""
 from itertools import product
 import numpy as np
-from apriori_window_md.python.exact_reference import iter_supported_patterns, start_components
-from apriori_window_md.python.evaluation import covered_cells, window_bins
+from apriori_window.python.multidim.exact_reference import iter_supported_patterns, start_components
+from apriori_window.python.multidim.evaluation import covered_cells, window_bins
 
 
 def dense_starts_array(occurrences, spans, dimensions):

@@ -78,13 +78,13 @@ def conditions(cfg):
 
 
 def source_files():
-    paths = [ROOT/'apriori_window_1d/Cargo.toml', ROOT/'apriori_window_1d/Cargo.lock',
+    paths = [ROOT/'apriori_window/Cargo.toml', ROOT/'apriori_window/Cargo.lock',
              ROOT/'experiments/configs/arob2027.json', Path(__file__).resolve()]
-    paths += sorted((ROOT/'apriori_window_1d/src').rglob('*.rs'))
-    paths += sorted((ROOT/'apriori_window_1d/tests').glob('*.rs'))
-    paths += [ROOT/'apriori_window_md/python/arob_streaming_reference.py',
-              ROOT/'apriori_window_md/python/tests/test_arob_streaming_reference.py',
-              ROOT/'apriori_window_md/python/tests/test_arob_streaming_cli.py']
+    paths += sorted((ROOT/'apriori_window/src').rglob('*.rs'))
+    paths += sorted((ROOT/'apriori_window/tests').glob('*.rs'))
+    paths += [ROOT/'apriori_window/python/multidim/arob_streaming_reference.py',
+              ROOT/'apriori_window/python/multidim/tests/test_arob_streaming_reference.py',
+              ROOT/'apriori_window/python/multidim/tests/test_arob_streaming_cli.py']
     return paths
 
 
@@ -135,7 +135,7 @@ def main():
     for name in ['raw', 'configs', 'sources']:
         (run/name).mkdir()
     rows = conditions(cfg)
-    worker = ROOT/'apriori_window_1d/target/release/arob_worker'
+    worker = ROOT/'apriori_window/target/release/arob_worker'
     hashes = {}
     for path in source_files():
         rel = path.relative_to(ROOT)

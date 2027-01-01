@@ -5,8 +5,8 @@ import json
 import numpy as np
 import pytest
 
-from apriori_window_pair.python.common import RangeParameters
-from apriori_window_pair.python.reference import mine as direct_reference
+from apriori_window.python.lagged.common import RangeParameters
+from apriori_window.python.lagged.reference import mine as direct_reference
 from experiments.iccde.cpgrowth_reference import mine as cp_mine
 from experiments.iccde.fiti_reference import mine as fiti_mine
 from experiments.iccde.f1_grid import (ROOT, cp_select, direct_ground_truth, generate_case,

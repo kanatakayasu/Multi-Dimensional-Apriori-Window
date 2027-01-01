@@ -3,8 +3,8 @@
 AROB 2027 experiment runner.
 Runs EX-1, EX-2, EX-3 and generates EX-2 scalability figure.
 
-Run from the apriori_window_1d/ directory (where target/release/ lives):
-  cd apriori_window_1d
+Run from the apriori_window/ directory (where target/release/ lives):
+  cd apriori_window
   python3 ../experiments/run/arob_experiments.py
 """
 
@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
 ROOT        = os.path.normpath(os.path.join(SCRIPT_DIR, "..", ".."))
-BIN         = os.path.join(ROOT, "apriori_window_1d", "target", "release")
+BIN         = os.path.join(ROOT, "apriori_window", "target", "release")
 STREAMING   = os.path.join(BIN, "streaming_benchmark")
 SCALABILITY = os.path.join(BIN, "scalability")
 ABLATION    = os.path.join(BIN, "ablation")
@@ -172,7 +172,7 @@ def run_ex3():
 # ── main ─────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    os.chdir(os.path.join(ROOT, "apriori_window_1d"))
+    os.chdir(os.path.join(ROOT, "apriori_window"))
 
     ex1 = run_ex1()
     ex2 = run_ex2()

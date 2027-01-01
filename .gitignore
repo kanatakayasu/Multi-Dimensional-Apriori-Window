@@ -1,6 +1,5 @@
 # Rust build artifacts
-apriori_window_md/target/
-apriori_window_1d/target/
+apriori_window/target/
 
 # macOS
 .DS_Store

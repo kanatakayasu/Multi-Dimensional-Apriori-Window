@@ -74,7 +74,7 @@ def audit(run_id):
     assert digest(folder/'report.json')==manifest['report_sha256']
     report=json.loads((folder/'report.json').read_text())
     if accuracy_only:
-        from apriori_window_pair.python.common import RangeParameters
+        from apriori_window.python.lagged.common import RangeParameters
         from experiments.iccde.four_profile_inputs import generate_case
         from experiments.iccde.four_profile_run import summarize_accuracy
         from experiments.iccde.glsp_common_f1 import atomic_encode, direct_atomic_ground_truth

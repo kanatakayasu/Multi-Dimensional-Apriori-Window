@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-from apriori_window_md.python.exact_reference import read_tsv_events
+from apriori_window.python.multidim.exact_reference import read_tsv_events
 from experiments.thesis.scoring import score_output
 
 
