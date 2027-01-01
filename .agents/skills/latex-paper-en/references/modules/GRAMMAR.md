@@ -6,7 +6,7 @@ Focus areas:
 - Subject-verb agreement
 - Article usage (a/an/the)
 - Tense consistency (past for methods, present for results)
-- Chinglish detection → See [COMMON_ERRORS.md](../references/COMMON_ERRORS.md)
+- Chinglish detection → See [COMMON_ERRORS.md](../COMMON_ERRORS.md)
 
 ```bash
 python scripts/analyze_grammar.py main.tex

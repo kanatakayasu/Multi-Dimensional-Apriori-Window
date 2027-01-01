@@ -52,7 +52,7 @@ import csv
 import json
 import math
 from collections import defaultdict
-from datetime import datetime, date, timezone
+from datetime import datetime, date
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]

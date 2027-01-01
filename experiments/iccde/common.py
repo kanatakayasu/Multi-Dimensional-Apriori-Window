@@ -1,6 +1,5 @@
 """Provenance shared by ICCDE EX-1 and EX-2, separate from archived EX-3/4."""
 from datetime import datetime, timezone
-import json
 import importlib.metadata
 import os
 from pathlib import Path

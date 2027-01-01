@@ -10,6 +10,7 @@
 | `scripts/iccde_ex23_figs.py` | 設定に従ってEX-2とEX-3の片方または両方を描く |
 | `scripts/iccde_ex4_figs.py` | 現在は未掲載の実データ事例図を再生成する |
 | `scripts/iccde_profile_labels.py` | 日英の配置名を共通管理する |
+| `scripts/wssit_figs.py` | 保存済みの測定結果からWSSITの図・表を再生成する |
 | `scripts/artifact_utils.py` | 直接実行されるツールから実験共通のハッシュ処理を使う |
 | `scripts/build_iccde_word.py` | 英語TeXを公式Wordテンプレートへ変換する |
 | `scripts/check_iccde_submission.py` | 日英TeX・生成Word・確認PDFを照合する |

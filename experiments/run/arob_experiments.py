@@ -11,8 +11,6 @@ Run from the apriori_window_1d/ directory (where target/release/ lives):
 import subprocess
 import re
 import os
-import sys
-import textwrap
 
 import matplotlib
 matplotlib.use("Agg")

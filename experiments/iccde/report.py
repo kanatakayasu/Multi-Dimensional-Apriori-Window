@@ -1,7 +1,6 @@
 """Aggregate EX-2 by seed and audit archived complete outputs."""
 import argparse
 from collections import Counter, defaultdict
-import csv
 import gzip
 import hashlib
 import json

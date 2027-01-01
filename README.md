@@ -35,7 +35,8 @@ make test  # Rust 3クレートと全Pythonテスト。研究実験は実行し�
 - [図・Word生成ツール](tools/README.md)。
 
 開発ルール・検証基準は [AGENTS.md](AGENTS.md) に集約する。
-整理内容と削除・移動の記録は [保守記録](docs/maintenance/repository-refactor-20270101.md) を参照する。
+整理内容は [全ファイル監査](docs/maintenance/full-file-audit-20270101.md) と
+[先行する整理記録](docs/maintenance/repository-refactor-20270101.md) を参照する。
 
 ## License
 

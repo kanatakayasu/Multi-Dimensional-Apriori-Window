@@ -4,7 +4,7 @@ import json
 import pickle
 from pathlib import Path
 from experiments.thesis.config import CONFIG
-from experiments.thesis.run import Runner, MD, canonical_output
+from experiments.thesis.run import Runner, canonical_output
 from experiments.thesis.generate import write_events
 
 

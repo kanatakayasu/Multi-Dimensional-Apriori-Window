@@ -6,7 +6,7 @@ import json
 
 from experiments.iccde.common import ROOT, publish_metadata
 from experiments.iccde.local_interval_eval import (
-    coverage, encode_coverage, integer_evidence, metrics, period_mask, selection_key,
+    coverage, encode_coverage, metrics, period_mask, selection_key,
 )
 from experiments.iccde.local_interval_run import PRIMARY, expected_output
 from experiments.common import digest, write_json

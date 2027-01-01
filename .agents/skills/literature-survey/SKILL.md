@@ -18,7 +18,7 @@ description: 体系的文献調査。指定されたトピックの関連論文�
 ### 1.1 Required
 
 - **研究テーマ**: 調査対象の具体的なトピック
-- **論文 ID**: `MASTER_PROMPT.md` の論文定義セクション名
+- **論文 ID**: 対象の `paper/` サブフォルダ
 - **調査対象領域**: 3-5 個のキーワードクラスタ
 
 ### 1.2 Optional
@@ -29,7 +29,7 @@ description: 体系的文献調査。指定されたトピックの関連論文�
 
 ### 1.3 Missing info policy
 
-- 研究テーマが曖昧な場合: `MASTER_PROMPT.md` と `research/future_directions/` の該当ファイルから推定
+- 研究テーマが曖昧な場合: 対象論文のREADME・現行原稿・research/内の調査記録から推定
 - 既知論文がない場合: WebSearch で seed 論文を 5 本特定してから開始
 
 ---
