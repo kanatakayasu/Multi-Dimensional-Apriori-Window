@@ -19,6 +19,25 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_mining_sources(root: Path, report: dict):
+    """Validate measured code from its frozen run, even after source relocation."""
+    archived = root / 'runs' / report['run_id'] / 'sources'
+    verified = {}
+    for name, expected in report['environment']['source_sha256'].items():
+        if not name.endswith('.rs'):
+            continue
+        source = archived / name
+        if not source.exists():
+            source = root / name
+        actual = sha(source)
+        if actual != expected:
+            raise ValueError(f'measured source hash differs: {source}')
+        verified[name] = actual
+    if not verified:
+        raise ValueError('report has no measured Rust sources')
+    return verified
+
+
 def generate(report_path: Path, output: Path):
     root = Path(__file__).resolve().parents[2]
     report_path = report_path.resolve()
@@ -60,11 +79,7 @@ def generate(report_path: Path, output: Path):
                                      (statistics.stdev(times), row["stdev_ms"]),
                                      (statistics.mean(rss), row["mean_rss_bytes"])]:
                 assert math.isclose(actual, expected, rel_tol=1e-12, abs_tol=1e-9)
-    source_matches = {}
-    for filename in ["apriori_window_1d/src/apriori.rs", "apriori_window_1d/src/interval.rs",
-                     "apriori_window_1d/src/util.rs", "apriori_window_1d/src/bin/arob_worker.rs"]:
-        source_matches[filename] = sha(root / filename)
-        assert source_matches[filename] == report["environment"]["source_sha256"][filename]
+    source_matches = verify_mining_sources(root, report)
     for filename, expected in report["environment"]["file_sha256"].items():
         assert sha(root / filename) == expected
 

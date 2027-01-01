@@ -147,7 +147,10 @@ class Run:
         for key in ("repeats", "warmups", "threads", "window_units", "pattern_length_limit", "batch_time", "rss"):
             if key not in self.config or self.config[key] != other.config.get(key):
                 raise ValueError(f"real rerun changed measurement configuration: {key}")
-        binary = "apriori_window_md/target/release/thesis_worker"
+        binaries = ("apriori_window/target/release/thesis_worker",
+                    "apriori_window_md/target/release/thesis_worker")
+        binary = next((name for name in binaries
+                       if name in self.environment.get("binary_sha256", {})), binaries[0])
         expected = self.environment.get("binary_sha256", {}).get(binary)
         if not expected or other.environment.get("binary_sha256", {}).get(binary) != expected:
             raise ValueError("real rerun must use the same measured MD binary")
